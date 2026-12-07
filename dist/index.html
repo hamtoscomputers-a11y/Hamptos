@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Dark-only storefront: the browser chrome and form controls match. -->
+    <meta name="theme-color" content="#0A1A2E" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Every product photo and API call comes from the ERP host. -->
+    <link rel="preconnect" href="https://portal.hamtos.com" crossorigin />
+    <link rel="dns-prefetch" href="https://portal.hamtos.com" />
     <title>Hamtos Computers - IT &amp; Networking Hardware Distributor in Dubai</title>
     <!-- data-rh="true" lets react-helmet-async (src/components/Seo.tsx) replace
          these per route; they remain as the fallback for crawlers without JS. -->
@@ -30,11 +36,28 @@
 
     <!-- Ahrefs Web Analytics -->
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="QokWJs4nMcYCnw67Ria/Mg" async></script>
-    <script type="module" crossorigin src="/assets/index-froczUrI.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DF2UeUJe.css">
+    <script type="module" crossorigin src="/assets/index-C2GElA4b.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DnJdo7GK.css">
   </head>
 
-  <body>
+  <body style="background-color: #070e1a; color: #eaf0f8">
     <div id="root"></div>
+    <!-- For crawlers that do not run JavaScript: the same heading, intro and
+         range links the homepage renders, so they find the store's main pages. -->
+    <noscript>
+      <h1>Networking and IT hardware, delivered across the UAE</h1>
+      <p>Hamtos Computers Trading LLC supplies switches, routers, firewalls, Wi-Fi, servers and storage to businesses across the United Arab Emirates. Order online or request a quote for a full project.</p>
+      <ul>
+        <li><a href="/products?search=switch">Network switches</a></li>
+        <li><a href="/products?search=router">Routers</a></li>
+        <li><a href="/products?search=firewall">Firewalls</a></li>
+        <li><a href="/products?search=wireless">Wi-Fi and wireless</a></li>
+        <li><a href="/products?search=server">Servers</a></li>
+        <li><a href="/products?search=Storages">Storage</a></li>
+        <li><a href="/products">All products</a></li>
+        <li><a href="/get-quote">Request a quote</a></li>
+      </ul>
+      <p>Shop No. 14, Gateway Hotel Building, Bur Dubai, Dubai, UAE. Tel +971 4 252 8481. info@hamtos.com</p>
+    </noscript>
   </body>
 </html>
