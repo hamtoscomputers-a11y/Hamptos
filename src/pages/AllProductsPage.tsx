@@ -3,8 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import Seo from "@/components/Seo"
 import ProductFilters from "@/components/products/ProductFilters"
-import ListingToolbar, { SORT_OPTIONS, type SortValue } from "@/components/products/ListingToolbar"
-import TypeChip from "@/components/products/TypeChip"
+import ListingToolbar, { type FilterChip, type ViewMode, SORT_OPTIONS, type SortValue } from "@/components/products/ListingToolbar"
 import Pagination from "@/components/products/Pagination"
 import RelatedProducts from "@/components/products/RelatedProducts"
 import { useLocation, useNavigate } from "react-router-dom"
@@ -40,6 +39,22 @@ const ProductsPage = () => {
 
   const resultsRef = useRef<HTMLDivElement>(null)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false) // State for mobile sidebar
+  // List or grid, remembered in this browser like Microless's own switch.
+  const [view, setViewState] = useState<ViewMode>(() => {
+    try {
+      return window.localStorage.getItem("hamtos_listing_view") === "list" ? "list" : "grid"
+    } catch {
+      return "grid"
+    }
+  })
+  const setView = (next: ViewMode) => {
+    setViewState(next)
+    try {
+      window.localStorage.setItem("hamtos_listing_view", next)
+    } catch {
+      // Storage blocked: the choice just lasts for this visit.
+    }
+  }
   const [priceMin, setPriceMin] = useState(params.get("price_min") || "")
   const [priceMax, setPriceMax] = useState(params.get("price_max") || "")
   // Out-of-stock products show by default (the ERP carries little stock);
@@ -668,10 +683,34 @@ const ProductsPage = () => {
     })
   }
 
+  // Every filter in play, as a removable chip above the results.
+  const clearParams = (...keys: string[]) => {
+    const next = new URLSearchParams(location.search)
+    keys.forEach((key) => next.delete(key))
+    next.delete("page")
+    navigate({ search: next.toString() })
+  }
+  const appliedMin = params.get("price_min")
+  const appliedMax = params.get("price_max")
+  const filterChips: FilterChip[] = [
+    search && { label: `“${search}”`, onRemove: () => clearParams("search") },
+    category && categoryName && { label: categoryName, onRemove: () => clearParams("category", "subcategory", "parent_id") },
+    brand && brandName && { label: brandName, onRemove: () => clearParams("brand") },
+    (appliedMin || appliedMax) && {
+      label: `AED ${appliedMin || "0"} – ${appliedMax || "any"}`,
+      onRemove: () => {
+        setPriceMin("")
+        setPriceMax("")
+        clearParams("price_min", "price_max")
+      },
+    },
+    !includeOutOfStock && { label: "In stock only", onRemove: () => clearParams("in_stock") },
+  ].filter(Boolean) as FilterChip[]
+
   const listingHeading = (() => {
-    if (search && brand) return `Search Results for "${search}" - ${brandName} Products`
-    if (search && category) return `Search Results for "${search}" - ${categoryName}`
-    if (search) return `Search Results for "${search}"`
+    if (search && brand) return `${brandName} results for “${search}”`
+    if (search && category) return `${categoryName} results for “${search}”`
+    if (search) return `Results for “${search}”`
     if (brand && category) return `${brandName} Products in ${categoryName}`
     if (brand) return `${brandName} Products`
     if (category) return categoryName
@@ -686,37 +725,26 @@ const ProductsPage = () => {
       description={`Shop ${listingSubject} from Hamtos Computers, IT and networking hardware distributor in Dubai. Delivery across the UAE.`}
       noindex={!!search}
     />
-    <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 py-6 sm:py-8 flex flex-col lg:flex-row gap-6 lg:gap-8">
+    <div className="container mx-auto flex flex-col gap-6 px-4 py-6 lg:flex-row lg:gap-8">
       {/* Mobile Filter Button */}
-      <div className="lg:hidden flex justify-end mb-4">
-        <button
-          className="flex items-center px-4 py-2 bg-[#1A74BB] text-white rounded-lg hover:bg-[#1A74BB] transition-colors duration-200 text-sm"
-          onClick={() => setIsSidebarOpen(true)}
-        >
-          <Filter size={16} className="mr-2" />
-          Filter Products
-        </button>
-      </div>
-
-      {/* Sidebar - Desktop & Mobile Drawer */}
       <div
-        className={`fixed inset-y-0 left-0 h-full w-64 bg-card z-50 shadow-lg transform ${
+        className={`fixed inset-y-0 left-0 z-[150] h-full w-72 bg-card shadow-lg transform ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:relative lg:h-auto lg:w-[214px] lg:flex-shrink-0 lg:translate-x-0 lg:overflow-visible lg:border-r lg:border-surface-muted lg:bg-transparent lg:pr-4 lg:shadow-none transition-transform duration-300 ease-in-out overflow-y-auto`}
+        } lg:relative lg:h-auto lg:w-[240px] lg:flex-shrink-0 lg:translate-x-0 lg:overflow-visible lg:border-r lg:border-line lg:bg-transparent lg:pr-5 lg:shadow-none transition-transform duration-300 ease-in-out overflow-y-auto`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-6 lg:p-0">
           <div className="flex justify-between items-center mb-6 lg:hidden">
-            <h3 className="font-semibold text-lg">Filters</h3>
-            <button onClick={() => setIsSidebarOpen(false)} className="p-2 rounded-full hover:bg-gray-100">
+            <h3 className="text-lg font-semibold text-ink">Filters</h3>
+            <button onClick={() => setIsSidebarOpen(false)} aria-label="Close filters" className="rounded-full p-2 text-ink hover:bg-fg/[0.06]">
               <X size={20} />
             </button>
           </div>
 
           <ProductFilters
-            categories={categories.map((c: any) => ({ id: String(c.id), name: c.name }))}
+            categories={categories.filter((c: any) => c.product_count === undefined || Number(c.product_count) > 0).map((c: any) => ({ id: String(c.id), name: c.name, count: Number(c.product_count) || undefined }))}
             subcategories={subcategories.map((c: any) => ({ id: String(c.id), name: c.name }))}
-            brands={brands.map((b: any) => ({ id: String(b.id), name: b.name, code: b.code }))}
+            brands={brands.map((b: any) => ({ id: String(b.id), name: b.name, code: b.code, count: Number(b.product_count) || undefined }))}
             category={category}
             subcategory={subcategory}
             brand={brand}
@@ -737,7 +765,7 @@ const ProductsPage = () => {
       {/* Overlay for mobile sidebar */}
       {isSidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden" 
+          className="fixed inset-0 z-[140] bg-black/50 lg:hidden" 
           onClick={(e) => {
             e.stopPropagation();
             setIsSidebarOpen(false);
@@ -746,27 +774,28 @@ const ProductsPage = () => {
       )}
 
       {/* Main Content */}
-      <div ref={resultsRef} className="flex-1 scroll-mt-6">
-        <h1 className="mb-3 text-xl font-bold text-link sm:text-2xl">{listingHeading}</h1>
+      <div ref={resultsRef} className="min-w-0 flex-1 scroll-mt-32">
+        <h1 className="mb-3 text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[28px]">{listingHeading}</h1>
 
         <ListingToolbar
           rangeStart={totalFilteredProducts === 0 ? 0 : (page - 1) * limit + 1}
           rangeEnd={Math.min(page * limit, totalFilteredProducts)}
           total={totalFilteredProducts}
-          crumb={categoryName || brandName || undefined}
+          chips={filterChips}
+          onClearAll={() => {
+            setPriceMin("")
+            setPriceMax("")
+            navigate({ pathname: "/products", search: "" })
+          }}
           sort={sort}
           onSortChange={handleSortChange}
+          view={view}
+          onViewChange={setView}
+          onOpenFilters={() => setIsSidebarOpen(true)}
         />
 
-        {(categoryName || brandName) && (
-          <div className="mt-4">
-            <TypeChip value={categoryName || brandName} />
-          </div>
-        )}
-
-        {/* Product grid */}
-        {isLoading && <div className="text-center py-8 text-gray-600">Loading products...</div>}
-        {error && <div className="text-center py-8 text-red-500">Failed to load products.</div>}
+        {isLoading && <div className="py-8 text-center text-ink-body">Loading products…</div>}
+        {error && <div className="py-8 text-center text-red-600 dark:text-red-400">Products could not be loaded. Refresh the page to try again.</div>}
         {!isLoading && !error && (
           <div className="animate-in fade-in-0 duration-300 motion-reduce:animate-none">
             <ProductGrid
@@ -786,6 +815,7 @@ const ProductsPage = () => {
                 quantity: item.quantity || 0,
               }))}
               title=""
+              viewMode={view}
             />
 
             {/* An empty result has no page 1 to offer, so the control stays

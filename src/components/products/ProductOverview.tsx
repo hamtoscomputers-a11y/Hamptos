@@ -45,9 +45,9 @@ const ProductOverview = ({ overview, productDetails }: ProductOverviewProps) => 
     <section className="container mx-auto px-4 pt-6 md:pt-10" aria-labelledby="product-overview-heading">
       <h2
         id="product-overview-heading"
-        className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
+        className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]"
       >
-        Product Overview
+        Description
       </h2>
 
       <p className="mt-1.5 text-[14px] font-light leading-[1.421] text-ink-slate">{text}</p>

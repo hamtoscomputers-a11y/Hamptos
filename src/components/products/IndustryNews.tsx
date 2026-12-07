@@ -105,7 +105,7 @@ const IndustryNews = ({ items }: IndustryNewsProps) => {
       {/* x712 + 304/2 = 864, the column's midpoint — so it centres. */}
       <h2
         id="industry-news-heading"
-        className="text-center text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
+        className="text-center border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]"
       >
         Industry News &amp; Insights
       </h2>

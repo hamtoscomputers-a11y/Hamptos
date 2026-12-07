@@ -23,7 +23,7 @@ const QualityCertifications = ({ currentId }: QualityCertificationsProps) => {
   return (
     <section className="container mx-auto px-4 pt-10" aria-label="Quality Certifications">
       <div className="max-w-[403px]">
-        <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">
+        <h2 className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]">
           Quality Certifications
         </h2>
 

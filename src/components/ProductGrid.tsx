@@ -3,6 +3,7 @@ import ProductCard from "./ProductCard" // Assuming ProductCard is already respo
 import { Link } from "react-router-dom"
 import { Search } from "lucide-react" // Only Search is used from lucide-react
 import arrowRight from "../assets/arrow.svg"
+import { createSlug } from "@/lib/utils"
 interface Product {
   id: string
   name: string
@@ -63,102 +64,73 @@ const ProductGrid: React.FC<ProductGridProps> = ({
   // Enhanced empty state
   const EmptyState = () => (
     <div className="text-center py-12 sm:py-16 px-4">
-      <div className="mx-auto w-20 h-20 sm:w-24 sm:h-24 bg-gray-100 rounded-full flex items-center justify-center mb-4 sm:mb-6">
-        <Search className="w-10 h-10 sm:w-12 sm:h-12 text-gray-400" />
+      <div className="mx-auto w-20 h-20 sm:w-24 sm:h-24 bg-fg/[0.05] rounded-full flex items-center justify-center mb-4 sm:mb-6">
+        <Search className="w-10 h-10 sm:w-12 sm:h-12 text-ink-grey" />
       </div>
-      <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">No products found</h3>
-      <p className="text-gray-500 mb-4 sm:mb-6 max-w-xs sm:max-w-md mx-auto text-sm sm:text-base">
+      <h3 className="text-lg sm:text-xl font-semibold text-ink mb-2">No products found</h3>
+      <p className="text-ink-body mb-4 sm:mb-6 max-w-xs sm:max-w-md mx-auto text-sm sm:text-base">
         We couldn't find any products matching your criteria. Try adjusting your search or browse our categories.
       </p>
       <Link
         to="/products"
-        className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 text-sm sm:text-base"
+        className="inline-flex items-center px-4 py-2 bg-brand-700 text-white rounded-lg hover:bg-brand-600 transition-colors duration-200 text-sm sm:text-base"
       >
         Browse Products
       </Link>
     </div>
   )
 
-  // List view component for individual products
-  const ProductListItem = ({ product }: { product: Product }) => (
-    <div className="bg-card rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-200 p-3 sm:p-4">
-      <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start sm:items-center">
-        <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 mx-auto sm:mx-0">
-          <img
-            src={product.image || "/placeholder.svg?height=96&width=96"}
-            alt={product.name}
-            className="w-full h-full object-cover rounded-md"
-            onError={(e) => {
-              const target = e.target as HTMLImageElement
-              target.src = "/placeholder.svg?height=96&width=96"
-            }}
-          />
-        </div>
-        <div className="flex-1 min-w-0 text-center sm:text-left">
-          <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start mb-2">
-            <div className="mb-1 sm:mb-0">
-              <p className="text-xs sm:text-sm text-gray-500 font-medium">{product.brand}</p>
-              <h3 className="font-semibold text-gray-900 leading-tight line-clamp-2 text-base sm:text-lg">
+  // List view: one row per product, as on Microless's list mode — photo,
+  // name and brand, then price, stock and the next action on the right.
+  const ProductListItem = ({ product }: { product: Product }) => {
+    const to = `/product/${createSlug(product.name)}`
+    const price = product.promoPrice && product.promoPrice < product.price ? product.promoPrice : product.price
+    const was = price < product.price ? product.price : undefined
+    return (
+      <article className="group relative flex gap-4 rounded-xl bg-card p-3 ring-1 ring-line transition hover:ring-brand-300/60 sm:p-4">
+        <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-well p-2 sm:h-32 sm:w-32">
+          <img src={product.image || "/placeholder.svg"} alt="" loading="lazy" width={128} height={128} className="max-h-full max-w-full object-contain" />
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-[12.5px] text-ink-grey">{product.brand}</p>
+            <h3 className="mt-0.5 line-clamp-2 text-[15px] leading-snug text-ink">
+              <Link to={to} state={{ productId: product.id }} className="after:absolute after:inset-0 after:content-[''] group-hover:text-link">
                 {product.name}
-              </h3>
-            </div>
-            {product.isOnSale && (
-              <span className="bg-red-500/15 text-red-600 dark:text-red-400 text-xs font-medium px-2 py-1 rounded flex-shrink-0">Sale</span>
+              </Link>
+            </h3>
+            <p className={`mt-1.5 text-[13px] ${product.inStock ? "text-success-dark" : "text-ink-grey"}`}>
+              {product.inStock ? "In stock" : "Out of stock"}
+            </p>
+          </div>
+          <div className="shrink-0 sm:text-right">
+            <p className="tabular text-ink">
+              <span className="text-[12px] text-ink-body">AED </span>
+              <span className={`text-[19px] font-bold ${was ? "text-deal" : ""}`}>
+                {price.toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </span>
+            </p>
+            {was && (
+              <p className="tabular text-[12px] text-ink-grey line-through">
+                AED {was.toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </p>
+            )}
+            {!product.inStock && (
+              <Link
+                to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`}
+                className="relative z-10 mt-2 inline-block text-[13px] font-semibold text-link hover:underline"
+              >
+                Get a quote
+              </Link>
             )}
           </div>
-          {product.rating && (
-            <div className="flex items-center justify-center sm:justify-start gap-1 mb-2">
-              <div className="flex items-center">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <svg
-                    key={i}
-                    className={`w-3 h-3 sm:w-4 sm:h-4 ${i < (product.rating || 0) ? "text-yellow-400" : "text-gray-300"}`}
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-              {product.reviews && <span className="text-xs sm:text-sm text-gray-500">({product.reviews})</span>}
-            </div>
-          )}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mt-2">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-base sm:text-lg text-gray-900">${product.price}</span>
-              {product.originalPrice && product.originalPrice > product.price && (
-                <span className="text-xs sm:text-sm text-gray-500 line-through">${product.originalPrice}</span>
-              )}
-            </div>
-            <div className="flex items-center gap-2">
-              {!product.inStock && (
-                <Link to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`} className="text-xs sm:text-sm text-red-600 dark:text-red-400 font-medium hover:text-red-400 transition-colors">
-                  Ask for Product
-                </Link>
-              )}
-              {product.inStock ? (
-              <button
-                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors duration-200 bg-blue-600 text-white hover:bg-blue-700"
-                >
-                  Add to Cart
-              </button>
-              ) : (
-                <Link
-                  to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`}
-                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors duration-200 bg-red-500 text-white hover:bg-red-600 text-center"
-                >
-                  Ask for Product
-                </Link>
-              )}
-            </div>
-          </div>
         </div>
-      </div>
-    </div>
-  )
+      </article>
+    )
+  }
 
   return (
-    <section className="py-6 sm:py-8 md:py-10 px-4 sm:px-6 md:px-8 lg:px-16">
+    <section className={title ? "px-4 py-6 sm:py-8 md:py-10" : "pt-4"}>
       {title && (
         <div className="flex flex-col sm:flex-row items-center justify-between mb-4 sm:mb-6">
           <div className="text-center sm:text-left mb-4 sm:mb-0">
@@ -192,7 +164,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
           {viewMode === "grid" ? (
             <div
               className={`grid grid-cols-2 md:grid-cols-3 ${
-                window.location.href.includes("/products") ? "lg:grid-cols-4 gap-[15px]" : "lg:grid-cols-5 gap-4 sm:gap-6"
+                window.location.href.includes("/products") ? "gap-3 lg:grid-cols-3 xl:grid-cols-4" : "lg:grid-cols-5 gap-4 sm:gap-6"
               } items-stretch`}
             >
               {validProducts.map((product) => (
@@ -217,7 +189,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
               ))}
             </div>
           ) : (
-            <div className="space-y-3 sm:space-y-4">
+            <div className="space-y-3">
               {validProducts.map((product) => (
                 <ProductListItem key={product.id} product={product} />
               ))}

@@ -9,6 +9,7 @@ import {
   Headphones,
   Heart,
   MapPin,
+  ShoppingCart,
   RefreshCw,
   ShieldCheck,
   ThumbsUp,
@@ -16,7 +17,8 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import RatingStars from "./RatingStars"
-import { useProductOptions, useProductQuestions, useProductReviews, useTrustBadges } from "@/api/hooks/useProducts"
+import { useProductOptions, useProductQuestions, useProductReviews, useTrustBadges, useWebsiteBrands } from "@/api/hooks/useProducts"
+import { readBrands } from "@/components/home/storefront/types"
 import type { ProductOptionGroup } from "@/api/types"
 import { formatAed } from "@/components/home/productCard"
 
@@ -80,7 +82,6 @@ const Price = ({ price, originalPrice, size = "lg" }: { price: number; originalP
   return (
     <div>
       <p className="tabular flex items-baseline gap-2.5">
-        {onSale && <span className={`font-light text-deal ${size === "lg" ? "text-[26px]" : "text-[20px]"}`}>-{pct}%</span>}
         <span className="text-ink">
           <span className={`align-top font-medium ${size === "lg" ? "text-[14px]" : "text-[12px]"}`}>AED </span>
           <span className={`font-semibold tracking-tight ${size === "lg" ? "text-[30px] leading-none" : "text-[24px] leading-none"}`}>
@@ -89,8 +90,9 @@ const Price = ({ price, originalPrice, size = "lg" }: { price: number; originalP
         </span>
       </p>
       {onSale && (
-        <p className="tabular mt-1 text-[13px] text-ink-grey">
-          List price: <span className="line-through">AED {formatAed(originalPrice as number)}</span>
+        <p className="tabular mt-1.5 flex items-center gap-2 text-[13px] text-ink-grey">
+          <span className="rounded bg-success-dark/15 px-1.5 py-0.5 text-[12px] font-semibold text-success-dark">{pct}% OFF</span>
+          Was <span className="line-through">AED {formatAed(originalPrice as number)}</span>
         </p>
       )}
     </div>
@@ -152,6 +154,8 @@ const ProductPurchase = ({
   const { data: trustBadges } = useTrustBadges(productId)
   const badges = trustBadges?.length ? trustBadges : FALLBACK_BADGES
   const [chosen, setChosen] = useState<Record<string, number>>({})
+  const { data: brandData } = useWebsiteBrands()
+  const brandLogo = readBrands(brandData).find((item) => String(item.id) === String(brandId))?.image
 
   const reviewCount = reviewData?.summary.total ?? 0
   const averageRating = reviewData?.summary.average ?? 0
@@ -195,39 +199,56 @@ const ProductPurchase = ({
         {/* "… in UAE" is appended rather than stored on the product, so every
             product carries the market in its h1 — the words buyers search
             alongside a model number. */}
-        <h1 className="text-[22px] font-medium leading-snug tracking-[-0.01em] text-ink md:text-[26px]">{title}</h1>
+        <h1 className="text-[20px] font-semibold leading-snug text-ink md:text-[22px]">{title}</h1>
 
-        <p className="mt-2 text-[14px]">
+        <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-ink-body">
+          {model && (
+            <span>
+              Model: <span className="font-medium text-ink">{model}</span>
+            </span>
+          )}
+          <span>
+            SKU: <span className="font-medium text-ink">{productId}</span>
+          </span>
           {brandId ? (
             <Link to={`/brand/${brandId}/products`} className="text-link hover:underline">
-              Visit the {brand} store
+              More from {brand}
             </Link>
           ) : (
-            <span className="text-ink-body">Brand: {brand}</span>
+            <span>
+              Brand: <span className="font-medium text-ink">{brand}</span>
+            </span>
           )}
         </p>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {typeof originalPrice === "number" && originalPrice > price && (
+            <span className="rounded-md bg-deal px-2 py-0.5 text-[12px] font-bold text-ink-ribbon">Offer</span>
+          )}
+          <span
+            className={`rounded-md px-2 py-0.5 text-[12px] font-semibold ${
+              inStock ? "bg-success-dark/15 text-success-dark" : "bg-fg/[0.06] text-ink-grey"
+            }`}
+          >
+            {inStock ? "In stock" : "Out of stock"}
+          </span>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
           <a href="#reviews" onClick={scrollToSection("reviews")} className="flex items-center gap-1.5 hover:underline">
-            {reviewCount > 0 && <span className="tabular font-medium text-ink">{averageRating.toFixed(1)}</span>}
             <RatingStars rating={averageRating} size={16} className="gap-0.5" fillClass="text-flash" emptyClass="text-line" />
-            <span className="text-link">{reviewCount > 0 ? `${reviewCount} ${reviewCount === 1 ? "rating" : "ratings"}` : "No reviews yet"}</span>
+            <span className="text-ink-body">
+              {reviewCount > 0 ? `${reviewCount} customer ${reviewCount === 1 ? "rating" : "ratings"}` : "No reviews yet"}
+            </span>
           </a>
           {questionCount > 0 && (
-            <>
-              <span className="text-line" aria-hidden>
-                |
-              </span>
-              <a href="#questions" onClick={scrollToSection("questions")} className="text-link hover:underline">
-                {questionCount} answered {questionCount === 1 ? "question" : "questions"}
-              </a>
-            </>
+            <a href="#questions" onClick={scrollToSection("questions")} className="text-link hover:underline">
+              {questionCount} answered {questionCount === 1 ? "question" : "questions"}
+            </a>
           )}
         </div>
 
         <hr className="my-4 border-line" />
-
-        <Price price={unitPrice} originalPrice={typeof originalPrice === "number" ? listPrice : undefined} />
 
         {groups.map((group) => (
           <OptionGroup
@@ -238,31 +259,41 @@ const ProductPurchase = ({
           />
         ))}
 
-        <dl className="mt-5 grid grid-cols-[110px_1fr] gap-x-4 gap-y-2 text-[14px]">
-          <dt className="font-semibold text-ink">Brand</dt>
-          <dd className="text-ink-body">{brand}</dd>
-          {model && (
-            <>
-              <dt className="font-semibold text-ink">Model</dt>
-              <dd className="text-ink-body">{model}</dd>
-            </>
-          )}
-        </dl>
-
-        {/* Trust badges, from the ERP — site-wide unless this product overrides them. */}
-        <ul className="mt-5 grid grid-cols-3 gap-2 border-y border-line py-4">
+        {/* Trust badges from the ERP (site-wide unless this product overrides them):
+            warranty and the like, listed as Microless lists its warranty line. */}
+        <ul className="mt-5 space-y-2.5">
           {badges.slice(0, 3).map((badge) => {
             const Icon = BADGE_ICONS[badge.icon] ?? ShieldCheck
             return (
-              <li key={badge.id} className="flex flex-col items-center gap-1.5 text-center">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-700/10 text-link">
-                  <Icon size={20} strokeWidth={1.75} aria-hidden />
+              <li key={badge.id} className="flex items-start gap-3 text-[14px]">
+                <Icon size={19} strokeWidth={1.75} className="mt-0.5 shrink-0 text-link" aria-hidden />
+                <span>
+                  <span className="font-semibold text-ink">{badge.title}</span>
+                  {badge.subtitle && <span className="text-ink-body"> · {badge.subtitle}</span>}
                 </span>
-                <span className="text-[12.5px] font-medium leading-tight text-ink">{badge.title}</span>
               </li>
             )
           })}
         </ul>
+
+        <div className="mt-5 flex items-center justify-between gap-4 border-y border-line py-3">
+          <button
+            type="button"
+            onClick={onToggleWishlist}
+            aria-pressed={isWishlisted}
+            className="flex items-center gap-2 text-[14px] text-ink-body hover:text-ink"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-line">
+              <Heart size={17} className={isWishlisted ? "fill-red-500 text-red-500" : ""} aria-hidden />
+            </span>
+            {isWishlisted ? "Saved to wishlist" : "Add to wishlist"}
+          </button>
+          {brandLogo && brandId && (
+            <Link to={`/brand/${brandId}/products`} aria-label={`${brand} products`} className="flex h-12 w-24 items-center justify-center rounded-lg bg-well p-2 ring-1 ring-line">
+              <img src={brandLogo} alt={`${brand} logo`} width={88} height={40} className="max-h-full w-auto object-contain" />
+            </Link>
+          )}
+        </div>
 
         {keyInformation && (
           <div className="mt-5">
@@ -279,35 +310,25 @@ const ProductPurchase = ({
       {/* Buy box */}
       <aside aria-label="Buy" className="lg:sticky lg:top-[124px] lg:self-start">
         <div className="rounded-xl bg-card p-5 ring-1 ring-line">
-          <Price price={unitPrice} originalPrice={typeof originalPrice === "number" ? listPrice : undefined} size="md" />
+          <Price price={unitPrice} originalPrice={typeof originalPrice === "number" ? listPrice : undefined} />
 
-          <ul className="mt-4 space-y-2.5 text-[14px] text-ink-body">
-            <li className="flex gap-2.5">
-              <Truck size={18} className="mt-0.5 shrink-0 text-ink-grey" aria-hidden />
-              <span>
-                <span className="font-medium text-ink">Ships across the UAE.</span> Estimated delivery 2–6 business days.
-              </span>
-            </li>
-            <li className="flex gap-2.5">
-              <Banknote size={18} className="mt-0.5 shrink-0 text-ink-grey" aria-hidden />
-              Cash on delivery available
-            </li>
-            <li className="flex gap-2.5">
-              <MapPin size={18} className="mt-0.5 shrink-0 text-ink-grey" aria-hidden />
-              Delivering within the United Arab Emirates
-            </li>
-          </ul>
+          <p className="mt-4 text-[14px] text-ink-body">
+            Sold by: <span className="font-semibold text-ink">Hamtos Computers</span>
+          </p>
 
-          <p className={`mt-4 text-[17px] font-medium ${inStock ? (availableQty <= 5 ? "text-deal" : "text-success-dark") : "text-ink-grey"}`}>{stock}</p>
+          <p className={`mt-3 text-[17px] font-semibold ${inStock ? (availableQty <= 5 ? "text-deal" : "text-success-dark") : "text-ink-grey"}`}>{stock}</p>
 
           {inStock ? (
             <>
-              <label className="mt-3 flex items-center gap-2 text-[14px] text-ink-body">
-                Quantity
+              <div className="mt-3 flex gap-2">
+                <label className="sr-only" htmlFor="buy-qty">
+                  Quantity
+                </label>
                 <select
+                  id="buy-qty"
                   value={quantity}
                   onChange={(event) => onQuantityChange(Number(event.target.value))}
-                  className="h-9 rounded-lg border border-line bg-raised px-2.5 text-[14px] text-ink focus:border-brand-300 focus:outline-none"
+                  className="h-11 w-16 shrink-0 rounded-lg border border-line bg-raised px-2 text-[14px] text-ink focus:border-brand-300 focus:outline-none"
                 >
                   {Array.from({ length: maxQty }, (_, i) => i + 1).map((n) => (
                     <option key={n} value={n}>
@@ -315,24 +336,22 @@ const ProductPurchase = ({
                     </option>
                   ))}
                 </select>
-              </label>
-
-              <div className="mt-4 space-y-2.5">
                 <button
                   type="button"
                   onClick={addToCart}
-                  className="h-11 w-full rounded-full bg-brand-700 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
+                  className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-brand-700 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
                 >
+                  <ShoppingCart size={17} aria-hidden />
                   Add to cart
                 </button>
-                <button
-                  type="button"
-                  onClick={buyNow}
-                  className="h-11 w-full rounded-full bg-deal text-[15px] font-semibold text-ink-ribbon transition hover:brightness-110"
-                >
-                  Buy now
-                </button>
               </div>
+              <button
+                type="button"
+                onClick={buyNow}
+                className="mt-2.5 h-11 w-full rounded-lg bg-deal text-[15px] font-semibold text-ink-ribbon transition hover:brightness-110"
+              >
+                Buy now
+              </button>
             </>
           ) : (
             <p className="mt-2 text-[14px] text-ink-body">Ask the sales team for price and lead time on this item.</p>
@@ -340,30 +359,29 @@ const ProductPurchase = ({
 
           <Link
             to={quoteHref}
-            className={`mt-2.5 flex h-11 w-full items-center justify-center gap-2 rounded-full text-[15px] font-semibold transition-colors ${
+            className={`mt-2.5 flex h-11 w-full items-center justify-center gap-2 rounded-lg text-[14.5px] font-semibold transition-colors ${
               inStock ? "text-ink ring-1 ring-line hover:bg-fg/[0.04]" : "bg-brand-700 text-white hover:bg-brand-600"
             }`}
           >
             <FileText size={17} aria-hidden />
-            {inStock ? "Get a quote for bulk orders" : "Request a quote"}
+            {inStock ? "Bulk quote" : "Request a quote"}
           </Link>
+        </div>
 
-          <dl className="mt-4 grid grid-cols-[90px_1fr] gap-y-1.5 text-[13px]">
-            <dt className="text-ink-grey">Ships from</dt>
-            <dd className="text-ink-body">Hamtos Computers</dd>
-            <dt className="text-ink-grey">Sold by</dt>
-            <dd className="text-ink-body">Hamtos Computers</dd>
-          </dl>
-
-          <button
-            type="button"
-            onClick={onToggleWishlist}
-            aria-pressed={isWishlisted}
-            className="mt-4 flex w-full items-center justify-center gap-2 border-t border-line pt-4 text-[14px] text-ink-body hover:text-ink"
-          >
-            <Heart size={17} className={isWishlisted ? "fill-red-500 text-red-500" : ""} aria-hidden />
-            {isWishlisted ? "Saved to your wishlist" : "Add to wishlist"}
-          </button>
+        {/* Delivery panel, as Microless's "Deliver to" box under the buy box. */}
+        <div className="mt-3 space-y-2.5 rounded-xl bg-card p-4 text-[13.5px] text-ink-body ring-1 ring-line">
+          <p className="flex items-center gap-2 font-semibold text-ink">
+            <MapPin size={17} className="text-ink-grey" aria-hidden />
+            Deliver to UAE
+          </p>
+          <p className="flex gap-2">
+            <Truck size={17} className="mt-0.5 shrink-0 text-ink-grey" aria-hidden />
+            Express shipping, estimated 2–6 business days.
+          </p>
+          <p className="flex gap-2">
+            <Banknote size={17} className="mt-0.5 shrink-0 text-ink-grey" aria-hidden />
+            Cash on delivery available.
+          </p>
         </div>
       </aside>
 

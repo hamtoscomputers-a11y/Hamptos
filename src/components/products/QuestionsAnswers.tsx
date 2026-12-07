@@ -52,7 +52,7 @@ const QuestionsAnswers = ({ productId, items }: QuestionsAnswersProps) => {
     <section className="container mx-auto px-4 pt-10" aria-labelledby="questions-answers-heading">
       <h2
         id="questions-answers-heading"
-        className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
+        className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]"
       >
         Questions &amp; Answers
       </h2>

@@ -129,7 +129,7 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
       <div className="flex items-start justify-between gap-4">
         <h2
           id="customer-reviews-heading"
-          className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
+          className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]"
         >
           Customer Reviews
         </h2>

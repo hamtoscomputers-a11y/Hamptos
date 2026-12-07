@@ -4,6 +4,8 @@ import { ChevronRight, Minus, Plus } from "lucide-react"
 interface Option {
   id: string
   name: string
+  /** Products in this option, when the ERP reports it. */
+  count?: number
 }
 
 interface ProductFiltersProps {
@@ -41,9 +43,9 @@ const Section = ({
   const [open, setOpen] = useState(true)
 
   return (
-    <div className="border-b border-surface-muted pb-[15px] last:border-b-0 last:pb-0">
+    <div className="border-b border-line pb-4 last:border-b-0 last:pb-0">
       <div className="mb-2.5 flex items-center justify-between">
-        <h3 className="text-[13px] font-semibold text-ink-deep">{title}</h3>
+        <h3 className="text-[15px] font-semibold text-ink">{title}</h3>
 
         {collapsible && (
           <button
@@ -73,12 +75,12 @@ const CheckOption = ({
   checked: boolean
   onChange: (next: boolean) => void
 }) => (
-  <label className="flex cursor-pointer items-center gap-2 text-[11px] text-ink-body">
+  <label className="flex cursor-pointer items-center gap-2 text-[13.5px] text-ink-body">
     <input
       type="checkbox"
       checked={checked}
       onChange={(event) => onChange(event.target.checked)}
-      className="h-3 w-3 cursor-pointer rounded-[2px] border-ink-grey/60 text-link focus:ring-1 focus:ring-brand-700"
+      className="h-4 w-4 cursor-pointer rounded-[2px] border-ink-grey/60 text-link focus:ring-1 focus:ring-brand-700"
     />
     {label}
   </label>
@@ -103,9 +105,9 @@ const ProductFilters = ({
   onPriceCommit,
   onIncludeOutOfStockChange,
 }: ProductFiltersProps) => (
-  <div className="flex flex-col gap-[15px]">
+  <div className="flex flex-col gap-4">
     <Section title="Category" collapsible>
-      <ul className="space-y-1.5">
+      <ul className="space-y-2">
         {categories.map((item) => {
           const isActive = category === item.id
 
@@ -115,11 +117,14 @@ const ProductFilters = ({
                 type="button"
                 onClick={() => onCategoryChange(isActive ? "" : item.id)}
                 aria-pressed={isActive}
-                className={`flex w-full items-center justify-between gap-2 text-left text-[11px] transition-colors hover:text-link ${
+                className={`flex w-full items-center justify-between gap-2 text-left text-[13.5px] transition-colors hover:text-link ${
                   isActive ? "font-semibold text-link" : "text-ink-body"
                 }`}
               >
-                <span className="truncate">{item.name}</span>
+                <span className="truncate">
+                  {item.name}
+                  {item.count ? <span className="tabular ml-1 text-ink-grey">({item.count})</span> : null}
+                </span>
                 {isActive && subcategories.length > 0 && (
                   <ChevronRight size={14} className="flex-shrink-0" aria-hidden />
                 )}
@@ -134,7 +139,7 @@ const ProductFilters = ({
                         type="button"
                         onClick={() => onSubcategoryChange(subcategory === sub.id ? "" : sub.id)}
                         aria-pressed={subcategory === sub.id}
-                        className={`text-left text-[11px] transition-colors hover:text-link ${
+                        className={`text-left text-[13.5px] transition-colors hover:text-link ${
                           subcategory === sub.id ? "font-semibold text-link" : "text-ink-grey"
                         }`}
                       >
@@ -155,7 +160,7 @@ const ProductFilters = ({
         {brands.map((item) => (
           <CheckOption
             key={item.id}
-            label={item.name}
+            label={item.count ? `${item.name} (${item.count})` : item.name}
             checked={brand === item.code}
             onChange={(next) => onBrandChange(next ? item.code : "")}
           />
@@ -172,9 +177,9 @@ const ProductFilters = ({
           value={priceMin}
           onChange={(event) => onPriceMinChange(event.target.value)}
           onBlur={onPriceCommit}
-          className="w-[52px] rounded-[3px] border border-surface-muted px-1.5 py-1 text-center text-[11px] text-ink-body focus:outline-none focus:ring-1 focus:ring-brand-700"
+          className="w-[76px] rounded-lg border border-line bg-card px-2 py-1.5 text-center text-[13.5px] text-ink-body focus:outline-none focus:ring-1 focus:ring-brand-700"
         />
-        <span className="flex-shrink-0 text-[11px] text-ink-body">To</span>
+        <span className="flex-shrink-0 text-[13.5px] text-ink-body">To</span>
         <input
           type="number"
           inputMode="numeric"
@@ -182,7 +187,7 @@ const ProductFilters = ({
           value={priceMax}
           onChange={(event) => onPriceMaxChange(event.target.value)}
           onBlur={onPriceCommit}
-          className="w-[52px] rounded-[3px] border border-surface-muted px-1.5 py-1 text-center text-[11px] text-ink-body focus:outline-none focus:ring-1 focus:ring-brand-700"
+          className="w-[76px] rounded-lg border border-line bg-card px-2 py-1.5 text-center text-[13.5px] text-ink-body focus:outline-none focus:ring-1 focus:ring-brand-700"
         />
       </div>
     </Section>
