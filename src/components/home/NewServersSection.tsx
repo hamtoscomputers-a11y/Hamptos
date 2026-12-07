@@ -5,10 +5,7 @@ import { useInViewOnce } from "@/hooks/useInViewOnce"
 import ProductCarouselSection from "./ProductCarouselSection"
 import { toCardProduct } from "./productCard"
 
-const TITLE = "New Servers Collections"
-const SUBTITLE =
-  "Hamtos is your trusted source for IT devices in Dubai. We know that having the right technology plays a key role in helping businesses grow and succeed."
-
+const TITLE = "New servers"
 /**
  * The ERP's server categories, by id.
  *
@@ -75,7 +72,6 @@ const NewServersSection = () => {
   return (
     <ProductCarouselSection
       title={TITLE}
-      subtitle={SUBTITLE}
       products={products}
       // Also true before the rail is asked for, so the section stays in the
       // document long enough to be observed into view. See NewCollectionRail.
@@ -84,7 +80,7 @@ const NewServersSection = () => {
       exploreHref={`/products?category=${SERVER_CATEGORY_IDS[0]}`}
       // Inside the grey band: no background of its own, and no vertical padding
       // — the band's 54px gap under the brand wall is the only spacing wanted.
-      frameClassName=""
+      tone="blue"
       containerRef={ref}
     />
   )

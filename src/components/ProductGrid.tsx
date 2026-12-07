@@ -48,7 +48,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
       }`}
     >
       {Array.from({ length: viewMode === "grid" ? 10 : 5 }).map((_, i) => (
-        <div key={i} className="animate-pulse bg-white rounded-lg shadow-sm p-4">
+        <div key={i} className="animate-pulse bg-card rounded-lg shadow-sm p-4">
           <div className="bg-gray-200 rounded-lg h-32 sm:h-40 md:h-48 mb-4"></div>
           <div className="space-y-2">
             <div className="h-4 bg-gray-200 rounded w-3/4"></div>
@@ -81,7 +81,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
 
   // List view component for individual products
   const ProductListItem = ({ product }: { product: Product }) => (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-200 p-3 sm:p-4">
+    <div className="bg-card rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-200 p-3 sm:p-4">
       <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start sm:items-center">
         <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 mx-auto sm:mx-0">
           <img
@@ -103,7 +103,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
               </h3>
             </div>
             {product.isOnSale && (
-              <span className="bg-red-100 text-red-800 text-xs font-medium px-2 py-1 rounded flex-shrink-0">Sale</span>
+              <span className="bg-red-500/15 text-red-400 text-xs font-medium px-2 py-1 rounded flex-shrink-0">Sale</span>
             )}
           </div>
           {product.rating && (
@@ -132,7 +132,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
             </div>
             <div className="flex items-center gap-2">
               {!product.inStock && (
-                <Link to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`} className="text-xs sm:text-sm text-red-600 font-medium hover:text-red-700 transition-colors">
+                <Link to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`} className="text-xs sm:text-sm text-red-400 font-medium hover:text-red-400 transition-colors">
                   Ask for Product
                 </Link>
               )}
@@ -162,9 +162,9 @@ const ProductGrid: React.FC<ProductGridProps> = ({
       {title && (
         <div className="flex flex-col sm:flex-row items-center justify-between mb-4 sm:mb-6">
           <div className="text-center sm:text-left mb-4 sm:mb-0">
-            <h2 className="text-xl sm:text-2xl font-semibold text-[#1A74BB]">{title}</h2>
+            <h2 className="text-xl sm:text-2xl font-semibold text-link">{title}</h2>
             {description && (
-              <p className="text-[#2A4153] mt-1 font-normal text-sm sm:text-base max-w-md mx-auto sm:mx-0">
+              <p className="text-ink-body mt-1 font-normal text-sm sm:text-base max-w-md mx-auto sm:mx-0">
                 {description}
               </p>
             )}

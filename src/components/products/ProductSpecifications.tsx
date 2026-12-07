@@ -58,10 +58,10 @@ const ProductSpecifications = ({ groups }: { groups: SpecGroup[] }) => {
             </h3>
           )}
 
-          <table className="w-full max-w-[410px] border-collapse border border-surface-control text-[14px] leading-[19px] text-black">
+          <table className="w-full max-w-[410px] border-collapse border border-surface-control text-[14px] leading-[19px] text-ink">
             <tbody>
               {group.rows.map((row, rowIndex) => (
-                <tr key={`${row.label}-${rowIndex}`} className={rowIndex % 2 === 0 ? "bg-surface-subtle" : "bg-white"}>
+                <tr key={`${row.label}-${rowIndex}`} className={rowIndex % 2 === 0 ? "bg-surface-subtle" : "bg-card"}>
                   <td className="py-[9px] pl-[17px] pr-2 align-top sm:w-[145px]">{row.label}</td>
                   <td className="py-[9px] pr-[17px] align-top">{row.value}</td>
                 </tr>

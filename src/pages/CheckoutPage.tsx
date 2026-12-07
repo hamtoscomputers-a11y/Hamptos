@@ -15,7 +15,7 @@ const formatPrice = (value: number) =>
   value.toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 const CONTROL =
-  "h-[38px] w-full rounded border border-surface-control bg-white px-3 text-[13px] text-ink outline-none transition-colors focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
+  "h-[38px] w-full rounded border border-surface-control bg-card px-3 text-[13px] text-ink outline-none transition-colors focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
 
 interface FieldProps {
   label: string
@@ -34,7 +34,7 @@ const Field = ({ label, name, value, onChange, required = false, type = "text" }
   <div>
     <label htmlFor={name} className="mb-1.5 block text-[13px] font-medium text-ink-title">
       {label}
-      {required && <span className="ml-0.5 text-red-600">*</span>}
+      {required && <span className="ml-0.5 text-red-400">*</span>}
     </label>
     <input
       id={name}
@@ -183,11 +183,11 @@ const CheckoutPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-card">
       <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8 md:px-8">
         <Link
           to="/cart"
-          className="inline-flex items-center gap-2 text-[13px] text-ink-body transition-colors hover:text-brand-700"
+          className="inline-flex items-center gap-2 text-[13px] text-ink-body transition-colors hover:text-link"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Back to Cart
@@ -200,7 +200,7 @@ const CheckoutPage = () => {
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
           <form
             onSubmit={handleSubmit}
-            className="overflow-hidden rounded-lg border border-surface-muted bg-white"
+            className="overflow-hidden rounded-lg border border-surface-muted bg-card"
           >
             <Section title="Personal Information">
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -311,12 +311,12 @@ const CheckoutPage = () => {
                   rows={3}
                   value={form.note}
                   onChange={handleChange}
-                  className="w-full resize-y rounded border border-surface-control bg-white px-3 py-2 text-[13px] text-ink outline-none transition-colors focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
+                  className="w-full resize-y rounded border border-surface-control bg-card px-3 py-2 text-[13px] text-ink outline-none transition-colors focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
                 />
               </div>
 
               {error && (
-                <p className="mt-4 rounded border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">
+                <p className="mt-4 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-[13px] text-red-400">
                   {error}
                 </p>
               )}
@@ -332,7 +332,7 @@ const CheckoutPage = () => {
           </form>
 
           {/* Order Summary */}
-          <div className="rounded-lg border border-surface-muted bg-white lg:sticky lg:top-4">
+          <div className="rounded-lg border border-surface-muted bg-card lg:sticky lg:top-4">
             <h2 className="border-b border-surface-muted px-5 py-3.5 text-[15px] font-semibold text-ink-title">
               Order Summary
             </h2>
@@ -365,7 +365,7 @@ const CheckoutPage = () => {
                 <span className="text-[14px] font-semibold text-ink-title">Grand Total</span>
                 <span className="flex items-baseline gap-1.5">
                   <span className="text-[12px] text-ink">AED</span>
-                  <span className="text-[20px] font-bold text-brand-700">
+                  <span className="text-[20px] font-bold text-link">
                     {formatPrice(orderSummary.grandTotal)}
                   </span>
                 </span>

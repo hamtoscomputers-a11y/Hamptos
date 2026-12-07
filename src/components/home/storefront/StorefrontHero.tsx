@@ -28,12 +28,12 @@ const SLIDER_ASPECT = "aspect-[2/1] sm:aspect-[5/2] lg:aspect-[3/1]"
  * into a swipeable chip row under the slider instead.
  */
 const StorefrontHero = ({ slides, isLoading = false }: StorefrontHeroProps) => (
-  <section aria-label="Shop by range and current promotions" className="bg-white pt-3 lg:pt-5">
+  <section aria-label="Shop by range and current promotions" className="bg-card pt-3 lg:pt-5">
     <div className="container mx-auto px-4">
       <div className="grid gap-4 lg:grid-cols-[248px_minmax(0,1fr)]">
         <nav
           aria-label="Shop by range"
-          className="hidden overflow-hidden rounded-xl border border-surface-muted bg-white lg:flex lg:flex-col"
+          className="hidden overflow-hidden rounded-xl border border-surface-muted bg-card lg:flex lg:flex-col"
         >
           <p className="flex items-center gap-2 bg-ink-navy px-4 py-3 text-[14px] font-semibold text-white">
             <LayoutGrid size={16} aria-hidden />
@@ -44,9 +44,9 @@ const StorefrontHero = ({ slides, isLoading = false }: StorefrontHeroProps) => (
               <li key={label}>
                 <Link
                   to={href}
-                  className="group flex items-center gap-3 px-4 py-[7px] text-[14px] text-ink-title transition-colors hover:bg-surface-tint-blue hover:text-brand-700 focus-visible:bg-surface-tint-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-700"
+                  className="group flex items-center gap-3 px-4 py-[7px] text-[14px] text-ink-title transition-colors hover:bg-surface-tint-blue hover:text-link focus-visible:bg-surface-tint-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-700"
                 >
-                  <Icon size={18} strokeWidth={1.75} className="shrink-0 text-brand-700" aria-hidden />
+                  <Icon size={18} strokeWidth={1.75} className="shrink-0 text-link" aria-hidden />
                   <span className="flex-1">{label}</span>
                   <ChevronRight
                     size={16}
@@ -77,9 +77,9 @@ const StorefrontHero = ({ slides, isLoading = false }: StorefrontHeroProps) => (
             <li key={label}>
               <Link
                 to={href}
-                className="flex h-10 items-center gap-2 rounded-full border border-surface-muted bg-white px-4 text-[13px] font-medium text-ink-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                className="flex h-10 items-center gap-2 rounded-full border border-surface-muted bg-card px-4 text-[13px] font-medium text-ink-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
               >
-                <Icon size={16} strokeWidth={1.75} className="text-brand-700" aria-hidden />
+                <Icon size={16} strokeWidth={1.75} className="text-link" aria-hidden />
                 {label}
               </Link>
             </li>

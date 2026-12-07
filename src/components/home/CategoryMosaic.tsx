@@ -43,11 +43,11 @@ interface MosaicTile {
  * drop shadows anywhere in the design — the tiles are separated by their
  * strokes alone.
  */
-const EDGE_FAINT = "border border-black/[0.07]"
-const EDGE_STRONG = "border border-black/[0.21]"
+const EDGE_FAINT = "border border-white/[0.07]"
+const EDGE_STRONG = "border border-white/[0.21]"
 
 const TILES: MosaicTile[] = [
-  { label: "Switches", tone: `bg-white ${EDGE_FAINT}`, tall: true, fit: "contain", artwork: switchesArtwork },
+  { label: "Switches", tone: `bg-card ${EDGE_FAINT}`, tall: true, fit: "contain", artwork: switchesArtwork },
   { label: "Firewalls", tone: `bg-surface-tint-blue ${EDGE_FAINT}`, fit: "cover" },
   // The Figma leaves this tile's label off — an empty tile with nothing to
   // click. The underlying Figma file names the layer `Wireless`, and the
@@ -82,7 +82,7 @@ const Tile = ({ tile }: { tile: MosaicTile }) => {
   return (
     <Link
       to={toSearchHref(tile.label)}
-      className={`group relative flex min-h-[140px] flex-col overflow-hidden rounded-[15px] p-5 transition-colors hover:border-black/30 lg:min-h-0 lg:p-7 ${tile.tone} ${
+      className={`group relative flex min-h-[140px] flex-col overflow-hidden rounded-[15px] p-5 transition-colors hover:border-white/30 lg:min-h-0 lg:p-7 ${tile.tone} ${
         tile.tall ? "lg:row-span-2" : ""
       } ${tile.labelAtFoot ? "justify-end" : ""}`}
     >
@@ -123,7 +123,7 @@ const Tile = ({ tile }: { tile: MosaicTile }) => {
 
       <span
         className={`relative text-[20px] leading-tight lg:text-[24px] ${
-          photo ? "text-white drop-shadow-sm" : (tile.labelTone ?? "text-black")
+          photo ? "text-white drop-shadow-sm" : (tile.labelTone ?? "text-ink")
         }`}
       >
         {tile.label}
@@ -158,7 +158,7 @@ const CategoryMosaic = () => {
   })
 
   return (
-    <section aria-label="Shop by category" className="bg-white py-8">
+    <section aria-label="Shop by category" className="bg-card py-8">
       <div className="container mx-auto px-4">
         {/* Two 191px rows and a 15px gutter make the Figma's 397px frame; the
             columns are gutted at 11px, which is why the two axes differ.

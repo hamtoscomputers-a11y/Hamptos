@@ -44,12 +44,12 @@ const ProductSpecTable = ({ brand, code, name, keyInformation }: ProductSpecTabl
 
   return (
     <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-label={title}>
-      <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black">{title}</h2>
+      <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">{title}</h2>
 
       {/* Phones cannot fit four table-fixed columns; labels like Manufacturer
           collide with the value. Stack as label/value pairs until `md`. */}
       <div className="mt-[30px] md:hidden">
-        <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-black">
+        <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-ink">
           <colgroup>
             <col className="w-[42%]" />
             <col />
@@ -68,7 +68,7 @@ const ProductSpecTable = ({ brand, code, name, keyInformation }: ProductSpecTabl
       </div>
 
       <div className="mt-[30px] hidden overflow-x-auto md:block">
-        <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-black">
+        <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-ink">
           {/* The halves meet at the midpoint; each splits 43/57 between its
               label and its value, as the Figma sets them. */}
           <colgroup>

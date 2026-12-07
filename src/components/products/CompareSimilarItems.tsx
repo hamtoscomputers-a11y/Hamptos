@@ -77,7 +77,7 @@ const CompareSimilarItems = ({ currentId, code, name, keyInformation }: CompareS
 
   return (
     <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-labelledby="compare-heading">
-      <h2 id="compare-heading" className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black">
+      <h2 id="compare-heading" className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">
         Compare to Similar Items
       </h2>
 
@@ -85,7 +85,7 @@ const CompareSimilarItems = ({ currentId, code, name, keyInformation }: CompareS
         <p className="text-[14px] font-light leading-[1.421] text-ink-slate">Table 3 shows the comparison.</p>
 
         <div className="mt-2.5 overflow-x-auto">
-          <table className="w-full min-w-[560px] table-fixed border-collapse text-[12px] leading-[15px] text-black">
+          <table className="w-full min-w-[560px] table-fixed border-collapse text-[12px] leading-[15px] text-ink">
             {/* 225 of the Figma's 1304 for the spec gutter; the product columns
                 share what is left, five of 216 at the Figma's width. */}
             <colgroup>
@@ -107,7 +107,7 @@ const CompareSimilarItems = ({ currentId, code, name, keyInformation }: CompareS
                       <Link
                         to={`/product/${column.slug}`}
                         state={{ productId: column.id }}
-                        className="text-brand-700 hover:underline"
+                        className="text-link hover:underline"
                       >
                         {column.code}
                       </Link>

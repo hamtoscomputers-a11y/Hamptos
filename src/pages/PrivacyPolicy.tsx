@@ -9,13 +9,13 @@ const PrivacyPolicy = () => {
       />
       <div className="min-h-screen bg-gray-50 py-8 sm:py-12">
         <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 max-w-8xl">
-          <div className="bg-white rounded-lg shadow-sm p-6 sm:p-8 md:p-10">
+          <div className="bg-card rounded-lg shadow-sm p-6 sm:p-8 md:p-10">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">Privacy Policy</h1>
             <p className="text-sm sm:text-base text-gray-600 mb-8">Last Updated: May 2, 2025</p>
 
             <div className="prose prose-sm sm:prose-base max-w-none text-gray-700 space-y-6">
               <p className="leading-relaxed">
-                Hamtos Computers ("we", "our", "us") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, store, and protect your information when you visit or make a purchase from <a href="https://hamtos.com/" className="text-blue-600 hover:underline">https://hamtos.com/</a> (the "Website").
+                Hamtos Computers ("we", "our", "us") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, store, and protect your information when you visit or make a purchase from <a href="https://hamtos.com/" className="text-link hover:underline">https://hamtos.com/</a> (the "Website").
               </p>
               <p className="leading-relaxed">
                 By using our Website or services, you agree to the practices described in this Privacy Policy. If you do not agree, please discontinue use of our Website.
@@ -25,10 +25,10 @@ const PrivacyPolicy = () => {
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">1. Company Information</h2>
                 <ul className="list-none space-y-2">
                   <li><strong>Business Name:</strong> Hamtos Computers</li>
-                  <li><strong>Website:</strong> <a href="https://hamtos.com/" className="text-blue-600 hover:underline">https://hamtos.com/</a></li>
+                  <li><strong>Website:</strong> <a href="https://hamtos.com/" className="text-link hover:underline">https://hamtos.com/</a></li>
                   <li><strong>Address:</strong> Nahdha St - Al Souq Al Kabeer - Al Fahidi - Dubai, United Arab Emirates</li>
-                  <li><strong>Email:</strong> <a href="mailto:info@hamtos.com" className="text-blue-600 hover:underline">info@hamtos.com</a></li>
-                  <li><strong>Phone:</strong> <a href="tel:+97142528481" className="text-blue-600 hover:underline">+97142528481</a></li>
+                  <li><strong>Email:</strong> <a href="mailto:info@hamtos.com" className="text-link hover:underline">info@hamtos.com</a></li>
+                  <li><strong>Phone:</strong> <a href="tel:+97142528481" className="text-link hover:underline">+97142528481</a></li>
                 </ul>
               </section>
 
@@ -199,8 +199,8 @@ const PrivacyPolicy = () => {
                 <div className="bg-gray-50 rounded-lg p-4 sm:p-6 space-y-2">
                   <p className="font-semibold text-lg">Hamtos Computers</p>
                   <p>📍 Nahdha St - Al Souq Al Kabeer - Al Fahidi - Dubai, UAE</p>
-                  <p>📧 <a href="mailto:info@hamtos.com" className="text-blue-600 hover:underline">info@hamtos.com</a></p>
-                  <p>📞 <a href="tel:+97142528481" className="text-blue-600 hover:underline">+97142528481</a></p>
+                  <p>📧 <a href="mailto:info@hamtos.com" className="text-link hover:underline">info@hamtos.com</a></p>
+                  <p>📞 <a href="tel:+97142528481" className="text-link hover:underline">+97142528481</a></p>
                 </div>
               </section>
             </div>

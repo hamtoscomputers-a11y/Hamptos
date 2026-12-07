@@ -92,7 +92,7 @@ const ResourcesDownloads = ({ productId, groups }: ResourcesDownloadsProps) => {
     >
       <h2
         id="resources-downloads-heading"
-        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black"
+        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
       >
         Resources Downloads
       </h2>
@@ -106,7 +106,7 @@ const ResourcesDownloads = ({ productId, groups }: ResourcesDownloadsProps) => {
 
             {/* 8198 - 8193 = 5 under the label. The file row sits at y21 in a
                 58-tall block and is 16 high, so it centres with 21 either side. */}
-            <div className="mt-[5px] flex h-[58px] items-center gap-2 border-y border-black/50 px-[7px]">
+            <div className="mt-[5px] flex h-[58px] items-center gap-2 border-y border-white/50 px-[7px]">
               {group.url ? (
                 // `download` only where the ERP holds the file. On a link to
                 // another site it is both ignored (cross-origin) and wrong —
@@ -122,7 +122,7 @@ const ResourcesDownloads = ({ productId, groups }: ResourcesDownloadsProps) => {
                   rel="noopener noreferrer"
                   className="flex items-center gap-0.5 text-[12px] leading-4 text-link underline hover:no-underline"
                 >
-                  <span className="flex-shrink-0 text-black">
+                  <span className="flex-shrink-0 text-ink">
                     <PdfIcon />
                   </span>
                   {group.fileName}
@@ -130,7 +130,7 @@ const ResourcesDownloads = ({ productId, groups }: ResourcesDownloadsProps) => {
               ) : (
                 // No destination — shown, but not offered as a working link.
                 <span className="flex items-center gap-0.5 text-[12px] leading-4 text-link underline">
-                  <span className="flex-shrink-0 text-black">
+                  <span className="flex-shrink-0 text-ink">
                     <PdfIcon />
                   </span>
                   {group.fileName}

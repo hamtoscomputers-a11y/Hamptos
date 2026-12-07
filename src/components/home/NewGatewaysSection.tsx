@@ -13,7 +13,7 @@ import { isGateway } from "./productRanges"
  */
 const NewGatewaysSection = () => (
   <NewCollectionRail
-    title="New Gateways Collections"
+    title="New gateways"
     match={isGateway}
     searchTerms={["gateway"]}
     exploreHref="/products?search=gateway"

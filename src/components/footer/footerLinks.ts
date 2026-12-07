@@ -60,12 +60,12 @@ export const OUR_PRODUCTS: FooterLink[] = [
 /** Services Hamtos offers. No pages exist for these, so they render as text. */
 export const IT_SERVICES: string[] = [
   "Managed Security Services",
-  "WIFI as a services",
+  "Wi-Fi as a service",
   "Cloud Hosted PBX on rent",
-  "IP/PBX as a services",
+  "IP PBX as a service",
   "Asterisk Configuration Services",
-  "Advanced IT AMC Services in Dubai",
-  "Best Email or Spam Protection in Dubai",
+  "IT AMC services",
+  "Email and spam protection",
   "Networking Support Services",
 ]
 

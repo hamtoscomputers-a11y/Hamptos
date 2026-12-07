@@ -10,7 +10,7 @@ const OrderConfirmation = () => {
     return (
       <div className="container mx-auto px-4 py-16 text-center">
         <h2 className="text-2xl font-bold mb-4">No Order Found</h2>
-        <Link to="/" className="text-blue-600 underline">
+        <Link to="/" className="text-link underline">
           Go to Home
         </Link>
       </div>
@@ -22,7 +22,7 @@ const OrderConfirmation = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-4 sm:py-6 md:py-8">
       <div className="container mx-auto px-4 sm:px-6 max-w-2xl">
-        <div className="bg-white rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6 md:p-8">
+        <div className="bg-card rounded-lg sm:rounded-xl shadow-sm p-4 sm:p-6 md:p-8">
           {/* Success Header */}
           <div className="text-center mb-6 sm:mb-8">
             <CheckCircle className="w-12 h-12 sm:w-16 sm:h-16 text-green-500 mx-auto mb-3 sm:mb-4" />
@@ -176,10 +176,10 @@ const OrderConfirmation = () => {
                     <span
                       className={`capitalize ml-1 font-medium ${
                         order_details.payment_status === "paid"
-                          ? "text-green-600"
+                          ? "text-emerald-400"
                           : order_details.payment_status === "pending"
-                            ? "text-yellow-600"
-                            : "text-red-600"
+                            ? "text-amber-400"
+                            : "text-red-400"
                       }`}
                     >
                       {order_details.payment_status}
@@ -192,10 +192,10 @@ const OrderConfirmation = () => {
                     <span
                       className={`capitalize ml-1 font-medium ${
                         order_details.sale_status === "completed"
-                          ? "text-green-600"
+                          ? "text-emerald-400"
                           : order_details.sale_status === "pending"
-                            ? "text-yellow-600"
-                            : "text-blue-600"
+                            ? "text-amber-400"
+                            : "text-link"
                       }`}
                     >
                       {order_details.sale_status}
@@ -219,7 +219,7 @@ const OrderConfirmation = () => {
                   href={order.payment_urls.order_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 underline break-all"
+                  className="text-link hover:text-link underline break-all"
                 >
                   View Order Details
                 </a>

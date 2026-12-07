@@ -129,7 +129,7 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
       <div className="flex items-start justify-between gap-4">
         <h2
           id="customer-reviews-heading"
-          className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black"
+          className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
         >
           Customer Reviews
         </h2>
@@ -149,9 +149,9 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
       </div>
 
       {/* 30px under the heading. Rules top and bottom, nothing on the sides. */}
-      <div className="mt-[30px] flex flex-col items-center gap-8 border-y border-black/50 py-6 lg:h-[175px] lg:flex-row lg:justify-center lg:gap-[104px] lg:py-0">
+      <div className="mt-[30px] flex flex-col items-center gap-8 border-y border-white/50 py-6 lg:h-[175px] lg:flex-row lg:justify-center lg:gap-[104px] lg:py-0">
         <div className="flex-shrink-0 text-center">
-          <p className="text-[28px] font-semibold leading-none text-black">
+          <p className="text-[28px] font-semibold leading-none text-ink">
             {summary.average !== null ? summary.average.toFixed(1) : "—"}
           </p>
           <RatingStars
@@ -161,7 +161,7 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
             fillClass="text-review-star"
             emptyClass="text-surface-mist"
           />
-          <p className="mt-2 text-[12px] text-black">
+          <p className="mt-2 text-[12px] text-ink">
             ({summary.total} {summary.total === 1 ? "Review" : "Reviews"})
           </p>
         </div>
@@ -189,10 +189,10 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
           {list.map((review) => (
             <li
               key={review.id}
-              className="flex flex-col gap-4 border-b border-black/50 py-5 sm:flex-row sm:gap-[96px] lg:min-h-[120px] lg:py-[18px]"
+              className="flex flex-col gap-4 border-b border-white/50 py-5 sm:flex-row sm:gap-[96px] lg:min-h-[120px] lg:py-[18px]"
             >
               <div className="w-[116px] flex-shrink-0">
-                <p className="text-[12px] font-medium text-black">{review.author}</p>
+                <p className="text-[12px] font-medium text-ink">{review.author}</p>
                 <p className="mt-1 text-[11px] text-review-meta">Posted on {review.date}</p>
                 {/* Only where it was earned. The badge means the email given
                     matched a customer invoiced for this product, so showing it
@@ -213,15 +213,15 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
                     fillClass="text-review-star"
                     emptyClass="text-surface-mist"
                   />
-                  <span className="text-[12px] text-black">{review.rating.toFixed(1)}</span>
+                  <span className="text-[12px] text-ink">{review.rating.toFixed(1)}</span>
                 </div>
-                {review.body && <p className="mt-2.5 text-[12px] leading-[1.4] text-black">{review.body}</p>}
+                {review.body && <p className="mt-2.5 text-[12px] leading-[1.4] text-ink">{review.body}</p>}
               </div>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="border-b border-black/50 py-8 text-[13px] text-review-meta">
+        <p className="border-b border-white/50 py-8 text-[13px] text-review-meta">
           {isLoading && productId ? "Loading reviews…" : "No reviews yet. Be the first to review this product."}
         </p>
       )}

@@ -4,9 +4,8 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { sendContactQuote } from "@/api/services/websiteService"
 
-const TITLE = "Subscribe our newsletter"
-const SUBTITLE =
-  "Subscribe to our newsletter and be the first to receive insights, updates, and expert tips on optimizing your financial management."
+const TITLE = "New stock and price drops, by email"
+const SUBTITLE = "Hear when new ranges arrive and when prices fall."
 
 /**
  * Newsletter capture panel.
@@ -46,23 +45,18 @@ const NewsletterPanel = () => {
   return (
     // Full-bleed panel with container-aligned content, rounded across the top
     // only — it closes the page against the footer.
-    <section aria-label={TITLE} className="w-full">
-      {/* 300 tall in the Figma, on a `#0A5D9E` fill. */}
-      <div className="rounded-t-[2.5rem] bg-brand-850 py-10 lg:h-[300px] lg:py-0">
-        <div className="container mx-auto grid h-full grid-cols-1 items-center gap-8 px-4 lg:grid-cols-2 lg:gap-12">
-          {/* Left: copy */}
-          <div className="text-surface-paper">
-            {/* Held narrow so it breaks after "our", as the Figma sets it —
-                the column is wide enough to fit the line otherwise. */}
-            <h2 className="max-w-[300px] text-3xl font-bold leading-tight md:text-4xl">{TITLE}</h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed">{SUBTITLE}</p>
+    <section aria-labelledby="newsletter-heading" className="pb-12 pt-4">
+      <div className="container mx-auto px-4">
+        <div className="grid items-center gap-6 rounded-2xl border border-brand-700/40 bg-gradient-to-r from-brand-900 to-card px-6 py-8 md:px-10 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <h2 id="newsletter-heading" className="text-[22px] font-semibold text-ink md:text-[24px]">
+              {TITLE}
+            </h2>
+            <p className="mt-1.5 text-[15px] text-ink-body">{SUBTITLE}</p>
           </div>
 
-          {/* Right: capture form */}
-          <div className="text-surface-paper">
-            <p className="mb-3 text-sm font-medium">Stay up to date</p>
-
-            <form onSubmit={handleSubscribe} className="flex flex-col gap-[15px] sm:flex-row">
+          <div>
+            <form onSubmit={handleSubscribe} className="flex flex-col gap-3 sm:flex-row">
               <label htmlFor="newsletter-email" className="sr-only">
                 Email address
               </label>
@@ -70,40 +64,33 @@ const NewsletterPanel = () => {
                 id="newsletter-email"
                 type="email"
                 required
+                autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="Enter your email"
-                /* The Figma's two white alphas: the pill is white at 32%, the
-                   placeholder inside it white at 40%.
-
-                   `flex-1` is a row-layout concern — it makes the field fill
-                   the space beside the button once `sm:flex-row` kicks in.
-                   Applied unconditionally, its `flex-basis: 0%` collapses the
-                   field to its content's min height inside the stacked
-                   `flex-col` form on mobile, shrinking a 59px pill down to
-                   ~19px regardless of the explicit `h-[59px]`. */
-                className="h-[59px] w-full rounded-full border-0 bg-white/[0.32] px-6 text-sm text-surface-paper placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/60 sm:flex-1"
+                placeholder="you@company.com"
+                className="h-12 w-full rounded-lg border border-line bg-canvas px-4 text-[15px] text-ink placeholder:text-ink-grey focus:border-brand-300 focus:outline-none focus:ring-1 focus:ring-brand-300 sm:flex-1"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="h-[59px] whitespace-nowrap rounded-full bg-brand-450 px-8 text-sm font-semibold text-surface-paper transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="h-12 whitespace-nowrap rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600 disabled:opacity-60"
               >
-                {status === "loading" ? "Subscribing..." : "Subscribe"}
+                {status === "loading" ? "Subscribing…" : "Subscribe"}
               </button>
             </form>
 
-            <p className="mt-3 text-xs" role={status === "error" ? "alert" : undefined}>
+            <p className="mt-2.5 text-[13px] text-ink-grey" role={status === "error" ? "alert" : "status"}>
               {status === "success" ? (
-                "Thank you for subscribing to our newsletter!"
+                <span className="text-emerald-400">Subscribed. Watch your inbox for the next update.</span>
               ) : status === "error" ? (
-                "Subscription failed. Please try again."
+                <span className="text-red-400">That didn’t go through. Check the address and try again.</span>
               ) : (
                 <>
-                  By subscribing you agree to our{" "}
-                  <Link to="/privacy-policy" className="underline hover:no-underline">
-                    Privacy Policy
+                  By subscribing you agree to the{" "}
+                  <Link to="/privacy-policy" className="text-link hover:underline">
+                    privacy policy
                   </Link>
+                  .
                 </>
               )}
             </p>

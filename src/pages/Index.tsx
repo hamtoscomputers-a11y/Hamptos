@@ -1,7 +1,6 @@
 "use client"
 
 import BestSellingSection from "@/components/home/BestSellingSection"
-import BrandWall from "@/components/home/BrandWall"
 import NewFirewallsSection from "@/components/home/NewFirewallsSection"
 import NewServersSection from "@/components/home/NewServersSection"
 import NewGatewaysSection from "@/components/home/NewGatewaysSection"
@@ -10,9 +9,13 @@ import NewWirelessSection from "@/components/home/NewWirelessSection"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
 import PromoBanner from "@/components/home/PromoBanner"
 import PromoTileBand from "@/components/home/PromoTileBand"
+import AboutHamtos from "@/components/home/storefront/AboutHamtos"
+import BrandStores from "@/components/home/storefront/BrandStores"
 import BusinessQuoteBand from "@/components/home/storefront/BusinessQuoteBand"
+import DealsRail from "@/components/home/storefront/DealsRail"
+import HomeHero from "@/components/home/storefront/HomeHero"
+import RangeTiles from "@/components/home/storefront/RangeTiles"
 import ServiceStrip from "@/components/home/storefront/ServiceStrip"
-import StorefrontHero from "@/components/home/storefront/StorefrontHero"
 
 import { usePromoBanners, useWebsiteSlider } from "@/api/hooks/useProducts"
 import Seo, { SITE_NAME, SITE_URL } from "@/components/Seo"
@@ -25,6 +28,15 @@ const homeJsonLd = [
     legalName: "Hamtos Computers Trading LLC",
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/logo.png`,
+    email: "info@hamtos.com",
+    telephone: "+97142528481",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Shop No. 14, Gateway Hotel Building",
+      addressLocality: "Bur Dubai, Dubai",
+      addressCountry: "AE",
+    },
+    sameAs: ["https://www.facebook.com/hamtoscomputers/", "https://x.com/HamtosComputers"],
   },
   {
     "@context": "https://schema.org",
@@ -57,35 +69,34 @@ const Index = () => {
     : slides?.[4]
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-canvas">
       <Seo canonical={`${SITE_URL}/`} jsonLd={homeJsonLd} />
-      {/* The page's only h1. The page opens on the range rail and the hero
-          artwork, which carries its headline inside the image, so the heading
-          is kept for screen readers and crawlers. */}
-      <h1 className="sr-only">Hamtos Computers - IT and networking hardware in Dubai</h1>
 
-      {/* Storefront order: ranges and promotions first, the reassurance bar,
-          then product rails interleaved with the brand wall, promo artwork and
-          the business-quote prompt — so no two rails sit back to back for more
-          than one screen. */}
-      <StorefrontHero slides={slides} isLoading={slidesLoading} />
+      {/* Order, after the reference marketplaces: promotions, then what the
+          shop sells (the visible H1 and range cards), reassurance, deals and
+          best sellers, brands, then range rails broken up by the business
+          prompt and banner, and a text section for search engines last. */}
+      <HomeHero slides={slides} isLoading={slidesLoading} />
+
+      <RangeTiles />
 
       <ServiceStrip />
 
+      <DealsRail />
+
       <BestSellingSection />
+
+      <BrandStores />
 
       <NewSwitchesSection />
 
-      <div className="flex flex-col gap-8 bg-surface-band pb-10 pt-6 md:gap-[54px] md:pb-[70px] md:pt-9">
-        <BrandWall />
-        <NewServersSection />
-      </div>
+      <NewServersSection />
 
       <NewFirewallsSection />
 
-      <PromoTileBand slides={slides} isLoading={slidesLoading} />
-
       <BusinessQuoteBand />
+
+      <PromoTileBand slides={slides} isLoading={slidesLoading} />
 
       <NewWirelessSection />
 
@@ -97,6 +108,8 @@ const Index = () => {
       />
 
       <NewGatewaysSection />
+
+      <AboutHamtos />
 
       <NewsletterPanel />
     </div>

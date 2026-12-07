@@ -81,7 +81,7 @@ const HeroSlider = ({
   if (visibleSlides.length === 0) return null
 
   return (
-    <section aria-label="Promotions" className={`overflow-hidden bg-white ${className}`}>
+    <section aria-label="Promotions" className={`overflow-hidden bg-card ${className}`}>
       <Carousel
         setApi={setApi}
         className="w-full"
@@ -109,8 +109,8 @@ const HeroSlider = ({
 
         {visibleSlides.length > 1 && (
           <>
-            <CarouselPrevious className="left-4 border-none bg-white/80 text-brand-950 hover:bg-white" />
-            <CarouselNext className="right-4 border-none bg-white/80 text-brand-950 hover:bg-white" />
+            <CarouselPrevious className="left-4 border-line bg-raised/90 text-ink hover:bg-raised" />
+            <CarouselNext className="right-4 border-line bg-raised/90 text-ink hover:bg-raised" />
           </>
         )}
       </Carousel>

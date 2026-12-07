@@ -31,7 +31,7 @@ const NewsCard = ({ item }: { item: NewsItem }) => {
   const [hasImage, setHasImage] = useState(Boolean(item.image))
 
   const card = (
-    <article className="flex h-[343px] flex-col overflow-hidden border border-brand-700 bg-white">
+    <article className="flex h-[343px] flex-col overflow-hidden border border-brand-700 bg-card">
       {hasImage ? (
         <img
           src={item.image}
@@ -46,9 +46,9 @@ const NewsCard = ({ item }: { item: NewsItem }) => {
 
       {/* 6px under the image — the card's vertical gap. */}
       <div className="mt-1.5 px-3">
-        <h3 className="text-[14px] font-semibold leading-tight text-black">{item.title}</h3>
+        <h3 className="text-[14px] font-semibold leading-tight text-ink">{item.title}</h3>
         {item.excerpt && (
-          <p className="mt-1 line-clamp-3 text-[12px] leading-[1.42] text-black">{item.excerpt}</p>
+          <p className="mt-1 line-clamp-3 text-[12px] leading-[1.42] text-ink">{item.excerpt}</p>
         )}
       </div>
     </article>
@@ -105,7 +105,7 @@ const IndustryNews = ({ items }: IndustryNewsProps) => {
       {/* x712 + 304/2 = 864, the column's midpoint — so it centres. */}
       <h2
         id="industry-news-heading"
-        className="text-center text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black"
+        className="text-center text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
       >
         Industry News &amp; Insights
       </h2>
@@ -125,11 +125,11 @@ const IndustryNews = ({ items }: IndustryNewsProps) => {
               tucked just inside the track below that — the same placement as
               the product rails. */}
           <CarouselPrevious
-            className="left-1 hidden h-9 w-9 border-surface-arrow bg-white/90 text-ink-steel shadow-sm hover:bg-brand-100 hover:text-brand-700 sm:flex 2xl:-left-[57px] 2xl:bg-white 2xl:shadow-none"
+            className="left-1 hidden h-9 w-9 border-line bg-raised/95 text-ink shadow-lg shadow-black/40 hover:border-brand-300 hover:bg-raised sm:flex 2xl:-left-[57px] 2xl:bg-card 2xl:shadow-none"
             aria-label="Previous articles"
           />
           <CarouselNext
-            className="right-1 hidden h-9 w-9 border-surface-arrow bg-white/90 text-ink-steel shadow-sm hover:bg-brand-100 hover:text-brand-700 sm:flex 2xl:-right-[57px] 2xl:bg-white 2xl:shadow-none"
+            className="right-1 hidden h-9 w-9 border-line bg-raised/95 text-ink shadow-lg shadow-black/40 hover:border-brand-300 hover:bg-raised sm:flex 2xl:-right-[57px] 2xl:bg-card 2xl:shadow-none"
             aria-label="More articles"
           />
         </Carousel>

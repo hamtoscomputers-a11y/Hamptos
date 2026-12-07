@@ -57,8 +57,8 @@ const PurchasePanel = ({
   return (
     <div className="w-full lg:max-w-[288px] lg:border-l lg:border-surface-muted lg:pl-6">
       <div className="flex items-end gap-1.5">
-        <span className="pb-1 text-[14px] text-black">AED</span>
-        <span className="text-[30px] font-semibold leading-[1.53] tracking-[-0.01em] text-black">
+        <span className="pb-1 text-[14px] text-ink">AED</span>
+        <span className="text-[30px] font-semibold leading-[1.53] tracking-[-0.01em] text-ink">
           {formatPrice(price)}
         </span>
       </div>
@@ -72,8 +72,8 @@ const PurchasePanel = ({
 
       <hr className="my-5 border-surface-muted" />
 
-      <p className="flex items-center gap-2 text-[13px] font-medium text-brand-700">
-        <MapPin className="h-4 w-4 flex-shrink-0 text-brand-900" fill="currentColor" strokeWidth={0} />
+      <p className="flex items-center gap-2 text-[13px] font-medium text-link">
+        <MapPin className="h-4 w-4 flex-shrink-0 text-link" fill="currentColor" strokeWidth={0} />
         {DELIVERY_REGION}
       </p>
 
@@ -85,7 +85,7 @@ const PurchasePanel = ({
         {PAYMENT_PARTNERS.map((partner) => (
           <div
             key={partner.name}
-            className={`flex h-[46px] flex-1 items-center justify-center bg-white ${
+            className={`flex h-[46px] flex-1 items-center justify-center bg-card ${
               partner.logo ? "" : "border border-surface-card px-2"
             }`}
           >
@@ -107,7 +107,7 @@ const PurchasePanel = ({
           value={quantity}
           onChange={(event) => onQuantityChange(Number(event.target.value))}
           disabled={!inStock}
-          className="h-[37px] w-[49px] rounded border border-surface-control bg-white px-2 text-[13px] text-ink disabled:opacity-50"
+          className="h-[37px] w-[49px] rounded border border-surface-control bg-card px-2 text-[13px] text-ink disabled:opacity-50"
         >
           {quantityOptions.map((option) => (
             <option key={option} value={option}>

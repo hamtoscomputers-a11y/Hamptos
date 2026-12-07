@@ -114,7 +114,7 @@ const OptionGroup = ({
   onSelect: (index: number) => void
 }) => (
   <div className="mt-4">
-    <p className="text-[16px] font-semibold leading-[1.275] text-black">{group.name}</p>
+    <p className="text-[16px] font-semibold leading-[1.275] text-ink">{group.name}</p>
     <div className="mt-2 flex flex-wrap gap-3.5">
       {group.options.map((option, index) => (
         <button
@@ -122,8 +122,8 @@ const OptionGroup = ({
           type="button"
           onClick={() => onSelect(index)}
           aria-pressed={selected === index}
-          className={`rounded-lg border border-brand-700 bg-white px-5 py-[15px] text-[15px] leading-none transition-colors ${
-            selected === index ? "font-medium text-brand-700" : "text-ink-muted hover:text-brand-700"
+          className={`rounded-lg border border-brand-700 bg-card px-5 py-[15px] text-[15px] leading-none transition-colors ${
+            selected === index ? "font-medium text-link" : "text-ink-muted hover:text-link"
           }`}
         >
           {option.name}
@@ -223,23 +223,23 @@ const ProductInfo = ({
           the products whose ERP name already carries it. This is the page's
           `h1`, which is what a search engine weighs most heavily, and the
           market is the thing customers search alongside the model number. */}
-      <h1 className="text-[24px] font-medium leading-[1.05] tracking-[-0.02em] text-black md:text-[28px]">
+      <h1 className="text-[24px] font-medium leading-[1.05] tracking-[-0.02em] text-ink md:text-[28px]">
         {/\bin\s+uae\b/i.test(name) ? name : `${name} in UAE`}
       </h1>
 
       {/* Identity line — all live: brand link, ERP code as the model, stock. */}
       <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px]">
-        <span className="text-black">
+        <span className="text-ink">
           Brand:{" "}
           {brandId ? (
-            <Link to={`/brand/${brandId}/products`} className="font-medium text-brand-700 hover:underline">
+            <Link to={`/brand/${brandId}/products`} className="font-medium text-link hover:underline">
               {brand}
             </Link>
           ) : (
-            <span className="font-medium text-brand-700">{brand}</span>
+            <span className="font-medium text-link">{brand}</span>
           )}
         </span>
-        <span className="text-black">
+        <span className="text-ink">
           Model: <span className="font-medium">{model}</span>
         </span>
         <span className="text-surface-line">|</span>
@@ -287,7 +287,7 @@ const ProductInfo = ({
           </div>
         )}
         <p className="mt-1.5 text-[32px] font-medium leading-none tracking-tight text-ink-muted">
-          AED <span className="text-brand-700">{formatPrice(price)}</span>
+          AED <span className="text-link">{formatPrice(price)}</span>
         </p>
       </div>
 
@@ -303,9 +303,9 @@ const ProductInfo = ({
           const Icon = BADGE_ICONS[badge.icon] ?? ShieldCheck
           return (
             <div key={badge.id} className="flex items-center gap-2.5">
-              <Icon className="h-5 w-5 flex-shrink-0 text-black" strokeWidth={1.75} aria-hidden />
+              <Icon className="h-5 w-5 flex-shrink-0 text-ink" strokeWidth={1.75} aria-hidden />
               <span className="leading-tight">
-                <span className="block text-[12px] font-semibold text-black">{badge.title}</span>
+                <span className="block text-[12px] font-semibold text-ink">{badge.title}</span>
                 {badge.subtitle && <span className="block text-[11px] text-ink-steel">{badge.subtitle}</span>}
               </span>
             </div>
@@ -326,9 +326,9 @@ const ProductInfo = ({
 
       {/* Subtotal — live: current price x quantity. */}
       <div className="mt-5">
-        <p className="text-[13px] font-semibold text-black">Subtotal Price</p>
+        <p className="text-[13px] font-semibold text-ink">Subtotal Price</p>
         <p className="mt-1.5 text-[32px] font-medium leading-none tracking-tight text-ink-muted">
-          AED <span className="text-brand-700">{formatPrice(subtotal)}</span>
+          AED <span className="text-link">{formatPrice(subtotal)}</span>
         </p>
       </div>
 
@@ -344,7 +344,7 @@ const ProductInfo = ({
           >
             <Minus size={16} />
           </button>
-          <span className="min-w-[18px] text-center text-[15px] font-medium text-black">{quantity}</span>
+          <span className="min-w-[18px] text-center text-[15px] font-medium text-ink">{quantity}</span>
           <button
             type="button"
             aria-label="Increase quantity"
@@ -386,7 +386,7 @@ const ProductInfo = ({
       {/* Shipping — static copy. */}
       <p className="mt-3.5 text-[16px] font-medium leading-[1.42] text-ink-slate">
         Fast Shipping Across the UAE{" "}
-        <Link to="/get-quote?source=shipping-estimate" className="text-brand-700 hover:underline">
+        <Link to="/get-quote?source=shipping-estimate" className="text-link hover:underline">
           Get an Instant Shipping Estimate
         </Link>
       </p>
@@ -413,13 +413,13 @@ const ProductInfo = ({
           ))}
         </div>
         <div className="min-w-0">
-          <p className="text-[14px] font-semibold text-black">Enterprise Expertise You Can Trust</p>
+          <p className="text-[14px] font-semibold text-ink">Enterprise Expertise You Can Trust</p>
           <p className="text-[12px] text-ink-slate">
             Certified engineers delivering reliable IT solutions for every business.
           </p>
           <Link
             to="/get-quote?source=talk-to-experts"
-            className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-brand-700 hover:underline"
+            className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-link hover:underline"
           >
             Talk to Our Experts <ArrowRight size={14} />
           </Link>

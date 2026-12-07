@@ -2,11 +2,11 @@ import { usePromoBanners } from "@/api/hooks/useProducts";
 import NewCollectionRail from "./NewCollectionRail";
 import { isRouter } from "./productRanges";
 
-const TITLE = "New Routers Collections";
+const TITLE = "New routers";
 
 /** 15px corners on every tile, over the `#D3D3D3` placeholder fill. */
 const TILE =
-  "relative block min-h-0 min-w-0 overflow-hidden rounded-[15px] bg-surface-tile";
+  "relative block min-h-0 min-w-0 overflow-hidden rounded-xl bg-surface-tile";
 
 /**
  * One box per Figma slot. Desktop keeps the 250 / 244 row heights. Below `lg`
@@ -118,10 +118,12 @@ const PromoTileBand = ({ slides, isLoading }: PromoTileBandProps) => {
       caption: banner.alt ?? "",
     }));
 
-  const source = tiles.length ? tiles : slides;
-  const loading = tiles.length ? false : isLoading || bannersLoading;
-
-  return <Band slides={source} isLoading={loading} />;
+  // Only the dedicated Promo Tiles block fills the grid. Falling back to the
+  // slider rows, as the light design did, repeats the hero's artwork further
+  // down the same page — with the block empty, the band is just the rail.
+  void slides;
+  void isLoading;
+  return <Band slides={tiles} isLoading={bannersLoading} />;
 };
 
 const Band = ({ slides, isLoading }: PromoTileBandProps) => (
@@ -131,7 +133,8 @@ const Band = ({ slides, isLoading }: PromoTileBandProps) => (
   /* `flex` is load-bearing: without it the tile block's negative top margin
        collapses through this element and drags the blue up with it, so the
        band starts level with the tiles instead of 180 below their top. */
-  <div className="mt-8 flex flex-col bg-brand-700 lg:mt-[256px]">
+  <div className="flex flex-col bg-surface-band">
+    {(isLoading || slides.length > 0) && (
     <section
       aria-label="Promotional banners"
       className="container mx-auto px-4"
@@ -139,7 +142,7 @@ const Band = ({ slides, isLoading }: PromoTileBandProps) => (
       {/* Desktop straddles 180px onto the white above. Phones get a smaller
           lift so the first card sits on the seam instead of leaving a blue
           strip above it. */}
-      <div className="relative z-10 -mt-8 space-y-4 lg:-mt-[180px] lg:space-y-[22px]">
+      <div className="relative z-10 space-y-4 pt-10 lg:space-y-[22px]">
         {/* 936 | 348 */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[936fr_348fr]">
           <PromoTile
@@ -174,11 +177,12 @@ const Band = ({ slides, isLoading }: PromoTileBandProps) => (
         </div>
       </div>
     </section>
+    )}
 
     {/* 130 between the tiles and the rail, 114 of blue below it — measured
           off the Figma, where the band ends 114 under the cards and the banner
           follows 79 later. */}
-    <div className="pb-10 pt-8 md:pb-[114px] md:pt-[130px]">
+    <div className="py-2">
       <NewCollectionRail
         title={TITLE}
         match={isRouter}

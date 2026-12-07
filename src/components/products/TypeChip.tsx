@@ -10,8 +10,8 @@ interface TypeChipProps {
  */
 const TypeChip = ({ value, label = "Type" }: TypeChipProps) => (
   <div className="inline-flex h-10 items-stretch border border-surface-muted text-[13px]">
-    <span className="flex items-center bg-highlight px-3 font-medium text-black">{label}</span>
-    <span className="flex items-center border-l border-surface-muted bg-white px-3 text-black">{value}</span>
+    <span className="flex items-center bg-highlight px-3 font-medium text-ink">{label}</span>
+    <span className="flex items-center border-l border-surface-muted bg-card px-3 text-ink">{value}</span>
   </div>
 )
 

@@ -21,7 +21,7 @@ const BrandsSlider = () => {
           <CarouselContent className="-ml-4">
             {brands.map((brand, index) => (
               <CarouselItem key={index} className="pl-4 basis-1/2 md:basis-1/4 lg:basis-1/6">
-                <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer border">
+                <div className="bg-card rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow cursor-pointer border">
                   <div className="flex items-center justify-center h-16">
                     <img
                       src={brand.logo}

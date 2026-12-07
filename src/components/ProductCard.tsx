@@ -67,9 +67,9 @@ const ProductCard: React.FC<ProductCardProps> = ({
   return (
     // overflow-hidden so the image well and the quotation bar, both of which run
     // edge to edge, clip to the rounded corners instead of squaring them off.
-    <div className="relative flex h-full flex-col overflow-hidden rounded-lg border border-surface-muted bg-white">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-lg border border-surface-muted bg-card">
       {isLoading && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/75">
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-card/75">
           <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-brand-700" />
         </div>
       )}
@@ -97,22 +97,22 @@ const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         <Link to={`/product/${slug}`} onClick={handleProductClick}>
-          <h3 className="mb-2 line-clamp-2 text-[13px] leading-snug text-ink transition-colors hover:text-brand-700">
+          <h3 className="mb-2 line-clamp-2 text-[13px] leading-snug text-ink transition-colors hover:text-link">
             {name}
           </h3>
         </Link>
 
-        <span className="mb-2 inline-block self-start rounded-full bg-brand-100 px-2 py-0.5 text-[10px] text-brand-700">
+        <span className="mb-2 inline-block self-start rounded-full bg-brand-100 px-2 py-0.5 text-[10px] text-link">
           Fulfilled by {brand}
         </span>
 
         <div className="flex items-baseline gap-1">
           <span className="text-[12px] text-ink">AED</span>
-          <span className="text-[15px] font-bold text-brand-700">{formatPrice(displayPrice)}</span>
+          <span className="text-[15px] font-bold text-link">{formatPrice(displayPrice)}</span>
         </div>
 
         {isDiscounted && (
-          <div className="mt-0.5 text-[11px] text-brand-700/50 line-through">AED {formatPrice(price)}</div>
+          <div className="mt-0.5 text-[11px] text-link/50 line-through">AED {formatPrice(price)}</div>
         )}
 
         <div className="mt-3 text-[11px] text-ink-muted">Free store pickup</div>

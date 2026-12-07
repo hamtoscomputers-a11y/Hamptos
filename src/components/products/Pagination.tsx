@@ -34,7 +34,7 @@ const Pagination = ({ page, totalPages, onPageChange, windowSize = 6 }: Paginati
             className={
               isCurrent
                 ? "flex h-[26px] min-w-[26px] items-center justify-center rounded-[3px] bg-brand-700 px-1 text-[13px] text-white"
-                : "text-[13px] text-ink-pewter transition-colors hover:text-brand-700"
+                : "text-[13px] text-ink-pewter transition-colors hover:text-link"
             }
           >
             {pageNum}

@@ -46,8 +46,8 @@ const ProductGallery = ({ image, photos = [], name, onSale }: ProductGalleryProp
                 onClick={() => setActive(url)}
                 aria-label={`Show image of ${name}`}
                 aria-pressed={active === url}
-                className={`flex aspect-square w-full flex-shrink-0 items-center justify-center overflow-hidden border bg-white p-1.5 transition-colors ${
-                  active === url ? "border-brand-700" : "border-black/30 hover:border-ink-faint"
+                className={`flex aspect-square w-full flex-shrink-0 items-center justify-center overflow-hidden border bg-card p-1.5 transition-colors ${
+                  active === url ? "border-brand-700" : "border-white/30 hover:border-ink-faint"
                 }`}
               >
                 <img src={url} alt="" className="max-h-full max-w-full object-contain" />
@@ -58,7 +58,7 @@ const ProductGallery = ({ image, photos = [], name, onSale }: ProductGalleryProp
 
         {/* Square image well. */}
         <div className="flex-1">
-          <div className="flex aspect-square items-center justify-center rounded-xl bg-white p-6">
+          <div className="flex aspect-square items-center justify-center rounded-xl bg-card p-6">
             <img src={active} alt={name} className="h-full w-full object-contain" />
           </div>
         </div>

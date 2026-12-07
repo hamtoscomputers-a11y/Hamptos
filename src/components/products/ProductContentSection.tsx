@@ -52,7 +52,7 @@ const ICONS: Record<string, LucideIcon> = {
  * here — the same arrangement the product description and Q&A answers use.
  */
 const BODY_PROSE =
-  "[&_a]:text-brand-700 [&_a]:underline [&_b]:font-semibold [&_li]:mt-0.5 [&_ol]:mt-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mt-2 [&_p:first-child]:mt-0 [&_strong]:font-semibold [&_ul]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5"
+  "[&_a]:text-link [&_a]:underline [&_b]:font-semibold [&_li]:mt-0.5 [&_ol]:mt-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mt-2 [&_p:first-child]:mt-0 [&_strong]:font-semibold [&_ul]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5"
 
 /**
  * One of the written sections the shop types under a product's Page Content
@@ -77,7 +77,7 @@ const ProductContentSection = ({
 
   return (
     <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-label={title}>
-      <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black">{title}</h2>
+      <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">{title}</h2>
       {subtitle && <p className="mt-2 max-w-[720px] text-[14px] leading-[22px] text-ink-slate">{subtitle}</p>}
 
       {layout === "prose" && (
@@ -96,15 +96,15 @@ const ProductContentSection = ({
             return (
               <article
                 key={block.id}
-                className="rounded-lg border border-surface-line bg-white p-5 transition-shadow hover:shadow-sm"
+                className="rounded-lg border border-surface-line bg-card p-5 transition-shadow hover:shadow-sm"
               >
                 {Icon && (
-                  <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
+                  <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-link">
                     <Icon size={20} aria-hidden />
                   </span>
                 )}
                 {block.heading && (
-                  <h3 className="text-[15px] font-semibold leading-snug text-black">{block.heading}</h3>
+                  <h3 className="text-[15px] font-semibold leading-snug text-ink">{block.heading}</h3>
                 )}
                 {block.body && (
                   <div
@@ -125,10 +125,10 @@ const ProductContentSection = ({
         <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-3.5 md:grid-cols-2">
           {blocks.map((block) => (
             <li key={block.id} className="flex gap-2.5">
-              <Check size={18} className="mt-0.5 flex-shrink-0 text-brand-700" aria-hidden />
+              <Check size={18} className="mt-0.5 flex-shrink-0 text-link" aria-hidden />
               <div className="min-w-0">
                 {block.heading && (
-                  <span className="block text-[14px] font-semibold leading-snug text-black">{block.heading}</span>
+                  <span className="block text-[14px] font-semibold leading-snug text-ink">{block.heading}</span>
                 )}
                 {block.body && (
                   <div
@@ -151,10 +151,10 @@ const ProductContentSection = ({
             const Icon = ICONS[block.icon] ?? fallbackIcon
             return (
               <div key={block.id} className="flex min-w-[240px] flex-1 gap-3">
-                {Icon && <Icon size={22} className="mt-0.5 flex-shrink-0 text-brand-700" aria-hidden />}
+                {Icon && <Icon size={22} className="mt-0.5 flex-shrink-0 text-link" aria-hidden />}
                 <div className="min-w-0">
                   {block.heading && (
-                    <span className="block text-[14px] font-semibold leading-snug text-black">{block.heading}</span>
+                    <span className="block text-[14px] font-semibold leading-snug text-ink">{block.heading}</span>
                   )}
                   {block.body && (
                     <div

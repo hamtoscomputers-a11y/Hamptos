@@ -44,10 +44,10 @@ const CategoryTileGrid = ({ title, subtitle, categories, isLoading = false }: Ca
   if (!isLoading && categories.length === 0) return null
 
   return (
-    <section aria-label={title} className="bg-white py-12">
+    <section aria-label={title} className="bg-card py-12">
       <div className="container mx-auto px-4">
         <header className="mb-8">
-          <h2 className="text-2xl font-semibold text-brand-700">{title}</h2>
+          <h2 className="text-2xl font-semibold text-link">{title}</h2>
           <p className="mt-2 text-sm text-ink">{subtitle}</p>
         </header>
 
@@ -63,13 +63,13 @@ const CategoryTileGrid = ({ title, subtitle, categories, isLoading = false }: Ca
                 <Link
                   key={category.id}
                   to={category.href ?? `/products?category=${category.id}`}
-                  className="group flex flex-col rounded-xl border border-surface-muted bg-white p-4 transition-shadow hover:shadow-md"
+                  className="group flex flex-col rounded-xl border border-surface-muted bg-card p-4 transition-shadow hover:shadow-md"
                 >
                   <div className="flex aspect-[4/3] items-center justify-center overflow-hidden">
                     <CategoryArtwork category={category} />
                   </div>
 
-                  <h3 className="mt-4 text-center text-sm font-semibold text-ink group-hover:text-brand-700">
+                  <h3 className="mt-4 text-center text-sm font-semibold text-ink group-hover:text-link">
                     {category.name}
                   </h3>
                 </Link>

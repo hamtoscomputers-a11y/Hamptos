@@ -31,23 +31,23 @@ const SERVICES: ServiceItem[] = [
 
 /** The reassurance bar under the hero, as marketplace homepages carry. */
 const ServiceStrip = () => (
-  <section aria-label="Why buy from Hamtos" className="bg-white pt-4">
+  <section aria-label="Why buy from Hamtos" className="pt-8 md:pt-10">
     <div className="container mx-auto px-4">
-      <ul className="grid grid-cols-2 divide-surface-muted rounded-xl border border-surface-muted lg:grid-cols-4 lg:divide-x">
+      <ul className="grid grid-cols-2 divide-line rounded-xl border border-line bg-card lg:grid-cols-4 lg:divide-x">
         {SERVICES.map(({ icon: Icon, title, detail, href }) => {
           const body = (
             <>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-tint-blue text-brand-700">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-tint-blue text-link">
                 <Icon size={20} strokeWidth={1.75} aria-hidden />
               </span>
               <span className="min-w-0">
-                <span className="block text-[13px] font-semibold leading-tight text-ink-title sm:text-[14px]">{title}</span>
-                <span className="mt-0.5 hidden text-[13px] text-ink-muted sm:block">{detail}</span>
+                <span className="block text-[13px] font-semibold leading-tight text-ink sm:text-[14px]">{title}</span>
+                <span className="mt-0.5 hidden text-[13px] text-ink-grey sm:block">{detail}</span>
               </span>
             </>
           )
           const frame = "flex items-center gap-3 px-3 py-3 sm:px-5 sm:py-4"
-          const linked = `${frame} rounded-xl transition-colors hover:bg-surface-tint-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-700`
+          const linked = `${frame} rounded-xl transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-700`
           return (
             <li key={title} className="min-w-0">
               {href?.startsWith("/") ? (

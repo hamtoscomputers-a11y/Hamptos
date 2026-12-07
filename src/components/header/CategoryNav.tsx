@@ -25,7 +25,7 @@ const CategoryNav = ({
   /* White, not the navy of the previous design: the Figma runs one unbroken
      white field from under the blue utility strip down to the hero, with the
      links set in black and the quote button carrying the only colour. */
-  <nav aria-label="Categories" className="mt-[17px] hidden bg-white md:block">
+  <nav aria-label="Categories" className="mt-[17px] hidden bg-card md:block">
     <div className="container mx-auto px-4">
       <div className="flex h-10 items-center gap-6">
         {/* Full-height so the dropdown's `top-full` lands on the bar's bottom edge, not the button's. */}
@@ -34,7 +34,7 @@ const CategoryNav = ({
             type="button"
             onClick={onToggleMenu}
             aria-expanded={isMenuOpen}
-            className="flex items-center gap-2 text-sm font-semibold text-black transition-colors hover:text-brand-700"
+            className="flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-link"
           >
             <Menu size={18} aria-hidden />
             All Categories
@@ -45,7 +45,7 @@ const CategoryNav = ({
               the bar above or the hero behind, so the hairline and the corner
               radius do that work. */}
           {isMenuOpen && (
-            <div className="absolute left-0 top-full z-[100] mt-1 w-[280px] origin-top overflow-hidden rounded-lg border border-surface-line bg-white animate-in fade-in-0 slide-in-from-top-2 duration-200 ease-out motion-reduce:animate-none">
+            <div className="absolute left-0 top-full z-[100] mt-1 w-[280px] origin-top overflow-hidden rounded-lg border border-surface-line bg-card animate-in fade-in-0 slide-in-from-top-2 duration-200 ease-out motion-reduce:animate-none">
               <AllCategoriesMenu
                 categories={categories}
                 isLoading={isLoading}
@@ -64,7 +64,7 @@ const CategoryNav = ({
             <li key={label}>
               <NavLink
                 to={href}
-                className="whitespace-nowrap text-sm text-black transition-colors hover:text-brand-700"
+                className="whitespace-nowrap text-sm text-ink transition-colors hover:text-link"
               >
                 {label}
               </NavLink>

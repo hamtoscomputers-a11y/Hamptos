@@ -31,7 +31,7 @@ const AccessoriesTable = ({ currentId, code, name }: AccessoriesTableProps) => {
 
   return (
     <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-labelledby="accessories-heading">
-      <h2 id="accessories-heading" className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black">
+      <h2 id="accessories-heading" className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">
         The Accessories
       </h2>
 
@@ -42,7 +42,7 @@ const AccessoriesTable = ({ currentId, code, name }: AccessoriesTableProps) => {
             phone, so an 8-digit part code sits on the divider. Widen it until
             `md` and wrap long names instead of letting them overflow. */}
         <div className="mt-2.5">
-          <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-black">
+          <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-ink">
             <colgroup>
               <col className="w-[38%] sm:w-[28%] md:w-[17.3%]" />
               <col />
@@ -64,7 +64,7 @@ const AccessoriesTable = ({ currentId, code, name }: AccessoriesTableProps) => {
                       <Link
                         to={`/product/${product.slug || createSlug(product.name)}`}
                         state={{ productId: product.id }}
-                        className="text-brand-700 hover:underline"
+                        className="text-link hover:underline"
                       >
                         {product.code}
                       </Link>

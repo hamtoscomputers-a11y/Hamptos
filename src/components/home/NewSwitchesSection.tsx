@@ -10,7 +10,7 @@ import NewCollectionRail from "./NewCollectionRail"
  */
 const NewSwitchesSection = () => (
   <NewCollectionRail
-    title="New Switches Collections"
+    title="New network switches"
     match={isSwitch}
     exploreHref="/products?search=switch"
   />

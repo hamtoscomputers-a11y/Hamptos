@@ -44,7 +44,7 @@ const AllCategoriesMenu = ({ categories, isLoading, error, onNavigate }: AllCate
             <div className="group flex items-center transition-colors hover:bg-surface-accent">
               <Link
                 to={`/products?category=${category.id}`}
-                className="flex-1 py-3 pl-4 text-sm font-medium text-black transition-colors group-hover:text-brand-700"
+                className="flex-1 py-3 pl-4 text-sm font-medium text-ink transition-colors group-hover:text-link"
                 onClick={onNavigate}
               >
                 {category.name}
@@ -56,7 +56,7 @@ const AllCategoriesMenu = ({ categories, isLoading, error, onNavigate }: AllCate
                   aria-label={`${isExpanded ? "Collapse" : "Expand"} ${category.name}`}
                   aria-expanded={isExpanded}
                   onClick={() => setExpandedId(isExpanded ? null : category.id)}
-                  className="px-4 py-3 text-ink-grey transition-colors group-hover:text-brand-700"
+                  className="px-4 py-3 text-ink-grey transition-colors group-hover:text-link"
                 >
                   <ChevronRight
                     size={16}
@@ -70,7 +70,7 @@ const AllCategoriesMenu = ({ categories, isLoading, error, onNavigate }: AllCate
                   to={`/products?category=${category.id}`}
                   tabIndex={-1}
                   aria-hidden
-                  className="px-4 py-3 text-ink-grey transition-colors group-hover:text-brand-700"
+                  className="px-4 py-3 text-ink-grey transition-colors group-hover:text-link"
                   onClick={onNavigate}
                 >
                   <ChevronRight size={16} />

@@ -43,7 +43,7 @@ const ListingToolbar = ({ rangeStart, rangeEnd, total, crumb, sort, onSortChange
       <select
         value={sort}
         onChange={(event) => onSortChange(event.target.value as SortValue)}
-        className="h-8 rounded-[3px] border border-surface-muted bg-white px-2 text-[13px] text-ink-slate focus:outline-none focus:ring-1 focus:ring-brand-700"
+        className="h-8 rounded-[3px] border border-surface-muted bg-card px-2 text-[13px] text-ink-slate focus:outline-none focus:ring-1 focus:ring-brand-700"
       >
         {SORT_OPTIONS.map((option) => (
           <option key={option.value} value={option.value}>

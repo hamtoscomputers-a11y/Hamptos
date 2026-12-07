@@ -25,7 +25,7 @@ const HeaderActions = ({ cartCount }: HeaderActionsProps) => (
 
     <Link
       to="/cart"
-      className="relative text-brand-950 hover:text-brand-700"
+      className="relative text-brand-950 hover:text-link"
       aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
     >
       <ShoppingBag size={22} aria-hidden />

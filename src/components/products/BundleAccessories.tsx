@@ -58,7 +58,7 @@ const MiniStepper = ({ value, onChange }: { value: number; onChange: (v: number)
     >
       <Minus size={14} />
     </button>
-    <span className="min-w-[14px] text-center text-[14px] font-medium text-black">{value}</span>
+    <span className="min-w-[14px] text-center text-[14px] font-medium text-ink">{value}</span>
     <button
       type="button"
       aria-label="Increase quantity"
@@ -71,7 +71,7 @@ const MiniStepper = ({ value, onChange }: { value: number; onChange: (v: number)
 )
 
 const AccessoryCard = ({ item, qty, onQty }: { item: Accessory; qty: number; onQty: (v: number) => void }) => (
-  <div className="flex h-full flex-col rounded-lg border border-surface-muted bg-white p-3">
+  <div className="flex h-full flex-col rounded-lg border border-surface-muted bg-card p-3">
     <div className="flex h-[130px] items-center justify-center overflow-hidden">
       <img src={item.image} alt={item.name} className="max-h-full max-w-full object-contain" loading="lazy" />
     </div>
@@ -81,7 +81,7 @@ const AccessoryCard = ({ item, qty, onQty }: { item: Accessory; qty: number; onQ
     <p className="mt-1 line-clamp-2 text-[14px] font-semibold leading-snug text-ink-slate">{item.name}</p>
     {item.subtitle && <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-ink-muted">{item.subtitle}</p>}
     <p className="mt-2 text-[14px] font-medium text-ink-muted">
-      AED <span className="text-brand-700">{formatAed(item.price)}</span>
+      AED <span className="text-link">{formatAed(item.price)}</span>
     </p>
     <div className="mt-2.5">
       <MiniStepper value={qty} onChange={onQty} />
@@ -150,7 +150,7 @@ const BundleAccessories = ({ currentId }: BundleAccessoriesProps) => {
 
   return (
     <section className="container mx-auto px-4 sm:px-6 md:px-8 py-10">
-      <h2 className="text-[24px] font-medium leading-tight tracking-[-0.02em] text-black md:text-[28px]">
+      <h2 className="text-[24px] font-medium leading-tight tracking-[-0.02em] text-ink md:text-[28px]">
         Shop Bundles or Accessories Recommended by Experts
       </h2>
 
@@ -168,7 +168,7 @@ const BundleAccessories = ({ currentId }: BundleAccessoriesProps) => {
             className={`rounded-lg border px-5 py-[15px] text-[14px] font-semibold leading-none transition-colors ${
               i === activeIndex
                 ? "border-transparent bg-brand-700 text-white"
-                : "border-brand-700 bg-white text-brand-700 hover:bg-surface-accent"
+                : "border-brand-700 bg-card text-link hover:bg-surface-accent"
             }`}
           >
             {group.name}
@@ -212,7 +212,7 @@ const BundleAccessories = ({ currentId }: BundleAccessoriesProps) => {
               </p>
               <p className="text-[12px] text-ink-muted">Combo Price</p>
               <p className="mt-1 text-[20px] font-medium tracking-tight text-ink-muted">
-                AED <span className="text-brand-700">{formatAed(comboTotal)}</span>
+                AED <span className="text-link">{formatAed(comboTotal)}</span>
               </p>
               <button
                 type="button"
