@@ -11,6 +11,14 @@ export interface Slide {
 interface HeroSliderProps {
   slides: Slide[]
   isLoading?: boolean
+  /**
+   * Box ratio for the artwork. Defaults to the full-bleed hero's ratios; the
+   * storefront homepage sets the slider inside a narrower centre column and
+   * passes its own.
+   */
+  aspectClassName?: string
+  /** Extra classes on the section — corners, margins — for a framed hero. */
+  className?: string
 }
 
 /**
@@ -55,20 +63,25 @@ const HERO_SLIDE_COUNT = 3
  * Marketing controls the whole frame from the ERP admin instead; move the copy
  * back into markup only once the slider payload can carry it.
  */
-const HeroSlider = ({ slides, isLoading = false }: HeroSliderProps) => {
+const HeroSlider = ({
+  slides,
+  isLoading = false,
+  aspectClassName = HERO_ASPECT,
+  className = HEADER_GAP,
+}: HeroSliderProps) => {
   // Ahead of the early returns below, so the hook order stays stable while the
   // slides are still loading.
   const { setApi, pauseProps } = useCarouselAutoplay(AUTOPLAY_MS)
   const visibleSlides = slides.filter((slide) => !!slide.image).slice(0, HERO_SLIDE_COUNT)
 
   if (isLoading) {
-    return <div className={`w-full animate-pulse bg-surface-accent ${HEADER_GAP} ${HERO_ASPECT}`} aria-hidden />
+    return <div className={`w-full animate-pulse bg-surface-accent ${className} ${aspectClassName}`} aria-hidden />
   }
 
   if (visibleSlides.length === 0) return null
 
   return (
-    <section aria-label="Promotions" className={`bg-white ${HEADER_GAP}`}>
+    <section aria-label="Promotions" className={`overflow-hidden bg-white ${className}`}>
       <Carousel
         setApi={setApi}
         className="w-full"
@@ -87,7 +100,7 @@ const HeroSlider = ({ slides, isLoading = false }: HeroSliderProps) => {
                 // width to fill it. Centered cropping trims that copy first —
                 // anchoring left instead crops the product photography on the
                 // right, which has room to spare.
-                className={`w-full object-cover object-left ${HERO_ASPECT}`}
+                className={`w-full object-cover object-left ${aspectClassName}`}
                 loading={index === 0 ? "eager" : "lazy"}
               />
             </CarouselItem>
