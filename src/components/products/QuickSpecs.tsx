@@ -43,10 +43,10 @@ const QuickSpecs = ({ code, image, name, categoryName, keyInformation }: QuickSp
   const caption = code ? `Figure 1 shows the appearance of ${code}.` : `Figure 1 shows the appearance of ${name}.`
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-10" aria-labelledby="quick-specs-heading">
+    <section className="container mx-auto px-4 pt-10" aria-labelledby="quick-specs-heading">
       <h2
         id="quick-specs-heading"
-        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
+        className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
       >
         Quick Specs
       </h2>
@@ -55,7 +55,7 @@ const QuickSpecs = ({ code, image, name, categoryName, keyInformation }: QuickSp
 
       {/* 509 square in the Figma, clipped. Contained rather than cropped so the
           ERP's own framing of the product is preserved at any aspect ratio. */}
-      <div className="mt-[30px] aspect-square w-full max-w-[509px] overflow-hidden">
+      <div className="mt-5 aspect-[4/3] w-full max-w-[360px] overflow-hidden rounded-xl bg-well p-4 ring-1 ring-line">
         <img src={image} alt={name} className="h-full w-full object-contain" loading="lazy" />
       </div>
 

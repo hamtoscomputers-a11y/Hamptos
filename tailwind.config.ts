@@ -4,7 +4,7 @@ import type { Config } from "tailwindcss";
  * The accent blue the product page's lower sections run on — Customer Reviews'
  * stars and bars, and the Resources Downloads links. Distinct from `brand-700`.
  */
-const ACCENT_BLUE = '#6CB6F5';
+const ACCENT_BLUE = 'rgb(var(--c-accent) / <alpha-value>)';
 
 export default {
 	darkMode: ["class"],
@@ -35,140 +35,150 @@ export default {
 				// Hamtos brand scale, sampled from the Figma header design.
 				// Ordered light -> dark; `brand-700` is the primary blue.
 				brand: {
-					100: '#13304F',
-					200: '#184068',
-					300: '#4DA3F0',
-					400: '#1C8ACF',
+					100: 'rgb(var(--c-brand-100) / <alpha-value>)',
+					200: 'rgb(var(--c-brand-200) / <alpha-value>)',
+					300: 'rgb(var(--c-brand-300) / <alpha-value>)',
+					400: 'rgb(var(--c-brand-400) / <alpha-value>)',
 					// Newsletter panel: the Subscribe button.
-					450: '#2486D3',
-					500: '#1985C9',
-					600: '#147FC2',
-					700: '#1A74BB',
-					800: '#07619A',
+					450: 'rgb(var(--c-brand-450) / <alpha-value>)',
+					500: 'rgb(var(--c-brand-500) / <alpha-value>)',
+					600: 'rgb(var(--c-brand-600) / <alpha-value>)',
+					700: 'rgb(var(--c-brand-700) / <alpha-value>)',
+					800: 'rgb(var(--c-brand-800) / <alpha-value>)',
 					// Newsletter panel fill. Within four steps of `800` per channel
 					// but specified separately in the Figma, so kept exact.
-					850: '#0A5D9E',
-					900: '#0A2E4D',
-					950: '#EAF0F8',
+					850: 'rgb(var(--c-brand-850) / <alpha-value>)',
+					900: 'rgb(var(--c-brand-900) / <alpha-value>)',
+					950: 'rgb(var(--c-brand-950) / <alpha-value>)',
 				},
 				// Dark-only storefront (Dec 2026). Page canvas, raised panels (menus,
 				// hover) and hairlines. Cards use shadcn's `card` token.
-				canvas: '#070E1A',
-				raised: '#14213A',
-				line: '#22314C',
+				canvas: 'rgb(var(--c-canvas) / <alpha-value>)',
+				// Hover and divider washes: black at low opacity on light, white on dark.
+				fg: 'rgb(var(--c-fg) / <alpha-value>)',
+				raised: 'rgb(var(--c-raised) / <alpha-value>)',
+				line: 'rgb(var(--c-line) / <alpha-value>)',
 				// The light well product photos sit in. The ERP's shots are products
 				// on white, so a near-white well keeps them crisp on the dark page.
-				well: '#F3F5F8',
+				well: 'rgb(var(--c-well) / <alpha-value>)',
 				// Deal prices and badges.
-				deal: '#F5A524',
+				deal: 'rgb(var(--c-deal) / <alpha-value>)',
 				// Inverted for the dark theme: low numbers are dark fills, high
 				// numbers are light text, so `text-gray-900` still means "strongest".
 				gray: {
-					50: '#111C2E', 100: '#15213A', 200: '#22314C', 300: '#33445F', 400: '#6F8099',
-					500: '#8293AB', 600: '#A2B1C5', 700: '#B9C5D6', 800: '#D3DCE8', 900: '#EAF0F8',
+					50: 'rgb(var(--c-gray-50) / <alpha-value>)',
+					100: 'rgb(var(--c-gray-100) / <alpha-value>)',
+					200: 'rgb(var(--c-gray-200) / <alpha-value>)',
+					300: 'rgb(var(--c-gray-300) / <alpha-value>)',
+					400: 'rgb(var(--c-gray-400) / <alpha-value>)',
+					500: 'rgb(var(--c-gray-500) / <alpha-value>)',
+					600: 'rgb(var(--c-gray-600) / <alpha-value>)',
+					700: 'rgb(var(--c-gray-700) / <alpha-value>)',
+					800: 'rgb(var(--c-gray-800) / <alpha-value>)',
+					900: 'rgb(var(--c-gray-900) / <alpha-value>)',
 				},
 				// Active-filter chip on the product listing toolbar.
-				highlight: '#FF9C56',
+				highlight: 'rgb(var(--c-highlight) / <alpha-value>)',
 				// Resources Downloads: the file links.
 				link: ACCENT_BLUE,
 				// Customer Reviews runs on its own palette in the Figma, distinct
 				// from the brand blue used everywhere else on the page.
 				review: {
 					star: ACCENT_BLUE,
-					meta: '#8896A1',
-					verified: '#34CF00',
+					meta: 'rgb(var(--c-review-meta) / <alpha-value>)',
+					verified: 'rgb(var(--c-review-verified) / <alpha-value>)',
 				},
 				// Filled portion of each bar in the review histogram.
-				star: '#FFBE63',
+				star: 'rgb(var(--c-star) / <alpha-value>)',
 				// Product detail: the "FLASH SALE" badge and header rating stars.
-				flash: '#F59E0B',
+				flash: 'rgb(var(--c-flash) / <alpha-value>)',
 				surface: {
-					DEFAULT: '#0E1828',
-					line: '#22314C',
+					DEFAULT: 'rgb(var(--c-surface-DEFAULT) / <alpha-value>)',
+					line: 'rgb(var(--c-surface-line) / <alpha-value>)',
 					// Product detail: the Quick Specs table's cell grid.
-					grid: '#2A3A57',
+					grid: 'rgb(var(--c-surface-grid) / <alpha-value>)',
 					// Product detail: the specification table's alternate stripe,
 					// laid down at 20%.
-					mist: '#1A2740',
-					accent: '#122640',
+					mist: 'rgb(var(--c-surface-mist) / <alpha-value>)',
+					accent: 'rgb(var(--c-surface-accent) / <alpha-value>)',
 					// Collapse-toggle chip on the filter sidebar.
-					chip: '#1C3A5E',
+					chip: 'rgb(var(--c-surface-chip) / <alpha-value>)',
 					// Product-card image well.
-					placeholder: '#1A2740',
+					placeholder: 'rgb(var(--c-surface-placeholder) / <alpha-value>)',
 					// Purchase rail: payment-partner card outline, quantity control outline.
-					card: '#26354F',
+					card: 'rgb(var(--c-surface-card) / <alpha-value>)',
 					// Product detail: the active tab's fill.
-					tab: '#183A5E',
+					tab: 'rgb(var(--c-surface-tab) / <alpha-value>)',
 					// Product detail header: the light-blue trust-badge band.
-					trust: '#13324F',
-					control: '#3A4A66',
-					muted: '#22314C',
-					subtle: '#111C2E',
+					trust: 'rgb(var(--c-surface-trust) / <alpha-value>)',
+					control: 'rgb(var(--c-surface-control) / <alpha-value>)',
+					muted: 'rgb(var(--c-surface-muted) / <alpha-value>)',
+					subtle: 'rgb(var(--c-surface-subtle) / <alpha-value>)',
 					// Full-bleed band holding the brand wall and the servers rail.
-					band: '#0A1322',
+					band: 'rgb(var(--c-surface-band) / <alpha-value>)',
 					// Placeholder fill behind the promo tiles on the blue band.
-					tile: '#1A2740',
+					tile: 'rgb(var(--c-surface-tile) / <alpha-value>)',
 					// Off-white. Used as a foreground, on the newsletter panel.
-					paper: '#EAF0F8',
+					paper: 'rgb(var(--c-surface-paper) / <alpha-value>)',
 					// "Shop In Best Pricing" panel between the homepage rails.
-					panel: '#0C2238',
+					panel: 'rgb(var(--c-surface-panel) / <alpha-value>)',
 					// Product card: "Fulfilled by Hamtos" chip, and the quotation
 					// button on an out-of-stock card.
-					badge: '#15335A',
-					quote: '#1C4675',
+					badge: 'rgb(var(--c-surface-badge) / <alpha-value>)',
+					quote: 'rgb(var(--c-surface-quote) / <alpha-value>)',
 					// Ring around the carousel's prev/next arrows.
-					arrow: '#3A4A66',
+					arrow: 'rgb(var(--c-surface-arrow) / <alpha-value>)',
 					// Pastel washes behind the homepage category mosaic tiles.
-					'tint-blue': '#102238',
-					'tint-mint': '#0F2421',
-					'tint-cream': '#221C16',
-					'tint-lilac': '#171C33',
+					'tint-blue': 'rgb(var(--c-surface-tint-blue) / <alpha-value>)',
+					'tint-mint': 'rgb(var(--c-surface-tint-mint) / <alpha-value>)',
+					'tint-cream': 'rgb(var(--c-surface-tint-cream) / <alpha-value>)',
+					'tint-lilac': 'rgb(var(--c-surface-tint-lilac) / <alpha-value>)',
 				},
 				// Stock / delivery affirmatives, sampled from the Figma product card.
 				success: {
-					DEFAULT: '#3DD68C',
-					dark: '#3DD68C',
-					light: '#0F3324',
+					DEFAULT: 'rgb(var(--c-success-DEFAULT) / <alpha-value>)',
+					dark: 'rgb(var(--c-success-dark) / <alpha-value>)',
+					light: 'rgb(var(--c-success-light) / <alpha-value>)',
 					// Product detail purchase rail: "In Stock" and the Add To Cart fill.
-					bright: '#2FB86F',
-					deep: '#239E5C',
+					bright: 'rgb(var(--c-success-bright) / <alpha-value>)',
+					deep: 'rgb(var(--c-success-deep) / <alpha-value>)',
 				},
 				ink: {
-					DEFAULT: '#EAF0F8',
+					DEFAULT: 'rgb(var(--c-ink-DEFAULT) / <alpha-value>)',
 					// "Shop By Categories" heading.
-					jet: '#F2F6FB',
+					jet: 'rgb(var(--c-ink-jet) / <alpha-value>)',
 					// Product detail page: the product title.
-					title: '#EAF0F8',
+					title: 'rgb(var(--c-ink-title) / <alpha-value>)',
 					// Product detail: label on the active tab.
-					midnight: '#DCE8F5',
+					midnight: 'rgb(var(--c-ink-midnight) / <alpha-value>)',
 					// Reviews: star-level labels and their counts.
-					coal: '#C9D4E3',
+					coal: 'rgb(var(--c-ink-coal) / <alpha-value>)',
 					// Nav bar / category dropdown fill, per the Figma nav frame.
-					navy: '#0A1A2E',
+					navy: 'rgb(var(--c-ink-navy) / <alpha-value>)',
 					// Filter sidebar: section headings, option labels, secondary text.
-					deep: '#D5DFEC',
-					body: '#B3C0D3',
-					charcoal: '#B3C0D3',
+					deep: 'rgb(var(--c-ink-deep) / <alpha-value>)',
+					body: 'rgb(var(--c-ink-body) / <alpha-value>)',
+					charcoal: 'rgb(var(--c-ink-charcoal) / <alpha-value>)',
 					// Pagination: inactive page numbers, and the Next button fill.
-					pewter: '#9FB0C6',
-					graphite: '#C9D4E3',
-					grey: '#8293AB',
+					pewter: 'rgb(var(--c-ink-pewter) / <alpha-value>)',
+					graphite: 'rgb(var(--c-ink-graphite) / <alpha-value>)',
+					grey: 'rgb(var(--c-ink-grey) / <alpha-value>)',
 					// Product detail: the +/- glyphs in the quantity stepper.
-					pebble: '#8293AB',
+					pebble: 'rgb(var(--c-ink-pebble) / <alpha-value>)',
 					// Product detail: the FLASH SALE ribbon's label, which the Figma
 					// sets dark on the amber fill rather than white.
-					ribbon: '#0F172A',
+					ribbon: 'rgb(var(--c-ink-ribbon) / <alpha-value>)',
 					// Product detail: the "Q" marker in Questions & Answers.
-					ash: '#8293AB',
+					ash: 'rgb(var(--c-ink-ash) / <alpha-value>)',
 					// Footer category rail links.
-					stone: '#8293AB',
+					stone: 'rgb(var(--c-ink-stone) / <alpha-value>)',
 					// Product card: the struck-through pre-discount price.
-					silver: '#7A8CA6',
-					slate: '#C9D4E3',
-					steel: '#8293AB',
-					muted: '#9FB0C6',
-					soft: '#8FA3BC',
-					faint: '#7A8CA6',
+					silver: 'rgb(var(--c-ink-silver) / <alpha-value>)',
+					slate: 'rgb(var(--c-ink-slate) / <alpha-value>)',
+					steel: 'rgb(var(--c-ink-steel) / <alpha-value>)',
+					muted: 'rgb(var(--c-ink-muted) / <alpha-value>)',
+					soft: 'rgb(var(--c-ink-soft) / <alpha-value>)',
+					faint: 'rgb(var(--c-ink-faint) / <alpha-value>)',
 				},
 				border: 'hsl(var(--border) / <alpha-value>)',
 				input: 'hsl(var(--input) / <alpha-value>)',

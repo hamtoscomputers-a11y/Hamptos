@@ -47,7 +47,7 @@ const NewsletterPanel = () => {
     // only — it closes the page against the footer.
     <section aria-labelledby="newsletter-heading" className="pb-12 pt-4">
       <div className="container mx-auto px-4">
-        <div className="grid items-center gap-6 rounded-2xl border border-brand-700/40 bg-gradient-to-r from-brand-900 to-card px-6 py-8 md:px-10 lg:grid-cols-2 lg:gap-12">
+        <div className="grid items-center gap-6 rounded-2xl border border-brand-700/40 bg-gradient-to-r from-brand-100 to-card px-6 py-8 md:px-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <h2 id="newsletter-heading" className="text-[22px] font-semibold text-ink md:text-[24px]">
               {TITLE}
@@ -81,9 +81,9 @@ const NewsletterPanel = () => {
 
             <p className="mt-2.5 text-[13px] text-ink-grey" role={status === "error" ? "alert" : "status"}>
               {status === "success" ? (
-                <span className="text-emerald-400">Subscribed. Watch your inbox for the next update.</span>
+                <span className="text-success-dark">Subscribed. Watch your inbox for the next update.</span>
               ) : status === "error" ? (
-                <span className="text-red-400">That didn’t go through. Check the address and try again.</span>
+                <span className="text-red-600 dark:text-red-400">That didn’t go through. Check the address and try again.</span>
               ) : (
                 <>
                   By subscribing you agree to the{" "}

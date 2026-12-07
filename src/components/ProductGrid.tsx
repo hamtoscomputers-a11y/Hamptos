@@ -103,7 +103,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
               </h3>
             </div>
             {product.isOnSale && (
-              <span className="bg-red-500/15 text-red-400 text-xs font-medium px-2 py-1 rounded flex-shrink-0">Sale</span>
+              <span className="bg-red-500/15 text-red-600 dark:text-red-400 text-xs font-medium px-2 py-1 rounded flex-shrink-0">Sale</span>
             )}
           </div>
           {product.rating && (
@@ -132,7 +132,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
             </div>
             <div className="flex items-center gap-2">
               {!product.inStock && (
-                <Link to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`} className="text-xs sm:text-sm text-red-400 font-medium hover:text-red-400 transition-colors">
+                <Link to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`} className="text-xs sm:text-sm text-red-600 dark:text-red-400 font-medium hover:text-red-400 transition-colors">
                   Ask for Product
                 </Link>
               )}

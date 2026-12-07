@@ -76,8 +76,8 @@ const ProductContentSection = ({
   if (!blocks.length) return null
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-label={title}>
-      <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">{title}</h2>
+    <section className="container mx-auto px-4 pt-10" aria-label={title}>
+      <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">{title}</h2>
       {subtitle && <p className="mt-2 max-w-[720px] text-[14px] leading-[22px] text-ink-slate">{subtitle}</p>}
 
       {layout === "prose" && (

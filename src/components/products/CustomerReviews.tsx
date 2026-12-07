@@ -125,11 +125,11 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
       }
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-labelledby="customer-reviews-heading">
+    <section className="container mx-auto px-4 pt-10" aria-labelledby="customer-reviews-heading">
       <div className="flex items-start justify-between gap-4">
         <h2
           id="customer-reviews-heading"
-          className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
+          className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
         >
           Customer Reviews
         </h2>
@@ -149,7 +149,7 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
       </div>
 
       {/* 30px under the heading. Rules top and bottom, nothing on the sides. */}
-      <div className="mt-[30px] flex flex-col items-center gap-8 border-y border-white/50 py-6 lg:h-[175px] lg:flex-row lg:justify-center lg:gap-[104px] lg:py-0">
+      <div className="mt-[30px] flex flex-col items-center gap-8 border-y border-fg/50 py-6 lg:h-[175px] lg:flex-row lg:justify-center lg:gap-[104px] lg:py-0">
         <div className="flex-shrink-0 text-center">
           <p className="text-[28px] font-semibold leading-none text-ink">
             {summary.average !== null ? summary.average.toFixed(1) : "—"}
@@ -189,7 +189,7 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
           {list.map((review) => (
             <li
               key={review.id}
-              className="flex flex-col gap-4 border-b border-white/50 py-5 sm:flex-row sm:gap-[96px] lg:min-h-[120px] lg:py-[18px]"
+              className="flex flex-col gap-4 border-b border-fg/50 py-5 sm:flex-row sm:gap-[96px] lg:min-h-[120px] lg:py-[18px]"
             >
               <div className="w-[116px] flex-shrink-0">
                 <p className="text-[12px] font-medium text-ink">{review.author}</p>
@@ -221,7 +221,7 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
           ))}
         </ul>
       ) : (
-        <p className="border-b border-white/50 py-8 text-[13px] text-review-meta">
+        <p className="border-b border-fg/50 py-8 text-[13px] text-review-meta">
           {isLoading && productId ? "Loading reviews…" : "No reviews yet. Be the first to review this product."}
         </p>
       )}

@@ -27,7 +27,7 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
   const to = `/product/${createSlug(name)}`
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-white/[0.04] transition hover:ring-brand-300/60">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-fg/[0.04] transition hover:ring-brand-300/60">
       {/* The ERP's photos are products on white, so they sit in a light well
           inset from the card edge — crisp on the dark page, and `contain` so
           no product is cropped whatever its proportions. */}
@@ -85,8 +85,8 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-[12.5px]">
-          <p className={`flex items-center gap-1.5 ${inStock ? "text-emerald-400" : "text-ink-grey"}`}>
-            <span className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-emerald-400" : "bg-ink-grey"}`} aria-hidden />
+          <p className={`flex items-center gap-1.5 ${inStock ? "text-success-dark" : "text-ink-grey"}`}>
+            <span className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-success-dark" : "bg-ink-grey"}`} aria-hidden />
             {inStock ? "In stock" : "Out of stock"}
           </p>
           {/* Above the card-wide link overlay, so it stays its own target. */}

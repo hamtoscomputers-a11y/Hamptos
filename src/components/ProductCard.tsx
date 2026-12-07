@@ -67,7 +67,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
   return (
     // overflow-hidden so the image well and the quotation bar, both of which run
     // edge to edge, clip to the rounded corners instead of squaring them off.
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-white/[0.04] transition hover:ring-brand-300/60">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-fg/[0.04] transition hover:ring-brand-300/60">
       {isLoading && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-card/75">
           <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-brand-700" />
@@ -88,7 +88,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
       <div className="flex flex-1 flex-col px-4 pb-4 pt-1">
         <div className="mb-1.5 flex items-center gap-2">
-          <span className={`text-[12px] ${inStock ? "text-emerald-400" : "text-ink-grey"}`}>{inStock ? 'In stock' : 'Out of stock'}</span>
+          <span className={`text-[12px] ${inStock ? "text-success-dark" : "text-ink-grey"}`}>{inStock ? 'In stock' : 'Out of stock'}</span>
           {discountPercent > 0 && (
             <span className="tabular rounded-md bg-deal/15 px-1.5 py-px text-[11px] font-semibold text-deal">
               {discountPercent}% OFF
@@ -119,7 +119,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         {!inStock && (
           <Link
             to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`}
-            className="-mx-4 -mb-4 mt-3 block border-t border-line py-3 text-center text-[13px] font-semibold text-link transition-colors hover:bg-white/[0.04]"
+            className="-mx-4 -mb-4 mt-3 block border-t border-line py-3 text-center text-[13px] font-semibold text-link transition-colors hover:bg-fg/[0.04]"
           >
             GET QUOTATION
           </Link>

@@ -176,10 +176,10 @@ const OrderConfirmation = () => {
                     <span
                       className={`capitalize ml-1 font-medium ${
                         order_details.payment_status === "paid"
-                          ? "text-emerald-400"
+                          ? "text-success-dark"
                           : order_details.payment_status === "pending"
-                            ? "text-amber-400"
-                            : "text-red-400"
+                            ? "text-amber-700 dark:text-amber-400"
+                            : "text-red-600 dark:text-red-400"
                       }`}
                     >
                       {order_details.payment_status}
@@ -192,9 +192,9 @@ const OrderConfirmation = () => {
                     <span
                       className={`capitalize ml-1 font-medium ${
                         order_details.sale_status === "completed"
-                          ? "text-emerald-400"
+                          ? "text-success-dark"
                           : order_details.sale_status === "pending"
-                            ? "text-amber-400"
+                            ? "text-amber-700 dark:text-amber-400"
                             : "text-link"
                       }`}
                     >

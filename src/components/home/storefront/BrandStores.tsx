@@ -25,13 +25,13 @@ const BrandStores = () => {
         <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {isLoading
             ? Array.from({ length: 6 }).map((_, index) => (
-                <li key={index} className="h-[132px] animate-pulse rounded-xl bg-white/[0.04]" />
+                <li key={index} className="h-[132px] animate-pulse rounded-xl bg-fg/[0.04]" />
               ))
             : brands.map((brand) => (
                 <li key={brand.id}>
                   <Link
                     to={`/brand/${brand.id}/products`}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-white/[0.04] transition hover:ring-brand-300/60"
+                    className="group flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-fg/[0.04] transition hover:ring-brand-300/60"
                   >
                     <span className="m-2 flex h-20 items-center justify-center rounded-lg bg-well px-4">
                       <img

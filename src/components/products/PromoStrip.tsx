@@ -64,7 +64,7 @@ const PromoStrip = ({ image, imageAlt, lines, tags, cta }: PromoStripProps) => {
   const showImage = Boolean(resolvedImage) && resolvedImage !== failedSrc
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-3 md:pt-[50px]" aria-label="Wireless products">
+    <section className="container mx-auto px-4 pt-3 md:pt-10" aria-label="Wireless products">
       <div className="flex flex-col overflow-hidden rounded-[10px] bg-surface-line md:h-[150px] md:flex-row md:items-stretch">
         {/* 237 of the Figma's 1304. Shorter on small screens so the stacked
             card is the photo + copy, not a 150px image over empty grey.

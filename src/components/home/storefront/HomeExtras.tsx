@@ -59,8 +59,8 @@ export const CategoryCircles = () => (
 )
 
 /** Amazon's "your browsing history": only once the visitor has looked at two products. */
-export const RecentlyViewedRail = () => {
-  const items = useRecentlyViewed()
+export const RecentlyViewedRail = ({ excludeId }: { excludeId?: string }) => {
+  const items = useRecentlyViewed().filter((item) => item.id !== excludeId)
   if (items.length < 2) return null
   return (
     <ProductCarouselSection
@@ -149,7 +149,7 @@ export const BackToTop = () => (
   <button
     type="button"
     onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-    className="flex h-12 w-full items-center justify-center gap-2 bg-raised text-[13.5px] font-medium text-ink-body transition-colors hover:bg-[#1A2948] hover:text-ink"
+    className="dark flex h-12 w-full items-center justify-center gap-2 bg-raised text-[13.5px] font-medium text-ink-body transition-colors hover:bg-fg/[0.06] hover:text-ink"
   >
     <ArrowUp size={15} aria-hidden />
     Back to top

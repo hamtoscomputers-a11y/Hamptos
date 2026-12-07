@@ -76,8 +76,8 @@ const CompareSimilarItems = ({ currentId, code, name, keyInformation }: CompareS
   if (isLoading || columns.length < 2 || !specLabels.length) return null
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-labelledby="compare-heading">
-      <h2 id="compare-heading" className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">
+    <section className="container mx-auto px-4 pt-10" aria-labelledby="compare-heading">
+      <h2 id="compare-heading" className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">
         Compare to Similar Items
       </h2>
 

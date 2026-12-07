@@ -43,8 +43,8 @@ const Skeleton = () => (
   <ul className="grid grid-cols-2 gap-3">
     {Array.from({ length: 4 }).map((_, index) => (
       <li key={index}>
-        <div className="aspect-square animate-pulse rounded-lg bg-white/[0.05]" />
-        <div className="mt-2 h-3 w-3/4 animate-pulse rounded bg-white/[0.05]" />
+        <div className="aspect-square animate-pulse rounded-lg bg-fg/[0.05]" />
+        <div className="mt-2 h-3 w-3/4 animate-pulse rounded bg-fg/[0.05]" />
       </li>
     ))}
   </ul>

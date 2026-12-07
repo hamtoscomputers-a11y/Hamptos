@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { ThemeProvider } from 'next-themes';
 import { Provider } from 'react-redux';
 import { store } from './store';
 import { fetchWishlist } from './store/wishlistSlice';
@@ -13,8 +14,12 @@ store.dispatch(fetchWishlist());
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <Provider store={store}>
-      <App />
-    </Provider>
+    {/* Light and dark themes via the `dark` class on <html>. First visit follows
+        the device; the visitor's choice is remembered after that. */}
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <Provider store={store}>
+        <App />
+      </Provider>
+    </ThemeProvider>
   </React.StrictMode>
 );

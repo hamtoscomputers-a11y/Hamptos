@@ -79,13 +79,13 @@ const RelatedCategories = ({ categoryId, categoryName }: RelatedCategoriesProps)
   return (
     /* No top padding, unlike every other section on this page. The Related
        Products rail directly above is the one section that carries its own
-       `py-12`, so a `pt-[50px]` here stacked on that 48px and opened a 98px
+       `py-12`, so a `pt-10` here stacked on that 48px and opened a 98px
        hole where the rest of the page runs at 50.
        Bottom padding it does need: it is the last section, and the newsletter
        panel below is full-bleed, so without it the cards sit hard against the
        blue. */
     <section className="container mx-auto px-4 pb-[50px] sm:px-6 md:px-8" aria-label="Related Categories">
-      <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">Related Categories</h2>
+      <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">Related Categories</h2>
 
       {/* Five-up, matching the Related Products rail directly above so the two
           read as a pair rather than two different ideas about what a row of

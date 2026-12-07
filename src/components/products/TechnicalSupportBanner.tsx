@@ -22,7 +22,7 @@ interface TechnicalSupportBannerProps {
  * The phone number comes from the site-wide `CONTACT` constant, not restated here.
  */
 const TechnicalSupportBanner = ({ image = supportAgent }: TechnicalSupportBannerProps) => (
-  <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-label="Technical support">
+  <section className="container mx-auto px-4 pt-10" aria-label="Technical support">
       <div className="relative rounded-[10px] bg-surface-trust">
         {/* 821 - 211 = 610 of the Figma's 1304, so the photo holds its place as
             the banner narrows. It sits below the copy in the stack. */}
