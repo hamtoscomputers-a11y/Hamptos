@@ -102,9 +102,13 @@ const ProductCard: React.FC<ProductCardProps> = ({
           </h3>
         </Link>
 
-        <span className="mb-2 inline-block self-start rounded-full bg-brand-700/15 px-2 py-0.5 text-[11px] text-ink-body">
-          {brand}
-        </span>
+        {/* Only a real brand name: an unresolved id or the old "Hamtos"
+            placeholder would label the product with the wrong maker. */}
+        {brand && !/^\d+$/.test(brand) && brand !== "Hamtos" && (
+          <span className="mb-2 inline-block self-start rounded-full bg-brand-700/15 px-2 py-0.5 text-[11px] text-ink-body">
+            {brand}
+          </span>
+        )}
 
         <div className="tabular flex items-baseline gap-1">
           <span className="text-[12px] font-medium text-ink-body">AED</span>
@@ -121,7 +125,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
             to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`}
             className="-mx-4 -mb-4 mt-3 block border-t border-line py-3 text-center text-[13px] font-semibold text-link transition-colors hover:bg-fg/[0.04]"
           >
-            GET QUOTATION
+            Get a quote
           </Link>
         )}
       </div>
