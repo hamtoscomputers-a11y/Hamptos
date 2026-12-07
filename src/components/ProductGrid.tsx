@@ -43,8 +43,8 @@ const ProductGrid: React.FC<ProductGridProps> = ({
 
   const LoadingSkeleton = () => (
     <div
-      className={`grid gap-4 sm:gap-6 ${
-        viewMode === "grid" ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" : "grid-cols-1"
+      className={`grid gap-3 sm:gap-6 ${
+        viewMode === "grid" ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" : "grid-cols-1"
       }`}
     >
       {Array.from({ length: viewMode === "grid" ? 10 : 5 }).map((_, i) => (
@@ -191,7 +191,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
         <div className={`transition-all duration-300 ${viewMode === "list" ? "space-y-3 sm:space-y-4" : ""}`}>
           {viewMode === "grid" ? (
             <div
-              className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 ${
+              className={`grid grid-cols-2 md:grid-cols-3 ${
                 window.location.href.includes("/products") ? "lg:grid-cols-4 gap-[15px]" : "lg:grid-cols-5 gap-4 sm:gap-6"
               } items-stretch`}
             >
