@@ -700,7 +700,7 @@ const ProductsPage = () => {
 
       {/* Sidebar - Desktop & Mobile Drawer */}
       <div
-        className={`fixed inset-y-0 left-0 h-full w-64 bg-white z-50 shadow-lg transform ${
+        className={`fixed inset-y-0 left-0 h-full w-64 bg-card z-50 shadow-lg transform ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
         } lg:relative lg:h-auto lg:w-[214px] lg:flex-shrink-0 lg:translate-x-0 lg:overflow-visible lg:border-r lg:border-surface-muted lg:bg-transparent lg:pr-4 lg:shadow-none transition-transform duration-300 ease-in-out overflow-y-auto`}
         onClick={(e) => e.stopPropagation()}
@@ -747,7 +747,7 @@ const ProductsPage = () => {
 
       {/* Main Content */}
       <div ref={resultsRef} className="flex-1 scroll-mt-6">
-        <h1 className="mb-3 text-xl font-bold text-brand-700 sm:text-2xl">{listingHeading}</h1>
+        <h1 className="mb-3 text-xl font-bold text-link sm:text-2xl">{listingHeading}</h1>
 
         <ListingToolbar
           rangeStart={totalFilteredProducts === 0 ? 0 : (page - 1) * limit + 1}

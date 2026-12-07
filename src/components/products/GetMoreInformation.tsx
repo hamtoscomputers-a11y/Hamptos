@@ -15,11 +15,11 @@ interface GetMoreInformationProps {
 /** Shared by both variants — brand-blue chat link, black email. */
 const ContactLinks = () => (
   <>
-    <Link to="/get-quote?source=live-chat" className="font-semibold text-brand-700 hover:underline">
+    <Link to="/get-quote?source=live-chat" className="font-semibold text-link hover:underline">
       Live Chat
     </Link>{" "}
     or{" "}
-    <a href={CONTACT.emailHref} className="font-semibold text-black hover:underline">
+    <a href={CONTACT.emailHref} className="font-semibold text-ink hover:underline">
       {CONTACT.email}
     </a>
   </>
@@ -43,7 +43,7 @@ const GetMoreInformation = ({ code, name, variant = "compact" }: GetMoreInformat
   return (
     <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-label="Get More Information">
       <div className={variant === "wide" ? "max-w-[1304px]" : "max-w-[642px]"}>
-        <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black">
+        <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">
           Get More Information
         </h2>
 

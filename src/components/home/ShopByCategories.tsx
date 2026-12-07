@@ -70,7 +70,7 @@ const ShopByCategories = () => {
   if (error || (!isLoading && categories.length === 0)) return null
 
   return (
-    <section aria-label={TITLE} className="bg-white py-6 md:py-12">
+    <section aria-label={TITLE} className="bg-card py-6 md:py-12">
       <div className="container mx-auto px-4">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-[106px]">
           {/* 422x209: heading, three lines of body, then the CTA. */}
@@ -120,7 +120,7 @@ const ShopByCategories = () => {
                            inside a card. A category with no artwork still needs
                            the grey fill to have any shape at all. */
                         className={`group flex flex-col overflow-hidden transition-colors ${
-                          category.image ? "bg-white" : "bg-surface-line hover:bg-surface-control"
+                          category.image ? "bg-card" : "bg-surface-line hover:bg-surface-control"
                         } ${TILE}`}
                       >
                         {category.image && (

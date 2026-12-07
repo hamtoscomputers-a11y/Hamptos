@@ -67,60 +67,59 @@ const ProductCard: React.FC<ProductCardProps> = ({
   return (
     // overflow-hidden so the image well and the quotation bar, both of which run
     // edge to edge, clip to the rounded corners instead of squaring them off.
-    <div className="relative flex h-full flex-col overflow-hidden rounded-lg border border-surface-muted bg-white">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-white/[0.04] transition hover:ring-brand-300/60">
       {isLoading && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/75">
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-card/75">
           <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-brand-700" />
         </div>
       )}
 
       <Link to={`/product/${slug}`} onClick={handleProductClick} className="relative block">
-        <div className="flex h-[155px] items-center justify-center bg-surface-placeholder p-3">
-          <img src={image} alt={name} loading="lazy" className="max-h-full max-w-full object-contain" />
+        <div className="m-2 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-well p-3">
+          <img src={image} alt={name} loading="lazy" width={320} height={240} className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" />
         </div>
 
         {(isOnSale || isDiscounted) && (
-          <span className="absolute right-2 top-2 rounded bg-brand-700 px-2 py-0.5 text-[10px] font-bold text-white">
+          <span className="absolute left-4 top-4 rounded-md bg-deal px-2 py-0.5 text-[11px] font-bold text-ink-ribbon">
             SALE
           </span>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-3">
+      <div className="flex flex-1 flex-col px-4 pb-4 pt-1">
         <div className="mb-1.5 flex items-center gap-2">
-          <span className="text-[10px] text-ink-muted">{inStock ? 'In Stock' : 'Out of Stock'}</span>
+          <span className={`text-[12px] ${inStock ? "text-emerald-400" : "text-ink-grey"}`}>{inStock ? 'In stock' : 'Out of stock'}</span>
           {discountPercent > 0 && (
-            <span className="rounded bg-success-light px-1.5 py-px text-[10px] font-semibold text-success-dark">
+            <span className="tabular rounded-md bg-deal/15 px-1.5 py-px text-[11px] font-semibold text-deal">
               {discountPercent}% OFF
             </span>
           )}
         </div>
 
         <Link to={`/product/${slug}`} onClick={handleProductClick}>
-          <h3 className="mb-2 line-clamp-2 text-[13px] leading-snug text-ink transition-colors hover:text-brand-700">
+          <h3 className="mb-2 line-clamp-2 min-h-[40px] text-[14px] leading-[20px] text-ink transition-colors hover:text-link">
             {name}
           </h3>
         </Link>
 
-        <span className="mb-2 inline-block self-start rounded-full bg-brand-100 px-2 py-0.5 text-[10px] text-brand-700">
-          Fulfilled by {brand}
+        <span className="mb-2 inline-block self-start rounded-full bg-brand-700/15 px-2 py-0.5 text-[11px] text-ink-body">
+          {brand}
         </span>
 
-        <div className="flex items-baseline gap-1">
-          <span className="text-[12px] text-ink">AED</span>
-          <span className="text-[15px] font-bold text-brand-700">{formatPrice(displayPrice)}</span>
+        <div className="tabular flex items-baseline gap-1">
+          <span className="text-[12px] font-medium text-ink-body">AED</span>
+          <span className="text-[18px] font-bold text-ink">{formatPrice(displayPrice)}</span>
         </div>
 
         {isDiscounted && (
-          <div className="mt-0.5 text-[11px] text-brand-700/50 line-through">AED {formatPrice(price)}</div>
+          <div className="tabular mt-0.5 text-[12px] text-ink-grey line-through">AED {formatPrice(price)}</div>
         )}
 
-        <div className="mt-3 text-[11px] text-ink-muted">Free store pickup</div>
 
         {!inStock && (
           <Link
             to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`}
-            className="-mx-3 -mb-3 mt-3 block bg-brand-200 py-3 text-center text-[12px] font-semibold text-ink transition-colors hover:bg-brand-300"
+            className="-mx-4 -mb-4 mt-3 block border-t border-line py-3 text-center text-[13px] font-semibold text-link transition-colors hover:bg-white/[0.04]"
           >
             GET QUOTATION
           </Link>

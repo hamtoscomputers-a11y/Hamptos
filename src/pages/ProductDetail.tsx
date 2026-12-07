@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useParams, Link, useLocation } from "react-router-dom"
+import { RecordRecentlyViewed } from "@/components/home/storefront/recentlyViewed"
 import { useProductById, useProductBySlug, useProducts, useProductSections } from "@/api/hooks/useProducts"
 import { useProductsByCategory } from "@/api/hooks/useCategories"
 import ProductGallery from "@/components/products/ProductGallery"
@@ -149,7 +150,6 @@ const ProductDetail = () => {
     BXGY: (data as any)?.BXGY || null,
     key_information: (data as any)?.key_information || "",
   }
-  console.log(product)
 
   const isWishlisted = wishlistItems.some((item) => item.id === Number(product.id))
 
@@ -268,6 +268,21 @@ const ProductDetail = () => {
 
   return (
     <>
+      <RecordRecentlyViewed
+        product={{
+          id: String(product.id),
+          name: product.name,
+          slug: (data as { slug?: string })?.slug || "",
+          image: product.image,
+          price: product.price,
+          originalPrice: product.originalPrice,
+          discountPercent:
+            product.originalPrice && product.originalPrice > product.price
+              ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+              : undefined,
+          inStock: product.inStock,
+        }}
+      />
       <Seo
         title={`${product.name} | ${SITE_NAME} UAE`}
         description={seoDescription}
@@ -276,7 +291,7 @@ const ProductDetail = () => {
         type="product"
         jsonLd={productJsonLd}
       />
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-card">
         <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-x-12">
             <ProductGallery
@@ -442,7 +457,6 @@ const ProductDetail = () => {
           shownIds={[String(product.id)]}
           isLoading={relatedLoading}
           title="Related Products"
-          subtitle="Hamtos is your trusted source for IT devices in Dubai. We know that having the right technology plays a key role in helping businesses grow and succeed."
           tone="light"
           align="split"
           showExplore

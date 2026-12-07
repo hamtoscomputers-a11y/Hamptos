@@ -9,13 +9,13 @@ const ReturnsAndRefundPolicy = () => {
       />
       <div className="min-h-screen bg-gray-50 py-8 sm:py-12">
         <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 max-w-8xl">
-          <div className="bg-white rounded-lg shadow-sm p-6 sm:p-8 md:p-10">
+          <div className="bg-card rounded-lg shadow-sm p-6 sm:p-8 md:p-10">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">Returns and Refund Policy</h1>
             <p className="text-sm sm:text-base text-gray-600 mb-8">Last Updated: May 2, 2025</p>
 
             <div className="prose prose-sm sm:prose-base max-w-none text-gray-700 space-y-6">
               <p className="leading-relaxed">
-                At Hamtos Computers, customer satisfaction is important to us. This Returns and Refund Policy explains the conditions under which products purchased from <a href="https://hamtos.com/" className="text-blue-600 hover:underline">https://hamtos.com/</a> may be returned, exchanged, or refunded. By placing an order on our Website, you agree to the terms outlined in this policy.
+                At Hamtos Computers, customer satisfaction is important to us. This Returns and Refund Policy explains the conditions under which products purchased from <a href="https://hamtos.com/" className="text-link hover:underline">https://hamtos.com/</a> may be returned, exchanged, or refunded. By placing an order on our Website, you agree to the terms outlined in this policy.
               </p>
 
               <section className="mt-8">
@@ -79,7 +79,7 @@ const ReturnsAndRefundPolicy = () => {
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">6. Return Process</h2>
                 <p className="mb-2">To initiate a return:</p>
                 <ol className="space-y-2 list-decimal pl-6">
-                  <li>Contact our customer support team at <a href="mailto:info@hamtos.com" className="text-blue-600 hover:underline">info@hamtos.com</a> or <a href="tel:+97142528481" className="text-blue-600 hover:underline">+97142528481</a></li>
+                  <li>Contact our customer support team at <a href="mailto:info@hamtos.com" className="text-link hover:underline">info@hamtos.com</a> or <a href="tel:+97142528481" className="text-link hover:underline">+97142528481</a></li>
                   <li>Provide your order number and reason for return</li>
                   <li>Await return approval and instructions</li>
                   <li>Ship the product back to the address provided</li>
@@ -159,8 +159,8 @@ const ReturnsAndRefundPolicy = () => {
                 <div className="bg-gray-50 rounded-lg p-4 sm:p-6 space-y-2">
                   <p className="font-semibold text-lg">Hamtos Computers</p>
                   <p>📍 Nahdha St - Al Souq Al Kabeer - Al Fahidi - Dubai, UAE</p>
-                  <p>📧 <a href="mailto:info@hamtos.com" className="text-blue-600 hover:underline">info@hamtos.com</a></p>
-                  <p>📞 <a href="tel:+97142528481" className="text-blue-600 hover:underline">+97142528481</a></p>
+                  <p>📧 <a href="mailto:info@hamtos.com" className="text-link hover:underline">info@hamtos.com</a></p>
+                  <p>📞 <a href="tel:+97142528481" className="text-link hover:underline">+97142528481</a></p>
                 </div>
               </section>
             </div>

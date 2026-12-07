@@ -14,7 +14,7 @@ import { isWireless } from "./productRanges"
  */
 const NewWirelessSection = () => (
   <NewCollectionRail
-    title="New Wireless Collections"
+    title="New Wi-Fi and wireless"
     match={isWireless}
     searchTerms={["access", "wireless", "wifi", "ap"]}
     exploreHref="/products?search=access%20point"

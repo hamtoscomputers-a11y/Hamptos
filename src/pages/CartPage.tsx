@@ -72,9 +72,9 @@ const CartPage: React.FC = () => {
   // Empty cart state
   if (cart.length === 0) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-card">
         <div className="container mx-auto max-w-3xl px-4 py-16 sm:px-6 md:px-8">
-          <div className="rounded-lg border border-surface-muted bg-white px-6 py-12 text-center">
+          <div className="rounded-lg border border-surface-muted bg-card px-6 py-12 text-center">
             <span className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-surface-placeholder">
               <ShoppingBag className="h-9 w-9 text-ink-faint" aria-hidden />
             </span>
@@ -121,11 +121,11 @@ const CartPage: React.FC = () => {
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-card">
       <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8 md:px-8">
         <Link
           to="/products"
-          className="inline-flex items-center gap-2 text-[13px] text-ink-body transition-colors hover:text-brand-700"
+          className="inline-flex items-center gap-2 text-[13px] text-ink-body transition-colors hover:text-link"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Continue Shopping
@@ -140,12 +140,12 @@ const CartPage: React.FC = () => {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
           {/* Cart Items */}
-          <div className="overflow-hidden rounded-lg border border-surface-muted bg-white">
+          <div className="overflow-hidden rounded-lg border border-surface-muted bg-card">
             <div className="flex items-center justify-between gap-4 border-b border-surface-muted px-4 py-3.5 sm:px-5">
               <h2 className="text-[15px] font-semibold text-ink-title">Items in your cart</h2>
               <button
                 onClick={() => dispatch(clearCart())}
-                className="flex-shrink-0 text-[13px] text-ink-body transition-colors hover:text-red-600"
+                className="flex-shrink-0 text-[13px] text-ink-body transition-colors hover:text-red-400"
               >
                 Clear all items
               </button>
@@ -173,7 +173,7 @@ const CartPage: React.FC = () => {
                           so a tinted box letterboxes the wide ones into a thin
                           strip floating in grey. On white the padding simply
                           disappears and the product reads at its own shape. */}
-                      <span className="flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded border border-surface-muted bg-white sm:h-[92px] sm:w-[92px]">
+                      <span className="flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded border border-surface-muted bg-card sm:h-[92px] sm:w-[92px]">
                         <img
                           src={item?.image || "/placeholder.svg?height=100&width=100"}
                           alt={item.name}
@@ -211,7 +211,7 @@ const CartPage: React.FC = () => {
                             <button
                               onClick={() => handleRemoveItem(item.id, item.optionsKey)}
                               disabled={isUpdating}
-                              className="-mr-1 flex-shrink-0 p-1 text-red-600 transition-colors hover:text-red-700 disabled:opacity-50"
+                              className="-mr-1 flex-shrink-0 p-1 text-red-400 transition-colors hover:text-red-400 disabled:opacity-50"
                               aria-label={`Remove ${item.name} from cart`}
                             >
                               <Trash2 className="h-[18px] w-[18px]" />
@@ -222,7 +222,7 @@ const CartPage: React.FC = () => {
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-baseline gap-1.5">
                             <span className="text-[12px] text-ink">AED</span>
-                            <span className="text-[16px] font-bold text-brand-700">
+                            <span className="text-[16px] font-bold text-link">
                               {item.is_free ? "0.00" : formatPrice(item.promoPrice || item.price)}
                             </span>
                             {item.promoPrice && !item.is_free && (
@@ -272,7 +272,7 @@ const CartPage: React.FC = () => {
           </div>
 
           {/* Order Summary */}
-          <div className="rounded-lg border border-surface-muted bg-white lg:sticky lg:top-4">
+          <div className="rounded-lg border border-surface-muted bg-card lg:sticky lg:top-4">
             <h2 className="border-b border-surface-muted px-5 py-3.5 text-[15px] font-semibold text-ink-title">
               Order Summary
             </h2>
@@ -301,7 +301,7 @@ const CartPage: React.FC = () => {
                 <span className="text-[14px] font-semibold text-ink-title">Total</span>
                 <span className="flex items-baseline gap-1.5">
                   <span className="text-[12px] text-ink">AED</span>
-                  <span className="text-[20px] font-bold text-brand-700">{formatPrice(subtotal)}</span>
+                  <span className="text-[20px] font-bold text-link">{formatPrice(subtotal)}</span>
                 </span>
               </div>
               <p className="mt-1 text-right text-[12px] text-ink-body">Inclusive of VAT</p>

@@ -4,9 +4,6 @@ import ProductCarouselSection from "./ProductCarouselSection"
 import { toCardProduct } from "./productCard"
 
 const TITLE = "Latest Products"
-const SUBTITLE =
-  "Hamtos is your trusted source for IT devices in Dubai. We know that having the right technology plays a key role in helping businesses grow and succeed."
-
 /** Days window the ERP uses to decide what counts as "latest". */
 const RECENT_DAYS = 30
 
@@ -18,7 +15,6 @@ const LatestProducts = () => {
   return (
     <ProductCarouselSection
       title={TITLE}
-      subtitle={SUBTITLE}
       products={products}
       isLoading={isLoading}
       error={error}

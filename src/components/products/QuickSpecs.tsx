@@ -46,7 +46,7 @@ const QuickSpecs = ({ code, image, name, categoryName, keyInformation }: QuickSp
     <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-10" aria-labelledby="quick-specs-heading">
       <h2
         id="quick-specs-heading"
-        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black"
+        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
       >
         Quick Specs
       </h2>
@@ -66,7 +66,7 @@ const QuickSpecs = ({ code, image, name, categoryName, keyInformation }: QuickSp
             only ~60px, so a single word like Manufacturer paints into the
             value cell. Give the label column room and wrap long tokens. */}
         <div className="mt-2.5">
-          <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-black">
+          <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-ink">
             <colgroup>
               <col className="w-[42%] sm:w-[30%] md:w-[18.6%]" />
               <col />

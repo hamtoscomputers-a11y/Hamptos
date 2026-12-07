@@ -31,7 +31,7 @@ const ProductReviews = ({ reviews }: { reviews: ProductReview[] }) => {
       <section aria-label="Rating summary">
         <div className="flex items-center gap-10">
           <RatingStars rating={average} size={22} />
-          <p className="text-[16px] text-black">{average.toFixed(1)} out of 5</p>
+          <p className="text-[16px] text-ink">{average.toFixed(1)} out of 5</p>
         </div>
 
         <ul className="mt-[34px]">
@@ -54,7 +54,7 @@ const ProductReviews = ({ reviews }: { reviews: ProductReview[] }) => {
       </section>
 
       <section aria-label="User reviews">
-        <h3 className="text-[16px] font-semibold text-black">User Reviews</h3>
+        <h3 className="text-[16px] font-semibold text-ink">User Reviews</h3>
 
         <ul className="mt-[37px] space-y-5">
           {reviews.map((review) => (
@@ -65,12 +65,12 @@ const ProductReviews = ({ reviews }: { reviews: ProductReview[] }) => {
                 </span>
                 <div className="pt-2">
                   <RatingStars rating={review.rating} size={11} />
-                  <p className="mt-[14px] text-[14px] text-black">
+                  <p className="mt-[14px] text-[14px] text-ink">
                     By {review.author} | {review.date}
                   </p>
                 </div>
               </div>
-              <p className="mt-[14px] text-[15px] leading-[20px] text-black">{review.body}</p>
+              <p className="mt-[14px] text-[15px] leading-[20px] text-ink">{review.body}</p>
             </li>
           ))}
         </ul>

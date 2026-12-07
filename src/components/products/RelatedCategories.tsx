@@ -85,7 +85,7 @@ const RelatedCategories = ({ categoryId, categoryName }: RelatedCategoriesProps)
        panel below is full-bleed, so without it the cards sit hard against the
        blue. */
     <section className="container mx-auto px-4 pb-[50px] sm:px-6 md:px-8" aria-label="Related Categories">
-      <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black">Related Categories</h2>
+      <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">Related Categories</h2>
 
       {/* Five-up, matching the Related Products rail directly above so the two
           read as a pair rather than two different ideas about what a row of
@@ -98,7 +98,7 @@ const RelatedCategories = ({ categoryId, categoryName }: RelatedCategoriesProps)
               <CarouselItem key={category.id} className="basis-1/2 pl-[15px] md:basis-1/3 lg:basis-1/5">
                 <Link
                   to={`/products?category=${category.id}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-surface-line bg-white transition-shadow hover:shadow-sm"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-surface-line bg-card transition-shadow hover:shadow-sm"
                 >
                   {/* Same 247x169 well the product cards use, so this rail and
                       the Related Products rail above it line up rather than
@@ -129,7 +129,7 @@ const RelatedCategories = ({ categoryId, categoryName }: RelatedCategoriesProps)
                     )}
                   </span>
 
-                  <span className="block px-5 py-4 text-[14px] font-medium leading-[20px] text-ink-jet transition-colors group-hover:text-brand-700">
+                  <span className="block px-5 py-4 text-[14px] font-medium leading-[20px] text-ink-jet transition-colors group-hover:text-link">
                     {category.name}
                   </span>
                 </Link>
@@ -140,8 +140,8 @@ const RelatedCategories = ({ categoryId, categoryName }: RelatedCategoriesProps)
           {/* Parked clear of the track at 2xl, where the page has margin to put
               them in; below that they overlap the image well rather than the
               name, which is where the product rail puts them too. */}
-          <CarouselPrevious className="left-1 top-[38%] hidden h-9 w-9 -translate-y-1/2 border-surface-arrow bg-white/90 text-ink-steel shadow-sm hover:bg-brand-100 hover:text-brand-700 sm:flex 2xl:-left-[57px] 2xl:top-1/2 2xl:bg-white 2xl:shadow-none" />
-          <CarouselNext className="right-1 top-[38%] hidden h-9 w-9 -translate-y-1/2 border-surface-arrow bg-white/90 text-ink-steel shadow-sm hover:bg-brand-100 hover:text-brand-700 sm:flex 2xl:-right-[57px] 2xl:top-1/2 2xl:bg-white 2xl:shadow-none" />
+          <CarouselPrevious className="left-1 top-[38%] hidden h-9 w-9 -translate-y-1/2 border-line bg-raised/95 text-ink shadow-lg shadow-black/40 hover:border-brand-300 hover:bg-raised sm:flex 2xl:-left-[57px] 2xl:top-1/2 2xl:bg-card 2xl:shadow-none" />
+          <CarouselNext className="right-1 top-[38%] hidden h-9 w-9 -translate-y-1/2 border-line bg-raised/95 text-ink shadow-lg shadow-black/40 hover:border-brand-300 hover:bg-raised sm:flex 2xl:-right-[57px] 2xl:top-1/2 2xl:bg-card 2xl:shadow-none" />
         </Carousel>
       </div>
     </section>

@@ -16,6 +16,7 @@ import BrandProductsPage from './pages/BrandProductsPage';
 import TermsAndConditions from './pages/TermsAndConditions';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ReturnsAndRefundPolicy from './pages/ReturnsAndRefundPolicy';
+import { QuoteProvider } from "@/components/quote/QuoteDialog";
 import { HelmetProvider } from 'react-helmet-async';
 import Seo from '@/components/Seo';
 const queryClient = new QueryClient({
@@ -44,6 +45,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <QuoteProvider>
           <Routes>
             <Route path="/" element={<MainLayout />}>
               <Route index element={<Index />} />
@@ -75,6 +77,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
+          </QuoteProvider>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

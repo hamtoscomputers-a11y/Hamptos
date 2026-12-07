@@ -10,13 +10,13 @@ const TermsAndConditions = () => {
       />
       <div className="min-h-screen bg-gray-50 py-8 sm:py-12">
         <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 max-w-8xl">
-          <div className="bg-white rounded-lg shadow-sm p-6 sm:p-8 md:p-10">
+          <div className="bg-card rounded-lg shadow-sm p-6 sm:p-8 md:p-10">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">Terms and Conditions</h1>
             <p className="text-sm sm:text-base text-gray-600 mb-8">Last Updated: May 2, 2025</p>
 
             <div className="prose prose-sm sm:prose-base max-w-none text-gray-700 space-y-6">
               <p className="leading-relaxed">
-                Welcome to Hamtos Computers. These Terms and Conditions ("Terms") govern your access to and use of our website <a href="https://hamtos.com/" className="text-blue-600 hover:underline">https://hamtos.com/</a>, including any content, functionality, products, and services offered through the website. By browsing, registering, or making a purchase from our website, you acknowledge that you have read, understood, and agreed to be bound by these Terms.
+                Welcome to Hamtos Computers. These Terms and Conditions ("Terms") govern your access to and use of our website <a href="https://hamtos.com/" className="text-link hover:underline">https://hamtos.com/</a>, including any content, functionality, products, and services offered through the website. By browsing, registering, or making a purchase from our website, you acknowledge that you have read, understood, and agreed to be bound by these Terms.
               </p>
               <p className="leading-relaxed font-medium">
                 If you do not agree with any part of these Terms, you must not use our website or services.
@@ -26,17 +26,17 @@ const TermsAndConditions = () => {
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">1. Company Information</h2>
                 <ul className="list-none space-y-2">
                   <li><strong>Business Name:</strong> Hamtos Computers</li>
-                  <li><strong>Website:</strong> <a href="https://hamtos.com/" className="text-blue-600 hover:underline">https://hamtos.com/</a></li>
+                  <li><strong>Website:</strong> <a href="https://hamtos.com/" className="text-link hover:underline">https://hamtos.com/</a></li>
                   <li><strong>Address:</strong> Nahdha St - Al Souq Al Kabeer - Al Fahidi - Dubai, United Arab Emirates</li>
-                  <li><strong>Email:</strong> <a href="mailto:info@hamtos.com" className="text-blue-600 hover:underline">info@hamtos.com</a></li>
-                  <li><strong>Phone:</strong> <a href="tel:+97142528481" className="text-blue-600 hover:underline">+97142528481</a></li>
+                  <li><strong>Email:</strong> <a href="mailto:info@hamtos.com" className="text-link hover:underline">info@hamtos.com</a></li>
+                  <li><strong>Phone:</strong> <a href="tel:+97142528481" className="text-link hover:underline">+97142528481</a></li>
                 </ul>
               </section>
 
               <section className="mt-8">
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">2. Definitions</h2>
                 <ul className="space-y-2">
-                  <li><strong>"Website"</strong> refers to <a href="https://hamtos.com/" className="text-blue-600 hover:underline">https://hamtos.com/</a> and all its subpages.</li>
+                  <li><strong>"Website"</strong> refers to <a href="https://hamtos.com/" className="text-link hover:underline">https://hamtos.com/</a> and all its subpages.</li>
                   <li><strong>"Customer", "You", "Your"</strong> refers to any user accessing or purchasing from the website.</li>
                   <li><strong>"Products"</strong> refers to IT products, computer hardware, accessories, peripherals, software, and related technology items sold by Hamtos Computers.</li>
                   <li><strong>"Order"</strong> refers to a request made by the customer to purchase products through the website.</li>
@@ -119,7 +119,7 @@ const TermsAndConditions = () => {
               <section className="mt-8">
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">10. Returns, Refunds, and Cancellations</h2>
                 <ul className="space-y-2">
-                  <li>Returns and refunds are governed by our <Link to="/returns-and-refund-policy" className="text-blue-600 hover:underline">Returns and Refund Policy</Link>, which forms an integral part of these Terms.</li>
+                  <li>Returns and refunds are governed by our <Link to="/returns-and-refund-policy" className="text-link hover:underline">Returns and Refund Policy</Link>, which forms an integral part of these Terms.</li>
                   <li>Orders once shipped cannot be canceled.</li>
                   <li>Refunds, if approved, will be issued to the original payment method.</li>
                 </ul>
@@ -184,8 +184,8 @@ const TermsAndConditions = () => {
                 <div className="bg-gray-50 rounded-lg p-4 sm:p-6 space-y-2">
                   <p className="font-semibold text-lg">Hamtos Computers</p>
                   <p>📍 Nahdha St - Al Souq Al Kabeer - Al Fahidi - Dubai, UAE</p>
-                  <p>📧 <a href="mailto:info@hamtos.com" className="text-blue-600 hover:underline">info@hamtos.com</a></p>
-                  <p>📞 <a href="tel:+97142528481" className="text-blue-600 hover:underline">+97142528481</a></p>
+                  <p>📧 <a href="mailto:info@hamtos.com" className="text-link hover:underline">info@hamtos.com</a></p>
+                  <p>📞 <a href="tel:+97142528481" className="text-link hover:underline">+97142528481</a></p>
                 </div>
               </section>
             </div>

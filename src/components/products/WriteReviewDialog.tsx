@@ -143,7 +143,7 @@ const WriteReviewDialog = ({ open, onOpenChange, productId, productName }: Write
     >
       <DialogContent className="sm:max-w-[520px]">
         <DialogHeader>
-          <DialogTitle className="text-[20px] font-medium text-black">Write a review</DialogTitle>
+          <DialogTitle className="text-[20px] font-medium text-ink">Write a review</DialogTitle>
           <DialogDescription>
             {productName ? `Share your experience with ${productName}.` : "Share your experience with this product."}
           </DialogDescription>

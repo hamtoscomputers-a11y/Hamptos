@@ -1,66 +1,103 @@
-import { Mail, Phone } from "lucide-react"
+import { useEffect, useRef } from "react"
+import { FileText, Mail, Phone, X } from "lucide-react"
 import { Link } from "react-router-dom"
-import QuoteButton from "./QuoteButton"
-import { CONTACT, NAV_CATEGORIES } from "./navigation"
+import logo from "@/assets/mainLogo-light.png"
+import { STORE_RANGES } from "@/components/home/storefront/ranges"
+import { CONTACT } from "./navigation"
+import type { ErpCategory } from "@/components/home/storefront/types"
 
 interface MobileMenuProps {
-  categories: any[]
+  categories: ErpCategory[]
   onClose: () => void
 }
 
-/** Drawer contents for viewports below the `md` breakpoint. */
-const MobileMenu = ({ categories, onClose }: MobileMenuProps) => (
-  <div className="absolute inset-x-0 top-full z-50 border-t border-surface-line bg-white shadow-lg md:hidden">
-    <div className="container mx-auto space-y-6 px-4 py-5">
-      <ul className="space-y-1">
-        {NAV_CATEGORIES.map(({ label, href }) => (
-          <li key={label}>
-            <Link
-              to={href}
-              onClick={onClose}
-              className="block rounded-md px-3 py-2.5 text-sm text-brand-950 hover:bg-gray-50 hover:text-brand-700"
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+/**
+ * Phone and tablet navigation: a drawer from the left over a dimmed page,
+ * with the ranges first, the live ERP categories after, and contact last.
+ * Focus moves into the drawer on open; Escape (handled by the header) and the
+ * backdrop close it.
+ */
+const MobileMenu = ({ categories, onClose }: MobileMenuProps) => {
+  const closeButton = useRef<HTMLButtonElement>(null)
 
-      {categories.length > 0 && (
-        <div className="border-t border-surface-line pt-4">
-          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">
-            All Categories
-          </p>
-          <ul className="space-y-1">
-            {categories.map((category: any) => (
-              <li key={category.id}>
-                <Link
-                  to={`/products?category=${category.id}`}
-                  onClick={onClose}
-                  className="block rounded-md px-3 py-2 text-sm text-brand-950 hover:bg-gray-50 hover:text-brand-700"
-                >
-                  {category.name}
+  useEffect(() => {
+    closeButton.current?.focus()
+    const { overflow } = document.body.style
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = overflow
+    }
+  }, [])
+
+  const withProducts = categories.filter((category) => Number(category.product_count) > 0)
+
+  return (
+    <div className="fixed inset-0 z-[150] md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+      <div className="absolute inset-0 bg-black/60" onClick={onClose} aria-hidden />
+      <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-[340px] flex-col bg-card shadow-2xl">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
+          <img src={logo} alt="Hamtos" width={150} height={28} className="h-7 w-auto" />
+          <button ref={closeButton} type="button" onClick={onClose} aria-label="Close menu" className="rounded-md p-1.5 text-ink">
+            <X size={22} aria-hidden />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto pb-6">
+          <p className="px-4 pb-1 pt-4 text-[13px] font-semibold text-ink-grey">Shop by range</p>
+          <ul>
+            {STORE_RANGES.map(({ label, icon: Icon, href }) => (
+              <li key={label}>
+                <Link to={href} onClick={onClose} className="flex items-center gap-3 px-4 py-3 text-[15px] text-ink active:bg-white/[0.05]">
+                  <Icon size={19} strokeWidth={1.75} className="text-link" aria-hidden />
+                  {label}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/products" onClick={onClose} className="block px-4 py-3 text-[14px] font-semibold text-link">
+                Browse all products
+              </Link>
+            </li>
           </ul>
+
+          {withProducts.length > 0 && (
+            <>
+              <p className="border-t border-line px-4 pb-1 pt-4 text-[13px] font-semibold text-ink-grey">Categories</p>
+              <ul>
+                {withProducts.map((category) => (
+                  <li key={category.id}>
+                    <Link
+                      to={`/products?category=${category.id}`}
+                      onClick={onClose}
+                      className="flex items-center justify-between px-4 py-2.5 text-[14px] text-ink-body"
+                    >
+                      {category.name}
+                      <span className="tabular text-ink-grey">{category.product_count}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          <div className="mt-2 space-y-1 border-t border-line px-4 pt-4 text-[14px] text-ink-body">
+            <Link to="/get-quote" onClick={onClose} className="flex items-center gap-3 py-2 font-semibold text-ink">
+              <FileText size={18} className="text-link" aria-hidden />
+              Get a business quote
+            </Link>
+            <a href={CONTACT.phoneHref} className="flex items-center gap-3 py-2">
+              <Phone size={18} className="text-link" aria-hidden />
+              {CONTACT.phone}
+            </a>
+            <a href={CONTACT.emailHref} className="flex items-center gap-3 py-2">
+              <Mail size={18} className="text-link" aria-hidden />
+              {CONTACT.email}
+            </a>
+          </div>
         </div>
-      )}
-
-      <div className="space-y-2 border-t border-surface-line pt-4 text-sm text-brand-950">
-        <a href={CONTACT.phoneHref} className="flex items-center gap-2 px-3 py-1.5">
-          <Phone size={16} className="text-brand-700" aria-hidden />
-          {CONTACT.phone}
-        </a>
-        <a href={CONTACT.emailHref} className="flex items-center gap-2 px-3 py-1.5">
-          <Mail size={16} className="text-brand-700" aria-hidden />
-          {CONTACT.email}
-        </a>
       </div>
-
-      <QuoteButton className="w-full justify-center" />
     </div>
-  </div>
-)
+  )
+}
 
 export default MobileMenu

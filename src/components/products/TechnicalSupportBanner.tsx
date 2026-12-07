@@ -35,12 +35,12 @@ const TechnicalSupportBanner = ({ image = supportAgent }: TechnicalSupportBanner
 
         <div className="relative flex flex-col gap-5 px-[30px] py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:h-[200px] lg:py-[25px]">
           <div className="min-w-0">
-            <p className="text-[24px] font-medium leading-tight tracking-[-0.02em] text-black">
+            <p className="text-[24px] font-medium leading-tight tracking-[-0.02em] text-ink">
               Need Help? Technical Experts Available Now.
             </p>
             <a
               href={CONTACT.phoneHref}
-              className="mt-1 inline-flex items-center gap-1.5 text-[14px] text-brand-700 hover:underline"
+              className="mt-1 inline-flex items-center gap-1.5 text-[14px] text-link hover:underline"
             >
               <Phone size={14} aria-hidden />
               Tel: {CONTACT.phone}

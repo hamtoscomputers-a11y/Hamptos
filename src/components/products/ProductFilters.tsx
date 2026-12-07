@@ -51,7 +51,7 @@ const Section = ({
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={`${open ? "Collapse" : "Expand"} ${title}`}
-            className="flex h-[18px] w-6 items-center justify-center rounded-[3px] bg-surface-chip text-brand-900 transition-opacity hover:opacity-80"
+            className="flex h-[18px] w-6 items-center justify-center rounded-[3px] bg-surface-chip text-link transition-opacity hover:opacity-80"
           >
             {open ? <Minus size={12} aria-hidden /> : <Plus size={12} aria-hidden />}
           </button>
@@ -78,7 +78,7 @@ const CheckOption = ({
       type="checkbox"
       checked={checked}
       onChange={(event) => onChange(event.target.checked)}
-      className="h-3 w-3 cursor-pointer rounded-[2px] border-ink-grey/60 text-brand-900 focus:ring-1 focus:ring-brand-700"
+      className="h-3 w-3 cursor-pointer rounded-[2px] border-ink-grey/60 text-link focus:ring-1 focus:ring-brand-700"
     />
     {label}
   </label>
@@ -115,8 +115,8 @@ const ProductFilters = ({
                 type="button"
                 onClick={() => onCategoryChange(isActive ? "" : item.id)}
                 aria-pressed={isActive}
-                className={`flex w-full items-center justify-between gap-2 text-left text-[11px] transition-colors hover:text-brand-900 ${
-                  isActive ? "font-semibold text-brand-900" : "text-ink-body"
+                className={`flex w-full items-center justify-between gap-2 text-left text-[11px] transition-colors hover:text-link ${
+                  isActive ? "font-semibold text-link" : "text-ink-body"
                 }`}
               >
                 <span className="truncate">{item.name}</span>
@@ -134,8 +134,8 @@ const ProductFilters = ({
                         type="button"
                         onClick={() => onSubcategoryChange(subcategory === sub.id ? "" : sub.id)}
                         aria-pressed={subcategory === sub.id}
-                        className={`text-left text-[11px] transition-colors hover:text-brand-900 ${
-                          subcategory === sub.id ? "font-semibold text-brand-900" : "text-ink-grey"
+                        className={`text-left text-[11px] transition-colors hover:text-link ${
+                          subcategory === sub.id ? "font-semibold text-link" : "text-ink-grey"
                         }`}
                       >
                         {sub.name}

@@ -8,7 +8,7 @@ const SUBTITLE = "Explore top trusted brands in IT products, all in one place."
 const SKELETON_COUNT = 6
 
 const ARROW =
-  "hidden h-9 w-9 border-surface-line bg-white/90 text-ink-steel shadow-sm hover:bg-brand-100 hover:text-brand-700 sm:flex 2xl:bg-white 2xl:shadow-none"
+  "hidden h-9 w-9 border-line bg-raised/95 text-ink shadow-lg shadow-black/40 hover:border-brand-300 hover:bg-raised sm:flex 2xl:bg-card 2xl:shadow-none"
 
 /**
  * Slots per breakpoint, topping out at 6 — below the number of brands, so the
@@ -29,14 +29,14 @@ const BrandsCarousel = () => {
     <section aria-label={TITLE} className="bg-surface-subtle py-10">
       <div className="container mx-auto px-4">
         <header className="mb-6">
-          <h2 className="text-2xl font-semibold text-brand-700">{TITLE}</h2>
+          <h2 className="text-2xl font-semibold text-link">{TITLE}</h2>
           <p className="mt-1 text-sm text-ink">{SUBTITLE}</p>
         </header>
 
         {isLoading ? (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
-              <div key={index} className="h-28 animate-pulse rounded-lg border border-surface-line bg-white" />
+              <div key={index} className="h-28 animate-pulse rounded-lg border border-surface-line bg-card" />
             ))}
           </div>
         ) : (
@@ -46,7 +46,7 @@ const BrandsCarousel = () => {
                 <CarouselItem key={brand.id} className={ITEM_BASIS}>
                   <Link
                     to={`/brand/${brand.id}/products`}
-                    className="flex h-28 items-center justify-center rounded-lg border border-surface-line bg-white p-4 transition-shadow hover:shadow-md"
+                    className="flex h-28 items-center justify-center rounded-lg border border-surface-line bg-card p-4 transition-shadow hover:shadow-md"
                   >
                     <img
                       src={brand.image}

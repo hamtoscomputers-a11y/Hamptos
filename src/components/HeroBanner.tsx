@@ -16,7 +16,7 @@ const HeroBanner = () => {
             <p className="text-2xl mb-8 text-blue-100">
               Get the best networking equipment at unbeatable prices
             </p>
-            <Button className="bg-yellow-500 text-black hover:bg-yellow-400 px-10 py-4 text-xl font-bold rounded-lg shadow-lg">
+            <Button className="bg-yellow-500 text-ink hover:bg-yellow-400 px-10 py-4 text-xl font-bold rounded-lg shadow-lg">
               Shop Now
             </Button>
           </div>

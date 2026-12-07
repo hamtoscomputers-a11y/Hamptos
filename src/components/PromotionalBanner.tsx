@@ -27,7 +27,7 @@ const PromotionalBanner: React.FC<PromotionalBannerProps> = ({
         <div className={textColor}>
           <h2 className="text-4xl font-bold mb-2">{title}</h2>
           <p className="text-xl mb-4">{subtitle}</p>
-          <button className={`${buttonColor} text-black px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity`}>
+          <button className={`${buttonColor} text-ink px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity`}>
             {buttonText}
           </button>
         </div>

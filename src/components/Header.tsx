@@ -1,119 +1,209 @@
-import { useEffect, useState } from "react"
-import { Menu, X } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { ChevronDown, FileText, LayoutGrid, MapPin, Menu, PhoneCall, ShoppingCart, Truck } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 import { useSelector } from "react-redux"
 import type { RootState } from "../store"
 import { CATEGORY_TREE_PARAMS, useCategories } from "../api/hooks/useCategories"
-import mainLogo from "../assets/mainLogo.png"
-import CategoryNav from "./header/CategoryNav"
-import HeaderActions from "./header/HeaderActions"
+import logo from "../assets/mainLogo-light.png"
+import MegaMenu from "./header/MegaMenu"
 import MobileMenu from "./header/MobileMenu"
-import SearchBar from "./header/SearchBar"
-import TopBar from "./header/TopBar"
+import SearchBox from "./header/SearchBox"
+import { CONTACT, NAV_CATEGORIES, SHIPPING_NOTICE } from "./header/navigation"
 import { useHeaderSearch } from "./header/useHeaderSearch"
 
-const Header = () => {
-  const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+const displayPhone = CONTACT.phone.replace(/^\+971(\d)(\d{3})(\d{4})$/, "+971 $1 $2 $3")
 
+/** How long the pointer may leave the menu before it closes. */
+const HOVER_CLOSE_MS = 180
+
+/**
+ * Site header, dark storefront edition.
+ *
+ * Three bands, in the order the reference marketplaces use: a thin utility
+ * strip that scrolls away, then the logo/search/cart bar and the department
+ * row, which stay pinned to the top so search is always one tap away.
+ */
+const Header = () => {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const closeTimer = useRef<number>()
   const location = useLocation()
   const { query, setQuery, submit } = useHeaderSearch()
 
   const cartItems = useSelector((state: RootState) => state.cart.items)
   const cartCount = cartItems.reduce((sum, item) => sum + (item.quantity || 0), 0)
 
-  // Shared with the Shop-by-Categories rail so the two mount off one request
-  // rather than two — see CATEGORY_TREE_PARAMS.
-  const { data, isLoading, error } = useCategories(CATEGORY_TREE_PARAMS)
+  const { data } = useCategories(CATEGORY_TREE_PARAMS)
   const categories = data?.data ?? []
 
-  // Any navigation should leave both menus closed.
   useEffect(() => {
-    setIsCategoryMenuOpen(false)
-    setIsMobileMenuOpen(false)
+    setMenuOpen(false)
+    setDrawerOpen(false)
   }, [location.pathname, location.search])
 
-  // Escape closes either menu — the outside-click catcher is mouse-only.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return
-      setIsCategoryMenuOpen(false)
-      setIsMobileMenuOpen(false)
+      setMenuOpen(false)
+      setDrawerOpen(false)
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [])
 
-  return (
-    <header className="relative bg-white">
-      <TopBar />
+  const holdOpen = () => {
+    window.clearTimeout(closeTimer.current)
+    setMenuOpen(true)
+  }
+  const scheduleClose = () => {
+    window.clearTimeout(closeTimer.current)
+    closeTimer.current = window.setTimeout(() => setMenuOpen(false), HOVER_CLOSE_MS)
+  }
 
-      {/* The Figma stacks the three bands to 166 overall: a 40px utility
-          strip, 19px, the 50px logo/search row, 17px, then the 40px category
-          rail. The gaps are what give the white block its breathing room, so
-          the rows themselves sit tight around their content. */}
-      <div className="container mx-auto px-4 pt-[19px]">
-        {/* Logo, search and account spread across the full column, so the
-            account cluster's right edge lands on the same line as the quote
-            button below it. The Figma's 101px gutters are what that spacing
-            works out to once the 1300 column holds a 223 logo, a 626 field and
-            a 236 cluster — they are the result, not a fixed value. */}
-        <div className="flex items-center justify-between gap-4 pb-2 md:h-[50px] md:pb-0 lg:gap-8">
-          <Link to="/" className="flex-shrink-0" aria-label="Hamtos home">
-            <img src={mainLogo} alt="Hamtos" className="h-8 w-auto md:h-[42px]" />
+  return (
+    <>
+      <div className="border-b border-line bg-canvas text-[12.5px] text-ink-body">
+        <div className="container mx-auto flex h-8 items-center justify-between gap-4 px-4">
+          <p className="flex items-center gap-2">
+            <Truck size={14} className="text-link" aria-hidden />
+            {SHIPPING_NOTICE}
+          </p>
+          <div className="hidden items-center gap-5 md:flex">
+            <a href={CONTACT.phoneHref} className="hover:text-ink">
+              {displayPhone}
+            </a>
+            <a href={CONTACT.emailHref} className="hover:text-ink">
+              {CONTACT.email}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-[100] border-b border-line bg-ink-navy/95 backdrop-blur supports-[backdrop-filter]:bg-ink-navy/85">
+        <div className="container mx-auto flex h-16 items-center gap-3 px-4 md:gap-6">
+          <button
+            type="button"
+            className="-ml-1 rounded-md p-1.5 text-ink md:hidden"
+            aria-label="Open menu"
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen(true)}
+          >
+            <Menu size={24} aria-hidden />
+          </button>
+
+          <Link to="/" className="shrink-0" aria-label="Hamtos Computers home">
+            <img src={logo} alt="Hamtos" width={176} height={33} className="h-7 w-auto md:h-[33px]" />
           </Link>
 
-          <SearchBar
+          {/* Amazon's "Deliver to" line. The store ships within the UAE only,
+              so it states that rather than offering a picker. */}
+          <p className="hidden shrink-0 items-center gap-1.5 text-ink xl:flex">
+            <MapPin size={20} strokeWidth={1.75} className="text-ink-body" aria-hidden />
+            <span className="text-[12px] leading-tight text-ink-body">
+              Deliver to
+              <span className="block text-[14px] font-semibold text-ink">UAE</span>
+            </span>
+          </p>
+
+          <SearchBox
             value={query}
             onChange={setQuery}
             onSubmit={submit}
-            // Fixed at its Figma width from `xl`, so the row's free space falls
-            // into the two gutters instead of being swallowed by the field.
-            // Not before: logo + 626 + account needs 1086, and the column is
-            // only 960 at `lg`, which pushes the page into a sideways scroll.
-            className="hidden flex-1 md:block md:max-w-md lg:max-w-xl xl:w-[626px] xl:max-w-[626px] xl:flex-none"
+            className="hidden flex-1 md:block lg:mx-2"
           />
 
-          <div className="flex items-center gap-4">
-            <HeaderActions cartCount={cartCount} />
-
-            <button
-              type="button"
-              className="text-brand-950 md:hidden"
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMobileMenuOpen}
-              onClick={() => setIsMobileMenuOpen((open) => !open)}
+          <nav aria-label="Account and cart" className="ml-auto flex items-center gap-1 md:ml-0">
+            <Link
+              to="/get-quote"
+              className="hidden items-center gap-2 rounded-lg px-3 py-2 text-ink hover:bg-white/[0.06] lg:flex"
             >
-              {isMobileMenuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
-            </button>
-          </div>
+              <FileText size={20} strokeWidth={1.75} aria-hidden />
+              <span className="text-left text-[12px] leading-tight text-ink-body">
+                Business
+                <span className="block text-[14px] font-semibold text-ink">Get a quote</span>
+              </span>
+            </Link>
+            <Link
+              to="/cart"
+              className="relative flex items-center gap-2 rounded-lg px-3 py-2 text-ink hover:bg-white/[0.06]"
+              aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+            >
+              <span className="relative">
+                <ShoppingCart size={24} strokeWidth={1.75} aria-hidden />
+                <span className="tabular absolute -right-2.5 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-deal px-1 text-[11px] font-bold text-ink-ribbon">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              </span>
+              <span className="hidden text-[14px] font-semibold sm:block">Cart</span>
+            </Link>
+          </nav>
         </div>
 
-        <SearchBar value={query} onChange={setQuery} onSubmit={submit} className="pb-4 md:hidden" />
-      </div>
+        <div className="container mx-auto px-4 pb-3 md:hidden">
+          <SearchBox value={query} onChange={setQuery} onSubmit={submit} idSuffix="-mobile" />
+        </div>
 
-      <CategoryNav
-        categories={categories}
-        isLoading={isLoading}
-        error={error}
-        isMenuOpen={isCategoryMenuOpen}
-        onToggleMenu={() => setIsCategoryMenuOpen((open) => !open)}
-        onCloseMenu={() => setIsCategoryMenuOpen(false)}
-      />
+        <div className="hidden border-t border-white/[0.06] bg-card/60 md:block">
+          <div className="container relative mx-auto flex h-11 items-center gap-1 px-4" onPointerLeave={scheduleClose}>
+            <button
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="mega-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+              onPointerEnter={(event) => event.pointerType === "mouse" && holdOpen()}
+              className={`flex h-full items-center gap-2 px-3 text-[14px] font-semibold transition-colors ${
+                menuOpen ? "bg-raised text-ink" : "text-ink hover:bg-white/[0.05]"
+              }`}
+            >
+              <LayoutGrid size={17} aria-hidden />
+              All categories
+              <ChevronDown size={15} className={`transition-transform ${menuOpen ? "rotate-180" : ""}`} aria-hidden />
+            </button>
 
-      {isMobileMenuOpen && (
-        <MobileMenu categories={categories} onClose={() => setIsMobileMenuOpen(false)} />
-      )}
+            <ul className="flex min-w-0 flex-1 items-center overflow-hidden">
+              {NAV_CATEGORIES.map(({ label, href }) => (
+                <li key={label} className="shrink-0">
+                  <Link
+                    to={href}
+                    className="flex h-11 items-center px-3 text-[14px] text-ink-body transition-colors hover:text-ink"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
-      {isCategoryMenuOpen && (
+            <a
+              href={CONTACT.phoneHref}
+              className="hidden shrink-0 items-center gap-2 text-[13px] text-ink-body hover:text-ink xl:flex"
+            >
+              <PhoneCall size={15} className="text-link" aria-hidden />
+              Sales {displayPhone}
+            </a>
+
+            {menuOpen && (
+              <div
+                id="mega-menu"
+                className="absolute inset-x-4 top-full z-[110]"
+                onPointerEnter={holdOpen}
+              >
+                <MegaMenu categories={categories} onNavigate={() => setMenuOpen(false)} />
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {menuOpen && (
         <div
-          /* Invisible catcher: closes the menu on an outside click without dimming the page. */
-          className="fixed inset-0 z-[90] hidden md:block"
-          onClick={() => setIsCategoryMenuOpen(false)}
+          className="fixed inset-0 z-[90] hidden bg-black/50 md:block"
+          onClick={() => setMenuOpen(false)}
           aria-hidden
         />
       )}
-    </header>
+
+      {drawerOpen && <MobileMenu categories={categories} onClose={() => setDrawerOpen(false)} />}
+    </>
   )
 }
 

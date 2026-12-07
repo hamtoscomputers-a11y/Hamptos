@@ -76,30 +76,29 @@ interface ProductCarouselSectionProps {
 const SKELETON_COUNT = 5
 
 const TONE = {
+  // Dark-only storefront: every tone is a shade of the navy canvas. `blue`
+  // and `dark` keep their names so existing callers need no change; they now
+  // mark a band one step lighter than the page, to separate sections.
   light: {
-    section: "bg-white",
-    title: "text-black",
-    subtitle: "text-ink-slate",
-    explore: "border-brand-700 bg-white text-brand-700 hover:bg-brand-700 hover:text-white",
-    // 36px ring in `#B4C8D9` over a `#7890A5` chevron, per the Figma.
-    arrow:
-      "border-surface-arrow bg-white/90 text-ink-steel shadow-sm hover:bg-brand-100 hover:text-brand-700 2xl:bg-white 2xl:shadow-none",
+    section: "bg-canvas",
+    title: "text-ink",
+    subtitle: "text-ink-grey",
+    explore: "text-link hover:text-ink",
+    arrow: "border-line bg-raised/95 text-ink shadow-lg shadow-black/40 hover:border-brand-300 hover:bg-raised",
   },
   blue: {
-    section: "bg-brand-700",
-    title: "text-white",
-    subtitle: "text-white",
-    // Reversed out on the band: a solid white pill with the brand blue as the
-    // label, rather than the outlined treatment used on white.
-    explore: "border-white bg-white text-brand-700 hover:bg-transparent hover:text-white",
-    arrow: "border-white/70 bg-transparent text-white hover:bg-white hover:text-brand-700",
+    section: "bg-surface-band",
+    title: "text-ink",
+    subtitle: "text-ink-grey",
+    explore: "text-link hover:text-ink",
+    arrow: "border-line bg-raised/95 text-ink shadow-lg shadow-black/40 hover:border-brand-300 hover:bg-raised",
   },
   dark: {
-    section: "bg-ink-slate",
-    title: "text-white",
-    subtitle: "text-white/75",
-    explore: "border-white bg-transparent text-white hover:bg-white hover:text-ink-slate",
-    arrow: "border-white/30 bg-white/10 text-white hover:bg-white hover:text-ink-slate",
+    section: "bg-surface-band",
+    title: "text-ink",
+    subtitle: "text-ink-grey",
+    explore: "text-link hover:text-ink",
+    arrow: "border-line bg-raised/95 text-ink shadow-lg shadow-black/40 hover:border-brand-300 hover:bg-raised",
   },
 } as const
 
@@ -117,10 +116,10 @@ const Tab = ({ label, isActive, onSelect }: { label: string; isActive: boolean; 
     role="tab"
     aria-selected={isActive}
     onClick={onSelect}
-    className={`inline-flex h-[49px] items-center rounded-lg border px-5 text-[14px] transition-colors ${
+    className={`inline-flex h-9 items-center rounded-full border px-4 text-[13.5px] font-medium transition-colors ${
       isActive
         ? "border-brand-700 bg-brand-700 text-white"
-        : "border-brand-700 bg-white text-brand-700 hover:bg-brand-100"
+        : "border-line bg-card text-ink-body hover:border-brand-300 hover:text-ink"
     }`}
   >
     {label}
@@ -172,7 +171,7 @@ const ProductCarouselSection = ({
   const styles = TONE[tone]
 
   return (
-    <section ref={containerRef} aria-label={title} className={frameClassName ?? `py-6 md:py-12 ${styles.section}`}>
+    <section ref={containerRef} aria-label={title} className={frameClassName ?? `py-7 md:py-10 ${styles.section}`}>
       <div className={`container mx-auto ${insetClassName}`}>
         <header
           className={`flex flex-wrap gap-4 ${
@@ -180,8 +179,8 @@ const ProductCarouselSection = ({
           }`}
         >
           <div className="max-w-[640px]">
-            <h2 className={`text-[24px] font-bold leading-tight ${styles.title}`}>{title}</h2>
-            {subtitle && <p className={`mt-1.5 text-[13px] leading-[18px] ${styles.subtitle}`}>{subtitle}</p>}
+            <h2 className={`text-[22px] font-semibold leading-tight tracking-[-0.01em] md:text-[24px] ${styles.title}`}>{title}</h2>
+            {subtitle && <p className={`mt-1 text-[14px] leading-[20px] ${styles.subtitle}`}>{subtitle}</p>}
           </div>
 
           {showExplore && (
@@ -190,16 +189,16 @@ const ProductCarouselSection = ({
                solid block of colour in the heading. */
             <Link
               to={exploreHref}
-              className={`inline-flex h-[49px] items-center gap-[14px] rounded-lg border px-5 text-[14px] transition-colors ${styles.explore}`}
+              className={`inline-flex h-9 items-center gap-1.5 text-[14px] font-semibold transition-colors ${styles.explore}`}
             >
-              Explore All
-              <ArrowRight size={20} aria-hidden />
+              See all
+              <ArrowRight size={17} aria-hidden />
             </Link>
           )}
         </header>
 
         {tabs.length > 0 && (
-          <div role="tablist" aria-label={`${title} filters`} className="mt-3.5 flex flex-wrap gap-1">
+          <div role="tablist" aria-label={`${title} filters`} className="mt-4 flex flex-wrap gap-2">
             {tabs.map((tab) => (
               <Tab
                 key={tab.label}
@@ -216,14 +215,14 @@ const ProductCarouselSection = ({
             than collapsing to placeholders and snapping back — which read as
             the section reloading itself. */}
         <div
-          className={`mt-6 transition-opacity duration-200 ${isRefreshing ? "opacity-50" : "opacity-100"}`}
+          className={`mt-5 transition-opacity duration-200 ${isRefreshing ? "opacity-50" : "opacity-100"}`}
           aria-busy={isRefreshing || undefined}
         >
           {isLoading && products.length === 0 ? (
-            <div className="grid grid-cols-2 gap-[15px] md:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
               {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
-                <div key={index} className="animate-pulse overflow-hidden rounded-lg bg-white">
-                  <div className="aspect-[247/169] bg-surface-placeholder" />
+                <div key={index} className="animate-pulse overflow-hidden rounded-xl bg-card">
+                  <div className="m-2 aspect-[4/3] rounded-lg bg-surface-placeholder" />
                   <div className="space-y-2 p-5">
                     <div className="h-3 w-16 rounded bg-gray-100" />
                     <div className="h-4 w-full rounded bg-gray-100" />
@@ -244,9 +243,9 @@ const ProductCarouselSection = ({
             // button. Arrows sit outside it, in the page margin, and only
             // appear at widths where that margin actually exists.
             <Carousel setApi={setApi} opts={{ align: "start", loop: false }}>
-              <CarouselContent className="-ml-[15px]">
+              <CarouselContent className="-ml-3">
                 {products.map((product) => (
-                  <CarouselItem key={product.id} className="basis-1/2 pl-[15px] md:basis-1/3 lg:basis-1/5">
+                  <CarouselItem key={product.id} className="basis-[46%] pl-3 sm:basis-1/3 lg:basis-1/4 xl:basis-1/5">
                     <ProductCarouselCard product={product} />
                   </CarouselItem>
                 ))}

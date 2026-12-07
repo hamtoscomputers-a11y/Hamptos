@@ -34,7 +34,7 @@ const ProductDetailsSection = ({ code, name, image, photos = [], productDetails 
     <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-labelledby="product-details-heading">
       <h2
         id="product-details-heading"
-        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-black"
+        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
       >
         Product Details
       </h2>

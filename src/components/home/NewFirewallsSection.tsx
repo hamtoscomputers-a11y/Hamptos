@@ -12,7 +12,7 @@ import NewCollectionRail from "./NewCollectionRail"
  */
 const NewFirewallsSection = () => (
   <NewCollectionRail
-    title="New Firewalls Collections"
+    title="New firewalls"
     match={isFirewall}
     exploreHref="/products?search=firewall"
   />

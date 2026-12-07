@@ -6,10 +6,6 @@ import { useInViewOnce } from "@/hooks/useInViewOnce"
 import ProductCarouselSection from "./ProductCarouselSection"
 import { toCardProduct } from "./productCard"
 
-/** Shared by every "New X Collections" rail, per the Figma. */
-export const COLLECTION_SUBTITLE =
-  "Hamtos is your trusted source for IT devices in Dubai. We know that having the right technology plays a key role in helping businesses grow and succeed."
-
 /** Cards in the track. Five show at a time, so this leaves room to scroll. */
 const RAIL_LIMIT = 12
 
@@ -138,7 +134,6 @@ const NewCollectionRail = ({
   return (
     <ProductCarouselSection
       title={title}
-      subtitle={COLLECTION_SUBTITLE}
       products={products}
       // Loading covers "not yet asked for" as well as "asked and waiting". The
       // skeleton is what keeps the section in the document so it can be

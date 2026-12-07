@@ -86,7 +86,7 @@ const PromoStrip = ({ image, imageAlt, lines, tags, cta }: PromoStripProps) => {
           {/* 772 at the Figma's width; 3px between rows, 26px between tags. */}
           <div className="min-w-0 md:max-w-[772px]">
             {resolvedLines.map((line) => (
-              <p key={line} className="text-[14px] leading-[18px] text-black">
+              <p key={line} className="text-[14px] leading-[18px] text-ink">
                 {line}
               </p>
             ))}
@@ -94,7 +94,7 @@ const PromoStrip = ({ image, imageAlt, lines, tags, cta }: PromoStripProps) => {
             {resolvedTags.length > 0 && (
               <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-0.5 md:mt-[3px] md:gap-x-[26px] md:gap-y-[3px]">
                 {resolvedTags.map((tag) => (
-                  <li key={tag} className="text-[14px] leading-[18px] text-brand-700">
+                  <li key={tag} className="text-[14px] leading-[18px] text-link">
                     {/* The bullet is part of the blue keyword in the Figma, not a
                         list marker, so it stays inside the text and out of the
                         accessibility tree. */}

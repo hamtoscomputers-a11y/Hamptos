@@ -4,9 +4,6 @@ import ProductCarouselSection from "./ProductCarouselSection"
 import { toCardProduct } from "./productCard"
 
 const TITLE = "Items you may like"
-const SUBTITLE =
-  "Hamtos is your trusted source for IT devices in Dubai. We know that having the right technology plays a key role in helping businesses grow and succeed."
-
 /**
  * General catalogue rail.
  *
@@ -24,7 +21,6 @@ const ItemsYouMayLike = () => {
   return (
     <ProductCarouselSection
       title={TITLE}
-      subtitle={SUBTITLE}
       products={products}
       isLoading={isLoading}
       error={error}

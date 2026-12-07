@@ -3,10 +3,7 @@ import { useProductSearch } from "@/api/hooks/useProducts"
 import ProductCarouselSection, { type CarouselTab } from "./ProductCarouselSection"
 import { toCardProduct } from "./productCard"
 
-const TITLE = "Best selling products"
-const SUBTITLE =
-  "Hamtos is your trusted source for IT devices in Dubai. We know that having the right technology plays a key role in helping businesses grow and succeed."
-
+const TITLE = "Best sellers"
 /**
  * The Figma's four filter tabs.
  *
@@ -63,7 +60,7 @@ const BestSellingSection = () => {
   return (
     <ProductCarouselSection
       title={TITLE}
-      subtitle={SUBTITLE}
+      subtitle="The ranges our customers order most, by category."
       products={products}
       isLoading={isLoading}
       isRefreshing={isFetching && !isLoading}
