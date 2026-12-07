@@ -1,4 +1,6 @@
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
+import { useEffect, useState } from "react"
+import type { CarouselApi } from "@/components/ui/carousel"
 import { useCarouselAutoplay } from "@/hooks/useCarouselAutoplay"
 
 export interface Slide {
@@ -72,6 +74,19 @@ const HeroSlider = ({
   // Ahead of the early returns below, so the hook order stays stable while the
   // slides are still loading.
   const { setApi, pauseProps } = useCarouselAutoplay(AUTOPLAY_MS)
+  const [api, setLocalApi] = useState<CarouselApi>()
+  const [current, setCurrent] = useState(0)
+
+  useEffect(() => {
+    if (!api) return
+    const onSelect = () => setCurrent(api.selectedScrollSnap())
+    onSelect()
+    api.on("select", onSelect)
+    return () => {
+      api.off("select", onSelect)
+    }
+  }, [api])
+
   const visibleSlides = slides.filter((slide) => !!slide.image).slice(0, HERO_SLIDE_COUNT)
 
   if (isLoading) {
@@ -83,7 +98,10 @@ const HeroSlider = ({
   return (
     <section aria-label="Promotions" className={`overflow-hidden bg-card ${className}`}>
       <Carousel
-        setApi={setApi}
+        setApi={(next) => {
+          setApi(next)
+          setLocalApi(next)
+        }}
         className="w-full"
         opts={{ align: "start", loop: visibleSlides.length > 1 }}
         {...pauseProps}
@@ -111,6 +129,20 @@ const HeroSlider = ({
           <>
             <CarouselPrevious className="left-4 border-line bg-raised/90 text-ink hover:bg-raised" />
             <CarouselNext className="right-4 border-line bg-raised/90 text-ink hover:bg-raised" />
+            {/* Slide dots, as the Sharaf DG hero carries: where you are in
+                the set, and a direct jump to any slide. */}
+            <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 md:bottom-4">
+              {visibleSlides.map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => api?.scrollTo(index)}
+                  aria-label={`Show slide ${index + 1} of ${visibleSlides.length}`}
+                  aria-current={index === current ? "true" : undefined}
+                  className={`h-1.5 rounded-full transition-all ${index === current ? "w-6 bg-white" : "w-1.5 bg-white/45 hover:bg-white/70"}`}
+                />
+              ))}
+            </div>
           </>
         )}
       </Carousel>

@@ -116,8 +116,8 @@ const RangePane = ({ range, categories, onNavigate }: { range: StoreRange } & Me
           </div>
         )}
         <Link
-          to="/get-quote"
-          onClick={onNavigate}
+          to="/get-quote?source=mega-menu"
+          onPointerDown={onNavigate}
           className="mt-auto rounded-lg bg-brand-700/15 p-4 ring-1 ring-inset ring-brand-700/40 hover:bg-brand-700/25"
         >
           <FileText size={18} className="text-link" aria-hidden />

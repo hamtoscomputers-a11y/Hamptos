@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useParams, Link, useLocation } from "react-router-dom"
+import { RecordRecentlyViewed } from "@/components/home/storefront/recentlyViewed"
 import { useProductById, useProductBySlug, useProducts, useProductSections } from "@/api/hooks/useProducts"
 import { useProductsByCategory } from "@/api/hooks/useCategories"
 import ProductGallery from "@/components/products/ProductGallery"
@@ -149,7 +150,6 @@ const ProductDetail = () => {
     BXGY: (data as any)?.BXGY || null,
     key_information: (data as any)?.key_information || "",
   }
-  console.log(product)
 
   const isWishlisted = wishlistItems.some((item) => item.id === Number(product.id))
 
@@ -268,6 +268,21 @@ const ProductDetail = () => {
 
   return (
     <>
+      <RecordRecentlyViewed
+        product={{
+          id: String(product.id),
+          name: product.name,
+          slug: (data as { slug?: string })?.slug || "",
+          image: product.image,
+          price: product.price,
+          originalPrice: product.originalPrice,
+          discountPercent:
+            product.originalPrice && product.originalPrice > product.price
+              ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+              : undefined,
+          inStock: product.inStock,
+        }}
+      />
       <Seo
         title={`${product.name} | ${SITE_NAME} UAE`}
         description={seoDescription}

@@ -31,7 +31,7 @@ const BrandStores = () => {
                 <li key={brand.id}>
                   <Link
                     to={`/brand/${brand.id}/products`}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card transition-colors hover:border-brand-300/70"
+                    className="group flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-white/[0.04] transition hover:ring-brand-300/60"
                   >
                     <span className="m-2 flex h-20 items-center justify-center rounded-lg bg-well px-4">
                       <img

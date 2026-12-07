@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { ChevronDown, FileText, LayoutGrid, Menu, PhoneCall, ShoppingCart, Truck } from "lucide-react"
+import { ChevronDown, FileText, LayoutGrid, MapPin, Menu, PhoneCall, ShoppingCart, Truck } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 import { useSelector } from "react-redux"
 import type { RootState } from "../store"
@@ -95,11 +95,21 @@ const Header = () => {
             <img src={logo} alt="Hamtos" width={176} height={33} className="h-7 w-auto md:h-[33px]" />
           </Link>
 
+          {/* Amazon's "Deliver to" line. The store ships within the UAE only,
+              so it states that rather than offering a picker. */}
+          <p className="hidden shrink-0 items-center gap-1.5 text-ink xl:flex">
+            <MapPin size={20} strokeWidth={1.75} className="text-ink-body" aria-hidden />
+            <span className="text-[12px] leading-tight text-ink-body">
+              Deliver to
+              <span className="block text-[14px] font-semibold text-ink">UAE</span>
+            </span>
+          </p>
+
           <SearchBox
             value={query}
             onChange={setQuery}
             onSubmit={submit}
-            className="hidden flex-1 md:block lg:mx-4"
+            className="hidden flex-1 md:block lg:mx-2"
           />
 
           <nav aria-label="Account and cart" className="ml-auto flex items-center gap-1 md:ml-0">

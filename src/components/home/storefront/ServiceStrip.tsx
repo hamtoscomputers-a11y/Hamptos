@@ -31,9 +31,9 @@ const SERVICES: ServiceItem[] = [
 
 /** The reassurance bar under the hero, as marketplace homepages carry. */
 const ServiceStrip = () => (
-  <section aria-label="Why buy from Hamtos" className="pt-8 md:pt-10">
+  <section aria-label="Why buy from Hamtos" className="pt-6 md:pt-8">
     <div className="container mx-auto px-4">
-      <ul className="grid grid-cols-2 divide-line rounded-xl border border-line bg-card lg:grid-cols-4 lg:divide-x">
+      <ul className="grid grid-cols-2 divide-white/[0.06] rounded-xl bg-card lg:grid-cols-4 lg:divide-x">
         {SERVICES.map(({ icon: Icon, title, detail, href }) => {
           const body = (
             <>

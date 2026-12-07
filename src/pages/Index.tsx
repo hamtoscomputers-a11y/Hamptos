@@ -7,14 +7,14 @@ import NewGatewaysSection from "@/components/home/NewGatewaysSection"
 import NewSwitchesSection from "@/components/home/NewSwitchesSection"
 import NewWirelessSection from "@/components/home/NewWirelessSection"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
-import PromoBanner from "@/components/home/PromoBanner"
 import PromoTileBand from "@/components/home/PromoTileBand"
 import AboutHamtos from "@/components/home/storefront/AboutHamtos"
 import BrandStores from "@/components/home/storefront/BrandStores"
 import BusinessQuoteBand from "@/components/home/storefront/BusinessQuoteBand"
 import DealsRail from "@/components/home/storefront/DealsRail"
 import HomeHero from "@/components/home/storefront/HomeHero"
-import RangeTiles from "@/components/home/storefront/RangeTiles"
+import { CategoryCircles, HomeIntro, PopularSearches, PromoPair, RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
+import { ShopCardsMore, ShopCardsTop } from "@/components/home/storefront/ShopCards"
 import ServiceStrip from "@/components/home/storefront/ServiceStrip"
 
 import { usePromoBanners, useWebsiteSlider } from "@/api/hooks/useProducts"
@@ -72,19 +72,31 @@ const Index = () => {
     <div className="min-h-screen bg-canvas">
       <Seo canonical={`${SITE_URL}/`} jsonLd={homeJsonLd} />
 
-      {/* Order, after the reference marketplaces: promotions, then what the
-          shop sells (the visible H1 and range cards), reassurance, deals and
-          best sellers, brands, then range rails broken up by the business
-          prompt and banner, and a text section for search engines last. */}
+      {/* Order, after Amazon and Sharaf DG: the promotions slider, the H1,
+          round range buttons, Amazon's four-card row, reassurance, deals and
+          the visitor's own history, best sellers, banners, a second card row,
+          brands, then range rails broken up by the business prompt, and text
+          for search engines last. The slider shows slides 1–3 and the banner
+          pair 4–5, so no artwork repeats. */}
       <HomeHero slides={slides} isLoading={slidesLoading} />
 
-      <RangeTiles />
+      <HomeIntro />
+
+      <CategoryCircles />
+
+      <ShopCardsTop />
 
       <ServiceStrip />
 
       <DealsRail />
 
+      <RecentlyViewedRail />
+
       <BestSellingSection />
+
+      <PromoPair left={slides?.[3]} right={clearanceSlide} />
+
+      <ShopCardsMore />
 
       <BrandStores />
 
@@ -100,14 +112,9 @@ const Index = () => {
 
       <NewWirelessSection />
 
-      <PromoBanner
-        slide={clearanceSlide}
-        aspectClassName="aspect-[1300/285]"
-        contained
-        className="mb-8 md:mb-12"
-      />
-
       <NewGatewaysSection />
+
+      <PopularSearches />
 
       <AboutHamtos />
 

@@ -27,7 +27,7 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
   const to = `/product/${createSlug(name)}`
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card transition-colors hover:border-brand-300/70">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-white/[0.04] transition hover:ring-brand-300/60">
       {/* The ERP's photos are products on white, so they sit in a light well
           inset from the card edge — crisp on the dark page, and `contain` so
           no product is cropped whatever its proportions. */}
@@ -91,7 +91,10 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
           </p>
           {/* Above the card-wide link overlay, so it stays its own target. */}
           {!inStock && (
-            <Link to="/get-quote" className="relative z-10 font-semibold text-link hover:underline">
+            <Link
+              to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`}
+              className="relative z-10 font-semibold text-link hover:underline"
+            >
               Get a quote
             </Link>
           )}

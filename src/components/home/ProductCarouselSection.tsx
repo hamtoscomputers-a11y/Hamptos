@@ -221,7 +221,7 @@ const ProductCarouselSection = ({
           {isLoading && products.length === 0 ? (
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
               {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
-                <div key={index} className="animate-pulse overflow-hidden rounded-xl border border-line bg-card">
+                <div key={index} className="animate-pulse overflow-hidden rounded-xl bg-card">
                   <div className="m-2 aspect-[4/3] rounded-lg bg-surface-placeholder" />
                   <div className="space-y-2 p-5">
                     <div className="h-3 w-16 rounded bg-gray-100" />

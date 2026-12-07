@@ -67,7 +67,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
   return (
     // overflow-hidden so the image well and the quotation bar, both of which run
     // edge to edge, clip to the rounded corners instead of squaring them off.
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card transition-colors hover:border-brand-300/70">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-white/[0.04] transition hover:ring-brand-300/60">
       {isLoading && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-card/75">
           <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-brand-700" />
