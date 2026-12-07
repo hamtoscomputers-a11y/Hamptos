@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import HeroSlider, { type Slide } from "../HeroSlider"
 import { CONTACT } from "@/components/header/navigation"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
+import { readBrands } from "./types"
 
 interface HomeHeroProps {
   slides: Slide[]
@@ -20,7 +21,7 @@ const SLIDER_ASPECT = "aspect-[2/1] sm:aspect-[5/2] lg:aspect-[3/1] xl:aspect-[2
 
 const BrandCard = () => {
   const { data, isLoading } = useWebsiteBrands()
-  const brands = ((data?.data ?? []) as any[]).filter((brand) => brand?.image).slice(0, 6)
+  const brands = readBrands(data).filter((brand) => brand.image).slice(0, 6)
   if (!isLoading && brands.length === 0) return null
 
   return (

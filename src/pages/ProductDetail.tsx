@@ -442,7 +442,6 @@ const ProductDetail = () => {
           shownIds={[String(product.id)]}
           isLoading={relatedLoading}
           title="Related Products"
-          subtitle="Hamtos is your trusted source for IT devices in Dubai. We know that having the right technology plays a key role in helping businesses grow and succeed."
           tone="light"
           align="split"
           showExplore

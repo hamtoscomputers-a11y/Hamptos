@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
+import { readBrands } from "./types"
 
 /**
  * Brand stores, after the Sharaf DG brand tiles: each brand's logo on a light
@@ -9,7 +10,7 @@ import { useWebsiteBrands } from "@/api/hooks/useProducts"
  */
 const BrandStores = () => {
   const { data, isLoading, error } = useWebsiteBrands()
-  const brands = ((data?.data ?? []) as any[]).filter((brand) => brand?.image && brand?.name)
+  const brands = readBrands(data).filter((brand) => brand.image)
 
   if (error || (!isLoading && brands.length === 0)) return null
 

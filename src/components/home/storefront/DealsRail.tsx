@@ -13,7 +13,7 @@ const Deals = () => {
   // on-sale endpoint is trusted for the list but not for that test, so the
   // card mapper's own check decides; nothing is shown as a deal without it.
   const products = useMemo(
-    () => (((data as any)?.data ?? []) as unknown[]).map(toCardProduct).filter((product) => product.name && product.originalPrice),
+    () => (((data as { data?: unknown[] } | undefined)?.data ?? []) as unknown[]).map(toCardProduct).filter((product) => product.name && product.originalPrice),
     [data],
   )
 

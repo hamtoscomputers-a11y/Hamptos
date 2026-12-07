@@ -6,13 +6,7 @@ import { STORE_RANGES, type StoreRange } from "@/components/home/storefront/rang
 import { useRangeProducts } from "@/components/home/storefront/useRangeProducts"
 import { formatAed } from "@/components/home/productCard"
 import { createSlug } from "@/lib/utils"
-
-interface ErpCategory {
-  id: string
-  name: string
-  product_count?: number | string
-  children?: ErpCategory[]
-}
+import { readBrands, type ErpCategory } from "@/components/home/storefront/types"
 
 interface MegaMenuProps {
   categories: ErpCategory[]
@@ -35,7 +29,7 @@ const categoriesFor = (range: StoreRange, categories: ErpCategory[]) =>
 const RangePane = ({ range, categories, onNavigate }: { range: StoreRange } & MegaMenuProps) => {
   const { products, isLoading } = useRangeProducts(range, 4)
   const { data: brandData } = useWebsiteBrands()
-  const brands = ((brandData?.data ?? []) as any[]).filter((brand) => brand?.name).slice(0, 8)
+  const brands = readBrands(brandData).slice(0, 8)
   const related = categoriesFor(range, categories)
 
   return (

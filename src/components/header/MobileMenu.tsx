@@ -4,9 +4,10 @@ import { Link } from "react-router-dom"
 import logo from "@/assets/mainLogo-light.png"
 import { STORE_RANGES } from "@/components/home/storefront/ranges"
 import { CONTACT } from "./navigation"
+import type { ErpCategory } from "@/components/home/storefront/types"
 
 interface MobileMenuProps {
-  categories: any[]
+  categories: ErpCategory[]
   onClose: () => void
 }
 
@@ -28,7 +29,7 @@ const MobileMenu = ({ categories, onClose }: MobileMenuProps) => {
     }
   }, [])
 
-  const withProducts = categories.filter((category: any) => Number(category.product_count) > 0)
+  const withProducts = categories.filter((category) => Number(category.product_count) > 0)
 
   return (
     <div className="fixed inset-0 z-[150] md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
@@ -63,7 +64,7 @@ const MobileMenu = ({ categories, onClose }: MobileMenuProps) => {
             <>
               <p className="border-t border-line px-4 pb-1 pt-4 text-[13px] font-semibold text-ink-grey">Categories</p>
               <ul>
-                {withProducts.map((category: any) => (
+                {withProducts.map((category) => (
                   <li key={category.id}>
                     <Link
                       to={`/products?category=${category.id}`}

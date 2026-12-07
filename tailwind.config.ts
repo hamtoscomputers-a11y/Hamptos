@@ -126,12 +126,12 @@ export default {
 				},
 				// Stock / delivery affirmatives, sampled from the Figma product card.
 				success: {
-					DEFAULT: '#2BA459',
-					dark: '#00650C',
-					light: '#B8E9BD',
+					DEFAULT: '#3DD68C',
+					dark: '#3DD68C',
+					light: '#0F3324',
 					// Product detail purchase rail: "In Stock" and the Add To Cart fill.
-					bright: '#1E9F17',
-					deep: '#169A48',
+					bright: '#2FB86F',
+					deep: '#239E5C',
 				},
 				ink: {
 					DEFAULT: '#EAF0F8',

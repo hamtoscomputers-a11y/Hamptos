@@ -15,7 +15,7 @@ export const useRangeProducts = (range: StoreRange, limit: number, enabled = tru
   const query = useProductSearch(params as ReturnType<typeof rangeSearchParams>)
 
   const products = useMemo<CardProduct[]>(() => {
-    const rows = ((query.data as any)?.results?.products ?? []) as unknown[]
+    const rows = ((query.data as { results?: { products?: unknown[] } } | undefined)?.results?.products ?? []) as unknown[]
     return rows
       .map(toCardProduct)
       .filter((product) => product.name && (!range.match || range.match(product.name)))

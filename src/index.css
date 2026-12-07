@@ -63,6 +63,21 @@
     font-feature-settings: "ss01", "cv11";
   }
 
+  /* Form fields with no fill of their own would otherwise take the
+     browser's grey dark-mode default, which clashes with the navy. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #8293ab;
+  }
+
   /* Keyboard focus is always visible on the dark canvas. */
   :focus-visible {
     outline: 2px solid #4DA3F0;

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
 import { STORE_RANGES } from "./ranges"
+import { readBrands } from "./types"
 
 /**
  * Plain-language store description at the foot of the homepage.
@@ -13,7 +14,7 @@ import { STORE_RANGES } from "./ranges"
  */
 const AboutHamtos = () => {
   const { data } = useWebsiteBrands()
-  const brands = ((data?.data ?? []) as any[]).filter((brand) => brand?.name)
+  const brands = readBrands(data)
 
   return (
     <section aria-labelledby="about-heading" className="border-t border-line py-10 md:py-14">
