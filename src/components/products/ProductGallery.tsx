@@ -1,66 +1,106 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 interface ProductGalleryProps {
-  /** Primary product image. */
   image: string
-  /** Additional photos from the ERP; often empty. */
   photos?: string[]
   name: string
-  /** Draws the amber "FLASH SALE" ribbon — set when a promo undercuts the list price. */
   onSale?: boolean
 }
 
+/** How far the photo enlarges under the pointer. */
+const ZOOM = 2.2
+
 /**
- * Product image with a vertical thumbnail rail to its left, per the Figma's
- * 614 x 509 frame (a ~90px rail, 15px gutter, then a square image well). The
- * thumbnails hold whatever photos the ERP returns; a lone photo drops the rail.
+ * Product photos, Amazon-style: a column of thumbnails beside one large photo
+ * that magnifies under the pointer, so a buyer can read port labels and model
+ * plates without leaving the page. Thumbnails switch on hover as well as
+ * click, as on Amazon. On phones the thumbnails become a swipeable strip
+ * under the photo and the zoom is off (there is no pointer to follow).
  */
 const ProductGallery = ({ image, photos = [], name, onSale }: ProductGalleryProps) => {
-  // The main image leads the rail, then any extra photos, de-duplicated.
   const allImages = [image, ...photos].filter(Boolean).filter((url, i, list) => list.indexOf(url) === i)
-  const [active, setActive] = useState(image)
+  const [active, setActive] = useState(allImages[0] ?? image)
+  const [origin, setOrigin] = useState<string | null>(null)
+  const frame = useRef<HTMLDivElement>(null)
+
+  const onMove = (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse" || !frame.current) return
+    const box = frame.current.getBoundingClientRect()
+    const x = ((event.clientX - box.left) / box.width) * 100
+    const y = ((event.clientY - box.top) / box.height) * 100
+    setOrigin(`${x}% ${y}%`)
+  }
+
+  const index = Math.max(0, allImages.indexOf(active))
+
+  const Thumb = ({ url, i }: { url: string; i: number }) => (
+    <button
+      type="button"
+      onClick={() => setActive(url)}
+      onPointerEnter={(event) => event.pointerType === "mouse" && setActive(url)}
+      aria-label={`Show image ${i + 1} of ${allImages.length}`}
+      aria-pressed={active === url}
+      className={`flex aspect-square w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-well p-1.5 ring-2 transition ${
+        active === url ? "ring-brand-700" : "ring-line/0 ring-1 ring-line hover:ring-ink-grey"
+      }`}
+    >
+      <img src={url} alt="" loading="lazy" width={72} height={72} className="max-h-full max-w-full object-contain" />
+    </button>
+  )
 
   return (
-    <div>
-      {/* The Figma sets the ribbon on its own line above the rail, flush with the
-          rail's left edge — not over the photo, where it covered the product. */}
-      {onSale && (
-        <span className="mb-[15px] inline-flex h-6 items-center gap-[5px] rounded-[4px] bg-flash px-[10px] py-[5px] text-[10px] font-bold uppercase leading-[14px] text-ink-ribbon">
-          <span aria-hidden>🔥</span>
-          Flash Sale
-        </span>
-      )}
-
-      <div className="flex gap-[15px]">
-        {/* A lone photo needs no picker. */}
+    <div className="min-w-0 lg:sticky lg:top-[124px] lg:self-start">
+      <div className="flex gap-3">
         {allImages.length > 1 && (
-          /* The Figma caps the rail at 500 tall with a 15 gap, which fits five
-             89.74 squares. Anything beyond that scrolls rather than running the
-             column past the photo — a product can carry any number of images.
-             max-h, not h, so three images do not leave 200px of blank column. */
-          <div className="scrollbar-hidden flex max-h-[500px] w-[74px] flex-shrink-0 flex-col gap-[15px] overflow-y-auto sm:w-[89.74px]">
-            {allImages.map((url) => (
-              <button
-                key={url}
-                type="button"
-                onClick={() => setActive(url)}
-                aria-label={`Show image of ${name}`}
-                aria-pressed={active === url}
-                className={`flex aspect-square w-full flex-shrink-0 items-center justify-center overflow-hidden border bg-card p-1.5 transition-colors ${
-                  active === url ? "border-brand-700" : "border-white/30 hover:border-ink-faint"
-                }`}
-              >
-                <img src={url} alt="" className="max-h-full max-w-full object-contain" />
-              </button>
+          <div className="scrollbar-hidden hidden max-h-[480px] w-[68px] shrink-0 flex-col gap-2.5 overflow-y-auto p-0.5 md:flex">
+            {allImages.map((url, i) => (
+              <Thumb key={url} url={url} i={i} />
             ))}
           </div>
         )}
 
-        {/* Square image well. */}
-        <div className="flex-1">
-          <div className="flex aspect-square items-center justify-center rounded-xl bg-card p-6">
-            <img src={active} alt={name} className="h-full w-full object-contain" />
+        <div className="min-w-0 flex-1">
+          <div
+            ref={frame}
+            onPointerMove={onMove}
+            onPointerLeave={() => setOrigin(null)}
+            className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-well ring-1 ring-line ${origin ? "cursor-zoom-in" : ""}`}
+          >
+            {onSale && (
+              <span className="absolute left-3 top-3 z-10 rounded-md bg-deal px-2.5 py-1 text-[12px] font-bold text-ink-ribbon">
+                Deal
+              </span>
+            )}
+            <img
+              src={active}
+              alt={name}
+              width={560}
+              height={560}
+              // Lower-case on purpose: React 18 passes it through as an HTML attribute.
+              {...{ fetchpriority: "high" }}
+              className="h-full w-full object-contain p-6 transition-transform duration-150 ease-out motion-reduce:transition-none"
+              style={origin ? { transform: `scale(${ZOOM})`, transformOrigin: origin } : undefined}
+            />
           </div>
+
+          {allImages.length > 1 && (
+            <>
+              <p className="mt-2 hidden text-center text-[12.5px] text-ink-grey md:block">Hover over the image to zoom in</p>
+              {/* Phones: a swipeable strip under the photo, with a position count. */}
+              <div className="mt-3 md:hidden">
+                <div className="scrollbar-hidden -mx-1 flex gap-2 overflow-x-auto px-1 py-0.5">
+                  {allImages.map((url, i) => (
+                    <div key={url} className="w-16 shrink-0">
+                      <Thumb url={url} i={i} />
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-center text-[12px] text-ink-grey">
+                  {index + 1} of {allImages.length}
+                </p>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

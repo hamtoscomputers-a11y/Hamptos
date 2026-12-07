@@ -8,6 +8,7 @@ import logo from "../assets/mainLogo-light.png"
 import MegaMenu from "./header/MegaMenu"
 import MobileMenu from "./header/MobileMenu"
 import SearchBox from "./header/SearchBox"
+import ThemeToggle from "./header/ThemeToggle"
 import { CONTACT, NAV_CATEGORIES, SHIPPING_NOTICE } from "./header/navigation"
 import { useHeaderSearch } from "./header/useHeaderSearch"
 
@@ -62,7 +63,9 @@ const Header = () => {
 
   return (
     <>
-      <div className="border-b border-line bg-canvas text-[12.5px] text-ink-body">
+      {/* The header chrome is dark in both themes, as Amazon keeps its own:
+          the `dark` class scopes the dark palette to these bands. */}
+      <div className="dark border-b border-line bg-canvas text-[12.5px] text-ink-body">
         <div className="container mx-auto flex h-8 items-center justify-between gap-4 px-4">
           <p className="flex items-center gap-2">
             <Truck size={14} className="text-link" aria-hidden />
@@ -79,7 +82,7 @@ const Header = () => {
         </div>
       </div>
 
-      <header className="sticky top-0 z-[100] border-b border-line bg-ink-navy/95 backdrop-blur supports-[backdrop-filter]:bg-ink-navy/85">
+      <header className="dark sticky top-0 z-[100] border-b border-line bg-ink-navy/95 backdrop-blur supports-[backdrop-filter]:bg-ink-navy/85">
         <div className="container mx-auto flex h-16 items-center gap-3 px-4 md:gap-6">
           <button
             type="button"
@@ -113,9 +116,10 @@ const Header = () => {
           />
 
           <nav aria-label="Account and cart" className="ml-auto flex items-center gap-1 md:ml-0">
+            <ThemeToggle />
             <Link
               to="/get-quote"
-              className="hidden items-center gap-2 rounded-lg px-3 py-2 text-ink hover:bg-white/[0.06] lg:flex"
+              className="hidden items-center gap-2 rounded-lg px-3 py-2 text-ink hover:bg-fg/[0.06] lg:flex"
             >
               <FileText size={20} strokeWidth={1.75} aria-hidden />
               <span className="text-left text-[12px] leading-tight text-ink-body">
@@ -125,7 +129,7 @@ const Header = () => {
             </Link>
             <Link
               to="/cart"
-              className="relative flex items-center gap-2 rounded-lg px-3 py-2 text-ink hover:bg-white/[0.06]"
+              className="relative flex items-center gap-2 rounded-lg px-3 py-2 text-ink hover:bg-fg/[0.06]"
               aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
             >
               <span className="relative">
@@ -143,7 +147,7 @@ const Header = () => {
           <SearchBox value={query} onChange={setQuery} onSubmit={submit} idSuffix="-mobile" />
         </div>
 
-        <div className="hidden border-t border-white/[0.06] bg-card/60 md:block">
+        <div className="hidden border-t border-fg/[0.06] bg-card/60 md:block">
           <div className="container relative mx-auto flex h-11 items-center gap-1 px-4" onPointerLeave={scheduleClose}>
             <button
               type="button"
@@ -152,7 +156,7 @@ const Header = () => {
               onClick={() => setMenuOpen((open) => !open)}
               onPointerEnter={(event) => event.pointerType === "mouse" && holdOpen()}
               className={`flex h-full items-center gap-2 px-3 text-[14px] font-semibold transition-colors ${
-                menuOpen ? "bg-raised text-ink" : "text-ink hover:bg-white/[0.05]"
+                menuOpen ? "bg-raised text-ink" : "text-ink hover:bg-fg/[0.05]"
               }`}
             >
               <LayoutGrid size={17} aria-hidden />

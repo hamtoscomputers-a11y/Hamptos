@@ -43,8 +43,8 @@ interface MosaicTile {
  * drop shadows anywhere in the design — the tiles are separated by their
  * strokes alone.
  */
-const EDGE_FAINT = "border border-white/[0.07]"
-const EDGE_STRONG = "border border-white/[0.21]"
+const EDGE_FAINT = "border border-fg/[0.07]"
+const EDGE_STRONG = "border border-fg/[0.21]"
 
 const TILES: MosaicTile[] = [
   { label: "Switches", tone: `bg-card ${EDGE_FAINT}`, tall: true, fit: "contain", artwork: switchesArtwork },
@@ -82,7 +82,7 @@ const Tile = ({ tile }: { tile: MosaicTile }) => {
   return (
     <Link
       to={toSearchHref(tile.label)}
-      className={`group relative flex min-h-[140px] flex-col overflow-hidden rounded-[15px] p-5 transition-colors hover:border-white/30 lg:min-h-0 lg:p-7 ${tile.tone} ${
+      className={`group relative flex min-h-[140px] flex-col overflow-hidden rounded-[15px] p-5 transition-colors hover:border-fg/30 lg:min-h-0 lg:p-7 ${tile.tone} ${
         tile.tall ? "lg:row-span-2" : ""
       } ${tile.labelAtFoot ? "justify-end" : ""}`}
     >

@@ -122,8 +122,8 @@ const QuoteRequest = () => {
             />
             )}
           </div>
-          {error && <div className="text-red-400 text-sm">{error}</div>}
-          {success && <div className="text-emerald-400 text-sm">Quote request sent successfully!</div>}
+          {error && <div className="text-red-600 dark:text-red-400 text-sm">{error}</div>}
+          {success && <div className="text-success-dark text-sm">Quote request sent successfully!</div>}
           <button
             type="submit"
             className="w-full bg-[#1A74BB] text-white py-2 rounded-lg font-semibold hover:bg-blue-800 transition-colors"

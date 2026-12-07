@@ -211,7 +211,7 @@ const CartPage: React.FC = () => {
                             <button
                               onClick={() => handleRemoveItem(item.id, item.optionsKey)}
                               disabled={isUpdating}
-                              className="-mr-1 flex-shrink-0 p-1 text-red-400 transition-colors hover:text-red-400 disabled:opacity-50"
+                              className="-mr-1 flex-shrink-0 p-1 text-red-600 dark:text-red-400 transition-colors hover:text-red-400 disabled:opacity-50"
                               aria-label={`Remove ${item.name} from cart`}
                             >
                               <Trash2 className="h-[18px] w-[18px]" />

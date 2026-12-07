@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react"
 import { FileText, Mail, Phone, X } from "lucide-react"
 import { Link } from "react-router-dom"
-import logo from "@/assets/mainLogo-light.png"
+import logoLight from "@/assets/mainLogo-light.png"
+import logoDark from "@/assets/mainLogo.png"
+import ThemeToggle from "./ThemeToggle"
 import { STORE_RANGES } from "@/components/home/storefront/ranges"
 import { CONTACT } from "./navigation"
 import type { ErpCategory } from "@/components/home/storefront/types"
@@ -36,7 +38,8 @@ const MobileMenu = ({ categories, onClose }: MobileMenuProps) => {
       <div className="absolute inset-0 bg-black/60" onClick={onClose} aria-hidden />
       <div className="absolute inset-y-0 left-0 flex w-[86%] max-w-[340px] flex-col bg-card shadow-2xl">
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
-          <img src={logo} alt="Hamtos" width={150} height={28} className="h-7 w-auto" />
+          <img src={logoDark} alt="Hamtos" width={150} height={28} className="h-7 w-auto dark:hidden" />
+          <img src={logoLight} alt="Hamtos" width={150} height={28} className="hidden h-7 w-auto dark:block" />
           <button ref={closeButton} type="button" onClick={onClose} aria-label="Close menu" className="rounded-md p-1.5 text-ink">
             <X size={22} aria-hidden />
           </button>
@@ -47,7 +50,7 @@ const MobileMenu = ({ categories, onClose }: MobileMenuProps) => {
           <ul>
             {STORE_RANGES.map(({ label, icon: Icon, href }) => (
               <li key={label}>
-                <Link to={href} onClick={onClose} className="flex items-center gap-3 px-4 py-3 text-[15px] text-ink active:bg-white/[0.05]">
+                <Link to={href} onClick={onClose} className="flex items-center gap-3 px-4 py-3 text-[15px] text-ink active:bg-fg/[0.05]">
                   <Icon size={19} strokeWidth={1.75} className="text-link" aria-hidden />
                   {label}
                 </Link>
@@ -81,6 +84,7 @@ const MobileMenu = ({ categories, onClose }: MobileMenuProps) => {
           )}
 
           <div className="mt-2 space-y-1 border-t border-line px-4 pt-4 text-[14px] text-ink-body">
+            <ThemeToggle withLabel className="-ml-2 w-full" />
             <Link to="/get-quote" onClick={onClose} className="flex items-center gap-3 py-2 font-semibold text-ink">
               <FileText size={18} className="text-link" aria-hidden />
               Get a business quote

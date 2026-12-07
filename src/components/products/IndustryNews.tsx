@@ -101,11 +101,11 @@ const IndustryNews = ({ items }: IndustryNewsProps) => {
   const scrollable = list.length > PER_VIEW
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-labelledby="industry-news-heading">
+    <section className="container mx-auto px-4 pt-10" aria-labelledby="industry-news-heading">
       {/* x712 + 304/2 = 864, the column's midpoint — so it centres. */}
       <h2
         id="industry-news-heading"
-        className="text-center text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
+        className="text-center text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
       >
         Industry News &amp; Insights
       </h2>

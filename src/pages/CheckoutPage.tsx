@@ -34,7 +34,7 @@ const Field = ({ label, name, value, onChange, required = false, type = "text" }
   <div>
     <label htmlFor={name} className="mb-1.5 block text-[13px] font-medium text-ink-title">
       {label}
-      {required && <span className="ml-0.5 text-red-400">*</span>}
+      {required && <span className="ml-0.5 text-red-600 dark:text-red-400">*</span>}
     </label>
     <input
       id={name}
@@ -316,7 +316,7 @@ const CheckoutPage = () => {
               </div>
 
               {error && (
-                <p className="mt-4 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-[13px] text-red-400">
+                <p className="mt-4 rounded border border-red-500/40 bg-red-500/10 px-3 py-2 text-[13px] text-red-600 dark:text-red-400">
                   {error}
                 </p>
               )}

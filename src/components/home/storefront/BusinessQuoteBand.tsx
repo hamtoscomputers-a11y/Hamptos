@@ -23,7 +23,7 @@ const STEPS = [
 const BusinessQuoteBand = () => (
   <section aria-labelledby="business-quote-heading" className="py-8 md:py-12">
     <div className="container mx-auto px-4">
-      <div className="grid gap-8 rounded-2xl border border-brand-700/40 bg-gradient-to-br from-brand-900 via-card to-card px-6 py-8 text-white sm:px-10 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:px-14">
+      <div className="grid gap-8 rounded-2xl border border-brand-700/40 bg-gradient-to-br from-brand-100 via-card to-card px-6 py-8 text-white sm:px-10 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:px-14">
         <div>
           <h2 id="business-quote-heading" className="text-[26px] font-bold leading-tight sm:text-[32px]">
             Buying for a project or an office?
@@ -41,7 +41,7 @@ const BusinessQuoteBand = () => (
             </Link>
             <a
               href={CONTACT.phoneHref}
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-fg/30 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-fg/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <PhoneCall size={16} aria-hidden />
               Call our sales team

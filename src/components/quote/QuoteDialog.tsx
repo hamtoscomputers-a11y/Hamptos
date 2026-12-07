@@ -75,7 +75,7 @@ const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone: () => v
   if (status === "sent") {
     return (
       <div className="py-6 text-center" role="status">
-        <CheckCircle2 size={40} className="mx-auto text-emerald-400" aria-hidden />
+        <CheckCircle2 size={40} className="mx-auto text-success-dark" aria-hidden />
         <p className="mt-3 text-[18px] font-semibold text-ink">Quote request sent</p>
         <p className="mx-auto mt-1.5 max-w-sm text-[14px] text-ink-body">
           The sales team will reply to {form.email || "your email"} with pricing.
@@ -155,7 +155,7 @@ const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone: () => v
       </div>
 
       {status === "error" && (
-        <p role="alert" className="rounded-lg bg-red-500/10 px-3.5 py-2.5 text-[14px] text-red-300">
+        <p role="alert" className="rounded-lg bg-red-500/10 px-3.5 py-2.5 text-[14px] text-red-700 dark:text-red-300">
           The request didn’t go through. Check your connection and send it again, or call {CONTACT.phone}.
         </p>
       )}

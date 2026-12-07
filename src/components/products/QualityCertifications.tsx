@@ -21,9 +21,9 @@ const QualityCertifications = ({ currentId }: QualityCertificationsProps) => {
   if (isLoading || !badges.length) return null
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-label="Quality Certifications">
+    <section className="container mx-auto px-4 pt-10" aria-label="Quality Certifications">
       <div className="max-w-[403px]">
-        <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">
+        <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">
           Quality Certifications
         </h2>
 

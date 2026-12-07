@@ -7,10 +7,132 @@
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
 
 @layer base {
-  /* Dark-only storefront. One palette, no light variant: every shadcn token
-     resolves to the navy scale defined in tailwind.config.ts. */
+  /* Two themes, switched by the `dark` class on <html> (next-themes).
+     shadcn tokens are HSL triplets; the storefront palette (--c-*) is RGB
+     triplets read by tailwind.config.ts as rgb(var(--c-x) / <alpha>). */
   :root {
+    color-scheme: light;
+    --background: 216.0 21.7% 95.5%;
+    --foreground: 0.0 0.0% 6.3%;
+    --card: 0 0% 100%;
+    --card-foreground: 0.0 0.0% 6.3%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0.0 0.0% 6.3%;
+    --primary: 205.6 75.6% 41.8%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213.3 36.0% 95.1%;
+    --secondary-foreground: 0.0 0.0% 6.3%;
+    --muted: 220.0 14.3% 95.9%;
+    --muted-foreground: 220.0 8.9% 46.1%;
+    --accent: 213.3 36.0% 95.1%;
+    --accent-foreground: 0.0 0.0% 6.3%;
+    --destructive: 0.0 72.2% 50.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216.0 20.8% 90.6%;
+    --input: 216.0 20.8% 90.6%;
+    --ring: 205.6 75.6% 41.8%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0.0 0.0% 6.3%;
+    --sidebar-primary: 205.6 75.6% 41.8%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213.3 36.0% 95.1%;
+    --sidebar-accent-foreground: 0.0 0.0% 6.3%;
+    --sidebar-border: 216.0 20.8% 90.6%;
+    --sidebar-ring: 205.6 75.6% 41.8%;
+    /* Bright blue focus ring for the light canvas. */
+    --focus: #1A74BB;
+    /* Light/dark overlay ink for hover washes: black on light, white on dark. */
+    --c-fg: 15 23 42;
+    --c-accent: 0 115 237;
+    --c-brand-100: 218 231 255;
+    --c-brand-200: 191 214 255;
+    --c-brand-300: 71 169 246;
+    --c-brand-400: 28 138 207;
+    --c-brand-450: 36 134 211;
+    --c-brand-500: 25 133 201;
+    --c-brand-600: 20 127 194;
+    --c-brand-700: 26 116 187;
+    --c-brand-800: 7 97 154;
+    --c-brand-850: 10 93 158;
+    --c-brand-900: 0 70 114;
+    --c-brand-950: 26 40 52;
+    --c-canvas: 241 243 246;
+    --c-deal: 232 89 12;
+    --c-flash: 245 158 11;
+    --c-gray-100: 243 244 246;
+    --c-gray-200: 229 231 235;
+    --c-gray-300: 209 213 219;
+    --c-gray-400: 156 163 175;
+    --c-gray-50: 249 250 251;
+    --c-gray-500: 107 114 128;
+    --c-gray-600: 75 85 99;
+    --c-gray-700: 55 65 81;
+    --c-gray-800: 31 41 55;
+    --c-gray-900: 17 24 39;
+    --c-highlight: 255 156 86;
+    --c-ink-DEFAULT: 16 16 16;
+    --c-ink-ash: 138 138 138;
+    --c-ink-body: 81 81 81;
+    --c-ink-charcoal: 65 65 65;
+    --c-ink-coal: 43 43 43;
+    --c-ink-deep: 0 19 31;
+    --c-ink-faint: 152 148 148;
+    --c-ink-graphite: 45 45 45;
+    --c-ink-grey: 119 119 119;
+    --c-ink-jet: 10 9 9;
+    --c-ink-midnight: 2 39 63;
+    --c-ink-muted: 89 89 89;
+    --c-ink-navy: 4 43 67;
+    --c-ink-pebble: 142 142 142;
+    --c-ink-pewter: 50 65 78;
+    --c-ink-ribbon: 15 23 42;
+    --c-ink-silver: 147 147 147;
+    --c-ink-slate: 42 65 83;
+    --c-ink-soft: 79 105 125;
+    --c-ink-steel: 120 144 165;
+    --c-ink-stone: 131 130 130;
+    --c-ink-title: 31 31 31;
+    --c-line: 226 230 236;
+    --c-raised: 255 255 255;
+    --c-review-meta: 136 150 161;
+    --c-review-verified: 52 207 0;
+    --c-star: 255 190 99;
+    --c-success-DEFAULT: 43 164 89;
+    --c-success-bright: 30 159 23;
+    --c-success-dark: 0 101 12;
+    --c-success-deep: 22 154 72;
+    --c-success-light: 184 233 189;
+    --c-surface-DEFAULT: 253 253 253;
+    --c-surface-accent: 231 244 253;
+    --c-surface-arrow: 180 200 217;
+    --c-surface-badge: 218 231 255;
+    --c-surface-band: 248 248 248;
+    --c-surface-card: 212 212 212;
+    --c-surface-chip: 181 225 252;
+    --c-surface-control: 184 184 184;
+    --c-surface-grid: 185 185 185;
+    --c-surface-line: 217 217 217;
+    --c-surface-mist: 221 221 221;
+    --c-surface-muted: 229 229 229;
+    --c-surface-panel: 3 50 76;
+    --c-surface-paper: 250 250 250;
+    --c-surface-placeholder: 231 231 231;
+    --c-surface-quote: 191 214 255;
+    --c-surface-subtle: 243 243 243;
+    --c-surface-tab: 189 228 253;
+    --c-surface-tile: 211 211 211;
+    --c-surface-tint-blue: 239 248 255;
+    --c-surface-tint-cream: 255 250 246;
+    --c-surface-tint-lilac: 240 243 255;
+    --c-surface-tint-mint: 237 255 244;
+    --c-surface-trust: 192 229 246;
+    --c-well: 255 255 255;
+  }
+
+  .dark {
     color-scheme: dark;
+
 
     --background: 217.9 57.6% 6.5%;   /* canvas  #070E1A */
     --foreground: 214.3 50% 94.5%;    /* ink     #EAF0F8 */
@@ -50,6 +172,92 @@
     --sidebar-accent-foreground: 214.3 50% 94.5%;
     --sidebar-border: 218.6 38.2% 21.6%;
     --sidebar-ring: 208.3 84.5% 62.2%;
+    --focus: #4DA3F0;
+    --c-fg: 255 255 255;
+    --c-accent: 108 182 245;
+    --c-brand-100: 19 48 79;
+    --c-brand-200: 24 64 104;
+    --c-brand-300: 77 163 240;
+    --c-brand-400: 28 138 207;
+    --c-brand-450: 36 134 211;
+    --c-brand-500: 25 133 201;
+    --c-brand-600: 20 127 194;
+    --c-brand-700: 26 116 187;
+    --c-brand-800: 7 97 154;
+    --c-brand-850: 10 93 158;
+    --c-brand-900: 10 46 77;
+    --c-brand-950: 234 240 248;
+    --c-canvas: 7 14 26;
+    --c-deal: 245 165 36;
+    --c-flash: 245 158 11;
+    --c-gray-100: 21 33 58;
+    --c-gray-200: 34 49 76;
+    --c-gray-300: 51 68 95;
+    --c-gray-400: 111 128 153;
+    --c-gray-50: 17 28 46;
+    --c-gray-500: 130 147 171;
+    --c-gray-600: 162 177 197;
+    --c-gray-700: 185 197 214;
+    --c-gray-800: 211 220 232;
+    --c-gray-900: 234 240 248;
+    --c-highlight: 255 156 86;
+    --c-ink-DEFAULT: 234 240 248;
+    --c-ink-ash: 130 147 171;
+    --c-ink-body: 179 192 211;
+    --c-ink-charcoal: 179 192 211;
+    --c-ink-coal: 201 212 227;
+    --c-ink-deep: 213 223 236;
+    --c-ink-faint: 122 140 166;
+    --c-ink-graphite: 201 212 227;
+    --c-ink-grey: 130 147 171;
+    --c-ink-jet: 242 246 251;
+    --c-ink-midnight: 220 232 245;
+    --c-ink-muted: 159 176 198;
+    --c-ink-navy: 10 26 46;
+    --c-ink-pebble: 130 147 171;
+    --c-ink-pewter: 159 176 198;
+    --c-ink-ribbon: 15 23 42;
+    --c-ink-silver: 122 140 166;
+    --c-ink-slate: 201 212 227;
+    --c-ink-soft: 143 163 188;
+    --c-ink-steel: 130 147 171;
+    --c-ink-stone: 130 147 171;
+    --c-ink-title: 234 240 248;
+    --c-line: 34 49 76;
+    --c-raised: 20 33 58;
+    --c-review-meta: 136 150 161;
+    --c-review-verified: 52 207 0;
+    --c-star: 255 190 99;
+    --c-success-DEFAULT: 61 214 140;
+    --c-success-bright: 47 184 111;
+    --c-success-dark: 61 214 140;
+    --c-success-deep: 35 158 92;
+    --c-success-light: 15 51 36;
+    --c-surface-DEFAULT: 14 24 40;
+    --c-surface-accent: 18 38 64;
+    --c-surface-arrow: 58 74 102;
+    --c-surface-badge: 21 51 90;
+    --c-surface-band: 10 19 34;
+    --c-surface-card: 38 53 79;
+    --c-surface-chip: 28 58 94;
+    --c-surface-control: 58 74 102;
+    --c-surface-grid: 42 58 87;
+    --c-surface-line: 34 49 76;
+    --c-surface-mist: 26 39 64;
+    --c-surface-muted: 34 49 76;
+    --c-surface-panel: 12 34 56;
+    --c-surface-paper: 234 240 248;
+    --c-surface-placeholder: 26 39 64;
+    --c-surface-quote: 28 70 117;
+    --c-surface-subtle: 17 28 46;
+    --c-surface-tab: 24 58 94;
+    --c-surface-tile: 26 39 64;
+    --c-surface-tint-blue: 16 34 56;
+    --c-surface-tint-cream: 34 28 22;
+    --c-surface-tint-lilac: 23 28 51;
+    --c-surface-tint-mint: 15 36 33;
+    --c-surface-trust: 19 50 79;
+    --c-well: 243 245 248;
   }
 }
 
@@ -75,12 +283,12 @@
 
   input::placeholder,
   textarea::placeholder {
-    color: #8293ab;
+    color: rgb(var(--c-ink-grey));
   }
 
   /* Keyboard focus is always visible on the dark canvas. */
   :focus-visible {
-    outline: 2px solid #4DA3F0;
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
 
@@ -102,17 +310,17 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #111C2E;
+  background: rgb(var(--c-gray-100));
   border-radius: 4px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #33445F;
+  background: rgb(var(--c-gray-300));
   border-radius: 4px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #4A5D7C;
+  background: rgb(var(--c-gray-400));
 }
 
 /* Scrolls normally (wheel, trackpad, keyboard) but paints no scrollbar. */

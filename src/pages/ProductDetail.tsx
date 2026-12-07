@@ -6,7 +6,8 @@ import { RecordRecentlyViewed } from "@/components/home/storefront/recentlyViewe
 import { useProductById, useProductBySlug, useProducts, useProductSections } from "@/api/hooks/useProducts"
 import { useProductsByCategory } from "@/api/hooks/useCategories"
 import ProductGallery from "@/components/products/ProductGallery"
-import ProductInfo from "@/components/products/ProductInfo"
+import ProductPurchase from "@/components/products/ProductPurchase"
+import { RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
 import BundleAccessories from "@/components/products/BundleAccessories"
 import ProductOverview from "@/components/products/ProductOverview"
 import PromoMosaic from "@/components/products/PromoMosaic"
@@ -35,6 +36,14 @@ import { toast } from "@/hooks/use-toast"
 import Seo, { SITE_NAME, SITE_URL, toDescription } from "@/components/Seo"
 import { createSlug } from "@/lib/utils"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
+
+/** The sticky section nav's targets, in page order. */
+const PAGE_SECTIONS = [
+  { id: "overview", label: "Overview" },
+  { id: "specifications", label: "Specifications" },
+  { id: "reviews", label: "Reviews" },
+  { id: "questions", label: "Questions" },
+]
 
 const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>()
@@ -106,7 +115,6 @@ const ProductDetail = () => {
   }
 
   // Debug: Log the received data
-  console.log('Product detail data:', data)
 
   // Map API product to UI format
   let brandName = "Hamtos"
@@ -291,186 +299,162 @@ const ProductDetail = () => {
         type="product"
         jsonLd={productJsonLd}
       />
-      <div className="min-h-screen bg-card">
-        <div className="container mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-x-12">
-            <ProductGallery
-              image={product.image}
-              photos={photos}
-              name={product.name}
-              onSale={product.isOnSale}
-            />
+      <div className="min-h-screen bg-canvas pb-20 md:pb-0">
+        <div className="bg-card">
+          <div className="container mx-auto px-4 pb-8 pt-4 md:pt-5">
+            {/* Breadcrumb trail, matching the BreadcrumbList in the page's JSON-LD. */}
+            <nav aria-label="Breadcrumb" className="mb-4 text-[13px] text-ink-grey">
+              <ol className="flex min-w-0 flex-wrap items-center gap-1.5">
+                <li>
+                  <Link to="/" className="hover:text-link hover:underline">
+                    Home
+                  </Link>
+                </li>
+                {categoryName && relatedCategoryId && (
+                  <>
+                    <li aria-hidden>›</li>
+                    <li>
+                      <Link to={`/products?category=${relatedCategoryId}`} className="hover:text-link hover:underline">
+                        {categoryName}
+                      </Link>
+                    </li>
+                  </>
+                )}
+                <li aria-hidden>›</li>
+                <li aria-current="page" className="min-w-0 max-w-[60ch] truncate text-ink-body">
+                  {product.name}
+                </li>
+              </ol>
+            </nav>
 
-            <ProductInfo
-              name={product.name}
-              brand={product.brand}
-              productId={String(product.id)}
-              brandId={brandId}
-              model={product.code}
-              price={product.price}
-              originalPrice={product.originalPrice}
-              inStock={product.inStock}
-              availableQty={availableQty}
-              quantity={quantity}
-              onQuantityChange={setQuantity}
-              onAddToCart={handleAddToCart}
-              isWishlisted={isWishlisted}
-              onToggleWishlist={handleToggleWishlist}
-            />
+            {/* Amazon's three columns: photos, what it is, how to buy it. */}
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,4.2fr)_290px] lg:gap-8">
+              <ProductGallery image={product.image} photos={photos} name={product.name} onSale={product.isOnSale} />
+              <ProductPurchase
+                name={product.name}
+                brand={product.brand}
+                productId={String(product.id)}
+                brandId={brandId}
+                model={product.code}
+                categoryName={categoryName}
+                price={product.price}
+                originalPrice={product.originalPrice}
+                inStock={product.inStock}
+                availableQty={availableQty}
+                keyInformation={product.key_information}
+                quantity={quantity}
+                onQuantityChange={setQuantity}
+                onAddToCart={handleAddToCart}
+                isWishlisted={isWishlisted}
+                onToggleWishlist={handleToggleWishlist}
+              />
+            </div>
           </div>
         </div>
 
-        {/* Accessories curated in the ERP under Products → Accessories. Hidden
-            entirely when none are set up for this product. */}
+        {/* Accessories curated in the ERP, Amazon's "frequently bought together". */}
         <BundleAccessories currentId={String(product.id)} />
 
-        {/* Promo mosaic, in place of the old detail tabs. Nothing is lost: the
-            tabs' `key_information` and `product_details` now render in Quick
-            Specs, Product Details and the specification table below. */}
-        <PromoMosaic />
+        {/* Jump links to the long page's main parts, pinned under the header. */}
+        <nav
+          aria-label="Product sections"
+          className="sticky top-[108px] z-30 mt-6 hidden border-y border-line bg-card/95 backdrop-blur md:block"
+        >
+          <ul className="container mx-auto flex gap-1 px-4">
+            {PAGE_SECTIONS.map(({ id, label }) => (
+              <li key={id}>
+                <a href={`#${id}`} className="flex h-11 items-center px-3 text-[14px] font-medium text-ink-body hover:text-ink">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        {/* Promo strip. Copy and artwork are props with the Figma's content as
-            defaults — the ERP has no banner endpoint to read them from. */}
-        <PromoStrip />
+        <div id="overview" className="scroll-mt-40">
+          <ProductOverview overview={product.overview} productDetails={product.product_details} />
+          <ProductContentSection title="Why Choose This Product?" blocks={sections.why_choose ?? []} layout="checklist" />
+          <ProductContentSection
+            title="Features & Capabilities"
+            blocks={sections.features ?? []}
+            layout="cards"
+            fallbackIcon={BadgeCheck}
+          />
+          <QuickSpecs
+            code={product.code}
+            image={product.image}
+            name={product.name}
+            categoryName={categoryName}
+            keyInformation={product.key_information}
+          />
+          <ProductDetailsSection
+            code={product.code}
+            name={product.name}
+            image={product.image}
+            photos={photos}
+            productDetails={product.product_details || product.details}
+          />
+        </div>
 
-        {/* Product Overview — the ERP's `overview`, or the first paragraph of
-            the product description where that has not been written yet. */}
-        <ProductOverview overview={product.overview} productDetails={product.product_details} />
+        <div id="specifications" className="scroll-mt-40">
+          <ProductSpecTable brand={product.brand} code={product.code} name={product.name} keyInformation={product.key_information} />
+          <CompareSimilarItems
+            currentId={String(product.id)}
+            code={product.code}
+            name={product.name}
+            keyInformation={product.key_information}
+          />
+          <AccessoriesTable currentId={String(product.id)} code={product.code} name={product.name} />
+          <QualityCertifications currentId={String(product.id)} />
+        </div>
 
-        {/* Quick Specs — the figure and its spec table. */}
-        <QuickSpecs
-          code={product.code}
-          image={product.image}
-          name={product.name}
-          categoryName={categoryName}
-          keyInformation={product.key_information}
-        />
-
-        {/* Why Choose This Product / Features & Capabilities — the client's
-            sections 5 and 6, typed under the product's Page Content tab. Both
-            vanish entirely until the shop has written them. */}
-        <ProductContentSection
-          title="Why Choose This Product?"
-          blocks={sections.why_choose ?? []}
-          layout="checklist"
-        />
-
-        <ProductContentSection
-          title="Features & Capabilities"
-          blocks={sections.features ?? []}
-          layout="cards"
-          fallbackIcon={BadgeCheck}
-        />
-
-        {/* Product Details — the front-panel figure over the ERP's own prose. */}
-        <ProductDetailsSection
-          code={product.code}
-          name={product.name}
-          image={product.image}
-          photos={photos}
-          productDetails={product.product_details || product.details}
-        />
-
-        {/* The Accessories — the curated groups again, as a reference table. */}
-        <AccessoriesTable currentId={String(product.id)} code={product.code} name={product.name} />
-
-        {/* Compare to Similar Items — this product's specs beside the ones
-            chosen for it in the ERP. */}
-        <CompareSimilarItems
-          currentId={String(product.id)}
-          code={product.code}
-          name={product.name}
-          keyInformation={product.key_information}
-        />
-
-        {/* Get More Information — the contact prompt under the comparison. */}
-        <GetMoreInformation code={product.code} name={product.name} />
-
-        <QualityCertifications currentId={String(product.id)} />
-
-        {/* The full spec table, two-up and striped. */}
-        <ProductSpecTable
-          brand={product.brand}
-          code={product.code}
-          name={product.name}
-          keyInformation={product.key_information}
-        />
-
-        {/* Sections 8 to 11, after the specification table exactly as the
-            client's running order has them. */}
         <ProductContentSection
           title="Use Cases / Applications"
           blocks={sections.use_cases ?? []}
           layout="cards"
           fallbackIcon={Layers}
         />
+        <ProductContentSection title="Who Is This Product For?" blocks={sections.who_for ?? []} layout="checklist" />
 
-        <ProductContentSection
-          title="Who Is This Product For?"
-          blocks={sections.who_for ?? []}
-          layout="checklist"
-        />
+        {/* Marketing artwork from the ERP's Promo Banners, after the facts. */}
+        <PromoMosaic />
+        <PromoStrip />
 
-        {/* The client's section 10, "{Product} Price in UAE", is deliberately
-            not here. It restated the product name a second time to say what the
-            price already says a few centimetres above it, so the market moved
-            into the page's `h1` instead — which is where a search engine weighs
-            it most anyway — and the section came out. */}
-
-        {/* The client's section 11, "UAE Availability / Delivery / Warranty",
-            is deliberately not here either. The trust band under the price
-            already carries genuine-stock and warranty wording, and running both
-            let them disagree — the band said two years while this section said
-            five. That content belongs in one place, and Trust Badges is already
-            per-product and already sits where a buyer looks for it. */}
-
-        <GetMoreInformation code={product.code} name={product.name} variant="wide" />
-
-        {/* Installation / Support. The shop's own wording replaces the standard
-            banner rather than sitting beside it — two support blocks on one
-            page would read as a mistake. Untyped, the banner stays as it was. */}
         {sections.support?.length ? (
-          <ProductContentSection
-            title="Installation & Support"
-            blocks={sections.support}
-            layout="cards"
-            fallbackIcon={Headphones}
-          />
+          <ProductContentSection title="Installation & Support" blocks={sections.support} layout="cards" fallbackIcon={Headphones} />
         ) : (
-          /* Support banner — the photo overflows the fill upward. */
           <TechnicalSupportBanner />
         )}
 
-        <CustomerReviews productId={String(product.id)} productName={product.name} />
+        <div id="reviews" className="scroll-mt-40">
+          <CustomerReviews productId={String(product.id)} productName={product.name} />
+        </div>
 
-        <QuestionsAnswers productId={String(product.id)} />
-
-        <IndustryNews />
+        <div id="questions" className="scroll-mt-40">
+          <QuestionsAnswers productId={String(product.id)} />
+          <GetMoreInformation code={product.code} name={product.name} variant="wide" />
+        </div>
 
         <ResourcesDownloads productId={String(product.id)} />
 
-        {/* Related Products — the home page's rail, on the Figma's white split
-            treatment, filled from the pools already fetched for this page. */}
         <RelatedProducts
           products={relatedCategoryData?.products || []}
           fallbackProducts={relatedPoolData?.data || []}
           shownIds={[String(product.id)]}
           isLoading={relatedLoading}
-          title="Related Products"
+          title="Related products"
           tone="light"
           align="split"
           showExplore
           exploreHref="/products"
-          insetClassName="px-4 sm:px-6 md:px-8"
         />
 
-        {/* Related Categories — the client's last section. Nothing is typed for
-            it: the row is this product's sibling categories, so it is right on
-            every product and stays right as the catalogue is reorganised. */}
+        <RecentlyViewedRail excludeId={String(product.id)} />
+
         <RelatedCategories categoryId={relatedCategoryId} categoryName={categoryName} />
 
-        {/* The Figma closes the product page on the same newsletter panel the
-            homepage uses — full-bleed, rounded across the top, against the footer. */}
+        <IndustryNews />
+
         <NewsletterPanel />
       </div>
     </>

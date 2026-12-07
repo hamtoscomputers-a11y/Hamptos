@@ -32,7 +32,7 @@ const linkClass = "text-[14px] text-ink-body transition-colors hover:text-ink"
  * full listing in JavaScript — dead weight for crawlers — so they are gone.
  */
 const Footer = () => (
-  <footer className="border-t border-line bg-card">
+  <footer className="dark border-t border-line bg-card text-ink">
     <div className="container mx-auto grid gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
       <div className="max-w-sm">
         <Link to="/" aria-label="Hamtos Computers home">

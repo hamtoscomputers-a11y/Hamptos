@@ -31,17 +31,17 @@ const ProductDetailsSection = ({ code, name, image, photos = [], productDetails 
   if (!figure && !productDetails) return null
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-labelledby="product-details-heading">
+    <section className="container mx-auto px-4 pt-10" aria-labelledby="product-details-heading">
       <h2
         id="product-details-heading"
-        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
+        className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
       >
         Product Details
       </h2>
 
       <p className="mt-1.5 max-w-[642px] text-[14px] font-light leading-[1.421] text-ink-slate">{caption}</p>
 
-      <div className="mt-[30px] aspect-square w-full max-w-[509px] overflow-hidden">
+      <div className="mt-5 aspect-[4/3] w-full max-w-[360px] overflow-hidden rounded-xl bg-well p-4 ring-1 ring-line">
         <img src={figure} alt={name} className="h-full w-full object-contain" loading="lazy" />
       </div>
 

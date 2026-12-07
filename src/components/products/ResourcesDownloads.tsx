@@ -87,12 +87,12 @@ const ResourcesDownloads = ({ productId, groups }: ResourcesDownloadsProps) => {
 
   return (
     <section
-      className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]"
+      className="container mx-auto px-4 pt-10"
       aria-labelledby="resources-downloads-heading"
     >
       <h2
         id="resources-downloads-heading"
-        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
+        className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
       >
         Resources Downloads
       </h2>
@@ -106,7 +106,7 @@ const ResourcesDownloads = ({ productId, groups }: ResourcesDownloadsProps) => {
 
             {/* 8198 - 8193 = 5 under the label. The file row sits at y21 in a
                 58-tall block and is 16 high, so it centres with 21 either side. */}
-            <div className="mt-[5px] flex h-[58px] items-center gap-2 border-y border-white/50 px-[7px]">
+            <div className="mt-[5px] flex h-[58px] items-center gap-2 border-y border-fg/50 px-[7px]">
               {group.url ? (
                 // `download` only where the ERP holds the file. On a link to
                 // another site it is both ignored (cross-origin) and wrong —

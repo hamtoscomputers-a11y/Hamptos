@@ -33,7 +33,7 @@ const SERVICES: ServiceItem[] = [
 const ServiceStrip = () => (
   <section aria-label="Why buy from Hamtos" className="pt-6 md:pt-8">
     <div className="container mx-auto px-4">
-      <ul className="grid grid-cols-2 divide-white/[0.06] rounded-xl bg-card lg:grid-cols-4 lg:divide-x">
+      <ul className="grid grid-cols-2 divide-fg/[0.06] rounded-xl bg-card lg:grid-cols-4 lg:divide-x">
         {SERVICES.map(({ icon: Icon, title, detail, href }) => {
           const body = (
             <>
@@ -47,7 +47,7 @@ const ServiceStrip = () => (
             </>
           )
           const frame = "flex items-center gap-3 px-3 py-3 sm:px-5 sm:py-4"
-          const linked = `${frame} rounded-xl transition-colors hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-700`
+          const linked = `${frame} rounded-xl transition-colors hover:bg-fg/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-700`
           return (
             <li key={title} className="min-w-0">
               {href?.startsWith("/") ? (

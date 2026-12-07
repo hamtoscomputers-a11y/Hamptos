@@ -41,9 +41,9 @@ const GetMoreInformation = ({ code, name, variant = "compact" }: GetMoreInformat
   const label = code || name
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-label="Get More Information">
+    <section className="container mx-auto px-4 pt-10" aria-label="Get More Information">
       <div className={variant === "wide" ? "max-w-[1304px]" : "max-w-[642px]"}>
-        <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">
+        <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">
           Get More Information
         </h2>
 

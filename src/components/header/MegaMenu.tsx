@@ -45,7 +45,7 @@ const RangePane = ({ range, categories, onNavigate }: { range: StoreRange } & Me
         <ul className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
           {isLoading
             ? Array.from({ length: 4 }).map((_, index) => (
-                <li key={index} className="h-[188px] animate-pulse rounded-lg bg-white/[0.04]" />
+                <li key={index} className="h-[188px] animate-pulse rounded-lg bg-fg/[0.04]" />
               ))
             : products.map((product) => (
                 <li key={product.id}>
@@ -106,7 +106,7 @@ const RangePane = ({ range, categories, onNavigate }: { range: StoreRange } & Me
                   <Link
                     to={`/brand/${brand.id}/products`}
                     onClick={onNavigate}
-                    className="block rounded px-2 py-1.5 text-[14px] text-ink-body hover:bg-white/[0.05] hover:text-ink"
+                    className="block rounded px-2 py-1.5 text-[14px] text-ink-body hover:bg-fg/[0.05] hover:text-ink"
                   >
                     {brand.name}
                   </Link>

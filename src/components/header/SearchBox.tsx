@@ -152,7 +152,7 @@ const SearchBox = ({ value, onChange, onSubmit, className = "", idSuffix = "" }:
                 onPointerDown={(event) => event.preventDefault()}
                 onClick={() => openSuggestion(item)}
                 onPointerEnter={() => setActive(index)}
-                className={`flex cursor-pointer items-center gap-3 px-3 py-2 ${index === active ? "bg-white/[0.06]" : ""}`}
+                className={`flex cursor-pointer items-center gap-3 px-3 py-2 ${index === active ? "bg-fg/[0.06]" : ""}`}
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md bg-well">
                   {item.image_url && (
@@ -173,7 +173,7 @@ const SearchBox = ({ value, onChange, onSubmit, className = "", idSuffix = "" }:
             <button
               type="submit"
               onPointerDown={(event) => event.preventDefault()}
-              className="w-full rounded-md px-2 py-1.5 text-left text-[13px] font-medium text-link hover:bg-white/[0.06]"
+              className="w-full rounded-md px-2 py-1.5 text-left text-[13px] font-medium text-link hover:bg-fg/[0.06]"
             >
               See all results for “{value.trim()}”
             </button>

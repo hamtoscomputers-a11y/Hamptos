@@ -149,8 +149,8 @@ const BundleAccessories = ({ currentId }: BundleAccessoriesProps) => {
   if (!isLoading && tabs.length === 0) return null
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 py-10">
-      <h2 className="text-[24px] font-medium leading-tight tracking-[-0.02em] text-ink md:text-[28px]">
+    <section className="container mx-auto px-4 py-10">
+      <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">
         Shop Bundles or Accessories Recommended by Experts
       </h2>
 

@@ -43,8 +43,8 @@ const ProductSpecTable = ({ brand, code, name, keyInformation }: ProductSpecTabl
   const stacked = rows.flatMap((row) => [row.left, ...(row.right ? [row.right] : [])])
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-label={title}>
-      <h2 className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink">{title}</h2>
+    <section className="container mx-auto px-4 pt-10" aria-label={title}>
+      <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">{title}</h2>
 
       {/* Phones cannot fit four table-fixed columns; labels like Manufacturer
           collide with the value. Stack as label/value pairs until `md`. */}

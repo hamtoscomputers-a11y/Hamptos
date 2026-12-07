@@ -49,22 +49,22 @@ const QuestionsAnswers = ({ productId, items }: QuestionsAnswersProps) => {
   const entries = items?.length ? items : (data ?? [])
 
   return (
-    <section className="container mx-auto px-4 sm:px-6 md:px-8 pt-[50px]" aria-labelledby="questions-answers-heading">
+    <section className="container mx-auto px-4 pt-10" aria-labelledby="questions-answers-heading">
       <h2
         id="questions-answers-heading"
-        className="text-[28px] font-medium leading-[28.9px] tracking-[-0.02em] text-ink"
+        className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
       >
         Questions &amp; Answers
       </h2>
 
       {/* 7345 - 7322 = 23 between the heading and the first rule. */}
       {entries.length > 0 ? (
-        <ul className="mt-[23px] border-t border-white/50">
+        <ul className="mt-[23px] border-t border-fg/50">
           {entries.map((entry) => (
             // The pair sits at y28 in a 100-tall block and is 44.04 high, so it
             // is centred with 28 clear above and below. `min-h` rather than a
             // fixed height, since a question longer than the Figma's wraps.
-            <li key={entry.question} className="flex min-h-[100px] items-center border-b border-white/50 py-7">
+            <li key={entry.question} className="flex min-h-[100px] items-center border-b border-fg/50 py-7">
               {/* 764 in the Figma — not the full 1303. */}
               <div className="flex w-full max-w-[764px] flex-col gap-2">
                 <p className="flex items-start gap-1.5 text-[12px] leading-[18px] text-ink">
@@ -87,7 +87,7 @@ const QuestionsAnswers = ({ productId, items }: QuestionsAnswersProps) => {
           ))}
         </ul>
       ) : (
-        <div className="mt-[23px] border-y border-white/50 py-8">
+        <div className="mt-[23px] border-y border-fg/50 py-8">
           <p className="text-[12px] text-ink-body">
             {isLoading && productId ? "Loading…" : "No data available."}
           </p>
