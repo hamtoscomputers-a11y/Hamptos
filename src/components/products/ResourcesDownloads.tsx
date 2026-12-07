@@ -92,7 +92,7 @@ const ResourcesDownloads = ({ productId, groups }: ResourcesDownloadsProps) => {
     >
       <h2
         id="resources-downloads-heading"
-        className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]"
+        className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]"
       >
         Resources Downloads
       </h2>

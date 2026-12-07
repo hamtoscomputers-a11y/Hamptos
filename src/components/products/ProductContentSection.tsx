@@ -77,7 +77,7 @@ const ProductContentSection = ({
 
   return (
     <section className="container mx-auto px-4 pt-10" aria-label={title}>
-      <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">{title}</h2>
+      <h2 className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]">{title}</h2>
       {subtitle && <p className="mt-2 max-w-[720px] text-[14px] leading-[22px] text-ink-slate">{subtitle}</p>}
 
       {layout === "prose" && (

@@ -6,6 +6,7 @@ import { RecordRecentlyViewed } from "@/components/home/storefront/recentlyViewe
 import { useProductById, useProductBySlug, useProducts, useProductSections } from "@/api/hooks/useProducts"
 import { useProductsByCategory } from "@/api/hooks/useCategories"
 import ProductGallery from "@/components/products/ProductGallery"
+import GeneralSpecs from "@/components/products/GeneralSpecs"
 import ProductPurchase from "@/components/products/ProductPurchase"
 import { RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
 import BundleAccessories from "@/components/products/BundleAccessories"
@@ -328,7 +329,7 @@ const ProductDetail = () => {
             </nav>
 
             {/* Amazon's three columns: photos, what it is, how to buy it. */}
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,4.2fr)_290px] lg:gap-8">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[minmax(0,4.6fr)_minmax(0,4.6fr)_280px] lg:gap-8">
               <ProductGallery image={product.image} photos={photos} name={product.name} onSale={product.isOnSale} />
               <ProductPurchase
                 name={product.name}
@@ -397,6 +398,13 @@ const ProductDetail = () => {
         </div>
 
         <div id="specifications" className="scroll-mt-40">
+          <GeneralSpecs
+            brand={product.brand}
+            model={product.code}
+            sku={String(product.id)}
+            category={categoryName}
+            inStock={product.inStock}
+          />
           <ProductSpecTable brand={product.brand} code={product.code} name={product.name} keyInformation={product.key_information} />
           <CompareSimilarItems
             currentId={String(product.id)}
@@ -442,7 +450,7 @@ const ProductDetail = () => {
           fallbackProducts={relatedPoolData?.data || []}
           shownIds={[String(product.id)]}
           isLoading={relatedLoading}
-          title="Related products"
+          title="Similar products"
           tone="light"
           align="split"
           showExplore

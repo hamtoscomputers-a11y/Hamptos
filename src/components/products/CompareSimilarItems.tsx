@@ -77,7 +77,7 @@ const CompareSimilarItems = ({ currentId, code, name, keyInformation }: CompareS
 
   return (
     <section className="container mx-auto px-4 pt-10" aria-labelledby="compare-heading">
-      <h2 id="compare-heading" className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">
+      <h2 id="compare-heading" className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]">
         Compare to Similar Items
       </h2>
 

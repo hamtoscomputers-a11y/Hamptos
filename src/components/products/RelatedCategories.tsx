@@ -85,7 +85,7 @@ const RelatedCategories = ({ categoryId, categoryName }: RelatedCategoriesProps)
        panel below is full-bleed, so without it the cards sit hard against the
        blue. */
     <section className="container mx-auto px-4 pb-[50px] sm:px-6 md:px-8" aria-label="Related Categories">
-      <h2 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[24px]">Related Categories</h2>
+      <h2 className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]">Related Categories</h2>
 
       {/* Five-up, matching the Related Products rail directly above so the two
           read as a pair rather than two different ideas about what a row of
