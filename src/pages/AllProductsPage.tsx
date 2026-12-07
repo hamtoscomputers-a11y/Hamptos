@@ -805,7 +805,12 @@ const ProductsPage = () => {
                 price: Number(item.price),
                 originalPrice: Number(item?.unit_price) || undefined,
                 image: item.image_url || `${import.meta.env.VITE_REACT_APP_API_URI}/assets/uploads/${item.image}`,
-                brand: typeof item.brand === "object" && item.brand ? (item.brand as any).name : item.brand || "Hamtos",
+                // The list endpoints send the brand as an id; resolve it to a name
+                // from the brand list already loaded for the sidebar.
+                brand:
+                  typeof item.brand === "object" && item.brand
+                    ? (item.brand as any).name
+                    : brands.find((b: any) => String(b.id) === String(item.brand))?.name || "",
                 inStock: Number(item?.quantity) > 0,
                 isOnSale: false,
                 rating: item.rating || 0,
