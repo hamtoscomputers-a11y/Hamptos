@@ -2,18 +2,17 @@
 
 import BestSellingSection from "@/components/home/BestSellingSection"
 import BrandWall from "@/components/home/BrandWall"
-import CategoryMosaic from "@/components/home/CategoryMosaic"
-import HeroSlider from "@/components/home/HeroSlider"
 import NewFirewallsSection from "@/components/home/NewFirewallsSection"
 import NewServersSection from "@/components/home/NewServersSection"
 import NewGatewaysSection from "@/components/home/NewGatewaysSection"
 import NewSwitchesSection from "@/components/home/NewSwitchesSection"
 import NewWirelessSection from "@/components/home/NewWirelessSection"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
-import PricingPromo from "@/components/home/PricingPromo"
 import PromoBanner from "@/components/home/PromoBanner"
 import PromoTileBand from "@/components/home/PromoTileBand"
-import ShopByCategories from "@/components/home/ShopByCategories"
+import BusinessQuoteBand from "@/components/home/storefront/BusinessQuoteBand"
+import ServiceStrip from "@/components/home/storefront/ServiceStrip"
+import StorefrontHero from "@/components/home/storefront/StorefrontHero"
 
 import { usePromoBanners, useWebsiteSlider } from "@/api/hooks/useProducts"
 import Seo, { SITE_NAME, SITE_URL } from "@/components/Seo"
@@ -60,44 +59,42 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <Seo canonical={`${SITE_URL}/`} jsonLd={homeJsonLd} />
-      {/* The page's only h1. The design opens straight on the hero artwork,
-          which carries its headline inside the image, so there is no visible
-          heading for a screen reader or a crawler to read. */}
+      {/* The page's only h1. The page opens on the range rail and the hero
+          artwork, which carries its headline inside the image, so the heading
+          is kept for screen readers and crawlers. */}
       <h1 className="sr-only">Hamtos Computers - IT and networking hardware in Dubai</h1>
 
-      <HeroSlider slides={slides} isLoading={slidesLoading} />
+      {/* Storefront order: ranges and promotions first, the reassurance bar,
+          then product rails interleaved with the brand wall, promo artwork and
+          the business-quote prompt — so no two rails sit back to back for more
+          than one screen. */}
+      <StorefrontHero slides={slides} isLoading={slidesLoading} />
 
-      <CategoryMosaic />
+      <ServiceStrip />
 
       <BestSellingSection />
 
-      <PricingPromo />
-
       <NewSwitchesSection />
 
-      {/* One full-bleed `#F8F8F8` band holding the brand wall and the servers
-          rail: 36 above, 54 between the two, 70 below, per the Figma frame. */}
       <div className="flex flex-col gap-8 bg-surface-band pb-10 pt-6 md:gap-[54px] md:pb-[70px] md:pt-9">
         <BrandWall />
         <NewServersSection />
       </div>
 
-      <ShopByCategories />
-
       <NewFirewallsSection />
 
       <PromoTileBand slides={slides} isLoading={slidesLoading} />
 
-      {/* 1300x285 on the page column, 12px corners, 79 clear of the blue band
-          above it. Figma frame at y 6468. */}
+      <BusinessQuoteBand />
+
+      <NewWirelessSection />
+
       <PromoBanner
         slide={clearanceSlide}
         aspectClassName="aspect-[1300/285]"
         contained
-        className="mt-8 mb-8 md:mt-[79px] md:mb-12"
+        className="mb-8 md:mb-12"
       />
-
-      <NewWirelessSection />
 
       <NewGatewaysSection />
 
