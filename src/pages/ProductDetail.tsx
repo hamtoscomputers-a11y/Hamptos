@@ -6,7 +6,6 @@ import { RecordRecentlyViewed } from "@/components/home/storefront/recentlyViewe
 import { useProductById, useProductBySlug, useProducts, useProductSections } from "@/api/hooks/useProducts"
 import { useProductsByCategory } from "@/api/hooks/useCategories"
 import ProductGallery from "@/components/products/ProductGallery"
-import GeneralSpecs from "@/components/products/GeneralSpecs"
 import ProductPurchase from "@/components/products/ProductPurchase"
 import { RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
 import BundleAccessories from "@/components/products/BundleAccessories"
@@ -17,7 +16,6 @@ import QuickSpecs from "@/components/products/QuickSpecs"
 import ProductDetailsSection from "@/components/products/ProductDetailsSection"
 import AccessoriesTable from "@/components/products/AccessoriesTable"
 import CompareSimilarItems from "@/components/products/CompareSimilarItems"
-import GetMoreInformation from "@/components/products/GetMoreInformation"
 import QualityCertifications from "@/components/products/QualityCertifications"
 import ProductSpecTable from "@/components/products/ProductSpecTable"
 import TechnicalSupportBanner from "@/components/products/TechnicalSupportBanner"
@@ -398,14 +396,15 @@ const ProductDetail = () => {
         </div>
 
         <div id="specifications" className="scroll-mt-40">
-          <GeneralSpecs
+          <ProductSpecTable
             brand={product.brand}
-            model={product.code}
+            code={product.code}
+            name={product.name}
             sku={String(product.id)}
             category={categoryName}
             inStock={product.inStock}
+            keyInformation={product.key_information}
           />
-          <ProductSpecTable brand={product.brand} code={product.code} name={product.name} keyInformation={product.key_information} />
           <CompareSimilarItems
             currentId={String(product.id)}
             code={product.code}
@@ -430,18 +429,17 @@ const ProductDetail = () => {
 
         {sections.support?.length ? (
           <ProductContentSection title="Installation & Support" blocks={sections.support} layout="cards" fallbackIcon={Headphones} />
-        ) : (
-          <TechnicalSupportBanner />
-        )}
+        ) : null}
 
         <div id="reviews" className="scroll-mt-40">
           <CustomerReviews productId={String(product.id)} productName={product.name} />
         </div>
 
         <div id="questions" className="scroll-mt-40">
-          <QuestionsAnswers productId={String(product.id)} />
-          <GetMoreInformation code={product.code} name={product.name} variant="wide" />
+          <QuestionsAnswers productId={String(product.id)} name={product.name} code={product.code} />
         </div>
+
+        <TechnicalSupportBanner product={product.code || product.name} />
 
         <ResourcesDownloads productId={String(product.id)} />
 

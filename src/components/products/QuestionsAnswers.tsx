@@ -1,3 +1,6 @@
+import { ChevronDown, MessageCircleQuestion } from "lucide-react"
+import { Link } from "react-router-dom"
+import PdpSection from "./PdpSection"
 import { useProductQuestions } from "@/api/hooks/useProducts"
 
 interface QaItem {
@@ -6,94 +9,82 @@ interface QaItem {
 }
 
 interface QuestionsAnswersProps {
-  /** Whose Q&A to show. Without it the section renders nothing. */
   productId?: string
-  /** Kept for the callers that pass them; not used for content any more. */
   name?: string
   code?: string
-  /** Overrides the ERP's entries. Used by stories and tests, not by the page. */
   items?: QaItem[]
 }
 
-/** Q in #8A8A8A, A in #000000, both lettered in white. */
-const Marker = ({ letter }: { letter: "Q" | "A" }) => (
-  <span
-    aria-hidden
-    // 2px centres the 14px disc on the 18px line.
-    className={`mt-0.5 flex h-[14px] w-[14px] flex-shrink-0 items-center justify-center rounded-full text-[8px] font-semibold leading-none text-white ${
-      letter === "Q" ? "bg-ink-ash" : "bg-black"
-    }`}
-  >
-    {letter}
-  </span>
-)
-
 /**
- * "Questions & Answers", per the Figma's blocks at x212:
- *
- *   heading  28 / 28.9 / -2%  #000000
- *   entry    1303 x 100, gap 8, 1px #000000 at 50% top and bottom
- *
- * Stacked entries would double the Figma's top-and-bottom rules where they
- * meet, so the rule above the first sits on the list and each entry carries the
- * one beneath it — the same drawing, without the 2px seams.
- *
- * Content comes from the ERP under Products → Questions & Answers. A product
- * with none hides the section rather than showing the three templated questions
- * this used to generate from the product's name: those were the same three on
- * every product in the catalogue, and their answers asserted things about
- * accessories and setup that nobody had checked.
+ * Questions and answers as an accordion: the questions scan as a list, and a
+ * buyer opens only the ones they care about. The first is open so the
+ * section shows what an answer looks like. "Ask a question" opens the quote
+ * popup with the product filled in — the sales team answers there.
  */
-const QuestionsAnswers = ({ productId, items }: QuestionsAnswersProps) => {
+const QuestionsAnswers = ({ productId, name, code, items }: QuestionsAnswersProps) => {
   const { data, isLoading } = useProductQuestions(productId ?? "")
   const entries = items?.length ? items : (data ?? [])
+  const product = name || code || ""
+
+  const ask = (
+    <Link
+      to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product)}`}
+      className="flex h-10 items-center gap-2 rounded-lg px-4 text-[14px] font-semibold text-ink ring-1 ring-line transition-colors hover:bg-fg/[0.04]"
+    >
+      <MessageCircleQuestion size={17} aria-hidden />
+      Ask a question
+    </Link>
+  )
 
   return (
-    <section className="container mx-auto px-4 pt-10" aria-labelledby="questions-answers-heading">
-      <h2
-        id="questions-answers-heading"
-        className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]"
-      >
-        Questions &amp; Answers
-      </h2>
-
-      {/* 7345 - 7322 = 23 between the heading and the first rule. */}
+    <PdpSection
+      id="questions"
+      title="Questions & answers"
+      description={entries.length > 0 ? "Answered by the Hamtos technical team." : undefined}
+      action={ask}
+      flush={entries.length > 0}
+    >
       {entries.length > 0 ? (
-        <ul className="mt-[23px] border-t border-fg/50">
-          {entries.map((entry) => (
-            // The pair sits at y28 in a 100-tall block and is 44.04 high, so it
-            // is centred with 28 clear above and below. `min-h` rather than a
-            // fixed height, since a question longer than the Figma's wraps.
-            <li key={entry.question} className="flex min-h-[100px] items-center border-b border-fg/50 py-7">
-              {/* 764 in the Figma — not the full 1303. */}
-              <div className="flex w-full max-w-[764px] flex-col gap-2">
-                <p className="flex items-start gap-1.5 text-[12px] leading-[18px] text-ink">
-                  <Marker letter="Q" />
-                  {entry.question}
-                </p>
-                <div className="flex items-start gap-1.5 text-[12px] leading-[18px] text-ink">
-                  <Marker letter="A" />
-                  {/* Written in the ERP's rich-text editor, so it arrives as
-                      markup. Filtered to an allowlist server-side before it is
-                      sent. `[&>p:last-child]:mb-0` kills the trailing margin a
-                      lone paragraph would otherwise add under the row. */}
+        <ul className="divide-y divide-line">
+          {entries.map((entry, index) => (
+            <li key={entry.question}>
+              <details className="group" open={index === 0}>
+                <summary className="flex cursor-pointer list-none items-start gap-3 px-5 py-4 hover:bg-fg/[0.02] md:px-7 [&::-webkit-details-marker]:hidden">
+                  <span
+                    aria-hidden
+                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-700/10 text-[12px] font-bold text-link"
+                  >
+                    Q
+                  </span>
+                  <span className="flex-1 text-[15px] font-medium leading-snug text-ink">{entry.question}</span>
+                  <ChevronDown size={18} className="mt-0.5 shrink-0 text-ink-grey transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <div className="flex gap-3 px-5 pb-5 md:px-7">
+                  <span
+                    aria-hidden
+                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-success-dark/15 text-[12px] font-bold text-success-dark"
+                  >
+                    A
+                  </span>
+                  {/* Written in the ERP's rich-text editor and filtered to an
+                      allowlist server-side before it is sent. */}
                   <div
-                    className="min-w-0 [&_a]:text-link [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-1.5 [&>p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5"
+                    className="min-w-0 max-w-[75ch] text-[14.5px] leading-relaxed text-ink-body [&_a]:text-link [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-2 [&>p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5"
                     dangerouslySetInnerHTML={{ __html: entry.answer }}
                   />
                 </div>
-              </div>
+              </details>
             </li>
           ))}
         </ul>
       ) : (
-        <div className="mt-[23px] border-y border-fg/50 py-8">
-          <p className="text-[12px] text-ink-body">
-            {isLoading && productId ? "Loading…" : "No data available."}
-          </p>
-        </div>
+        <p className="text-[14px] text-ink-body">
+          {isLoading && productId
+            ? "Loading questions…"
+            : "No questions yet. Ask about compatibility, licences or lead times and the technical team will reply."}
+        </p>
       )}
-    </section>
+    </PdpSection>
   )
 }
 

@@ -1,99 +1,104 @@
-import { useMemo } from "react"
-import { parseSpecGroups, type SpecRow } from "./ProductSpecifications"
+import { useMemo, useState } from "react"
+import { ChevronDown } from "lucide-react"
+import PdpSection from "./PdpSection"
+import { parseSpecGroups, type SpecGroup } from "./ProductSpecifications"
 
 interface ProductSpecTableProps {
   brand: string
-  /** The ERP product `code` — names the section, as "Aruba Q9H62A Specification". */
   code: string
   name: string
-  /** `key_information` from the ERP — the label/value pairs this table lays out. */
+  sku?: string
+  category?: string
+  inStock?: boolean
   keyInformation?: string
 }
 
-/** One table row: a label/value pair on the left, and its opposite number on the right. */
-interface PairedRow {
-  left: SpecRow
-  right?: SpecRow
-}
+/** Rows shown before "Show all", so a 60-row datasheet does not bury the page. */
+const PREVIEW_ROWS = 12
 
 /**
- * The full specification table, per the Figma's 1304 x 392 block at x212 with a
- * 30px vertical gap between heading and table.
+ * Specifications, in one card: a "General" group from fields every product
+ * has, then the datasheet groups parsed from the ERP's key-information table.
  *
- * Two label/value pairs sit on every row, the halves meeting at the midpoint,
- * and the stripe runs unbroken across the whole 1304 — one table, not two side
- * by side. Rows carry no borders: 1A74BB at 15% over DDDDDD at 20% is the only
- * separation.
- *
- * Heading and rows are all live — the brand name and `code` title the section,
- * and the rows are the ERP's `key_information` folded into two columns.
+ * Read as a definition list, label left and value right, with hairlines
+ * between rows rather than zebra fills — the striped four-column table this
+ * replaces made long datasheets hard to scan. Long sheets open on the first
+ * twelve rows with a "Show all" toggle.
  */
-const ProductSpecTable = ({ brand, code, name, keyInformation }: ProductSpecTableProps) => {
-  const rows = useMemo<PairedRow[]>(() => {
-    const specs = keyInformation ? parseSpecGroups(keyInformation).flatMap((group) => group.rows) : []
-    // The Figma reads down the left half then down the right, so the split is
-    // by half rather than alternating across each row.
-    const split = Math.ceil(specs.length / 2)
-    return specs.slice(0, split).map((left, index) => ({ left, right: specs[split + index] }))
-  }, [keyInformation])
+const ProductSpecTable = ({ brand, code, name, sku, category, inStock, keyInformation }: ProductSpecTableProps) => {
+  const [expanded, setExpanded] = useState(false)
 
-  if (!rows.length) return null
+  const groups = useMemo<SpecGroup[]>(() => {
+    const general: SpecGroup = {
+      title: "General",
+      rows: [
+        { label: "Brand", value: brand },
+        { label: "Model", value: code },
+        { label: "Hamtos SKU", value: sku ?? "" },
+        { label: "Category", value: category ?? "" },
+        { label: "Availability", value: inStock === undefined ? "" : inStock ? "In stock" : "Out of stock" },
+      ].filter((row) => row.value),
+    }
+    const sheet = keyInformation ? parseSpecGroups(keyInformation).filter((group) => group.rows.length) : []
+    return [general, ...sheet.map((group) => ({ ...group, title: group.title || "Technical details" }))]
+  }, [brand, code, sku, category, inStock, keyInformation])
 
-  const title = `Specifications for ${name || [brand, code].filter(Boolean).join(" ")}`
-  const stacked = rows.flatMap((row) => [row.left, ...(row.right ? [row.right] : [])])
+  const total = groups.reduce((sum, group) => sum + group.rows.length, 0)
+  const collapsible = total > PREVIEW_ROWS + 3
+
+  // Trim the groups to the preview budget, keeping whole groups where they fit.
+  const visible = useMemo(() => {
+    if (expanded || !collapsible) return groups
+    let budget = PREVIEW_ROWS
+    const out: SpecGroup[] = []
+    for (const group of groups) {
+      if (budget <= 0) break
+      out.push({ ...group, rows: group.rows.slice(0, budget) })
+      budget -= group.rows.length
+    }
+    return out
+  }, [groups, expanded, collapsible])
 
   return (
-    <section className="container mx-auto px-4 pt-10" aria-label={title}>
-      <h2 className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]">{title}</h2>
-
-      {/* Phones cannot fit four table-fixed columns; labels like Manufacturer
-          collide with the value. Stack as label/value pairs until `md`. */}
-      <div className="mt-[30px] md:hidden">
-        <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-ink">
-          <colgroup>
-            <col className="w-[42%]" />
-            <col />
-          </colgroup>
-          <tbody>
-            {stacked.map((spec, index) => (
-              <tr key={`${spec.label}-${index}`} className={index % 2 === 0 ? "bg-brand-700/15" : "bg-surface-mist/20"}>
-                <th scope="row" className="break-words px-2 py-[11px] text-left align-top font-normal">
-                  {spec.label}
-                </th>
-                <td className="break-words whitespace-pre-line px-2 py-[11px] align-top">{spec.value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <PdpSection
+      id="specifications"
+      title={`Specifications for ${name || [brand, code].filter(Boolean).join(" ")}`}
+      description={`${total} ${total === 1 ? "detail" : "details"} from the manufacturer's datasheet and our catalogue.`}
+      flush
+    >
+      <div className="divide-y divide-line">
+        {visible.map((group) => (
+          <div key={group.title} className="px-5 py-4 md:px-7 md:py-5">
+            <h3 className="text-[15px] font-semibold text-ink">{group.title}</h3>
+            <dl className="mt-2 grid gap-x-10 md:grid-cols-2">
+              {group.rows.map((row, index) => (
+                <div
+                  key={`${row.label}-${index}`}
+                  className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-t border-line/70 py-2.5 text-[14px] first:border-t-0 md:[&:nth-child(2)]:border-t-0"
+                >
+                  <dt className="text-ink-body">{row.label}</dt>
+                  <dd className="whitespace-pre-line break-words font-medium text-ink">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
       </div>
 
-      <div className="mt-[30px] hidden overflow-x-auto md:block">
-        <table className="w-full table-fixed border-collapse text-[12px] leading-[15px] text-ink">
-          {/* The halves meet at the midpoint; each splits 43/57 between its
-              label and its value, as the Figma sets them. */}
-          <colgroup>
-            <col className="w-[21.5%]" />
-            <col className="w-[28.5%]" />
-            <col className="w-[21.5%]" />
-            <col />
-          </colgroup>
-          <tbody>
-            {rows.map((row, index) => (
-              <tr key={`${row.left.label}-${index}`} className={index % 2 === 0 ? "bg-brand-700/15" : "bg-surface-mist/20"}>
-                <th scope="row" className="break-words px-2.5 py-[11px] text-left align-top font-normal">
-                  {row.left.label}
-                </th>
-                <td className="break-words whitespace-pre-line px-2.5 py-[11px] align-top">{row.left.value}</td>
-                <th scope="row" className="break-words px-2.5 py-[11px] text-left align-top font-normal">
-                  {row.right?.label ?? ""}
-                </th>
-                <td className="break-words whitespace-pre-line px-2.5 py-[11px] align-top">{row.right?.value ?? ""}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
+      {collapsible && (
+        <div className="border-t border-line px-5 py-3 md:px-7">
+          <button
+            type="button"
+            onClick={() => setExpanded((open) => !open)}
+            aria-expanded={expanded}
+            className="flex items-center gap-1.5 text-[14px] font-semibold text-link hover:underline"
+          >
+            {expanded ? "Show fewer specifications" : `Show all ${total} specifications`}
+            <ChevronDown size={16} className={`transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden />
+          </button>
+        </div>
+      )}
+    </PdpSection>
   )
 }
 

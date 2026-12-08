@@ -14,9 +14,9 @@ store.dispatch(fetchWishlist());
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    {/* Light and dark themes via the `dark` class on <html>. First visit follows
-        the device; the visitor's choice is remembered after that. */}
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    {/* Light and dark themes via the `dark` class on <html>. Light is the
+        default on a first visit; the visitor's own choice is remembered after that. */}
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
       <Provider store={store}>
         <App />
       </Provider>
