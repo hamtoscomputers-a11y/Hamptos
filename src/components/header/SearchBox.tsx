@@ -139,7 +139,7 @@ const SearchBox = ({ value, onChange, onSubmit, className = "", idSuffix = "" }:
           id={listId}
           role="listbox"
           aria-label="Product suggestions"
-          className="absolute inset-x-0 top-full z-[120] mt-2 overflow-hidden rounded-xl border border-line bg-raised py-1 shadow-2xl shadow-black/50"
+          className="page-theme absolute inset-x-0 top-full z-[120] mt-2 overflow-hidden rounded-xl border border-line bg-raised py-1 text-ink shadow-2xl shadow-black/25"
         >
           {suggestions.map((item, index) => {
             const price = Number(item.promo_price) > 0 ? Number(item.promo_price) : Number(item.price)

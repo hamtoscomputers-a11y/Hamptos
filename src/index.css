@@ -10,7 +10,11 @@
   /* Two themes, switched by the `dark` class on <html> (next-themes).
      shadcn tokens are HSL triplets; the storefront palette (--c-*) is RGB
      triplets read by tailwind.config.ts as rgb(var(--c-x) / <alpha>). */
-  :root {
+  /* `.page-theme` re-applies the light palette inside the always-dark header
+     bands (e.g. the mega menu), so panels that open from the header follow
+     the page theme. In dark mode it is not matched and stays dark. */
+  :root,
+  html:not(.dark) .page-theme {
     color-scheme: light;
     --background: 216.0 21.7% 95.5%;
     --foreground: 0.0 0.0% 6.3%;

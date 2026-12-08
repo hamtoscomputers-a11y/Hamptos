@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { ArrowRight } from "lucide-react"
 import { usePromoBanners } from "@/api/hooks/useProducts"
 
 export interface PromoTile {
@@ -38,12 +39,22 @@ const PLACEHOLDER_TILES: PromoTile[] = [
 ]
 
 /** 20.88 corners over the `#D3D3D3` placeholder fill, per the Figma. */
-const TILE = "block overflow-hidden rounded-[20.88px] bg-surface-tile"
+const TILE = "group block overflow-hidden rounded-2xl bg-surface-tile ring-1 ring-line"
+
+/**
+ * Text left in the ERP while a tile was being set up — lorem ipsum, or the
+ * field's own help text. Shown on a live product page it reads as broken, so
+ * such copy is dropped and the artwork stands on its own.
+ */
+const isPlaceholderCopy = (text?: string) =>
+  !!text && /lorem ipsum|artwork blocks on the product detail page|^\s*(mosiac|miktrok)\s*$/i.test(text)
 
 const Tile = ({ tile, className, ratio }: { tile?: PromoTile; className: string; ratio: string }) => {
   const [hasImage, setHasImage] = useState(true)
 
-  const hasCopy = Boolean(tile?.heading || tile?.body)
+  const heading = isPlaceholderCopy(tile?.heading) ? undefined : tile?.heading
+  const body = isPlaceholderCopy(tile?.body) ? undefined : tile?.body
+  const hasCopy = Boolean(heading || body)
 
   const artwork =
     tile && hasImage ? (
@@ -52,7 +63,7 @@ const Tile = ({ tile, className, ratio }: { tile?: PromoTile; className: string;
         alt={tile.alt}
         loading="lazy"
         onError={() => setHasImage(false)}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
       />
     ) : null
 
@@ -60,21 +71,17 @@ const Tile = ({ tile, className, ratio }: { tile?: PromoTile; className: string;
   // heading painted across a skyline would fight the picture.
   const copy = hasCopy ? (
     <>
-      {/* Dark at the top where the text sits, clear at the bottom. Artwork is
-          uploaded by the shop and could be anything, so white type needs
-          something behind it or it lands on a pale sky and disappears. */}
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-transparent"
-        aria-hidden
-      />
-      <div className="absolute inset-x-0 top-0 p-[26px] text-white">
-        {tile?.heading && (
-          <p className="text-[20px] font-semibold leading-[1.2] tracking-[-0.01em] drop-shadow-sm">
-            {tile.heading}
-          </p>
-        )}
-        {tile?.body && (
-          <p className="mt-1.5 text-[13px] leading-[1.42] text-white/90 drop-shadow-sm">{tile.body}</p>
+      {/* Shade rises from the bottom where the text sits, so white type stays
+          legible over any artwork the shop uploads. */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
+        {heading && <p className="text-[19px] font-semibold leading-tight drop-shadow-sm">{heading}</p>}
+        {body && <p className="mt-1 line-clamp-2 max-w-[46ch] text-[13.5px] leading-snug text-white/85">{body}</p>}
+        {tile?.href && (
+          <span className="mt-3 inline-flex items-center gap-1.5 text-[13.5px] font-semibold">
+            Shop now
+            <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
         )}
       </div>
     </>
@@ -124,25 +131,25 @@ const PromoMosaic = ({ tiles }: PromoMosaicProps) => {
   const [topLeft, bottomLeft, centre, topRight, bottomRight] = list
 
   return (
-    <section className="container mx-auto px-4 py-4 md:py-10" aria-label="Why buy from Hamtos">
+    <section className="container mx-auto px-4 pt-5 md:pt-6" aria-label="Why buy from Hamtos">
       {/* Fixed rows only from `lg`; below that the tiles keep their aspect and
           stack, so the block never squashes. */}
-      <div className="grid grid-cols-1 gap-[20.88px] sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[276.67px_276.67px]">
-        <Tile tile={topLeft} ratio="aspect-[420.75/276.67] lg:aspect-auto" className="lg:col-start-1 lg:row-start-1" />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[210px_210px]">
+        <Tile tile={topLeft} ratio="aspect-[16/9] lg:aspect-auto" className="lg:col-start-1 lg:row-start-1" />
         <Tile
           tile={bottomLeft}
-          ratio="aspect-[420.75/276.67] lg:aspect-auto"
+          ratio="aspect-[16/9] lg:aspect-auto"
           className="lg:col-start-1 lg:row-start-2"
         />
         <Tile
           tile={centre}
-          ratio="aspect-[420.75/574.22] lg:aspect-auto"
+          ratio="aspect-[4/5] sm:aspect-[16/9] lg:aspect-auto"
           className="lg:col-start-2 lg:row-start-1 lg:row-span-2"
         />
-        <Tile tile={topRight} ratio="aspect-[420.75/276.67] lg:aspect-auto" className="lg:col-start-3 lg:row-start-1" />
+        <Tile tile={topRight} ratio="aspect-[16/9] lg:aspect-auto" className="lg:col-start-3 lg:row-start-1" />
         <Tile
           tile={bottomRight}
-          ratio="aspect-[420.75/276.67] lg:aspect-auto"
+          ratio="aspect-[16/9] lg:aspect-auto"
           className="lg:col-start-3 lg:row-start-2"
         />
       </div>

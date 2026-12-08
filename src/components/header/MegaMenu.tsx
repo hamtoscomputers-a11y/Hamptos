@@ -142,8 +142,8 @@ const MegaMenu = ({ categories, onNavigate }: MegaMenuProps) => {
   const range = STORE_RANGES[active]
 
   return (
-    <div className="flex overflow-hidden rounded-b-xl border border-t-0 border-line bg-raised shadow-2xl shadow-black/60">
-      <ul className="w-60 shrink-0 border-r border-line bg-card py-2" aria-label="Ranges">
+    <div className="page-theme flex overflow-hidden rounded-b-xl border border-t-0 border-line bg-raised text-ink shadow-2xl shadow-black/25">
+      <ul className="w-60 shrink-0 border-r border-line bg-fg/[0.035] py-2" aria-label="Ranges">
         {STORE_RANGES.map(({ label, icon: Icon, href }, index) => (
           <li key={label}>
             <Link
