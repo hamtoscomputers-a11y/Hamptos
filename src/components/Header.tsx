@@ -65,7 +65,7 @@ const Header = () => {
     <>
       {/* The header chrome is dark in both themes, as Amazon keeps its own:
           the `dark` class scopes the dark palette to these bands. */}
-      <div className="dark border-b border-line bg-canvas text-[12.5px] text-ink-body">
+      <div className="dark bg-header-deep text-[12.5px] text-white/80">
         <div className="container mx-auto flex h-8 items-center justify-between gap-4 px-4">
           <p className="flex items-center gap-2">
             <Truck size={14} className="text-link" aria-hidden />
@@ -82,7 +82,7 @@ const Header = () => {
         </div>
       </div>
 
-      <header className="dark sticky top-0 z-[100] border-b border-line bg-ink-navy/95 backdrop-blur supports-[backdrop-filter]:bg-ink-navy/85">
+      <header className="dark sticky top-0 z-[100] bg-header">
         <div className="container mx-auto flex h-16 items-center gap-3 px-4 md:gap-6">
           <button
             type="button"
@@ -147,7 +147,7 @@ const Header = () => {
           <SearchBox value={query} onChange={setQuery} onSubmit={submit} idSuffix="-mobile" />
         </div>
 
-        <div className="hidden border-t border-fg/[0.06] bg-card/60 md:block">
+        <div className="hidden border-t border-white/10 bg-header-deep/60 md:block">
           <div className="container relative mx-auto flex h-11 items-center gap-1 px-4" onPointerLeave={scheduleClose}>
             <button
               type="button"
@@ -156,7 +156,7 @@ const Header = () => {
               onClick={() => setMenuOpen((open) => !open)}
               onPointerEnter={(event) => event.pointerType === "mouse" && holdOpen()}
               className={`flex h-full items-center gap-2 px-3 text-[14px] font-semibold transition-colors ${
-                menuOpen ? "bg-raised text-ink" : "text-ink hover:bg-fg/[0.05]"
+                menuOpen ? "bg-white/15 text-white" : "text-white hover:bg-white/10"
               }`}
             >
               <LayoutGrid size={17} aria-hidden />
