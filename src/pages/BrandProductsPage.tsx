@@ -2,6 +2,7 @@
 
 import { useParams, useNavigate } from "react-router-dom"
 import Seo from "@/components/Seo"
+import seoExclusions from "@/lib/seo-exclusions.json"
 import { useProductsByBrand, useBrands } from "@/api/hooks/useProducts"
 import ProductGrid from "@/components/ProductGrid"
 import { Button } from "@/components/ui/button"
@@ -155,6 +156,7 @@ const BrandProductsPage = () => {
       <Seo
         title={`${brandName} Products in UAE | Hamtos Computers`}
         description={`Shop ${brandName} networking and IT hardware from Hamtos Computers, distributor in Dubai with delivery across the UAE.`}
+        noindex={seoExclusions.noindexBrandIds.includes(Number(brandId))}
       />
       <h1 className="text-3xl font-bold text-gray-900 mb-2">{brandName} Products</h1>
       <p className="text-gray-600 mb-6">
