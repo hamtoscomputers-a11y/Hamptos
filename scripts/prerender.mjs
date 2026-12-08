@@ -15,7 +15,7 @@
 // Deliberately NOT prerendered (they keep today's shell):
 //   /                    dist/index.html is also the SPA fallback for every route
 //   /products            its file would also answer /products?category=N
-//   test products        ERP ids in SKIP_IDS, pending ticket P0-05
+//   test products and retired duplicates   ids in src/lib/seo-exclusions.json (P0-05, P0-06)
 //   products with no name, and brands with no products.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs"
@@ -27,7 +27,9 @@ const DIST = path.join(ROOT, "dist")
 const SNAPSHOT = path.join(ROOT, "scripts", "catalogue-snapshot.json")
 const API = process.env.SITEMAP_API_URL || "https://portal.hamtos.com/api/v1"
 const KEY = process.env.VITE_API_KEY || "s40cs8wg4cwwo8cgsko0o4g88www8g4co8w4k004"
-const SKIP_IDS = new Set(["70", "71", "494"])
+const EXCL = JSON.parse(readFileSync(path.join(ROOT, "src", "lib", "seo-exclusions.json"), "utf8"))
+const SKIP_IDS = new Set([...EXCL.testProductIds, ...EXCL.retiredDuplicateIds].map(String))
+const SKIP_BRANDS = new Set(EXCL.noindexBrandIds.map(String))
 
 const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -150,7 +152,7 @@ async function main() {
   let nBrands = 0
   for (const b of cat.brands ?? []) {
     const items = [...bySlug.entries()].filter(([, p]) => String(p.brand?.id) === String(b.id))
-    if (!items.length) continue
+    if (!items.length || SKIP_BRANDS.has(String(b.id))) continue
     const links = items.map(([slug, p]) => `<li><a href="/product/${slug}">${esc(p.name)}</a></li>`).join("")
     const body =
       `<main style="${FALLBACK_STYLE}"><h1>${esc(b.name)} Products</h1>` +

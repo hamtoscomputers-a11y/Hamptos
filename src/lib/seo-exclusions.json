@@ -1,0 +1,6 @@
+{
+  "_note": "Records kept out of search. Used by ProductDetail, BrandProductsPage, scripts/prerender.mjs and scripts/generate-sitemap.mjs. Remove an id here once the ERP no longer serves it.",
+  "testProductIds": [70, 71, 494],
+  "retiredDuplicateIds": [239, 86, 148],
+  "noindexBrandIds": [32]
+}

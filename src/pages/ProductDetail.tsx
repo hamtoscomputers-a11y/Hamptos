@@ -34,6 +34,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { toast } from "@/hooks/use-toast"
 import Seo from "@/components/Seo"
 import { buildProductSeo } from "@/lib/productSeo"
+import seoExclusions from "@/lib/seo-exclusions.json"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
 
 /** The sticky section nav's targets, in page order. */
@@ -267,6 +268,7 @@ const ProductDetail = () => {
         image={seo.image}
         type="product"
         jsonLd={seo.jsonLd}
+        noindex={[...seoExclusions.testProductIds, ...seoExclusions.retiredDuplicateIds].includes(Number(data.id))}
       />
       <div className="min-h-screen bg-canvas pb-20">
         <div className="bg-card">
