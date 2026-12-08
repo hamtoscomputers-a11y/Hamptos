@@ -62,7 +62,7 @@ const ProductSpecTable = ({ brand, code, name, sku, category, inStock, keyInform
   return (
     <PdpSection
       id="specifications"
-      title={`Specifications for ${name || [brand, code].filter(Boolean).join(" ")}`}
+      title={`Specifications for ${name?.trim() || [brand, code].filter(Boolean).join(" ")}`}
       description={`${total} ${total === 1 ? "detail" : "details"} from the manufacturer's datasheet and our catalogue.`}
       flush
     >

@@ -439,7 +439,7 @@ const ProductDetail = () => {
           <QuestionsAnswers productId={String(product.id)} name={product.name} code={product.code} />
         </div>
 
-        <TechnicalSupportBanner product={product.code || product.name} />
+        <TechnicalSupportBanner product={product.code && !/^\d+$/.test(product.code) ? product.code : product.name?.trim()} />
 
         <ResourcesDownloads productId={String(product.id)} />
 
