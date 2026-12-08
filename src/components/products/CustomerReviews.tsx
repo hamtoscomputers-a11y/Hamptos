@@ -1,24 +1,20 @@
 import { useState } from "react"
-import { Check, SquarePen } from "lucide-react"
+import { BadgeCheck, MessageSquarePlus, Star } from "lucide-react"
 import RatingStars from "./RatingStars"
+import PdpSection from "./PdpSection"
 import WriteReviewDialog from "./WriteReviewDialog"
 import { useProductReviews } from "@/api/hooks/useProducts"
 import type { ProductReviewSummary } from "@/api/types"
 
 interface CustomerReviewsProps {
-  /** Whose reviews to show. Without it the section renders its empty state. */
   productId?: string
-  /** Named in the modal, so the reviewer can see what they are reviewing. */
   productName?: string
-  /** Overrides the ERP's reviews. Used by stories and tests, not by the page. */
   reviews?: DisplayReview[]
 }
 
-/** One row of the list, in the shape this section draws. */
 interface DisplayReview {
   id: string | number
   author: string
-  /** Already formatted for display. */
   date: string
   rating: number
   body: string
@@ -33,59 +29,38 @@ const EMPTY_SUMMARY: ProductReviewSummary = {
   counts: { "5": 0, "4": 0, "3": 0, "2": 0, "1": 0 },
 }
 
-/**
- * `4/25/26`, as the design writes it.
- *
- * The ERP sends `YYYY-MM-DD HH:MM:SS`, which Safari will not parse — hence the
- * split rather than `new Date(value)`. An unparseable value is shown as it
- * arrived instead of as "Invalid Date".
- */
+/** ERP timestamps are `YYYY-MM-DD hh:mm:ss`; show "12 Nov 2026". */
 const formatReviewDate = (value: string) => {
   const [datePart] = (value || "").split(" ")
   const [year, month, day] = datePart.split("-").map(Number)
-
-  if (!year || !month || !day) {
-    return value
-  }
-
-  return `${month}/${day}/${String(year).slice(-2)}`
+  if (!year || !month || !day) return value
+  return new Date(year, month - 1, day).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
 }
 
-/** A usable average, or null for "no rating" — never 0.0 by accident. */
 const toAverage = (value: unknown): number | null => {
-  if (value === null || value === undefined || value === "") {
-    return null
-  }
-
+  if (value === null || value === undefined || value === "") return null
   const parsed = Number(value)
-
   return Number.isFinite(parsed) ? parsed : null
 }
 
-/** Solid green disc with a white tick — the design's #34CF00 verified mark. */
-const VerifiedMark = () => (
-  <span className="flex h-[13px] w-[13px] flex-shrink-0 items-center justify-center rounded-full bg-review-verified">
-    <Check size={9} strokeWidth={3.5} className="text-white" aria-hidden />
-  </span>
-)
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("") || "?"
 
 /**
- * "Customer Reviews", per the Figma's blocks at x212:
- *
- *   heading           28 / 28.9 / -2%  #000000, with "Write a review" at x1396
- *   summary  1304 x 175, gap 104, 1px #000000 at 50% top and bottom
- *   review   1303 x 120, gap 96,  1px #000000 at 50% underneath
- *
- * This section runs on its own palette: #0073ED stars and bars, #D9D9D9 tracks,
- * #DDDDDD empty stars, #8896A1 meta text, #34CF00 verified marks.
- *
- * Reviews come from the ERP, which publishes only what has been approved under
- * Products → Customer Reviews. A product with none renders the empty state
- * rather than sample content — the section is on a live shop, and invented
- * reviews would read as real ones.
+ * Customer reviews: the score and its spread on the left, the reviews on the
+ * right. Each star bar is also a filter, so a buyer worried about the 1-star
+ * reviews can read only those — the question most people open this section
+ * with. "Verified buyer" appears only where the ERP matched the reviewer's
+ * email to an invoice for this product.
  */
 const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsProps) => {
   const [writeOpen, setWriteOpen] = useState(false)
+  const [filter, setFilter] = useState<number | null>(null)
   const { data, isLoading } = useProductReviews(productId ?? "")
 
   const list: DisplayReview[] =
@@ -94,17 +69,11 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
       id: review.id,
       author: review.author,
       date: formatReviewDate(review.created_at),
-      // Coerced rather than trusted: PHP hands back numbers as strings often
-      // enough, and one bad row should not take the section down.
       rating: Number(review.rating) || 0,
-      // The headline stands in when someone rated without writing anything, so
-      // the row is never a bare pair of dates and stars.
       body: review.body ?? review.title ?? "",
       verified: review.verified_buyer,
     }))
 
-  // The counts span every approved review, while the list above is the newest
-  // page of them — so a product with 44 reviews shows five and still says 44.
   const summaryFromApi = data?.summary ?? EMPTY_SUMMARY
   const summary = reviews
     ? {
@@ -114,127 +83,124 @@ const CustomerReviews = ({ productId, productName, reviews }: CustomerReviewsPro
           STAR_LEVELS.map((level) => [String(level), list.filter((review) => Math.round(review.rating) === level).length]),
         ) as ProductReviewSummary["counts"],
       }
-    : {
-        ...summaryFromApi,
-        // Guarded the same way as the ratings above: anything that is not a
-        // number reads as unrated rather than throwing on `toFixed`. Checked
-        // before coercion, since `Number(null)` is 0 and would print an
-        // average of 0.0 for a product nobody has rated.
-        average: toAverage(summaryFromApi.average),
-        total: Number(summaryFromApi.total) || 0,
-      }
+    : { ...summaryFromApi, average: toAverage(summaryFromApi.average), total: Number(summaryFromApi.total) || 0 }
+
+  const shown = filter === null ? list : list.filter((review) => Math.round(review.rating) === filter)
+
+  const writeButton = (
+    <button
+      type="button"
+      onClick={() => setWriteOpen(true)}
+      disabled={!productId}
+      className="flex h-10 items-center gap-2 rounded-lg px-4 text-[14px] font-semibold text-ink ring-1 ring-line transition-colors hover:bg-fg/[0.04] disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      <MessageSquarePlus size={17} aria-hidden />
+      Write a review
+    </button>
+  )
 
   return (
-    <section className="container mx-auto px-4 pt-10" aria-labelledby="customer-reviews-heading">
-      <div className="flex items-start justify-between gap-4">
-        <h2
-          id="customer-reviews-heading"
-          className="border-l-[3px] border-brand-700 pl-3 text-[18px] font-semibold leading-tight text-ink md:text-[20px]"
-        >
-          Customer Reviews
-        </h2>
-
-        {/* x1396 + 120 = 1516, the column's right edge — so it sits flush right.
-            A button rather than a link: it opens the form in place instead of
-            sending someone away from the product they are reviewing. */}
-        <button
-          type="button"
-          onClick={() => setWriteOpen(true)}
-          disabled={!productId}
-          className="mt-1 flex flex-shrink-0 items-center gap-[5px] text-[14px] text-review-star hover:underline disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <SquarePen size={16} aria-hidden />
-          Write a review
-        </button>
-      </div>
-
-      {/* 30px under the heading. Rules top and bottom, nothing on the sides. */}
-      <div className="mt-[30px] flex flex-col items-center gap-8 border-y border-fg/50 py-6 lg:h-[175px] lg:flex-row lg:justify-center lg:gap-[104px] lg:py-0">
-        <div className="flex-shrink-0 text-center">
-          <p className="text-[28px] font-semibold leading-none text-ink">
-            {summary.average !== null ? summary.average.toFixed(1) : "—"}
-          </p>
-          <RatingStars
-            rating={summary.average ?? 0}
-            size={24}
-            className="mt-2 justify-center"
-            fillClass="text-review-star"
-            emptyClass="text-surface-mist"
-          />
-          <p className="mt-2 text-[12px] text-ink">
-            ({summary.total} {summary.total === 1 ? "Review" : "Reviews"})
-          </p>
+    <PdpSection
+      id="reviews"
+      title="Customer reviews"
+      description={summary.total > 0 ? `What ${summary.total} ${summary.total === 1 ? "buyer says" : "buyers say"} about this product.` : undefined}
+      action={writeButton}
+    >
+      {summary.total === 0 && list.length === 0 ? (
+        <div className="flex flex-col items-center py-6 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-flash/15">
+            <Star size={22} className="fill-flash text-flash" aria-hidden />
+          </span>
+          <p className="mt-3 text-[16px] font-semibold text-ink">{isLoading && productId ? "Loading reviews…" : "No reviews yet"}</p>
+          {!isLoading && (
+            <p className="mt-1 max-w-sm text-[14px] text-ink-body">
+              Bought this product? Your review helps other IT teams choose the right hardware.
+            </p>
+          )}
         </div>
-
-        <ul className="w-full max-w-[672px]">
-          {STAR_LEVELS.map((level) => {
-            const count = summary.counts[String(level) as keyof ProductReviewSummary["counts"]] ?? 0
-            const share = summary.total ? (count / summary.total) * 100 : 0
-
-            return (
-              <li key={level} className="flex h-[21px] items-center gap-3 text-[12px] text-review-meta">
-                <span className="w-[52px] flex-shrink-0">{level} Stars</span>
-                <span className="h-[6px] flex-1 rounded-full bg-surface-line">
-                  <span className="block h-full rounded-full bg-review-star" style={{ width: `${share}%` }} />
-                </span>
-                <span className="w-[24px] flex-shrink-0 text-right">{count}</span>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-
-      {list.length > 0 ? (
-        <ul>
-          {list.map((review) => (
-            <li
-              key={review.id}
-              className="flex flex-col gap-4 border-b border-fg/50 py-5 sm:flex-row sm:gap-[96px] lg:min-h-[120px] lg:py-[18px]"
-            >
-              <div className="w-[116px] flex-shrink-0">
-                <p className="text-[12px] font-medium text-ink">{review.author}</p>
-                <p className="mt-1 text-[11px] text-review-meta">Posted on {review.date}</p>
-                {/* Only where it was earned. The badge means the email given
-                    matched a customer invoiced for this product, so showing it
-                    on every row would make it mean nothing. */}
-                {review.verified && (
-                  <p className="mt-2.5 flex items-center gap-1.5 text-[11px] text-review-meta">
-                    <VerifiedMark />
-                    Verified Buyer
-                  </p>
-                )}
-              </div>
-
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <RatingStars
-                    rating={review.rating}
-                    size={12}
-                    fillClass="text-review-star"
-                    emptyClass="text-surface-mist"
-                  />
-                  <span className="text-[12px] text-ink">{review.rating.toFixed(1)}</span>
-                </div>
-                {review.body && <p className="mt-2.5 text-[12px] leading-[1.4] text-ink">{review.body}</p>}
-              </div>
-            </li>
-          ))}
-        </ul>
       ) : (
-        <p className="border-b border-fg/50 py-8 text-[13px] text-review-meta">
-          {isLoading && productId ? "Loading reviews…" : "No reviews yet. Be the first to review this product."}
-        </p>
+        <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
+          <div>
+            <div className="flex items-end gap-3">
+              <p className="tabular text-[44px] font-semibold leading-none text-ink">
+                {summary.average !== null ? summary.average.toFixed(1) : "—"}
+              </p>
+              <div className="pb-1">
+                <RatingStars rating={summary.average ?? 0} size={18} fillClass="text-flash" emptyClass="text-line" />
+                <p className="mt-1 text-[13px] text-ink-body">
+                  {summary.total} {summary.total === 1 ? "review" : "reviews"}
+                </p>
+              </div>
+            </div>
+
+            <ul className="mt-5 space-y-1" aria-label="Filter reviews by rating">
+              {STAR_LEVELS.map((level) => {
+                const count = summary.counts[String(level) as keyof ProductReviewSummary["counts"]] ?? 0
+                const share = summary.total ? (count / summary.total) * 100 : 0
+                const active = filter === level
+                return (
+                  <li key={level}>
+                    <button
+                      type="button"
+                      disabled={count === 0}
+                      onClick={() => setFilter(active ? null : level)}
+                      aria-pressed={active}
+                      className={`flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-[13px] transition-colors disabled:cursor-default disabled:opacity-50 ${
+                        active ? "bg-brand-700/10 text-ink" : "text-ink-body enabled:hover:bg-fg/[0.04]"
+                      }`}
+                    >
+                      <span className="w-12 shrink-0 text-left">{level} star</span>
+                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-fg/[0.08]">
+                        <span className="block h-full rounded-full bg-flash" style={{ width: `${share}%` }} />
+                      </span>
+                      <span className="tabular w-6 shrink-0 text-right">{count}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            {filter !== null && (
+              <button type="button" onClick={() => setFilter(null)} className="mt-2 px-2 text-[13px] font-semibold text-link hover:underline">
+                Show all reviews
+              </button>
+            )}
+          </div>
+
+          <ul className="divide-y divide-line">
+            {shown.map((review) => (
+              <li key={review.id} className="py-5 first:pt-0 last:pb-0">
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-700/10 text-[14px] font-semibold text-link"
+                  >
+                    {initials(review.author)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-x-2 text-[14px] font-semibold text-ink">
+                      {review.author}
+                      {review.verified && (
+                        <span className="flex items-center gap-1 text-[12px] font-medium text-success-dark">
+                          <BadgeCheck size={14} aria-hidden />
+                          Verified buyer
+                        </span>
+                      )}
+                    </p>
+                    <p className="text-[12.5px] text-ink-grey">{review.date}</p>
+                  </div>
+                </div>
+                <RatingStars rating={review.rating} size={15} className="mt-3" fillClass="text-flash" emptyClass="text-line" />
+                {review.body && <p className="mt-2 max-w-[70ch] text-[14.5px] leading-relaxed text-ink-body">{review.body}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {productId && (
-        <WriteReviewDialog
-          open={writeOpen}
-          onOpenChange={setWriteOpen}
-          productId={productId}
-          productName={productName}
-        />
+        <WriteReviewDialog open={writeOpen} onOpenChange={setWriteOpen} productId={productId} productName={productName} />
       )}
-    </section>
+    </PdpSection>
   )
 }
 
