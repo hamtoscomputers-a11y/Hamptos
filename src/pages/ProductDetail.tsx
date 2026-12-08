@@ -32,8 +32,8 @@ import { toggleWishlistItem } from "@/store/wishlistSlice"
 import type { AppDispatch, RootState } from "@/store"
 import { useDispatch, useSelector } from "react-redux"
 import { toast } from "@/hooks/use-toast"
-import Seo, { SITE_NAME, SITE_URL, toDescription } from "@/components/Seo"
-import { createSlug } from "@/lib/utils"
+import Seo from "@/components/Seo"
+import { buildProductSeo } from "@/lib/productSeo"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
 
 /** The sticky section nav's targets, in page order. */
@@ -227,52 +227,22 @@ const ProductDetail = () => {
   // After fetching product data - use quantity from API
   const availableQty = Number(data.quantity || 0)
 
-  // One canonical URL per product: the name slug the product cards link to.
-  // The same product also opens at its ERP code (/product/00294645); both
-  // forms point search engines here.
-  const canonicalUrl = `${SITE_URL}/product/${createSlug(product.name || "")}`
-  const seoDescription =
-    toDescription(product.meta) ||
-    toDescription(product.overview) ||
-    toDescription(product.details) ||
-    toDescription(product.product_details) ||
-    `Buy ${product.name} from ${SITE_NAME}, IT and networking hardware distributor in Dubai, UAE.`
   const categoryId = typeof data.category === "object" && data.category ? (data.category as any).id : ""
-  const productJsonLd: Record<string, unknown>[] = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: product.name,
-      ...(product.image.startsWith("http") ? { image: [product.image, ...photos.filter((u) => u.startsWith("http"))] } : {}),
-      description: seoDescription,
-      ...(product.code ? { sku: product.code } : {}),
-      ...(brandName && brandName !== "Hamtos" ? { brand: { "@type": "Brand", name: brandName } } : {}),
-      ...(product.price > 0
-        ? {
-            offers: {
-              "@type": "Offer",
-              url: canonicalUrl,
-              priceCurrency: "AED",
-              price: product.price.toFixed(2),
-              availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-              seller: { "@type": "Organization", name: SITE_NAME },
-            },
-          }
-        : {}),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        ...(categoryName && categoryId
-          ? [{ "@type": "ListItem", position: 2, name: categoryName, item: `${SITE_URL}/products?category=${categoryId}` }]
-          : []),
-        { "@type": "ListItem", position: categoryName && categoryId ? 3 : 2, name: product.name, item: canonicalUrl },
-      ],
-    },
-  ]
-
+  const seo = buildProductSeo({
+    name: product.name,
+    code: product.code,
+    image: product.image,
+    photos,
+    brandName,
+    price: product.price,
+    inStock: product.inStock,
+    categoryName,
+    categoryId,
+    meta: product.meta,
+    overview: product.overview,
+    details: product.details,
+    product_details: product.product_details,
+  })
   return (
     <>
       <RecordRecentlyViewed
@@ -291,12 +261,12 @@ const ProductDetail = () => {
         }}
       />
       <Seo
-        title={`${product.name} | ${SITE_NAME} UAE`}
-        description={seoDescription}
-        canonical={canonicalUrl}
-        image={product.image.startsWith("http") ? product.image : undefined}
+        title={seo.title}
+        description={seo.description}
+        canonical={seo.canonical}
+        image={seo.image}
         type="product"
-        jsonLd={productJsonLd}
+        jsonLd={seo.jsonLd}
       />
       <div className="min-h-screen bg-canvas pb-20">
         <div className="bg-card">

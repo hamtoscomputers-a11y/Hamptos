@@ -47,6 +47,11 @@ export default defineConfig(({ mode }) => {
     mode === 'development' &&
     componentTagger(),
   ].filter(Boolean),
+  // Only used by the prerender SSR build (P0-01): react-helmet-async ships as
+  // CommonJS, so Node cannot import its named exports unless it is bundled.
+  ssr: {
+    noExternal: ["react-helmet-async"],
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
