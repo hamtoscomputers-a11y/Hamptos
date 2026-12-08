@@ -1,0 +1,74 @@
+/**
+ * Build-time prerender (ticket P0-01). Compiled by `vite build --ssr` and
+ * driven by scripts/prerender.mjs. It renders the same <Seo> component the
+ * browser uses, so the tags in the first HTML response are exactly the ones
+ * react-helmet-async would write after JavaScript runs. Helmet marks them
+ * data-rh="true" and replaces them on hydration, so nothing is duplicated.
+ */
+import { renderToString } from "react-dom/server"
+import { HelmetProvider, type HelmetServerState } from "react-helmet-async"
+import { StaticRouter } from "react-router-dom/server"
+import Seo, { SITE_URL } from "@/components/Seo"
+import { buildProductSeo, type ProductSeoInput } from "@/lib/productSeo"
+import { createSlug } from "@/lib/utils"
+
+type SeoProps = Parameters<typeof Seo>[0]
+
+function head(url: string, props: SeoProps): string {
+  const ctx: { helmet?: HelmetServerState } = {}
+  renderToString(
+    <HelmetProvider context={ctx}>
+      <StaticRouter location={url}>
+        <Seo {...props} />
+      </StaticRouter>
+    </HelmetProvider>,
+  )
+  const h = ctx.helmet!
+  return [h.title.toString(), h.meta.toString(), h.link.toString(), h.script.toString()].join("\n    ")
+}
+
+export { createSlug, SITE_URL }
+
+export const pages = {
+  quote: () =>
+    head("/get-quote", {
+      title: "Request a Quote | Hamtos Computers",
+      description: "Request a quote for IT and networking hardware from Hamtos Computers, distributor in Dubai, UAE.",
+    }),
+  terms: () =>
+    head("/terms-and-conditions", {
+      title: "Terms and Conditions - Hamtos Computers",
+      description: "Terms and Conditions for Hamtos Computers - Read our terms of service, policies, and user agreements.",
+    }),
+  privacy: () =>
+    head("/privacy-policy", {
+      title: "Privacy Policy - Hamtos Computers",
+      description: "Privacy Policy for Hamtos Computers - Learn how we collect, use, and protect your personal information.",
+    }),
+  returns: () =>
+    head("/returns-and-refund-policy", {
+      title: "Returns and Refund Policy - Hamtos Computers",
+      description: "Returns and Refund Policy for Hamtos Computers - Learn about our return, exchange, and refund procedures.",
+    }),
+  brand: (id: string, brandName: string) =>
+    head(`/brand/${id}/products`, {
+      title: `${brandName} Products in UAE | Hamtos Computers`,
+      description: `Shop ${brandName} networking and IT hardware from Hamtos Computers, distributor in Dubai with delivery across the UAE.`,
+    }),
+  product: (input: ProductSeoInput) => {
+    const seo = buildProductSeo(input)
+    const path = new URL(seo.canonical).pathname
+    return {
+      path,
+      seo,
+      head: head(path, {
+        title: seo.title,
+        description: seo.description,
+        canonical: seo.canonical,
+        image: seo.image,
+        type: "product",
+        jsonLd: seo.jsonLd,
+      }),
+    }
+  },
+}
