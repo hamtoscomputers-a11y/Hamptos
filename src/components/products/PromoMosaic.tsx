@@ -1,5 +1,7 @@
 import { useState } from "react"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Banknote, FileText, Network, PhoneCall, Truck, type LucideIcon } from "lucide-react"
+import { Link } from "react-router-dom"
+import { CONTACT } from "@/components/header/navigation"
 import { usePromoBanners } from "@/api/hooks/useProducts"
 
 export interface PromoTile {
@@ -49,12 +51,37 @@ const TILE = "group block overflow-hidden rounded-2xl bg-surface-tile ring-1 rin
 const isPlaceholderCopy = (text?: string) =>
   !!text && /lorem ipsum|artwork blocks on the product detail page|^\s*(mosiac|miktrok)\s*$/i.test(text)
 
-const Tile = ({ tile, className, ratio }: { tile?: PromoTile; className: string; ratio: string }) => {
+/**
+ * What a tile says when the ERP left it without copy: the services Hamtos
+ * already states across the site. An image with nothing on it reads as an
+ * unfinished block; these give every tile a job.
+ */
+interface Fallback {
+  icon: LucideIcon
+  heading: string
+  body: string
+  href: string
+  cta: string
+}
+const FALLBACKS: Fallback[] = [
+  { icon: Truck, heading: "Express shipping across the UAE", body: "Delivered by DHL, FedEx and UPS.", href: "/products", cta: "Shop now" },
+  { icon: FileText, heading: "Business and project quotes", body: "Send your list and get one priced quote.", href: "/get-quote?source=promo-tile", cta: "Request a quote" },
+  { icon: Banknote, heading: "Cash on delivery", body: "Pay when your order arrives.", href: "/products", cta: "Shop now" },
+  { icon: PhoneCall, heading: "Talk to a specialist", body: "Advice on compatibility, licensing and lead times.", href: CONTACT.phoneHref, cta: "Call us" },
+  { icon: Network, heading: "Networking and IT hardware", body: "Switches, firewalls, Wi-Fi and servers in one place.", href: "/products", cta: "Shop now" },
+]
+
+const Tile = ({ tile, className, ratio, fallback }: { tile?: PromoTile; className: string; ratio: string; fallback: Fallback }) => {
   const [hasImage, setHasImage] = useState(true)
 
   const heading = isPlaceholderCopy(tile?.heading) ? undefined : tile?.heading
   const body = isPlaceholderCopy(tile?.body) ? undefined : tile?.body
-  const hasCopy = Boolean(heading || body)
+  const usesFallback = !(heading || body)
+  const shownHeading = usesFallback ? fallback.heading : heading
+  const shownBody = usesFallback ? fallback.body : body
+  const href = usesFallback ? fallback.href : tile?.href
+  const cta = usesFallback ? fallback.cta : tile?.href ? "Shop now" : undefined
+  const FallbackIcon = fallback.icon
 
   const artwork =
     tile && hasImage ? (
@@ -69,36 +96,47 @@ const Tile = ({ tile, className, ratio }: { tile?: PromoTile; className: string;
 
   // Copy is optional per tile: the Figma leaves its photo tile bare, and a
   // heading painted across a skyline would fight the picture.
-  const copy = hasCopy ? (
+  const copy = (
     <>
       {/* Shade rises from the bottom where the text sits, so white type stays
           legible over any artwork the shop uploads. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" aria-hidden />
+      {artwork && <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" aria-hidden />}
       <div className="absolute inset-x-0 bottom-0 p-5 text-white md:p-6">
-        {heading && <p className="text-[19px] font-semibold leading-tight drop-shadow-sm">{heading}</p>}
-        {body && <p className="mt-1 line-clamp-2 max-w-[46ch] text-[13.5px] leading-snug text-white/85">{body}</p>}
-        {tile?.href && (
+        {usesFallback && (
+          <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 ring-1 ring-inset ring-white/25 backdrop-blur">
+            <FallbackIcon size={19} aria-hidden />
+          </span>
+        )}
+        {shownHeading && <p className="text-[19px] font-semibold leading-tight drop-shadow-sm">{shownHeading}</p>}
+        {shownBody && <p className="mt-1 line-clamp-2 max-w-[46ch] text-[13.5px] leading-snug text-white/85">{shownBody}</p>}
+        {cta && (
           <span className="mt-3 inline-flex items-center gap-1.5 text-[13.5px] font-semibold">
-            Shop now
+            {cta}
             <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
           </span>
         )}
       </div>
     </>
-  ) : null
+  )
 
-  const box = `relative ${TILE} ${ratio} ${className}`
-
-  return tile?.href ? (
-    <a href={tile.href} className={box}>
+  // The brand surface shows through when a tile has no artwork or it fails.
+  const box = `brand-surface ${TILE} ${ratio} ${className}`
+  const inner = (
+    <>
       {artwork}
       {copy}
-    </a>
+    </>
+  )
+
+  if (!href) return <div className={box}>{inner}</div>
+  return href.startsWith("/") ? (
+    <Link to={href} className={box}>
+      {inner}
+    </Link>
   ) : (
-    <div className={box}>
-      {artwork}
-      {copy}
-    </div>
+    <a href={href} className={box}>
+      {inner}
+    </a>
   )
 }
 
@@ -135,19 +173,22 @@ const PromoMosaic = ({ tiles }: PromoMosaicProps) => {
       {/* Fixed rows only from `lg`; below that the tiles keep their aspect and
           stack, so the block never squashes. */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[210px_210px]">
-        <Tile tile={topLeft} ratio="aspect-[16/9] lg:aspect-auto" className="lg:col-start-1 lg:row-start-1" />
+        <Tile fallback={FALLBACKS[1]} tile={topLeft} ratio="aspect-[16/9] lg:aspect-auto" className="lg:col-start-1 lg:row-start-1" />
         <Tile
+          fallback={FALLBACKS[2]}
           tile={bottomLeft}
           ratio="aspect-[16/9] lg:aspect-auto"
           className="lg:col-start-1 lg:row-start-2"
         />
         <Tile
+          fallback={FALLBACKS[0]}
           tile={centre}
           ratio="aspect-[4/5] sm:aspect-[16/9] lg:aspect-auto"
           className="lg:col-start-2 lg:row-start-1 lg:row-span-2"
         />
-        <Tile tile={topRight} ratio="aspect-[16/9] lg:aspect-auto" className="lg:col-start-3 lg:row-start-1" />
+        <Tile fallback={FALLBACKS[3]} tile={topRight} ratio="aspect-[16/9] lg:aspect-auto" className="lg:col-start-3 lg:row-start-1" />
         <Tile
+          fallback={FALLBACKS[4]}
           tile={bottomRight}
           ratio="aspect-[16/9] lg:aspect-auto"
           className="lg:col-start-3 lg:row-start-2"

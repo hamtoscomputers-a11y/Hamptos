@@ -47,12 +47,12 @@ const NewsletterPanel = () => {
     // only — it closes the page against the footer.
     <section aria-labelledby="newsletter-heading" className="pb-12 pt-4">
       <div className="container mx-auto px-4">
-        <div className="grid items-center gap-6 rounded-2xl border border-brand-700/40 bg-gradient-to-r from-brand-100 to-card px-6 py-8 md:px-10 lg:grid-cols-2 lg:gap-12">
+        <div className="grid items-center gap-6 dark brand-surface rounded-2xl px-6 py-8 md:px-10 lg:grid-cols-2 lg:gap-12">
           <div>
-            <h2 id="newsletter-heading" className="text-[22px] font-semibold text-ink md:text-[24px]">
+            <h2 id="newsletter-heading" className="text-[22px] font-semibold text-white md:text-[24px]">
               {TITLE}
             </h2>
-            <p className="mt-1.5 text-[15px] text-ink-body">{SUBTITLE}</p>
+            <p className="mt-1.5 text-[15px] text-white/75">{SUBTITLE}</p>
           </div>
 
           <div>
@@ -68,26 +68,26 @@ const NewsletterPanel = () => {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@company.com"
-                className="h-12 w-full rounded-lg border border-line bg-canvas px-4 text-[15px] text-ink placeholder:text-ink-grey focus:border-brand-300 focus:outline-none focus:ring-1 focus:ring-brand-300 sm:flex-1"
+                className="h-12 w-full rounded-lg border border-white/25 bg-white/10 px-4 text-[15px] text-white placeholder:text-white/55 focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 sm:flex-1"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="h-12 whitespace-nowrap rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600 disabled:opacity-60"
+                className="h-12 whitespace-nowrap rounded-lg bg-white px-6 text-[15px] font-semibold text-[#004672] transition hover:bg-white/90 disabled:opacity-60"
               >
                 {status === "loading" ? "Subscribing…" : "Subscribe"}
               </button>
             </form>
 
-            <p className="mt-2.5 text-[13px] text-ink-grey" role={status === "error" ? "alert" : "status"}>
+            <p className="mt-2.5 text-[13px] text-white/65" role={status === "error" ? "alert" : "status"}>
               {status === "success" ? (
-                <span className="text-success-dark">Subscribed. Watch your inbox for the next update.</span>
+                <span className="text-white">Subscribed. Watch your inbox for the next update.</span>
               ) : status === "error" ? (
                 <span className="text-red-600 dark:text-red-400">That didn’t go through. Check the address and try again.</span>
               ) : (
                 <>
                   By subscribing you agree to the{" "}
-                  <Link to="/privacy-policy" className="text-link hover:underline">
+                  <Link to="/privacy-policy" className="text-white underline-offset-2 hover:underline">
                     privacy policy
                   </Link>
                   .

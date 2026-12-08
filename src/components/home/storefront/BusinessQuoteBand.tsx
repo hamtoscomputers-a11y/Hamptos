@@ -23,7 +23,7 @@ const STEPS = [
 const BusinessQuoteBand = () => (
   <section aria-labelledby="business-quote-heading" className="py-8 md:py-12">
     <div className="container mx-auto px-4">
-      <div className="grid gap-8 rounded-2xl border border-brand-700/40 bg-gradient-to-br from-brand-100 via-card to-card px-6 py-8 text-white sm:px-10 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:px-14">
+      <div className="grid gap-8 dark brand-surface rounded-2xl px-6 py-8 text-white sm:px-10 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:px-14">
         <div>
           <h2 id="business-quote-heading" className="text-[26px] font-bold leading-tight sm:text-[32px]">
             Buying for a project or an office?
@@ -35,13 +35,13 @@ const BusinessQuoteBand = () => (
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               to="/get-quote"
-              className="inline-flex h-11 items-center rounded-lg bg-brand-700 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-brand-600"
+              className="inline-flex h-11 items-center rounded-lg bg-white px-5 text-[14px] font-semibold text-[#004672] transition hover:bg-white/90"
             >
               Request a quote
             </Link>
             <a
               href={CONTACT.phoneHref}
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-fg/30 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-fg/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/35 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <PhoneCall size={16} aria-hidden />
               Call our sales team
@@ -51,10 +51,10 @@ const BusinessQuoteBand = () => (
 
         <ol className="grid gap-3 sm:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="rounded-xl border border-line bg-canvas/60 p-5">
+            <li key={step.title} className="rounded-xl bg-white/10 p-5 ring-1 ring-inset ring-white/20 backdrop-blur">
               <span
                 aria-hidden
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 text-[14px] font-bold"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[14px] font-bold text-[#004672]"
               >
                 {index + 1}
               </span>

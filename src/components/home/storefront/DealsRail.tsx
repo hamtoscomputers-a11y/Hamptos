@@ -26,7 +26,7 @@ const Deals = () => {
       products={products}
       isLoading={isLoading}
       showExplore={false}
-      tone="blue"
+      tone="brand"
     />
   )
 }

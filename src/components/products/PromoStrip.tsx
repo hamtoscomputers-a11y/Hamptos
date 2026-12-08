@@ -1,21 +1,13 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
+import { ArrowRight } from "lucide-react"
 import { usePromoBanners } from "@/api/hooks/useProducts"
 
 interface PromoStripProps {
-  /**
-   * Overrides the ERP's artwork for the 237 x 150 left panel. Bundled asset,
-   * absolute URL, or a path under `public/`. Missing artwork is omitted so
-   * mobile does not keep an empty grey band the height of the photo.
-   */
   image?: string
-  /** Describes the artwork. Empty by default — the copy lives in the DOM, not in the image. */
   imageAlt?: string
-  /** The black sentences, one per line. */
   lines?: string[]
-  /** The blue bulleted keywords under the copy. */
   tags?: string[]
-  /** The button. */
   cta?: { label: string; href: string }
 }
 
@@ -23,34 +15,18 @@ const DEFAULT_LINES = [
   "Connect The Internet More Convenient With Wireless Products.",
   "Choose Various Wireless Products To Build A WiFi Network, Including Access Points, Controllers, Etc.",
 ]
-
 const DEFAULT_TAGS = ["WiFi 6 AP", "802.11ac Wave 2 AP", "Outdoor AP", "WLAN Controllers"]
 
 /**
- * The promo strip between the mosaic and Product Overview, per the Figma's
- * 1304 x 150 band at x212 on a #D9D9D9 fill:
- *
- *   photo    237 x 150 at x0    — flush left, full bleed against the fill
- *   copy     772 x 60  at x267  — 30 clear of the photo, vertically centred
- *   button   177 x 38  at x1097 — radius 6, #1A74BB, 30 clear of the right edge
- *
- * Content comes from the ERP under Front End → Promo Banners. Props override
- * it, and the Figma's copy stands in until a banner has been set up — so the
- * section never renders as an empty grey band.
+ * The product page's promo banner, from the ERP's Promo Banners → product
+ * strip: artwork on the left fading into the brand-blue panel, the first line
+ * as a headline, the second as supporting text, tags as chips and one CTA.
  */
 const PromoStrip = ({ image, imageAlt, lines, tags, cta }: PromoStripProps) => {
-  // The src that failed, not a boolean: the artwork swaps from the placeholder
-  // to the ERP's once the query resolves, and a boolean would keep the panel
-  // blank because the placeholder had 404'd a moment earlier.
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const { data } = usePromoBanners()
-
-  // Only the first active banner is shown. The block is one strip in the
-  // design, so a second row is a scheduled replacement, not a carousel.
   const banner = data?.product_strip?.[0]
 
-  // Once a banner exists its content is authoritative, empty fields included —
-  // the Figma's copy only stands in while nothing has been set up in the ERP.
   const resolvedImage = image ?? banner?.image ?? "/promo-strip.png"
   const resolvedAlt = imageAlt ?? banner?.alt ?? ""
   const resolvedLines =
@@ -60,56 +36,59 @@ const PromoStrip = ({ image, imageAlt, lines, tags, cta }: PromoStripProps) => {
     label: banner?.button_label || "Check Now",
     href: banner?.link || "/products",
   }
-
   const showImage = Boolean(resolvedImage) && resolvedImage !== failedSrc
+  const [headline, ...rest] = resolvedLines
+  // "CHECK NOW" in the ERP reads as shouting on a button; sentence case it.
+  const ctaLabel = resolvedCta.label.charAt(0).toUpperCase() + resolvedCta.label.slice(1).toLowerCase()
 
   return (
-    <section className="container mx-auto px-4 pt-3 md:pt-10" aria-label="Wireless products">
-      <div className="flex flex-col overflow-hidden rounded-[10px] bg-surface-line md:h-[150px] md:flex-row md:items-stretch">
-        {/* 237 of the Figma's 1304. Shorter on small screens so the stacked
-            card is the photo + copy, not a 150px image over empty grey.
-            The box is omitted when artwork 404s, so mobile does not keep a
-            blank grey band the height of the missing photo. */}
+    <section className="container mx-auto px-4 pt-5 md:pt-6" aria-label="Featured range">
+      <div className="dark brand-surface flex flex-col rounded-2xl md:min-h-[180px] md:flex-row md:items-stretch">
         {showImage && (
-          <div className="h-[88px] w-full flex-shrink-0 md:h-[150px] md:w-[237px]">
+          <div className="relative h-[130px] w-full shrink-0 md:h-auto md:w-[300px]">
             <img
               src={resolvedImage}
               alt={resolvedAlt}
               loading="lazy"
               onError={() => setFailedSrc(resolvedImage)}
-              className="h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            {/* Fades the artwork into the panel so the two read as one. */}
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-[#004672] to-transparent md:bg-gradient-to-l"
+              aria-hidden
             />
           </div>
         )}
-
-        <div className="flex flex-col gap-2 px-3.5 py-3 md:flex-1 md:flex-row md:items-center md:justify-between md:gap-8 md:px-[30px] md:py-0">
-          {/* 772 at the Figma's width; 3px between rows, 26px between tags. */}
-          <div className="min-w-0 md:max-w-[772px]">
-            {resolvedLines.map((line) => (
-              <p key={line} className="text-[14px] leading-[18px] text-ink">
+        <div className="flex flex-1 flex-col gap-5 px-6 py-6 md:flex-row md:items-center md:justify-between md:gap-10 md:px-10">
+          <div className="min-w-0 max-w-[760px]">
+            {headline && <p className="text-[19px] font-semibold leading-snug text-white md:text-[22px]">{headline}</p>}
+            {rest.map((line) => (
+              <p key={line} className="mt-1.5 text-[14.5px] leading-relaxed text-white/75">
                 {line}
               </p>
             ))}
-
             {resolvedTags.length > 0 && (
-              <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-0.5 md:mt-[3px] md:gap-x-[26px] md:gap-y-[3px]">
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {resolvedTags.map((tag) => (
-                  <li key={tag} className="text-[14px] leading-[18px] text-link">
-                    {/* The bullet is part of the blue keyword in the Figma, not a
-                        list marker, so it stays inside the text and out of the
-                        accessibility tree. */}
-                    <span aria-hidden>•</span> {tag}
+                  <li key={tag}>
+                    <Link
+                      to={`/products?search=${encodeURIComponent(tag)}`}
+                      className="inline-flex h-8 items-center rounded-full bg-white/10 px-3.5 text-[13px] font-medium text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white/20"
+                    >
+                      {tag}
+                    </Link>
                   </li>
                 ))}
               </ul>
             )}
           </div>
-
           <Link
             to={resolvedCta.href}
-            className="flex h-[38px] w-full flex-shrink-0 items-center justify-center rounded-md bg-brand-700 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-800 md:w-[177px]"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-white px-6 text-[15px] font-semibold text-[#004672] transition hover:bg-white/90 md:self-center"
           >
-            {resolvedCta.label}
+            {ctaLabel}
+            <ArrowRight size={17} aria-hidden />
           </Link>
         </div>
       </div>
