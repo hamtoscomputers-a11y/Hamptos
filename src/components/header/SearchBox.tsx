@@ -105,7 +105,7 @@ const SearchBox = ({ value, onChange, onSubmit, className = "", idSuffix = "" }:
       <label htmlFor={inputId} className="sr-only">
         Search products
       </label>
-      <div className="flex h-11 overflow-hidden rounded-lg border border-line bg-canvas transition-colors focus-within:border-brand-300 focus-within:ring-1 focus-within:ring-brand-300">
+      <div className="page-theme flex h-11 overflow-hidden rounded-lg border border-white/15 bg-card transition-colors focus-within:border-brand-300 focus-within:ring-2 focus-within:ring-brand-300/60">
         <Search size={18} className="ml-3.5 shrink-0 self-center text-ink-grey" aria-hidden />
         <input
           id={inputId}
@@ -124,11 +124,11 @@ const SearchBox = ({ value, onChange, onSubmit, className = "", idSuffix = "" }:
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
           placeholder="Search switches, firewalls, model numbers…"
-          className="min-w-0 flex-1 bg-transparent px-3 text-[15px] text-ink placeholder:text-ink-grey focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 flex-1 !bg-transparent px-3 text-[15px] text-ink placeholder:text-ink-grey focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         <button
           type="submit"
-          className="shrink-0 bg-brand-700 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+          className="shrink-0 bg-brand-400 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
         >
           Search
         </button>
@@ -139,7 +139,7 @@ const SearchBox = ({ value, onChange, onSubmit, className = "", idSuffix = "" }:
           id={listId}
           role="listbox"
           aria-label="Product suggestions"
-          className="absolute inset-x-0 top-full z-[120] mt-2 overflow-hidden rounded-xl border border-line bg-raised py-1 shadow-2xl shadow-black/50"
+          className="page-theme absolute inset-x-0 top-full z-[120] mt-2 overflow-hidden rounded-xl border border-line bg-raised py-1 text-ink shadow-2xl shadow-black/25"
         >
           {suggestions.map((item, index) => {
             const price = Number(item.promo_price) > 0 ? Number(item.promo_price) : Number(item.price)

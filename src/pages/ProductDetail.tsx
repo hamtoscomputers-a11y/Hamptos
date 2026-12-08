@@ -298,7 +298,7 @@ const ProductDetail = () => {
         type="product"
         jsonLd={productJsonLd}
       />
-      <div className="min-h-screen bg-canvas pb-20 md:pb-0">
+      <div className="min-h-screen bg-canvas pb-20">
         <div className="bg-card">
           <div className="container mx-auto px-4 pb-8 pt-4 md:pt-5">
             {/* Breadcrumb trail, matching the BreadcrumbList in the page's JSON-LD. */}
@@ -330,6 +330,7 @@ const ProductDetail = () => {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[minmax(0,4.6fr)_minmax(0,4.6fr)_280px] lg:gap-8">
               <ProductGallery image={product.image} photos={photos} name={product.name} onSale={product.isOnSale} />
               <ProductPurchase
+              image={product.image}
                 name={product.name}
                 brand={product.brand}
                 productId={String(product.id)}

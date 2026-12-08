@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import {
   Award,
@@ -30,6 +30,8 @@ export interface PurchasePayload {
 }
 
 interface ProductPurchaseProps {
+  /** Main photo, shown in the sticky bar once the buy box scrolls away. */
+  image?: string
   name: string
   brand: string
   productId: string
@@ -131,6 +133,7 @@ const OptionGroup = ({ group, selected, onSelect }: { group: ProductOptionGroup;
  * one column price the other, and the phone's sticky bar adds the same line.
  */
 const ProductPurchase = ({
+  image,
   name,
   brand,
   productId,
@@ -148,6 +151,19 @@ const ProductPurchase = ({
   onToggleWishlist,
 }: ProductPurchaseProps) => {
   const navigate = useNavigate()
+  // The bar along the bottom appears once the buy box has scrolled out of
+  // view, so the price and the cart / quote buttons are always one click away.
+  const buyBoxRef = useRef<HTMLDivElement>(null)
+  const [buyBoxVisible, setBuyBoxVisible] = useState(true)
+  useEffect(() => {
+    const node = buyBoxRef.current
+    if (!node || typeof IntersectionObserver === "undefined") return
+    const observer = new IntersectionObserver(([entry]) => setBuyBoxVisible(entry.isIntersecting), {
+      rootMargin: "-110px 0px 0px 0px",
+    })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
   const { data: reviewData } = useProductReviews(productId)
   const { data: questionData } = useProductQuestions(productId)
   const { data: optionGroups } = useProductOptions(productId)
@@ -309,7 +325,7 @@ const ProductPurchase = ({
 
       {/* Buy box */}
       <aside aria-label="Buy" className="lg:sticky lg:top-[124px] lg:self-start">
-        <div className="rounded-xl bg-card p-5 ring-1 ring-line">
+        <div ref={buyBoxRef} className="rounded-xl bg-card p-5 ring-1 ring-line">
           <Price price={unitPrice} originalPrice={typeof originalPrice === "number" ? listPrice : undefined} />
 
           <p className="mt-4 text-[14px] text-ink-body">
@@ -384,6 +400,72 @@ const ProductPurchase = ({
           </p>
         </div>
       </aside>
+
+      {/* Tablet and desktop: once the buy box scrolls away, a bar along the
+          bottom keeps the price and the cart / quote buttons in reach. */}
+      <div
+        aria-hidden={buyBoxVisible}
+        className={`fixed inset-x-0 bottom-0 z-[90] hidden border-t border-line bg-card/95 shadow-[0_-8px_24px_-12px_rgb(0_0_0/0.25)] backdrop-blur transition-transform duration-200 md:block ${
+          buyBoxVisible ? "pointer-events-none translate-y-full" : "translate-y-0"
+        }`}
+      >
+        <div className="container mx-auto flex items-center gap-4 px-4 py-3">
+          {image && (
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-line">
+              <img src={image} alt="" className="max-h-full max-w-full object-contain p-1" />
+            </span>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[14.5px] font-semibold text-ink">{name}</p>
+            <p className={`text-[13px] ${inStock ? (availableQty > 0 && availableQty <= 5 ? "text-deal" : "text-success-dark") : "text-ink-grey"}`}>{stock}</p>
+          </div>
+          <div className="shrink-0 text-right">
+            <p className="tabular text-[20px] font-semibold leading-tight text-ink">
+              {unitPrice > 0 ? (
+                <>
+                  <span className="mr-1 align-top text-[12px] font-medium">AED</span>
+                  {formatAed(unitPrice)}
+                </>
+              ) : (
+                "Price on request"
+              )}
+            </p>
+            {typeof originalPrice === "number" && listPrice > unitPrice && (
+              <p className="tabular text-[12.5px] text-ink-grey line-through">AED {formatAed(listPrice)}</p>
+            )}
+          </div>
+          {inStock ? (
+            <>
+              <Link
+                to={quoteHref}
+                tabIndex={buyBoxVisible ? -1 : undefined}
+                className="hidden h-11 shrink-0 items-center gap-2 rounded-lg px-4 text-[14.5px] font-semibold text-ink ring-1 ring-line hover:bg-fg/[0.04] lg:flex"
+              >
+                <FileText size={17} aria-hidden />
+                Bulk quote
+              </Link>
+              <button
+                type="button"
+                onClick={addToCart}
+                tabIndex={buyBoxVisible ? -1 : undefined}
+                className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
+              >
+                <ShoppingCart size={17} aria-hidden />
+                Add to cart
+              </button>
+            </>
+          ) : (
+            <Link
+              to={quoteHref}
+              tabIndex={buyBoxVisible ? -1 : undefined}
+              className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
+            >
+              <FileText size={17} aria-hidden />
+              Request a quote
+            </Link>
+          )}
+        </div>
+      </div>
 
       {/* Phones: price and the main action stay within thumb reach. */}
       <div className="fixed inset-x-0 bottom-0 z-[90] flex items-center gap-3 border-t border-line bg-card/95 px-4 py-3 backdrop-blur md:hidden">

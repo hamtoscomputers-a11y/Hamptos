@@ -54,6 +54,11 @@ export default {
 				// Dark-only storefront (Dec 2026). Page canvas, raised panels (menus,
 				// hover) and hairlines. Cards use shadcn's `card` token.
 				canvas: 'rgb(var(--c-canvas) / <alpha-value>)',
+				// Header bands: the logo's own brand blue #004672, the same in both themes.
+				header: {
+					DEFAULT: 'rgb(var(--c-header) / <alpha-value>)',
+					deep: 'rgb(var(--c-header-deep) / <alpha-value>)',
+				},
 				// Hover and divider washes: black at low opacity on light, white on dark.
 				fg: 'rgb(var(--c-fg) / <alpha-value>)',
 				raised: 'rgb(var(--c-raised) / <alpha-value>)',

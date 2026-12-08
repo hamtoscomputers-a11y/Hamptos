@@ -10,7 +10,11 @@
   /* Two themes, switched by the `dark` class on <html> (next-themes).
      shadcn tokens are HSL triplets; the storefront palette (--c-*) is RGB
      triplets read by tailwind.config.ts as rgb(var(--c-x) / <alpha>). */
-  :root {
+  /* `.page-theme` re-applies the light palette inside the always-dark header
+     bands (e.g. the mega menu), so panels that open from the header follow
+     the page theme. In dark mode it is not matched and stays dark. */
+  :root,
+  html:not(.dark) .page-theme {
     color-scheme: light;
     --background: 216.0 21.7% 95.5%;
     --foreground: 0.0 0.0% 6.3%;
@@ -18,7 +22,7 @@
     --card-foreground: 0.0 0.0% 6.3%;
     --popover: 0 0% 100%;
     --popover-foreground: 0.0 0.0% 6.3%;
-    --primary: 205.6 75.6% 41.8%;
+    --primary: 203.2 100% 22.4%;
     --primary-foreground: 0 0% 100%;
     --secondary: 213.3 36.0% 95.1%;
     --secondary-foreground: 0.0 0.0% 6.3%;
@@ -30,7 +34,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 216.0 20.8% 90.6%;
     --input: 216.0 20.8% 90.6%;
-    --ring: 205.6 75.6% 41.8%;
+    --ring: 203.2 100% 22.4%;
     --radius: 0.625rem;
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 0.0 0.0% 6.3%;
@@ -51,13 +55,15 @@
     --c-brand-400: 28 138 207;
     --c-brand-450: 36 134 211;
     --c-brand-500: 25 133 201;
-    --c-brand-600: 20 127 194;
-    --c-brand-700: 26 116 187;
-    --c-brand-800: 7 97 154;
+    --c-brand-600: 0 88 140;   /* hover on primary */
+    --c-brand-700: 0 70 114;   /* primary #004672 */
+    --c-brand-800: 0 54 88;
     --c-brand-850: 10 93 158;
     --c-brand-900: 0 70 114;
     --c-brand-950: 26 40 52;
     --c-canvas: 241 243 246;
+    --c-header: 0 70 114;      /* #004672, the logo's brand blue */
+    --c-header-deep: 0 52 86;  /* utility strip above it */
     --c-deal: 232 89 12;
     --c-flash: 245 158 11;
     --c-gray-100: 243 244 246;
@@ -143,7 +149,7 @@
     --popover: 219.5 48.7% 15.3%;     /* raised  #14213A */
     --popover-foreground: 214.3 50% 94.5%;
 
-    --primary: 205.6 75.6% 41.8%;     /* brand   #1A74BB */
+    --primary: 203.2 100% 22.4%;      /* brand   #004672 */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 219.5 48.7% 15.3%;
@@ -181,9 +187,9 @@
     --c-brand-400: 28 138 207;
     --c-brand-450: 36 134 211;
     --c-brand-500: 25 133 201;
-    --c-brand-600: 20 127 194;
-    --c-brand-700: 26 116 187;
-    --c-brand-800: 7 97 154;
+    --c-brand-600: 0 88 140;   /* hover on primary */
+    --c-brand-700: 0 70 114;   /* primary #004672 */
+    --c-brand-800: 0 54 88;
     --c-brand-850: 10 93 158;
     --c-brand-900: 10 46 77;
     --c-brand-950: 234 240 248;
