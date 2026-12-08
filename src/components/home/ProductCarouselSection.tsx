@@ -45,7 +45,7 @@ interface ProductCarouselSectionProps {
    * `dark` renders the navy full-bleed treatment, `blue` the brand-blue band.
    * Cards stay white in every case.
    */
-  tone?: "light" | "dark" | "blue"
+  tone?: "light" | "dark" | "blue" | "brand"
   /**
    * Wrapper classes for the `<section>`. Defaults to the rail's own white band
    * with its standard vertical rhythm; a rail nested inside a coloured band
@@ -92,6 +92,15 @@ const TONE = {
     subtitle: "text-ink-grey",
     explore: "text-link hover:text-ink",
     arrow: "border-line bg-raised/95 text-ink shadow-lg shadow-black/40 hover:border-brand-300 hover:bg-raised",
+  },
+  // A full-width band in the brand blue (#004672). Cards inside keep the page
+  // theme, so they read as white tiles on the blue in the light theme.
+  brand: {
+    section: "brand-surface",
+    title: "text-white",
+    subtitle: "text-white/75",
+    explore: "text-white hover:text-white/80",
+    arrow: "border-white/30 bg-white text-[#004672] shadow-lg shadow-black/30 hover:bg-white/90",
   },
   dark: {
     section: "bg-surface-band",

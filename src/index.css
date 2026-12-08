@@ -358,3 +358,29 @@
   padding-right: 1.25rem;
   vertical-align: top;
 }
+/* Brand surface: the #004672 primary with a soft light-blue glow in one corner,
+   a deeper shade in the other, and a faint dot grid fading in from the left.
+   Same in both themes. Used for CTA panels and the homepage colour blocks;
+   pair it with the `dark` class so the palette inside reads light-on-blue. */
+.brand-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #004672;
+  background-image:
+    radial-gradient(55% 90% at 100% 0%, rgb(28 138 207 / 0.55), transparent 62%),
+    radial-gradient(50% 80% at 0% 100%, rgb(0 24 45 / 0.6), transparent 62%),
+    linear-gradient(135deg, #004672 0%, #003a5f 100%);
+  color: #fff;
+}
+.brand-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(110deg, transparent 30%, #000 80%);
+  mask-image: linear-gradient(110deg, transparent 30%, #000 80%);
+}

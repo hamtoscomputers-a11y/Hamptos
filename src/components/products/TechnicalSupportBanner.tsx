@@ -41,7 +41,7 @@ const TechnicalSupportBanner = ({ product, image = supportAgent }: TechnicalSupp
 
   return (
     <section aria-labelledby="need-help-heading" className="container mx-auto px-4 pt-5 md:pt-6">
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-100 via-card to-card ring-1 ring-line">
+      <div className="dark brand-surface rounded-2xl">
         <img
           src={image}
           alt=""
@@ -50,10 +50,10 @@ const TechnicalSupportBanner = ({ product, image = supportAgent }: TechnicalSupp
           className="pointer-events-none absolute bottom-0 right-6 hidden h-[230px] w-auto object-contain xl:block"
         />
         <div className="relative px-5 py-6 md:px-7 md:py-8 xl:pr-[300px]">
-          <h2 id="need-help-heading" className="text-[20px] font-semibold leading-snug text-ink md:text-[24px]">
+          <h2 id="need-help-heading" className="text-[20px] font-semibold leading-snug text-white md:text-[24px]">
             Need help? Technical experts are available now.
           </h2>
-          <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-ink-body">
+          <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-white/75">
             {product ? `Questions about the ${product}? ` : ""}Our team can advise on compatibility, licensing, pricing
             and availability, and send the datasheet.
           </p>
@@ -62,17 +62,17 @@ const TechnicalSupportBanner = ({ product, image = supportAgent }: TechnicalSupp
             {actions.map(({ icon: Icon, label, detail, href, to }) => {
               const body = (
                 <>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-700 text-white">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#004672]">
                     <Icon size={18} aria-hidden />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[14.5px] font-semibold text-ink">{label}</span>
-                    <span className="block truncate text-[13px] text-ink-body">{detail}</span>
+                    <span className="block text-[14.5px] font-semibold text-white">{label}</span>
+                    <span className="block truncate text-[13px] text-white/70">{detail}</span>
                   </span>
                 </>
               )
               const className =
-                "flex items-center gap-3 rounded-xl bg-card px-4 py-3.5 ring-1 ring-line transition hover:ring-brand-300 hover:shadow-sm"
+                "flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3.5 ring-1 ring-inset ring-white/20 backdrop-blur transition hover:bg-white/15"
               return (
                 <li key={label}>
                   {to ? (
