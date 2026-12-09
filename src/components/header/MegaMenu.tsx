@@ -7,6 +7,7 @@ import { useRangeProducts } from "@/components/home/storefront/useRangeProducts"
 import { formatAed } from "@/components/home/productCard"
 import { createSlug } from "@/lib/utils"
 import { readBrands, type ErpCategory } from "@/components/home/storefront/types"
+import { brandDisplayName, brandPath } from "@/lib/brands"
 
 interface MegaMenuProps {
   categories: ErpCategory[]
@@ -104,11 +105,11 @@ const RangePane = ({ range, categories, onNavigate }: { range: StoreRange } & Me
               {brands.map((brand) => (
                 <li key={brand.id}>
                   <Link
-                    to={`/brand/${brand.id}/products`}
+                    to={brandPath(brand.id, brand.name)}
                     onClick={onNavigate}
                     className="block rounded px-2 py-1.5 text-[14px] text-ink-body hover:bg-fg/[0.05] hover:text-ink"
                   >
-                    {brand.name}
+                    {brandDisplayName(brand.name)}
                   </Link>
                 </li>
               ))}

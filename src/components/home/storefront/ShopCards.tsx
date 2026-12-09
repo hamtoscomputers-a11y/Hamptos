@@ -7,6 +7,7 @@ import { createSlug } from "@/lib/utils"
 import { STORE_RANGES, type StoreRange } from "./ranges"
 import { readBrands } from "./types"
 import { useRangeProducts } from "./useRangeProducts"
+import { brandDisplayName, brandPath } from "@/lib/brands"
 
 /**
  * Amazon's homepage card: a heading, four pictures in a 2x2 grid, and one
@@ -118,11 +119,11 @@ const BrandsCard = () => {
         <ul className="grid grid-cols-2 gap-3">
           {brands.map((brand) => (
             <li key={brand.id}>
-              <Link to={`/brand/${brand.id}/products`} className="group block">
+              <Link to={brandPath(brand.id, brand.name)} className="group block">
                 <span className="flex aspect-square items-center justify-center rounded-lg bg-well p-4 transition group-hover:ring-2 group-hover:ring-brand-300">
-                  <img src={brand.image} alt={`${brand.name} logo`} width={120} height={60} loading="lazy" className="max-h-full w-auto object-contain" />
+                  <img src={brand.image} alt={`${brandDisplayName(brand.name)} logo`} width={120} height={60} loading="lazy" className="max-h-full w-auto object-contain" />
                 </span>
-                <span className="mt-1.5 block text-[12.5px] text-ink-body group-hover:text-ink">{brand.name}</span>
+                <span className="mt-1.5 block text-[12.5px] text-ink-body group-hover:text-ink">{brandDisplayName(brand.name)}</span>
               </Link>
             </li>
           ))}

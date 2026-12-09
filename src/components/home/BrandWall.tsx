@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
+import { brandDisplayName, brandPath } from "@/lib/brands"
 
 const TITLE = "Brands we carry"
 
@@ -40,14 +41,14 @@ const BrandWall = () => {
             : brands.map((brand: any) => (
                 <Link
                   key={brand.id}
-                  to={`/brand/${brand.id}/products`}
+                  to={brandPath(brand.id, brand.name)}
                   // No hover treatment: fading the logo toward the band washes
                   // it out rather than highlighting it.
                   className={`flex items-center justify-center px-2 ${ROW_HEIGHT}`}
                 >
                   <img
                     src={brand.image}
-                    alt={brand.name}
+                    alt={brandDisplayName(brand.name)}
                     loading="lazy"
                     // Sized to the cell rather than to the file: the ERP's logo
                     // images vary from tight crops to small padded squares, so

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
 import { readBrands } from "./types"
+import { brandDisplayName, brandPath } from "@/lib/brands"
 
 /**
  * Brand stores, after the Sharaf DG brand tiles: each brand's logo on a light
@@ -30,13 +31,13 @@ const BrandStores = () => {
             : brands.map((brand) => (
                 <li key={brand.id}>
                   <Link
-                    to={`/brand/${brand.id}/products`}
+                    to={brandPath(brand.id, brand.name)}
                     className="group flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-fg/[0.04] transition hover:ring-brand-300/60"
                   >
                     <span className="m-2 flex h-20 items-center justify-center rounded-lg bg-well px-4">
                       <img
                         src={brand.image}
-                        alt={`${brand.name} logo`}
+                        alt={`${brandDisplayName(brand.name)} logo`}
                         width={140}
                         height={48}
                         loading="lazy"
@@ -44,7 +45,7 @@ const BrandStores = () => {
                       />
                     </span>
                     <span className="px-3 pb-3 pt-1 text-[13.5px] font-medium text-ink-body group-hover:text-ink">
-                      Shop {brand.name}
+                      Shop {brandDisplayName(brand.name)}
                     </span>
                   </Link>
                 </li>

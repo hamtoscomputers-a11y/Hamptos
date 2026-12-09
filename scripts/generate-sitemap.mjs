@@ -5,7 +5,7 @@
 // URLs match what the storefront links to and what src/components/Seo.tsx
 // declares as canonical:
 //   products   /product/<createSlug(name)>
-//   brands     /brand/<id>/products
+//   brands     /brand/<brand-name-slug>   (scripts/brands.mjs)
 //   categories /products?category=<id>[&parent_id=<id>]   (non-empty only)
 //
 // If the API cannot be reached the build still succeeds, but the existing
@@ -14,6 +14,7 @@
 import { writeFileSync, existsSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
+import { brandSlug } from "./brands.mjs"
 
 const SITE = "https://hamtos.com"
 const API = process.env.SITEMAP_API_URL || "https://portal.hamtos.com/api/v1"
@@ -81,7 +82,8 @@ async function main() {
   }
   for (const b of brands) {
     if (b.product_count !== undefined && !(Number(b.product_count) > 0)) continue
-    urls.add(`${SITE}/brand/${b.id}/products`)
+    const slug = brandSlug(b.id, b.name)
+    if (slug) urls.add(`${SITE}/brand/${slug}`)
   }
   for (const p of products) {
     const slug = createSlug(String(p.name ?? ""))

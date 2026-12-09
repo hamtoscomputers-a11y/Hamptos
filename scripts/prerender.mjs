@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import path from "node:path"
+import { brandDisplayName, brandSlug } from "./brands.mjs"
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 const DIST = path.join(ROOT, "dist")
@@ -87,6 +88,23 @@ function page(template, headHtml, bodyHtml, { keepNoscript = false } = {}) {
   return html
 }
 
+/** Stand-in for a 301 on a static host: canonical + immediate refresh + JS replace. */
+function redirectPage(to, label) {
+  const u = esc(to)
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>${esc(label)} Products | Hamtos Computers</title>
+    <link rel="canonical" href="${u}" />
+    <meta http-equiv="refresh" content="0; url=${u}" />
+    <script>location.replace(${JSON.stringify(to)})</script>
+  </head>
+  <body><p>This page has moved to <a href="${u}">${u}</a>.</p></body>
+</html>
+`
+}
+
 const FALLBACK_STYLE = "max-width:72rem;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,sans-serif;line-height:1.5"
 
 function write(route, html) {
@@ -143,22 +161,28 @@ async function main() {
       `<h1>${esc(copy?.h1 || p.name)}</h1>` +
       (price > 0 ? `<p>AED ${esc(price.toFixed(2))}</p>` : "") +
       (copy ? copy.html : out.seo.description ? `<p>${esc(out.seo.description)}</p>` : "") +
-      (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(p.brand.id)}/products">${esc(p.brand.name)}</a></p>` : "") +
+      (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(brandSlug(p.brand.id, p.brand.name))}">${esc(brandDisplayName(p.brand.name))}</a></p>` : "") +
       `</main>`
     write(out.path, page(template, out.head, body))
     nProducts++
   }
 
-  // Brands with at least one rendered product.
+  // Brands with at least one rendered product, at /brand/<brand-name-slug>.
+  // The old /brand/<id>/products URLs get a redirect page (canonical + instant
+  // refresh) so they keep working until nginx answers them with a 301.
   let nBrands = 0
   for (const b of cat.brands ?? []) {
     const items = [...bySlug.entries()].filter(([, p]) => String(p.brand?.id) === String(b.id))
     if (!items.length) continue
-    const links = items.map(([slug, p]) => `<li><a href="/product/${slug}">${esc(p.name)}</a></li>`).join("")
+    const slug = brandSlug(b.id, b.name)
+    const name = brandDisplayName(b.name)
+    const target = `/brand/${slug}`
+    const links = items.map(([pslug, p]) => `<li><a href="/product/${pslug}">${esc(p.name)}</a></li>`).join("")
     const body =
-      `<main style="${FALLBACK_STYLE}"><h1>${esc(b.name)} Products</h1>` +
-      `<p>Showing ${items.length} products from ${esc(b.name)}</p><ul>${links}</ul></main>`
-    write(`brand/${b.id}/products`, page(template, r.pages.brand(String(b.id), b.name), body))
+      `<main style="${FALLBACK_STYLE}"><h1>${esc(name)} Products</h1>` +
+      `<p>Showing ${items.length} products from ${esc(name)}</p><ul>${links}</ul></main>`
+    write(`brand/${slug}`, page(template, r.pages.brand(target, name), body))
+    write(`brand/${b.id}/products`, redirectPage(`${r.SITE_URL}${target}`, name))
     nBrands++
   }
 

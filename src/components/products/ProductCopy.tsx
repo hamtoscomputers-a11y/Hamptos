@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import PdpSection from "./PdpSection"
 import { AUTHORIZED_BRANDS, COUNTRIES_SERVED, type ProductContent } from "@/content/productContent"
+import { brandPath } from "@/lib/brands"
 
 const PROSE = "max-w-[80ch] text-[15.5px] leading-[1.7] text-ink-body"
 const LIST = "mt-2 list-disc space-y-1 pl-5 marker:text-ink-grey"
@@ -96,7 +97,7 @@ export const ProductCopy = ({ content, name }: { content: ProductContent; name: 
                 </span>
               ))}
               {" · "}
-              <Link to={`/brand/${content.brandId}/products`} className="text-link underline">
+              <Link to={brandPath(content.brandId, content.brand)} className="text-link underline">
                 All {content.brand} products
               </Link>
             </p>
