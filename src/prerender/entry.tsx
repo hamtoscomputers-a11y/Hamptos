@@ -11,6 +11,8 @@ import { StaticRouter } from "react-router-dom/server"
 import Seo, { SITE_URL } from "@/components/Seo"
 import { buildProductSeo, type ProductSeoInput } from "@/lib/productSeo"
 import { createSlug } from "@/lib/utils"
+import { getProductContent } from "@/content/productContent"
+import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 
 type SeoProps = Parameters<typeof Seo>[0]
 
@@ -28,6 +30,19 @@ function head(url: string, props: SeoProps): string {
 }
 
 export { createSlug, SITE_URL }
+
+/** Phase 2 copy for the no-JavaScript body: H1 and the copy sections, or null. */
+export function productBody(id: string | number, name: string): { h1: string; html: string } | null {
+  const content = getProductContent(id)
+  if (!content) return null
+  const html = renderToString(
+    <StaticRouter location="/">
+      <ProductCopy content={content} name={name} />
+      <ProductFaqSection content={content} />
+    </StaticRouter>,
+  )
+  return { h1: content.h1, html }
+}
 
 export const pages = {
   quote: () =>
@@ -52,8 +67,8 @@ export const pages = {
     }),
   brand: (id: string, brandName: string) =>
     head(`/brand/${id}/products`, {
-      title: `${brandName} Products in UAE | Hamtos Computers`,
-      description: `Shop ${brandName} networking and IT hardware from Hamtos Computers, distributor in Dubai with delivery across the UAE.`,
+      title: `${brandName} Products | Hamtos Computers`,
+      description: `${brandName} networking and IT hardware from Hamtos Computers. Browse the range and request a quotation for your project.`,
     }),
   product: (input: ProductSeoInput) => {
     const seo = buildProductSeo(input)
