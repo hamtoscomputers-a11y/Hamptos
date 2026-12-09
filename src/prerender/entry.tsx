@@ -17,6 +17,8 @@ import { COUNTRY_PAGES } from "@/content/countryPages"
 import { CountryLandingBody, countryJsonLd } from "@/pages/CountryLandingPage"
 import { CATEGORY_HUBS, hubPath, productsInHub, productsInSub, subPath } from "@/content/categories"
 import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
+import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
+import { BRAND_PAGES, brandProducts } from "@/content/brandPages"
 import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
 
 type SeoProps = Parameters<typeof Seo>[0]
@@ -90,6 +92,29 @@ export function categoryPages() {
       }
     }),
   )
+}
+
+/** Brand store pages: route, head, full body (every product row), product slugs, ERP brand id. */
+export function brandPages() {
+  return BRAND_PAGES.map((brand) => {
+    const path = `/brand/${brand.slug}`
+    return {
+      route: path.slice(1),
+      brandId: brand.brandId,
+      productSlugs: brandProducts(brand).map((p) => p.slug),
+      head: head(path, {
+        title: brand.metaTitle,
+        description: brand.metaDescription,
+        canonical: `${SITE_URL}${path}`,
+        jsonLd: brandJsonLd(brand),
+      }),
+      body: renderToString(
+        <StaticRouter location={path}>
+          <BrandBody brand={brand} />
+        </StaticRouter>,
+      ),
+    }
+  })
 }
 
 /** The Partners page. */

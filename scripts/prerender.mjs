@@ -171,6 +171,7 @@ async function main() {
   // The old /brand/<id>/products URLs get a redirect page (canonical + instant
   // refresh) so they keep working until nginx answers them with a 301.
   let nBrands = 0
+  const storePages = new Map(r.brandPages().map((p) => [String(p.brandId), p]))
   for (const b of cat.brands ?? []) {
     const items = [...bySlug.entries()].filter(([, p]) => String(p.brand?.id) === String(b.id))
     if (!items.length) continue
@@ -181,7 +182,16 @@ async function main() {
     const body =
       `<main style="${FALLBACK_STYLE}"><h1>${esc(name)} Products</h1>` +
       `<p>Showing ${items.length} products from ${esc(name)}</p><ul>${links}</ul></main>`
-    write(`brand/${slug}`, page(template, r.pages.brand(target, name), body))
+    // Brands with a store page (src/content/brandPages.ts) get the full body;
+    // same dead-link check as the country and category pages below.
+    const store = storePages.get(String(b.id))
+    if (store) {
+      const missing = store.productSlugs.filter((s) => !bySlug.has(s))
+      if (missing.length) throw new Error(`/${store.route} links to unknown product slugs: ${missing.join(", ")}`)
+      write(store.route, page(template, store.head, `<main>${store.body}</main>`))
+    } else {
+      write(`brand/${slug}`, page(template, r.pages.brand(target, name), body))
+    }
     write(`brand/${b.id}/products`, redirectPage(`${r.SITE_URL}${target}`, name))
     nBrands++
   }

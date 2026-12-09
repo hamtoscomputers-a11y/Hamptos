@@ -8,8 +8,12 @@ import ProductGrid from "@/components/ProductGrid"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
 import { useMemo } from "react"
+import { useWebsiteBrands } from "@/api/hooks/useProducts"
+import { readBrands } from "@/components/home/storefront/types"
+import { findBrandPage, type BrandPage } from "@/content/brandPages"
+import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
 
-const BrandProductsPage = () => {
+const ApiBrandPage = () => {
   const { brandId } = useParams<{ brandId: string }>()
   const navigate = useNavigate()
   
@@ -177,6 +181,29 @@ const BrandProductsPage = () => {
       )}
     </div>
   )
+}
+
+/** Brand store page for the brands in src/content/brandPages.ts. */
+const BrandStore = ({ page }: { page: BrandPage }) => {
+  const { data } = useWebsiteBrands()
+  const logo = readBrands(data).find((b) => String(b.id) === String(page.brandId))?.image
+  return (
+    <>
+      <Seo
+        title={page.metaTitle}
+        description={page.metaDescription}
+        canonical={`${SITE_URL}/brand/${page.slug}`}
+        jsonLd={brandJsonLd(page)}
+      />
+      <BrandBody brand={page} logo={logo} />
+    </>
+  )
+}
+
+const BrandProductsPage = () => {
+  const { brandId } = useParams<{ brandId: string }>()
+  const page = findBrandPage(brandId)
+  return page ? <BrandStore key={page.slug} page={page} /> : <ApiBrandPage />
 }
 
 export default BrandProductsPage
