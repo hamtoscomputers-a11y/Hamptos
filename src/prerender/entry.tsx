@@ -13,6 +13,8 @@ import { buildProductSeo, type ProductSeoInput } from "@/lib/productSeo"
 import { createSlug } from "@/lib/utils"
 import { getProductContent } from "@/content/productContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
+import { COUNTRY_PAGES } from "@/content/countryPages"
+import { CountryLandingBody, countryJsonLd } from "@/pages/CountryLandingPage"
 
 type SeoProps = Parameters<typeof Seo>[0]
 
@@ -42,6 +44,25 @@ export function productBody(id: string | number, name: string): { h1: string; ht
     </StaticRouter>,
   )
   return { h1: content.h1, html }
+}
+
+/** Country landing pages: route, head tags, full body and the product slugs they link to. */
+export function countryPages() {
+  return COUNTRY_PAGES.map((page) => ({
+    route: page.slug,
+    productSlugs: page.products.map(([, slug]) => slug),
+    head: head(`/${page.slug}`, {
+      title: page.metaTitle,
+      description: page.metaDescription,
+      canonical: `${SITE_URL}/${page.slug}`,
+      jsonLd: countryJsonLd(page),
+    }),
+    body: renderToString(
+      <StaticRouter location={`/${page.slug}`}>
+        <CountryLandingBody page={page} />
+      </StaticRouter>,
+    ),
+  }))
 }
 
 export const pages = {

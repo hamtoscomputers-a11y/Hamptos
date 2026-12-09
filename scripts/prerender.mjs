@@ -186,7 +186,20 @@ async function main() {
     nBrands++
   }
 
-  console.log(`prerender: ${nProducts} products, ${nBrands} brands, 4 pages (data: ${cat.source}, ${cat.taken})`)
+  // Country landing pages (src/content/countryPages.ts): full body, so the
+  // first response carries all the copy. Fails the build if a page links to a
+  // product slug that was not rendered, so a renamed product can't leave a
+  // dead link.
+  const countries = r.countryPages()
+  for (const c of countries) {
+    const missing = c.productSlugs.filter((s) => !bySlug.has(s))
+    if (missing.length) throw new Error(`/${c.route} links to unknown product slugs: ${missing.join(", ")}`)
+    write(c.route, page(template, c.head, `<main>${c.body}</main>`))
+  }
+
+  console.log(
+    `prerender: ${nProducts} products, ${nBrands} brands, 4 pages, ${countries.length} country pages (data: ${cat.source}, ${cat.taken})`,
+  )
 }
 
 main().catch((err) => {

@@ -3,6 +3,7 @@ import logo from "@/assets/mainLogo-light.png"
 import { CONTACT } from "@/components/header/navigation"
 import { IT_SERVICES, SOCIAL_LINKS } from "@/components/footer/footerLinks"
 import { STORE_RANGES } from "@/components/home/storefront/ranges"
+import { COUNTRY_PAGES } from "@/content/countryPages"
 
 const displayPhone = CONTACT.phone.replace(/^\+971(\d)(\d{3})(\d{4})$/, "+971 $1 $2 $3")
 
@@ -33,7 +34,7 @@ const linkClass = "text-[14px] text-ink-body transition-colors hover:text-ink"
  */
 const Footer = () => (
   <footer className="dark border-t border-line bg-card text-ink">
-    <div className="container mx-auto grid gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+    <div className="container mx-auto grid gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))]">
       <div className="max-w-sm">
         <Link to="/" aria-label="Hamtos Computers home">
           <img src={logo} alt="Hamtos" width={176} height={33} className="h-8 w-auto" />
@@ -93,6 +94,18 @@ const Footer = () => (
             <li key={href}>
               <Link to={href} className={linkClass}>
                 {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Column>
+
+      <Column title="Countries we serve">
+        <ul className="space-y-2.5">
+          {COUNTRY_PAGES.map((c) => (
+            <li key={c.slug}>
+              <Link to={`/${c.slug}`} className={linkClass}>
+                {c.country}
               </Link>
             </li>
           ))}

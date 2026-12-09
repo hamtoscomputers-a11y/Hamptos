@@ -11,7 +11,7 @@
 // If the API cannot be reached the build still succeeds, but the existing
 // dist/sitemap.xml is kept rather than replaced with a partial one.
 
-import { writeFileSync, existsSync } from "node:fs"
+import { writeFileSync, existsSync, readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
 import { brandSlug } from "./brands.mjs"
@@ -30,6 +30,9 @@ const createSlug = (name) =>
     .replace(/[^\w\s-]/g, "")
     .replace(/[\s_-]+/g, "-")
     .replace(/^-+|-+$/g, "")
+
+// Country landing pages. Keep in step with COUNTRY_PAGES in src/content/countryPages.ts.
+const COUNTRY_URLS = ["kenya", "nigeria", "ghana", "ethiopia", "tanzania", "uganda"].map((c) => `${SITE}/${c}`)
 
 const xmlEscape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")
@@ -69,6 +72,7 @@ async function main() {
     `${SITE}/terms-and-conditions`,
     `${SITE}/privacy-policy`,
     `${SITE}/returns-and-refund-policy`,
+    ...COUNTRY_URLS,
   ])
 
   for (const c of categories) {
@@ -96,6 +100,22 @@ async function main() {
   console.log(`sitemap: ${urls.size} URLs (${products.length} products, ${brands.length} brands) -> dist/sitemap.xml`)
 }
 
+// When the API is unreachable the existing sitemap is kept, but static pages
+// added since it was written (the country pages) are still added to it.
+function addStaticToExisting() {
+  const xml = readFileSync(OUT, "utf8")
+  const missing = COUNTRY_URLS.filter((u) => !xml.includes(`<loc>${xmlEscape(u)}</loc>`))
+  if (!missing.length) return 0
+  const add = missing.map((u) => `  <url><loc>${xmlEscape(u)}</loc></url>`).join("\n")
+  writeFileSync(OUT, xml.replace("</urlset>", `${add}\n</urlset>`))
+  return missing.length
+}
+
 main().catch((err) => {
-  console.warn(`sitemap: skipped (${err.message}).${existsSync(OUT) ? " Kept the existing dist/sitemap.xml." : ""}`)
+  if (!existsSync(OUT)) {
+    console.warn(`sitemap: skipped (${err.message}).`)
+    return
+  }
+  const added = addStaticToExisting()
+  console.warn(`sitemap: skipped (${err.message}). Kept the existing dist/sitemap.xml${added ? `, added ${added} country pages` : ""}.`)
 })
