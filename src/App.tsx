@@ -19,6 +19,8 @@ import ReturnsAndRefundPolicy from './pages/ReturnsAndRefundPolicy';
 import { QuoteProvider } from "@/components/quote/QuoteDialog";
 import { HelmetProvider } from 'react-helmet-async';
 import Seo from '@/components/Seo';
+import CountryLandingPage from './pages/CountryLandingPage';
+import { COUNTRY_PAGES } from '@/content/countryPages';
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -74,6 +76,9 @@ const App = () => (
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/returns-and-refund-policy" element={<ReturnsAndRefundPolicy />} />
+              {COUNTRY_PAGES.map((page) => (
+                <Route key={page.slug} path={`/${page.slug}`} element={<CountryLandingPage page={page} />} />
+              ))}
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Route>
