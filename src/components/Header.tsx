@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { ChevronDown, FileText, LayoutGrid, MapPin, Menu, PhoneCall, ShoppingCart, Truck } from "lucide-react"
+import { ChevronDown, FileText, LayoutGrid, Menu, PhoneCall, ShoppingCart, Truck } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 import { useSelector } from "react-redux"
 import type { RootState } from "../store"
@@ -9,7 +9,8 @@ import MegaMenu from "./header/MegaMenu"
 import MobileMenu from "./header/MobileMenu"
 import SearchBox from "./header/SearchBox"
 import ThemeToggle from "./header/ThemeToggle"
-import { CONTACT, NAV_CATEGORIES, SHIPPING_NOTICE } from "./header/navigation"
+import { CONTACT, NAV_CATEGORIES } from "./header/navigation"
+import { DeliverToPicker, useDeliverTo } from "./header/DeliverTo"
 import { useHeaderSearch } from "./header/useHeaderSearch"
 
 const displayPhone = CONTACT.phone.replace(/^\+971(\d)(\d{3})(\d{4})$/, "+971 $1 $2 $3")
@@ -27,6 +28,7 @@ const HOVER_CLOSE_MS = 180
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [deliverTo] = useDeliverTo()
   const closeTimer = useRef<number>()
   const location = useLocation()
   const { query, setQuery, submit } = useHeaderSearch()
@@ -69,7 +71,7 @@ const Header = () => {
         <div className="container mx-auto flex h-8 items-center justify-between gap-4 px-4">
           <p className="flex items-center gap-2">
             <Truck size={14} className="text-link" aria-hidden />
-            {SHIPPING_NOTICE}
+            {`Express shipping to ${deliverTo.full}`}
           </p>
           <div className="hidden items-center gap-5 md:flex">
             <a href={CONTACT.phoneHref} className="hover:text-ink">
@@ -98,15 +100,9 @@ const Header = () => {
             <img src={logo} alt="Hamtos" width={176} height={33} className="h-7 w-auto md:h-[33px]" />
           </Link>
 
-          {/* Amazon's "Deliver to" line. The store ships within the UAE only,
-              so it states that rather than offering a picker. */}
-          <p className="hidden shrink-0 items-center gap-1.5 text-ink xl:flex">
-            <MapPin size={20} strokeWidth={1.75} className="text-ink-body" aria-hidden />
-            <span className="text-[12px] leading-tight text-ink-body">
-              Deliver to
-              <span className="block text-[14px] font-semibold text-ink">UAE</span>
-            </span>
-          </p>
+          {/* "Deliver to" picker: UAE and the six African markets, defaulting
+              to the visitor's IP country. */}
+          <DeliverToPicker className="hidden xl:flex" />
 
           <SearchBox
             value={query}
