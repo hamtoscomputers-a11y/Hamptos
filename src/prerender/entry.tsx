@@ -15,6 +15,9 @@ import { getProductContent } from "@/content/productContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { COUNTRY_PAGES } from "@/content/countryPages"
 import { CountryLandingBody, countryJsonLd } from "@/pages/CountryLandingPage"
+import { CATEGORY_HUBS, hubPath, productsInHub, productsInSub, subPath } from "@/content/categories"
+import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
+import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
 
 type SeoProps = Parameters<typeof Seo>[0]
 
@@ -63,6 +66,48 @@ export function countryPages() {
       </StaticRouter>,
     ),
   }))
+}
+
+/** Category hubs and subcategory pages: route, head, full body (every product linked), product slugs. */
+export function categoryPages() {
+  return CATEGORY_HUBS.flatMap((hub) =>
+    [null, ...hub.subs].map((sub) => {
+      const path = sub ? subPath(hub, sub) : hubPath(hub)
+      return {
+        route: path.slice(1),
+        productSlugs: (sub ? productsInSub(hub, sub) : productsInHub(hub)).map((p) => p.slug),
+        head: head(path, {
+          title: sub ? sub.metaTitle : hub.metaTitle,
+          description: sub ? sub.metaDescription : hub.metaDescription,
+          canonical: `${SITE_URL}${path}`,
+          jsonLd: categoryJsonLd(hub, sub),
+        }),
+        body: renderToString(
+          <StaticRouter location={path}>
+            <CategoryBody hub={hub} sub={sub} showAll />
+          </StaticRouter>,
+        ),
+      }
+    }),
+  )
+}
+
+/** The Partners page. */
+export function partnersPage() {
+  return {
+    route: "partners",
+    head: head("/partners", {
+      title: PARTNERS_META.title,
+      description: PARTNERS_META.description,
+      canonical: `${SITE_URL}/partners`,
+      jsonLd: partnersJsonLd(),
+    }),
+    body: renderToString(
+      <StaticRouter location="/partners">
+        <PartnersBody />
+      </StaticRouter>,
+    ),
+  }
 }
 
 export const pages = {

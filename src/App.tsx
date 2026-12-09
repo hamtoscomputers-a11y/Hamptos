@@ -20,6 +20,11 @@ import { QuoteProvider } from "@/components/quote/QuoteDialog";
 import { HelmetProvider } from 'react-helmet-async';
 import Seo from '@/components/Seo';
 import CountryLandingPage from './pages/CountryLandingPage';
+import { lazy, Suspense } from 'react';
+// Category pages carry the static category product list (~100 KB), so they
+// load as their own chunk instead of growing the main bundle.
+const CategoryPage = lazy(() => import('./pages/CategoryPage'));
+const PartnersPage = lazy(() => import('./pages/PartnersPage'));
 import { COUNTRY_PAGES } from '@/content/countryPages';
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -76,6 +81,9 @@ const App = () => (
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/returns-and-refund-policy" element={<ReturnsAndRefundPolicy />} />
+              <Route path="/category/:hubSlug" element={<Suspense fallback={<div className="min-h-[60vh]" />}><CategoryPage /></Suspense>} />
+              <Route path="/category/:hubSlug/:subSlug" element={<Suspense fallback={<div className="min-h-[60vh]" />}><CategoryPage /></Suspense>} />
+              <Route path="/partners" element={<Suspense fallback={<div className="min-h-[60vh]" />}><PartnersPage /></Suspense>} />
               {COUNTRY_PAGES.map((page) => (
                 <Route key={page.slug} path={`/${page.slug}`} element={<CountryLandingPage page={page} />} />
               ))}

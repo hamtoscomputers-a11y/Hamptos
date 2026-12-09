@@ -34,6 +34,20 @@ const createSlug = (name) =>
 // Country landing pages. Keep in step with COUNTRY_PAGES in src/content/countryPages.ts.
 const COUNTRY_URLS = ["kenya", "nigeria", "ghana", "ethiopia", "tanzania", "uganda"].map((c) => `${SITE}/${c}`)
 
+// Category hubs and subcategories, plus the Partners page. Keep in step with
+// CATEGORY_HUBS in src/content/categories.ts.
+const CATEGORY_URLS = [
+  "network-switches", "network-switches/poe-switches", "network-switches/managed-switches",
+  "network-switches/smart-switches", "network-switches/unmanaged-switches",
+  "network-switches/core-aggregation-switches", "network-switches/cloud-router-switches",
+  "routers-firewalls", "routers-firewalls/routers", "routers-firewalls/gateways", "routers-firewalls/firewalls",
+  "wireless", "wireless/access-points", "wireless/controllers",
+  "ip-telephony", "ip-telephony/ip-pbx-voip-gateways",
+  "networking-accessories", "networking-accessories/poe-injectors-power",
+  "networking-accessories/fiber-media-converters", "networking-accessories/other-accessories",
+].map((c) => `${SITE}/category/${c}`)
+const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/partners`]
+
 const xmlEscape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")
 
@@ -72,7 +86,7 @@ async function main() {
     `${SITE}/terms-and-conditions`,
     `${SITE}/privacy-policy`,
     `${SITE}/returns-and-refund-policy`,
-    ...COUNTRY_URLS,
+    ...STATIC_URLS,
   ])
 
   for (const c of categories) {
@@ -104,7 +118,7 @@ async function main() {
 // added since it was written (the country pages) are still added to it.
 function addStaticToExisting() {
   const xml = readFileSync(OUT, "utf8")
-  const missing = COUNTRY_URLS.filter((u) => !xml.includes(`<loc>${xmlEscape(u)}</loc>`))
+  const missing = STATIC_URLS.filter((u) => !xml.includes(`<loc>${xmlEscape(u)}</loc>`))
   if (!missing.length) return 0
   const add = missing.map((u) => `  <url><loc>${xmlEscape(u)}</loc></url>`).join("\n")
   writeFileSync(OUT, xml.replace("</urlset>", `${add}\n</urlset>`))
@@ -117,5 +131,5 @@ main().catch((err) => {
     return
   }
   const added = addStaticToExisting()
-  console.warn(`sitemap: skipped (${err.message}). Kept the existing dist/sitemap.xml${added ? `, added ${added} country pages` : ""}.`)
+  console.warn(`sitemap: skipped (${err.message}). Kept the existing dist/sitemap.xml${added ? `, added ${added} new pages` : ""}.`)
 })
