@@ -390,7 +390,7 @@ const ProductPurchase = ({
         <div className="mt-3 space-y-2.5 rounded-xl bg-card p-4 text-[13.5px] text-ink-body ring-1 ring-line">
           <p className="flex items-center gap-2 font-semibold text-ink">
             <MapPin size={17} className="text-ink-grey" aria-hidden />
-            Deliver to UAE
+            Deliver to UAE or Africa
           </p>
           <p className="flex gap-2">
             <Truck size={17} className="mt-0.5 shrink-0 text-ink-grey" aria-hidden />

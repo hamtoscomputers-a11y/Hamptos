@@ -48,11 +48,13 @@ export interface ProductContent {
 }
 
 /**
- * Brands HamtoS may describe itself as an authorized partner for. Empty until
- * Ikshama confirms the brands (asked 9 Dec 2026); the line is shown only for
- * brands listed here.
+ * Brands HamtoS may describe itself as an authorized partner for. Ikshama
+ * confirmed on 9 Dec 2026 that HamtoS is an authorized partner for all the
+ * brands it sells; the line is shown only for brands listed here.
  */
-export const AUTHORIZED_BRANDS = new Set<string>([])
+export const AUTHORIZED_BRANDS = new Set<string>([
+  "TP-Link", "Ubiquiti", "D-Link", "Grandstream", "Ruijie", "Huawei", "MikroTik", "Hikvision", "Dahua",
+])
 
 export const COUNTRIES_SERVED = "Kenya, Nigeria, Ghana, Ethiopia, Tanzania and Uganda"
 
