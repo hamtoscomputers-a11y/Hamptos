@@ -312,13 +312,13 @@ const ProductDetail = () => {
                 brand={content?.brand ?? product.brand}
                 productId={String(product.id)}
                 brandId={brandId}
-                model={product.code}
+                model={content?.model ?? product.code}
                 categoryName={categoryName}
                 price={product.price}
                 originalPrice={product.originalPrice}
                 inStock={product.inStock}
                 availableQty={availableQty}
-                keyInformation={product.key_information}
+                keyInformation={content ? "" : product.key_information}
                 quantity={quantity}
                 onQuantityChange={setQuantity}
                 onAddToCart={handleAddToCart}
@@ -384,7 +384,7 @@ const ProductDetail = () => {
               key-information datasheet, which was wrong for some products. */}
           <ProductSpecTable
             brand={content?.brand ?? product.brand}
-            code={product.code}
+            code={content?.model ?? product.code}
             name={product.name}
             sku={String(product.id)}
             category={categoryName}
@@ -395,7 +395,7 @@ const ProductDetail = () => {
             currentId={String(product.id)}
             code={product.code}
             name={product.name}
-            keyInformation={product.key_information}
+            keyInformation={content ? "" : product.key_information}
           />
           <AccessoriesTable currentId={String(product.id)} code={product.code} name={product.name} />
           <QualityCertifications currentId={String(product.id)} />
