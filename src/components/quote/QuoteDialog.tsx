@@ -3,8 +3,10 @@ import { CheckCircle2, Loader2, PhoneCall } from "lucide-react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { sendContactQuote } from "@/api/services/websiteService"
 import { CONTACT } from "@/components/header/navigation"
+import { DIAL_COUNTRIES, PRIORITY_COUNT, findDialCountry } from "./countryCodes"
+import { useVisitorCountry } from "./useVisitorCountry"
 
-interface QuoteRequest {
+export interface QuoteRequest {
   /** The product the quote is for, when opened from a product. */
   productName?: string
   /** Where on the site the request started, sent along for the sales team. */
@@ -31,14 +33,57 @@ const SOURCE_LABELS: Record<string, string> = {
   "live-chat": "Live chat link",
 }
 
-const emptyForm = { first_name: "", last_name: "", email: "", phone: "", company: "", quantity: "", message: "" }
+const emptyForm = { full_name: "", phone: "", email: "", whatsapp: "", notes: "" }
 
 const field =
   "h-11 w-full rounded-lg border border-line bg-canvas px-3.5 text-[15px] text-ink placeholder:text-ink-grey focus:border-brand-300 focus:outline-none focus:ring-1 focus:ring-brand-300"
 const label = "mb-1.5 block text-[13px] font-medium text-ink-body"
 
-const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone: () => void }) => {
-  const [form, setForm] = useState(emptyForm)
+/** Country-code dropdown: shows "+254 KE", lists priority markets first. */
+const DialSelect = ({ id, value, onChange, labelText }: { id: string; value: string; onChange: (iso: string) => void; labelText: string }) => (
+  <select
+    id={id}
+    aria-label={labelText}
+    value={value}
+    onChange={(event) => onChange(event.target.value)}
+    className={`${field} w-[118px] shrink-0 px-2.5`}
+  >
+    {DIAL_COUNTRIES.slice(0, PRIORITY_COUNT).map((country) => (
+      <option key={country.iso} value={country.iso} title={country.name}>
+        {`+${country.dial} ${country.iso}`}
+      </option>
+    ))}
+    <option disabled value="">
+      ──────
+    </option>
+    {DIAL_COUNTRIES.slice(PRIORITY_COUNT).map((country) => (
+      <option key={country.iso} value={country.iso} title={country.name}>
+        {`+${country.dial} ${country.name}`}
+      </option>
+    ))}
+  </select>
+)
+
+/** "+254 712 345 678" from a picked country and whatever the visitor typed. */
+const fullNumber = (iso: string, typed: string) => {
+  const raw = typed.trim()
+  if (!raw) return ""
+  if (raw.startsWith("+")) return raw
+  const country = findDialCountry(iso)
+  return `+${country?.dial ?? ""} ${raw.replace(/^0+/, "")}`
+}
+
+export const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone?: () => void }) => {
+  const visitorIso = useVisitorCountry()
+  const [form, setForm] = useState(() => ({
+    ...emptyForm,
+    notes: request.productName ? `Product: ${request.productName}\nQuantity: ` : "",
+  }))
+  // Follow the IP country until the visitor picks one themselves.
+  const [phoneIso, setPhoneIso] = useState<string | null>(null)
+  const [whatsappIso, setWhatsappIso] = useState<string | null>(null)
+  const phoneCountry = phoneIso ?? visitorIso
+  const whatsappCountry = whatsappIso ?? phoneCountry
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
 
   const set = (key: keyof typeof emptyForm) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -48,23 +93,29 @@ const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone: () => v
     event.preventDefault()
     setStatus("sending")
 
-    // The contact endpoint takes a name, an email and one free-text field, so
-    // the extra details ride in the description, one per line, for the team.
+    // The contact endpoint (emailed to the sales inbox) takes a first name, a
+    // last name, an email and one free-text field, so the extra details ride
+    // in the description, one per line, for the team.
+    const name = form.full_name.trim().replace(/\s+/g, " ")
+    const [first, ...others] = name.split(" ")
+    const country = findDialCountry(phoneCountry)
     const lines = [
-      request.productName && `Product: ${request.productName}`,
-      form.quantity && `Quantity: ${form.quantity}`,
-      form.company && `Company: ${form.company}`,
-      form.phone && `Phone: ${form.phone}`,
+      `Full name: ${name}`,
+      `Phone: ${fullNumber(phoneCountry, form.phone)}`,
+      form.whatsapp.trim() && `WhatsApp: ${fullNumber(whatsappCountry, form.whatsapp)}`,
+      country && `Country (from phone code): ${country.name}`,
+      request.productName && `Product page: ${request.productName}`,
       request.source && `Sent from: ${SOURCE_LABELS[request.source] ?? request.source}`,
-      form.message && `\n${form.message}`,
+      `\nNotes:\n${form.notes.trim()}`,
     ].filter(Boolean)
 
     try {
       await sendContactQuote({
-        first_name: form.first_name.trim(),
-        last_name: form.last_name.trim(),
+        first_name: first,
+        // The endpoint needs a last name; a one-word name sends "-".
+        last_name: others.join(" ") || "-",
         email: form.email.trim(),
-        description: lines.join("\n") || "Quote request",
+        description: lines.join("\n"),
       })
       setStatus("sent")
     } catch {
@@ -80,13 +131,15 @@ const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone: () => v
         <p className="mx-auto mt-1.5 max-w-sm text-[14px] text-ink-body">
           The sales team will reply to {form.email || "your email"} with pricing.
         </p>
-        <button
-          type="button"
-          onClick={onDone}
-          className="mt-6 h-10 rounded-lg bg-brand-700 px-6 text-[14px] font-semibold text-white hover:bg-brand-600"
-        >
-          Done
-        </button>
+        {onDone && (
+          <button
+            type="button"
+            onClick={onDone}
+            className="mt-6 h-10 rounded-lg bg-brand-700 px-6 text-[14px] font-semibold text-white hover:bg-brand-600"
+          >
+            Done
+          </button>
+        )}
       </div>
     )
   }
@@ -100,56 +153,71 @@ const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone: () => v
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="quote-first" className={label}>
-            First name
-          </label>
-          <input id="quote-first" required autoComplete="given-name" value={form.first_name} onChange={set("first_name")} className={field} />
-        </div>
-        <div>
-          <label htmlFor="quote-last" className={label}>
-            Last name
-          </label>
-          <input id="quote-last" required autoComplete="family-name" value={form.last_name} onChange={set("last_name")} className={field} />
-        </div>
-        <div>
-          <label htmlFor="quote-email" className={label}>
-            Work email
-          </label>
-          <input id="quote-email" type="email" required autoComplete="email" value={form.email} onChange={set("email")} className={field} />
-        </div>
-        <div>
-          <label htmlFor="quote-phone" className={label}>
-            Phone <span className="text-ink-grey">(optional)</span>
-          </label>
-          <input id="quote-phone" type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} className={field} />
-        </div>
-        <div>
-          <label htmlFor="quote-company" className={label}>
-            Company <span className="text-ink-grey">(optional)</span>
-          </label>
-          <input id="quote-company" autoComplete="organization" value={form.company} onChange={set("company")} className={field} />
-        </div>
-        <div>
-          <label htmlFor="quote-qty" className={label}>
-            Quantity <span className="text-ink-grey">(optional)</span>
-          </label>
-          <input id="quote-qty" inputMode="numeric" value={form.quantity} onChange={set("quantity")} className={field} />
+      <div>
+        <label htmlFor="quote-name" className={label}>
+          Full name
+        </label>
+        <input id="quote-name" required autoComplete="name" value={form.full_name} onChange={set("full_name")} className={field} />
+      </div>
+
+      <div>
+        <label htmlFor="quote-phone" className={label}>
+          Phone number
+        </label>
+        <div className="flex gap-2">
+          <DialSelect id="quote-phone-code" labelText="Phone country code" value={phoneCountry} onChange={setPhoneIso} />
+          <input
+            id="quote-phone"
+            type="tel"
+            required
+            autoComplete="tel-national"
+            inputMode="tel"
+            pattern="[0-9+()\-\s]{6,20}"
+            title="Digits only, for example 712 345 678"
+            value={form.phone}
+            onChange={set("phone")}
+            className={field}
+          />
         </div>
       </div>
 
       <div>
-        <label htmlFor="quote-message" className={label}>
-          {request.productName ? "Anything else we should know?" : "What do you need?"}
+        <label htmlFor="quote-email" className={label}>
+          Email
+        </label>
+        <input id="quote-email" type="email" required autoComplete="email" value={form.email} onChange={set("email")} className={field} />
+      </div>
+
+      <div>
+        <label htmlFor="quote-whatsapp" className={label}>
+          WhatsApp number <span className="text-ink-grey">(optional)</span>
+        </label>
+        <div className="flex gap-2">
+          <DialSelect id="quote-whatsapp-code" labelText="WhatsApp country code" value={whatsappCountry} onChange={setWhatsappIso} />
+          <input
+            id="quote-whatsapp"
+            type="tel"
+            inputMode="tel"
+            pattern="[0-9+()\-\s]{6,20}"
+            title="Digits only, for example 712 345 678"
+            value={form.whatsapp}
+            onChange={set("whatsapp")}
+            className={field}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="quote-notes" className={label}>
+          Notes: which product do you need?
         </label>
         <textarea
-          id="quote-message"
+          id="quote-notes"
           rows={4}
-          required={!request.productName}
-          value={form.message}
-          onChange={set("message")}
-          placeholder={request.productName ? "Delivery location, deadline, accessories…" : "Model numbers and quantities, or describe the project"}
+          required
+          value={form.notes}
+          onChange={set("notes")}
+          placeholder="Model numbers and quantities, delivery location, or describe the project"
           className={`${field} h-auto py-3`}
         />
       </div>
