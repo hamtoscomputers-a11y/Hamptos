@@ -128,18 +128,21 @@ async function main() {
     bySlug.set(slug, p)
     const price = p.promo ? Number(p.promo) : Number(p.price)
     const out = r.pages.product({
-      name: p.name, code: p.code, image: p.img || "/placeholder.svg?height=300&width=200", photos: p.photos,
+      id: p.id, name: p.name, code: p.code, image: p.img || "/placeholder.svg?height=300&width=200", photos: p.photos,
       brandName: p.brand?.name || "Hamtos", price, inStock: Number(p.qty || 0) > 0,
       categoryName: p.cat?.name || "", categoryId: p.cat?.id || "", meta: p.desc,
     })
     const crumbs = [`<a href="/">Home</a>`]
     if (p.cat?.id && p.cat?.name) crumbs.push(`<a href="/products?category=${esc(p.cat.id)}">${esc(p.cat.name)}</a>`)
+    // Phase 2 copy (src/content/productContent.ts) is rendered in full so the
+    // first response carries the same H1, specs and FAQ the page shows.
+    const copy = r.productBody(p.id, p.name)
     const body =
       `<main style="${FALLBACK_STYLE}">` +
       `<nav aria-label="Breadcrumb">${crumbs.join(" &rsaquo; ")}</nav>` +
-      `<h1>${esc(p.name)}</h1>` +
+      `<h1>${esc(copy?.h1 || p.name)}</h1>` +
       (price > 0 ? `<p>AED ${esc(price.toFixed(2))}</p>` : "") +
-      (out.seo.description ? `<p>${esc(out.seo.description)}</p>` : "") +
+      (copy ? copy.html : out.seo.description ? `<p>${esc(out.seo.description)}</p>` : "") +
       (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(p.brand.id)}/products">${esc(p.brand.name)}</a></p>` : "") +
       `</main>`
     write(out.path, page(template, out.head, body))

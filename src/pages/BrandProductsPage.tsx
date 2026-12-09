@@ -153,8 +153,8 @@ const BrandProductsPage = () => {
       </Button>
 
       <Seo
-        title={`${brandName} Products in UAE | Hamtos Computers`}
-        description={`Shop ${brandName} networking and IT hardware from Hamtos Computers, distributor in Dubai with delivery across the UAE.`}
+        title={`${brandName} Products | Hamtos Computers`}
+        description={`${brandName} networking and IT hardware from Hamtos Computers. Browse the range and request a quotation for your project.`}
       />
       <h1 className="text-3xl font-bold text-gray-900 mb-2">{brandName} Products</h1>
       <p className="text-gray-600 mb-6">

@@ -34,6 +34,8 @@ import { useDispatch, useSelector } from "react-redux"
 import { toast } from "@/hooks/use-toast"
 import Seo from "@/components/Seo"
 import { buildProductSeo } from "@/lib/productSeo"
+import { getProductContent } from "@/content/productContent"
+import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
 
 /** The sticky section nav's targets, in page order. */
@@ -228,7 +230,11 @@ const ProductDetail = () => {
   const availableQty = Number(data.quantity || 0)
 
   const categoryId = typeof data.category === "object" && data.category ? (data.category as any).id : ""
+  // Phase 2 copy written from the manufacturer's datasheet replaces the ERP
+  // description, spec write-up and marketing sections for this product.
+  const content = getProductContent(product.id)
   const seo = buildProductSeo({
+    id: product.id,
     name: product.name,
     code: product.code,
     image: product.image,
@@ -302,7 +308,8 @@ const ProductDetail = () => {
               <ProductPurchase
               image={product.image}
                 name={product.name}
-                brand={product.brand}
+                heading={content?.h1}
+                brand={content?.brand ?? product.brand}
                 productId={String(product.id)}
                 brandId={brandId}
                 model={product.code}
@@ -342,39 +349,47 @@ const ProductDetail = () => {
         </nav>
 
         <div id="overview" className="scroll-mt-40">
-          <ProductOverview overview={product.overview} productDetails={product.product_details} />
-          <ProductContentSection title="Why Choose This Product?" blocks={sections.why_choose ?? []} layout="checklist" />
-          <ProductContentSection
-            title="Features & Capabilities"
-            blocks={sections.features ?? []}
-            layout="cards"
-            fallbackIcon={BadgeCheck}
-          />
-          <QuickSpecs
-            code={product.code}
-            image={product.image}
-            name={product.name}
-            categoryName={categoryName}
-            keyInformation={product.key_information}
-          />
-          <ProductDetailsSection
-            code={product.code}
-            name={product.name}
-            image={product.image}
-            photos={photos}
-            productDetails={product.product_details || product.details}
-          />
+          {content ? (
+            <ProductCopy content={content} name={product.name} />
+          ) : (
+            <>
+            <ProductOverview overview={product.overview} productDetails={product.product_details} />
+            <ProductContentSection title="Why Choose This Product?" blocks={sections.why_choose ?? []} layout="checklist" />
+            <ProductContentSection
+              title="Features & Capabilities"
+              blocks={sections.features ?? []}
+              layout="cards"
+              fallbackIcon={BadgeCheck}
+            />
+            <QuickSpecs
+              code={product.code}
+              image={product.image}
+              name={product.name}
+              categoryName={categoryName}
+              keyInformation={product.key_information}
+            />
+            <ProductDetailsSection
+              code={product.code}
+              name={product.name}
+              image={product.image}
+              photos={photos}
+              productDetails={product.product_details || product.details}
+            />
+            </>
+          )}
         </div>
 
         <div id="specifications" className="scroll-mt-40">
+          {/* With Phase 2 copy the official spec table above replaces the ERP's
+              key-information datasheet, which was wrong for some products. */}
           <ProductSpecTable
-            brand={product.brand}
+            brand={content?.brand ?? product.brand}
             code={product.code}
             name={product.name}
             sku={String(product.id)}
             category={categoryName}
             inStock={product.inStock}
-            keyInformation={product.key_information}
+            keyInformation={content ? "" : product.key_information}
           />
           <CompareSimilarItems
             currentId={String(product.id)}
@@ -386,6 +401,8 @@ const ProductDetail = () => {
           <QualityCertifications currentId={String(product.id)} />
         </div>
 
+        {!content && (
+          <>
         <ProductContentSection
           title="Use Cases / Applications"
           blocks={sections.use_cases ?? []}
@@ -393,6 +410,8 @@ const ProductDetail = () => {
           fallbackIcon={Layers}
         />
         <ProductContentSection title="Who Is This Product For?" blocks={sections.who_for ?? []} layout="checklist" />
+          </>
+        )}
 
         {/* Marketing artwork from the ERP's Promo Banners, after the facts. */}
         <PromoMosaic />
@@ -405,6 +424,8 @@ const ProductDetail = () => {
         <div id="reviews" className="scroll-mt-40">
           <CustomerReviews productId={String(product.id)} productName={product.name} />
         </div>
+
+        {content && <ProductFaqSection content={content} />}
 
         <div id="questions" className="scroll-mt-40">
           <QuestionsAnswers productId={String(product.id)} name={product.name} code={product.code} />

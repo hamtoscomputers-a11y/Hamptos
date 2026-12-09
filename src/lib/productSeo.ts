@@ -1,5 +1,6 @@
 import { SITE_NAME, SITE_URL, toDescription } from "@/components/Seo"
 import { createSlug } from "@/lib/utils"
+import { getProductContent } from "@/content/productContent"
 
 /**
  * The product page's head tags, built in one place so the browser
@@ -7,6 +8,8 @@ import { createSlug } from "@/lib/utils"
  * cannot drift apart.
  */
 export interface ProductSeoInput {
+  /** ERP product id, used to look up Phase 2 copy in src/content/productContent.ts. */
+  id?: string | number
   name: string
   code?: string
   image: string
@@ -35,14 +38,16 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   // The same product also opens at its ERP code (/product/00294645); both
   // forms point search engines here.
   const canonicalUrl = `${SITE_URL}/product/${createSlug(p.name || "")}`
+  const content = getProductContent(p.id)
   const seoDescription =
+    content?.metaDescription ||
     toDescription(p.meta) ||
     toDescription(p.overview) ||
     toDescription(p.details) ||
     toDescription(p.product_details) ||
-    `Buy ${p.name} from ${SITE_NAME}, IT and networking hardware distributor in Dubai, UAE.`
+    `${p.name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`
   const photos = p.photos ?? []
-  const brandName = p.brandName ?? ""
+  const brandName = content?.brand ?? p.brandName ?? ""
   const categoryName = p.categoryName ?? ""
   const categoryId = p.categoryId ?? ""
   const jsonLd: Record<string, unknown>[] = [
@@ -53,6 +58,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
       ...(p.image.startsWith("http") ? { image: [p.image, ...photos.filter((u) => u.startsWith("http"))] } : {}),
       description: seoDescription,
       ...(p.code ? { sku: p.code } : {}),
+      ...(content ? { mpn: content.model } : {}),
       ...(brandName && brandName !== "Hamtos" ? { brand: { "@type": "Brand", name: brandName } } : {}),
       ...(p.price > 0
         ? {
@@ -80,7 +86,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     },
   ]
   return {
-    title: `${p.name} | ${SITE_NAME} UAE`,
+    title: content?.metaTitle ?? `${p.name} | ${SITE_NAME}`,
     description: seoDescription,
     canonical: canonicalUrl,
     image: p.image.startsWith("http") ? p.image : undefined,

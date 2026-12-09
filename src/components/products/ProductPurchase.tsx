@@ -33,6 +33,8 @@ interface ProductPurchaseProps {
   /** Main photo, shown in the sticky bar once the buy box scrolls away. */
   image?: string
   name: string
+  /** Optional H1 override; defaults to the product name. */
+  heading?: string
   brand: string
   productId: string
   brandId?: string | number
@@ -135,6 +137,7 @@ const OptionGroup = ({ group, selected, onSelect }: { group: ProductOptionGroup;
 const ProductPurchase = ({
   image,
   name,
+  heading,
   brand,
   productId,
   brandId,
@@ -201,7 +204,7 @@ const ProductPurchase = ({
     navigate("/cart/checkout")
   }
   const quoteHref = `/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`
-  const title = /\bin\s+uae\b/i.test(name) ? name : `${name} in UAE`
+  const title = heading || name
   const stock = inStock
     ? availableQty > 0 && availableQty <= 5
       ? `Only ${availableQty} left in stock`
@@ -212,9 +215,8 @@ const ProductPurchase = ({
     <>
       {/* Details column */}
       <div className="min-w-0">
-        {/* "… in UAE" is appended rather than stored on the product, so every
-            product carries the market in its h1 — the words buyers search
-            alongside a model number. */}
+        {/* The product's own name, or its Phase 2 H1 (src/content/productContent.ts).
+            No market name is appended: the brief keeps countries out of product names. */}
         <h1 className="text-[20px] font-semibold leading-snug text-ink md:text-[22px]">{title}</h1>
 
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-ink-body">
