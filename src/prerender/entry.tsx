@@ -65,8 +65,8 @@ export const pages = {
       title: "Returns and Refund Policy - Hamtos Computers",
       description: "Returns and Refund Policy for Hamtos Computers - Learn about our return, exchange, and refund procedures.",
     }),
-  brand: (id: string, brandName: string) =>
-    head(`/brand/${id}/products`, {
+  brand: (path: string, brandName: string) =>
+    head(path, {
       title: `${brandName} Products | Hamtos Computers`,
       description: `${brandName} networking and IT hardware from Hamtos Computers. Browse the range and request a quotation for your project.`,
     }),

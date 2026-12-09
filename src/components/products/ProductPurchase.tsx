@@ -21,6 +21,7 @@ import { useProductOptions, useProductQuestions, useProductReviews, useTrustBadg
 import { readBrands } from "@/components/home/storefront/types"
 import type { ProductOptionGroup } from "@/api/types"
 import { formatAed } from "@/components/home/productCard"
+import { brandDisplayName, brandPath } from "@/lib/brands"
 
 export interface PurchasePayload {
   unitPrice: number
@@ -229,8 +230,8 @@ const ProductPurchase = ({
             SKU: <span className="font-medium text-ink">{productId}</span>
           </span>
           {brandId ? (
-            <Link to={`/brand/${brandId}/products`} className="text-link hover:underline">
-              More from {brand}
+            <Link to={brandPath(brandId, brand)} className="text-link hover:underline">
+              More from {brandDisplayName(brand)}
             </Link>
           ) : (
             <span>
@@ -307,7 +308,7 @@ const ProductPurchase = ({
             {isWishlisted ? "Saved to wishlist" : "Add to wishlist"}
           </button>
           {brandLogo && brandId && (
-            <Link to={`/brand/${brandId}/products`} aria-label={`${brand} products`} className="flex h-12 w-24 items-center justify-center rounded-lg bg-well p-2 ring-1 ring-line">
+            <Link to={brandPath(brandId, brand)} aria-label={`${brand} products`} className="flex h-12 w-24 items-center justify-center rounded-lg bg-well p-2 ring-1 ring-line">
               <img src={brandLogo} alt={`${brand} logo`} width={88} height={40} className="max-h-full w-auto object-contain" />
             </Link>
           )}

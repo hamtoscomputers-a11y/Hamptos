@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 import { useCarouselAutoplay } from "@/hooks/useCarouselAutoplay"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
+import { brandDisplayName, brandPath } from "@/lib/brands"
 
 const TITLE = "Brands we carry"
 const SUBTITLE = "Explore top trusted brands in IT products, all in one place."
@@ -45,12 +46,12 @@ const BrandsCarousel = () => {
               {brands.map((brand: any) => (
                 <CarouselItem key={brand.id} className={ITEM_BASIS}>
                   <Link
-                    to={`/brand/${brand.id}/products`}
+                    to={brandPath(brand.id, brand.name)}
                     className="flex h-28 items-center justify-center rounded-lg border border-surface-line bg-card p-4 transition-shadow hover:shadow-md"
                   >
                     <img
                       src={brand.image}
-                      alt={brand.name}
+                      alt={brandDisplayName(brand.name)}
                       loading="lazy"
                       className="max-h-16 max-w-full object-contain"
                       onError={(event) => {

@@ -12,7 +12,7 @@ import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import OrderConfirmation from './pages/OrderConfirmation';
 import QuoteRequest from "@/pages/QuoteRequest";
-import BrandProductsPage from './pages/BrandProductsPage';
+import BrandProductsPage, { LegacyBrandRedirect } from './pages/BrandProductsPage';
 import TermsAndConditions from './pages/TermsAndConditions';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ReturnsAndRefundPolicy from './pages/ReturnsAndRefundPolicy';
@@ -67,7 +67,8 @@ const App = () => (
               <Route path="/cart/checkout" element={<><Seo title="Checkout | Hamtos Computers" noindex /><CheckoutPage /></>} />
               <Route path="/product/:slug" element={<ProductDetail />} />
               <Route path="products" element={<AllProductsPage />} />
-              <Route path="/brand/:brandId/products" element={<BrandProductsPage />} />
+              <Route path="/brand/:brandId" element={<BrandProductsPage />} />
+              <Route path="/brand/:brandId/products" element={<LegacyBrandRedirect />} />
               <Route path="/order-confirmation" element={<><Seo title="Order Confirmation | Hamtos Computers" noindex /><OrderConfirmation /></>} />
               <Route path="/get-quote" element={<><Seo title="Request a Quote | Hamtos Computers" description="Request a quote for IT and networking hardware from Hamtos Computers, distributor in Dubai, UAE." /><QuoteRequest /></>} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />

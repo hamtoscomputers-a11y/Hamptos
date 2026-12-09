@@ -1,7 +1,8 @@
 "use client"
 
-import { useParams, useNavigate } from "react-router-dom"
-import Seo from "@/components/Seo"
+import { useParams, useNavigate, Navigate } from "react-router-dom"
+import Seo, { SITE_URL } from "@/components/Seo"
+import { brandDisplayName, brandPath, brandSlug, findBrand } from "@/lib/brands"
 import { useProductsByBrand, useBrands } from "@/api/hooks/useProducts"
 import ProductGrid from "@/components/ProductGrid"
 import { Button } from "@/components/ui/button"
@@ -16,12 +17,9 @@ const BrandProductsPage = () => {
   const { data: brandsData } = useBrands({ limit: 100 })
   const brands = brandsData?.data || []
   
-  // Find the brand by ID to get its code
-  const brand = useMemo(() => {
-    if (!brandId) return null
-    const foundBrand = brands.find((b: any) => String(b.id) === String(brandId))
-    return foundBrand
-  }, [brands, brandId])
+  // The URL segment is the brand slug (/brand/tp-link); legacy numeric ids
+  // (/brand/26) still resolve and are sent on to the slug URL below.
+  const brand = useMemo(() => findBrand(brands as any[], brandId) ?? null, [brands, brandId])
   
   const brandCode = brand?.code || ""
   
@@ -37,7 +35,7 @@ const BrandProductsPage = () => {
   const apiProducts = data?.products || [];
   const actualProducts = apiProducts;
   // Use brand name from API response, or fallback to brand from brands list, or "Brand"
-  const brandName = brandFromData?.name || brand?.name || "Brand"
+  const brandName = brandDisplayName(brandFromData?.name || brand?.name) || "Brand"
   
   
   // Map API products to ProductGrid format
@@ -73,8 +71,13 @@ const BrandProductsPage = () => {
     })
   }, [actualProducts])
 
+  // One URL per brand: send /brand/26 (or any other spelling) to /brand/tp-link.
+  if (brand && brandId !== brandSlug(brand.id, brand.name)) {
+    return <Navigate to={brandPath(brand.id, brand.name)} replace />
+  }
+
   // Show loading while fetching brand info or products
-  if (isLoading || !brandCode) {
+  if (isLoading || (!brandCode && (brands.length === 0 || brand))) {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="text-center text-gray-600">Loading products...</div>
@@ -97,7 +100,7 @@ const BrandProductsPage = () => {
         <div className="text-center text-gray-500">
           <Seo title="Brand not found | Hamtos Computers" noindex />
           <h1 className="text-2xl font-bold mb-2">Brand not found</h1>
-          <p className="text-sm">The brand with ID {brandId} could not be found.</p>
+          <p className="text-sm">The brand "{brandId}" could not be found.</p>
         </div>
       </div>
     )
@@ -154,6 +157,7 @@ const BrandProductsPage = () => {
 
       <Seo
         title={`${brandName} Products | Hamtos Computers`}
+        canonical={brand ? `${SITE_URL}${brandPath(brand.id, brand.name)}` : undefined}
         description={`${brandName} networking and IT hardware from Hamtos Computers. Browse the range and request a quotation for your project.`}
       />
       <h1 className="text-3xl font-bold text-gray-900 mb-2">{brandName} Products</h1>
@@ -176,3 +180,9 @@ const BrandProductsPage = () => {
 }
 
 export default BrandProductsPage
+
+/** Old /brand/<id>/products URLs: send them to the brand-name URL. */
+export const LegacyBrandRedirect = () => {
+  const { brandId } = useParams<{ brandId: string }>()
+  return <Navigate to={brandPath(brandId)} replace />
+}

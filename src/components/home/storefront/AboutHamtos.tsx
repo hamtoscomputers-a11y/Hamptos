@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
 import { STORE_RANGES } from "./ranges"
 import { readBrands } from "./types"
+import { brandDisplayName, brandPath } from "@/lib/brands"
 
 /**
  * Plain-language store description at the foot of the homepage.
@@ -63,10 +64,10 @@ const AboutHamtos = () => {
               {brands.map((brand) => (
                 <li key={brand.id}>
                   <Link
-                    to={`/brand/${brand.id}/products`}
+                    to={brandPath(brand.id, brand.name)}
                     className="inline-flex h-9 items-center rounded-full border border-line px-4 text-[14px] text-ink-body hover:border-brand-300 hover:text-ink"
                   >
-                    {brand.name}
+                    {brandDisplayName(brand.name)}
                   </Link>
                 </li>
               ))}

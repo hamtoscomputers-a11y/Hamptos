@@ -1,6 +1,7 @@
 import { SITE_NAME, SITE_URL, toDescription } from "@/components/Seo"
 import { createSlug } from "@/lib/utils"
 import { getProductContent } from "@/content/productContent"
+import { brandDisplayName } from "@/lib/brands"
 
 /**
  * The product page's head tags, built in one place so the browser
@@ -47,7 +48,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     toDescription(p.product_details) ||
     `${p.name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`
   const photos = p.photos ?? []
-  const brandName = content?.brand ?? p.brandName ?? ""
+  const brandName = brandDisplayName(content?.brand ?? p.brandName ?? "")
   const categoryName = p.categoryName ?? ""
   const categoryId = p.categoryId ?? ""
   const jsonLd: Record<string, unknown>[] = [
