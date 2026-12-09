@@ -61,6 +61,11 @@ const MobileMenu = ({ categories, onClose }: MobileMenuProps) => {
                 Browse all products
               </Link>
             </li>
+            <li>
+              <Link to="/partners" onClick={onClose} className="block px-4 py-3 text-[14px] font-semibold text-link">
+                Our brand partners
+              </Link>
+            </li>
           </ul>
 
           {withProducts.length > 0 && (

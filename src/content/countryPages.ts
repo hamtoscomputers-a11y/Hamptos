@@ -118,9 +118,9 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "For ISP and wireless backhaul work, MikroTik and Ubiquiti UISP and EdgeRouter models cover routing, PPPoE and passive PoE.",
     ],
     categories: [
-      { label: "PoE switches", href: search("poe"), text: "Desktop and rack PoE and PoE+ switches for access points, IP cameras and phones." },
-      { label: "Managed switches", href: search("managed"), text: "Smart and Layer 2+/Layer 3 managed switches with VLANs for multi-tenant buildings." },
-      { label: "Routers and gateways", href: search("router"), text: "MikroTik, EdgeRouter and UniFi gateways for offices and ISP edge sites." },
+      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Desktop and rack PoE and PoE+ switches for access points, IP cameras and phones." },
+      { label: "Managed switches", href: "/category/network-switches/managed-switches", text: "Smart and Layer 2+/Layer 3 managed switches with VLANs for multi-tenant buildings." },
+      { label: "Routers and gateways", href: "/category/routers-firewalls/routers", text: "MikroTik, EdgeRouter and UniFi gateways for offices and ISP edge sites." },
       { label: "SFP and fibre", href: search("sfp"), text: "Switches with SFP and SFP+ uplinks for fibre runs between buildings." },
     ],
     brands: [
@@ -189,9 +189,9 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "SFP modules and PoE injectors are frequent add-ons. Tell us the fibre type and distance and we will match the uplink to the switch.",
     ],
     categories: [
-      { label: "Network switches", href: search("switch"), text: "Unmanaged, smart and managed switches from 5 to 52 ports." },
-      { label: "PoE switches", href: search("poe"), text: "Power IP phones, access points and cameras from the switch." },
-      { label: "IP PBX and voice", href: search("pbx"), text: "Grandstream GCC convergence devices and D-Link IP PBX and VoIP gateways." },
+      { label: "Network switches", href: "/category/network-switches", text: "Unmanaged, smart and managed switches from 5 to 52 ports." },
+      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Power IP phones, access points and cameras from the switch." },
+      { label: "IP PBX and voice", href: "/category/ip-telephony", text: "Grandstream GCC convergence devices and D-Link IP PBX and VoIP gateways." },
       { label: "SFP and fibre uplinks", href: search("sfp"), text: "Switches with SFP and SFP+ ports for links between floors and buildings." },
     ],
     brands: [
@@ -259,10 +259,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Router prices are also a common question in Ghana. For a business, the router is usually a gateway such as a MikroTik RouterBOARD, an EdgeRouter or a UniFi gateway, not a home Wi-Fi router.",
     ],
     categories: [
-      { label: "PoE switches", href: search("poe"), text: "From 5-port desktop units to 48-port rack switches with large PoE budgets." },
-      { label: "Network switches", href: search("switch"), text: "Unmanaged and managed Gigabit and multi-gigabit switches." },
-      { label: "Routers", href: search("router"), text: "MikroTik and Ubiquiti EdgeRouter models for business internet links." },
-      { label: "Gateways", href: search("gateway"), text: "UniFi cloud gateways and security gateways." },
+      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "From 5-port desktop units to 48-port rack switches with large PoE budgets." },
+      { label: "Network switches", href: "/category/network-switches", text: "Unmanaged and managed Gigabit and multi-gigabit switches." },
+      { label: "Routers", href: "/category/routers-firewalls/routers", text: "MikroTik and Ubiquiti EdgeRouter models for business internet links." },
+      { label: "Gateways", href: "/category/routers-firewalls/gateways", text: "UniFi cloud gateways and security gateways." },
     ],
     brands: [
       { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi PoE switches, gateways and EdgeRouter routers." },
@@ -330,10 +330,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "SFP modules are a frequent question. Fibre is the standard choice for links between buildings and floors, so tell us whether the run is single-mode or multimode and how long it is, and we will match the uplink ports and modules.",
     ],
     categories: [
-      { label: "Network switches", href: search("switch"), text: "TP-Link and D-Link unmanaged, smart and managed switches." },
-      { label: "Managed switches", href: search("managed"), text: "VLANs, QoS and monitoring for larger and multi-building networks." },
+      { label: "Network switches", href: "/category/network-switches", text: "TP-Link and D-Link unmanaged, smart and managed switches." },
+      { label: "Managed switches", href: "/category/network-switches/managed-switches", text: "VLANs, QoS and monitoring for larger and multi-building networks." },
       { label: "SFP and fibre", href: search("sfp"), text: "Switches with SFP and SFP+ slots, plus D-Link fibre media converters." },
-      { label: "PoE switches", href: search("poe"), text: "Power cameras, phones and access points from the switch." },
+      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Power cameras, phones and access points from the switch." },
     ],
     brands: [
       { name: "TP-Link and Omada", href: BRAND.tplink, text: "Around 100 listed products, from desktop switches to Omada L3 stackable models." },
@@ -400,10 +400,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Whichever you choose, the PoE switch is the part to size carefully, because it powers every access point. PoE injectors cover single devices such as an outdoor access point at a gate.",
     ],
     categories: [
-      { label: "PoE switches", href: search("poe"), text: "Omada and UniFi PoE switches that power access points and cameras." },
-      { label: "Controllers and gateways", href: search("gateway"), text: "UniFi cloud gateways; the Omada OC400 controller is listed under TP-Link." },
-      { label: "Managed switches", href: search("managed"), text: "L2+ and L3 switches for larger sites and multi-VLAN designs." },
-      { label: "Network switches", href: search("switch"), text: "All listed switches, from 5 ports upwards." },
+      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Omada and UniFi PoE switches that power access points and cameras." },
+      { label: "Controllers and gateways", href: "/category/routers-firewalls/gateways", text: "UniFi cloud gateways; the Omada OC400 controller is listed under TP-Link." },
+      { label: "Managed switches", href: "/category/network-switches/managed-switches", text: "L2+ and L3 switches for larger sites and multi-VLAN designs." },
+      { label: "Network switches", href: "/category/network-switches", text: "All listed switches, from 5 ports upwards." },
     ],
     brands: [
       { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada switches, the OC400 controller and PoE injectors; Omada access points on quotation." },
@@ -470,9 +470,9 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Below the gateway, the other common requests from Uganda are PoE switches, network switch prices and Omada. We list switches from 5 to 52 ports across UniFi, Omada and MikroTik.",
     ],
     categories: [
-      { label: "Routers", href: search("router"), text: "MikroTik Cloud Core Routers, RouterBOARD and EdgeRouter models." },
-      { label: "Gateways", href: search("gateway"), text: "UniFi cloud and next-generation gateways." },
-      { label: "PoE switches", href: search("poe"), text: "Power access points, radios and cameras from the switch." },
+      { label: "Routers", href: "/category/routers-firewalls/routers", text: "MikroTik Cloud Core Routers, RouterBOARD and EdgeRouter models." },
+      { label: "Gateways", href: "/category/routers-firewalls/gateways", text: "UniFi cloud and next-generation gateways." },
+      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Power access points, radios and cameras from the switch." },
       { label: "10G and fibre", href: search("sfp"), text: "Aggregation and SFP+ switches for core and backhaul links." },
     ],
     brands: [

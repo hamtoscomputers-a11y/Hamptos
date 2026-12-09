@@ -20,17 +20,19 @@ export interface NavCategory {
  */
 export const toSearchHref = (label: string) => `/products?search=${encodeURIComponent(label)}`
 
-/** Primary category rail, per the Figma header design. */
+/**
+ * Primary category rail. Each main category opens its hub page
+ * (src/content/categories.ts): subcategory tiles first, then the products.
+ */
 export const NAV_CATEGORIES: NavCategory[] = [
-  "Router",
-  "Switches",
-  "Firewalls",
-  "Wireless",
-  "Servers",
-  "IP Phones",
-  "Accessories",
-  "Optical Network",
-].map((label) => ({ label, href: toSearchHref(label) }))
+  { label: "Switches", href: "/category/network-switches" },
+  { label: "PoE Switches", href: "/category/network-switches/poe-switches" },
+  { label: "Routers & Firewalls", href: "/category/routers-firewalls" },
+  { label: "Wireless", href: "/category/wireless" },
+  { label: "IP Telephony", href: "/category/ip-telephony" },
+  { label: "Accessories", href: "/category/networking-accessories" },
+  { label: "Partners", href: "/partners" },
+]
 
 export const CONTACT = {
   phone: "+97142528481",

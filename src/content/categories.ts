@@ -1,0 +1,301 @@
+/**
+ * Category hub pages (/category/<hub>) and their subcategory listings
+ * (/category/<hub>/<sub>), laid out like a department store's category hubs:
+ * subcategory tiles first, then the products.
+ *
+ * The ERP files almost the whole catalogue under "Networking", so these
+ * groupings come from the master product catalogue ("5. Product Categories")
+ * and are assigned per product in categoryProducts.json. Copy states only
+ * what HamtoS has confirmed: Dubai-based, delivery to the UAE and Africa,
+ * authorized partner of the brands it sells, quotations for bulk orders.
+ *
+ * Keep the hub and subcategory slugs in step with CATEGORY_URLS in
+ * scripts/generate-sitemap.mjs.
+ */
+import data from "./categoryProducts.json"
+import { brandDisplayName, BRAND_SLUGS } from "@/lib/brands"
+
+export interface CategoryProduct {
+  id: number
+  name: string
+  slug: string
+  image: string
+  brandId: number | null
+  cats: string[]
+}
+
+export interface SubCategory {
+  slug: string
+  name: string
+  h1: string
+  metaTitle: string
+  metaDescription: string
+  intro: string
+}
+
+export interface CategoryHub {
+  slug: string
+  /** Menu and breadcrumb label. */
+  name: string
+  h1: string
+  metaTitle: string
+  metaDescription: string
+  intro: string[]
+  subs: SubCategory[]
+}
+
+const ERP_BRAND_NAMES: Record<string, string> = {
+  "21": "D-Link",
+  "26": "TP-Link",
+  "27": "Ubiquiti",
+  "28": "MikroTik",
+  "29": "Grandstream",
+  "30": "Dahua",
+  "31": "Hikvision",
+  "32": "Fanvil",
+  "33": "Huawei",
+}
+
+export const CATEGORY_PRODUCTS: CategoryProduct[] = (data.products as unknown as [number, string, string, string, number | null, string[]][]).map(
+  ([id, name, slug, image, brandId, cats]) => ({ id, name, slug, image, brandId, cats }),
+)
+
+export const brandNameOf = (id: number | null) => (id == null ? "" : brandDisplayName(ERP_BRAND_NAMES[String(id)] ?? ""))
+export const brandHrefOf = (id: number | null) => (id != null && BRAND_SLUGS[String(id)] ? `/brand/${BRAND_SLUGS[String(id)]}` : null)
+
+export const CATEGORY_HUBS: CategoryHub[] = [
+  {
+    slug: "network-switches",
+    name: "Network Switches",
+    h1: "Network Switches",
+    metaTitle: "Network Switches: PoE, Managed & Unmanaged | HamtoS",
+    metaDescription:
+      "PoE, managed, smart and unmanaged network switches from TP-Link, D-Link, Ubiquiti, Huawei, MikroTik and more. Delivery to the UAE and Africa.",
+    intro: [
+      "Switches connect every wired device on a network, from a few desks in a small office to the core of a campus. HamtoS lists unmanaged desktop switches, smart and fully managed models, PoE switches that power cameras, phones and access points, and aggregation switches with 10G uplinks.",
+      "Choose a type below, or filter by brand. For a project with several switches, send your list and we will quote the whole order, with bulk pricing where it applies.",
+    ],
+    subs: [
+      {
+        slug: "poe-switches",
+        name: "PoE Switches",
+        h1: "PoE Switches",
+        metaTitle: "PoE Switches for Cameras, Phones & Wi-Fi | HamtoS",
+        metaDescription:
+          "PoE and PoE+ switches that power IP cameras, VoIP phones and access points over the network cable. Unmanaged, smart and managed models.",
+        intro:
+          "A PoE switch sends power and data over the same Ethernet cable, so IP cameras, VoIP phones and access points need no separate power supply. Check the PoE budget (total watts) and the number of PoE ports against the devices you plan to connect.",
+      },
+      {
+        slug: "managed-switches",
+        name: "Managed Switches",
+        h1: "Managed Switches",
+        metaTitle: "Managed Network Switches (L2, L2+ & L3) | HamtoS",
+        metaDescription:
+          "Managed L2, L2+ and L3 switches with VLANs, QoS and remote management from Huawei, TP-Link Omada, Ubiquiti UniFi, D-Link and more.",
+        intro:
+          "Managed switches add VLANs, QoS, link aggregation, monitoring and, on Layer 3 models, routing between networks. They suit offices, hotels, schools and any network that needs separating traffic or central management.",
+      },
+      {
+        slug: "smart-switches",
+        name: "Smart Switches",
+        h1: "Smart & Easy Smart Switches",
+        metaTitle: "Smart & Easy Smart Switches | HamtoS",
+        metaDescription:
+          "Smart and easy smart switches with basic VLAN, QoS and monitoring through a web interface, from TP-Link, D-Link and Hikvision.",
+        intro:
+          "Smart switches sit between unmanaged and fully managed models: a web interface gives you VLANs, QoS and port monitoring without the full feature set, or cost, of an enterprise switch.",
+      },
+      {
+        slug: "unmanaged-switches",
+        name: "Unmanaged Switches",
+        h1: "Unmanaged Switches",
+        metaTitle: "Unmanaged Desktop & Rackmount Switches | HamtoS",
+        metaDescription:
+          "Plug-and-play unmanaged switches, 5 to 48 ports, Fast Ethernet and Gigabit, desktop and rackmount, from TP-Link, D-Link, Hikvision and more.",
+        intro:
+          "Unmanaged switches are plug and play: no setup, no configuration. They are the simple way to add ports in a home office, a shop or a small business network.",
+      },
+      {
+        slug: "core-aggregation-switches",
+        name: "Core & 10G Switches",
+        h1: "Core, Aggregation & 10G Switches",
+        metaTitle: "Core, Aggregation & 10G Switches | HamtoS",
+        metaDescription:
+          "Aggregation and core switches with 10G SFP+ ports for backbones, server rooms and multi-building networks.",
+        intro:
+          "Aggregation and core switches link access switches together and carry traffic to servers and the internet, usually over 10G SFP+ fibre or copper ports.",
+      },
+      {
+        slug: "cloud-router-switches",
+        name: "Cloud Router Switches",
+        h1: "MikroTik Cloud Router Switches",
+        metaTitle: "MikroTik Cloud Router Switches (CRS) | HamtoS",
+        metaDescription:
+          "MikroTik CRS Cloud Router Switches, from compact 10G models to 25G and 100G rackmount switches.",
+        intro:
+          "MikroTik's Cloud Router Switch (CRS) range combines switching with RouterOS features. Models run from small 10G switches to rackmount 25G and 100G units for ISP and data-centre work.",
+      },
+    ],
+  },
+  {
+    slug: "routers-firewalls",
+    name: "Routers & Firewalls",
+    h1: "Routers, Gateways & Firewalls",
+    metaTitle: "Routers, Gateways & Firewalls | HamtoS",
+    metaDescription:
+      "Business routers, security gateways and next-generation firewalls from MikroTik, Ubiquiti, Huawei, D-Link and Grandstream.",
+    intro: [
+      "Routers and gateways connect your network to the internet and to other sites; firewalls protect it. HamtoS lists MikroTik Cloud Core Routers and RouterBOARD units, Ubiquiti UniFi gateways and EdgeRouters, and Huawei USG6000E firewalls.",
+      "Pick a type below. If you need help sizing a gateway or firewall for your number of users, request a quotation and tell us about the site.",
+    ],
+    subs: [
+      {
+        slug: "routers",
+        name: "Routers",
+        h1: "Business Routers",
+        metaTitle: "Business Routers: MikroTik, EdgeRouter & more | HamtoS",
+        metaDescription:
+          "Business and ISP routers from MikroTik (Cloud Core Router, RouterBOARD), Ubiquiti EdgeRouter and UISP, and D-Link.",
+        intro:
+          "Wired routers for offices, branch sites and service providers, from compact five-port units to rackmount Cloud Core Routers with SFP+ ports.",
+      },
+      {
+        slug: "gateways",
+        name: "Gateways",
+        h1: "Cloud & Security Gateways",
+        metaTitle: "Cloud & Security Gateways | HamtoS",
+        metaDescription:
+          "UniFi cloud gateways, D-Link Nuclias SD-WAN, Huawei multi-service gateways and Grandstream GCC convergence devices.",
+        intro:
+          "Gateways combine routing, firewall and network management in one device. UniFi Dream Machine models also run the UniFi Network application that manages your UniFi switches and access points.",
+      },
+      {
+        slug: "firewalls",
+        name: "Firewalls",
+        h1: "Firewalls",
+        metaTitle: "Huawei USG6000E Firewalls | HamtoS",
+        metaDescription:
+          "Huawei USG6000E next-generation firewalls for small and mid-sized businesses. Request a quotation for your project.",
+        intro:
+          "Next-generation firewalls inspect and control traffic between your network and the internet. Each Huawei USG6000E listing is a distinct part number, so check the part number on your bill of materials.",
+      },
+    ],
+  },
+  {
+    slug: "wireless",
+    name: "Wireless",
+    h1: "Wireless Access Points & Controllers",
+    metaTitle: "Wireless Access Points & Controllers | HamtoS",
+    metaDescription:
+      "Business Wi-Fi access points and wireless controllers. Wider ranges from Ubiquiti, TP-Link Omada, Grandstream and Ruijie on quotation.",
+    intro: [
+      "Business Wi-Fi needs access points placed for coverage and, on larger sites, a controller to manage them together. The models listed here are a small part of what HamtoS can supply.",
+      "Access points from Ubiquiti UniFi, TP-Link Omada, Grandstream and Ruijie Reyee that are not listed yet are available on quotation. Tell us the models or the site size.",
+    ],
+    subs: [
+      {
+        slug: "access-points",
+        name: "Access Points",
+        h1: "Wireless Access Points",
+        metaTitle: "Wireless Access Points for Business | HamtoS",
+        metaDescription:
+          "Business Wi-Fi access points. Ubiquiti UniFi, TP-Link Omada, Grandstream and Ruijie models are also available on quotation.",
+        intro:
+          "Ceiling, wall and desk access points for offices, hotels and shops. If the model you need is not listed, request a quotation.",
+      },
+      {
+        slug: "controllers",
+        name: "Controllers",
+        h1: "Network & Wireless Controllers",
+        metaTitle: "Network & Wireless Controllers | HamtoS",
+        metaDescription:
+          "Hardware controllers that manage access points and switches from one place, including the TP-Link Omada OC400 and Huawei AC650.",
+        intro:
+          "A hardware controller manages many access points, and on Omada also switches and gateways, from one interface, without a server or cloud subscription.",
+      },
+    ],
+  },
+  {
+    slug: "ip-telephony",
+    name: "IP Telephony",
+    h1: "IP Telephony & VoIP",
+    metaTitle: "IP PBX & VoIP Gateways | HamtoS",
+    metaDescription:
+      "IP PBX systems and VoIP gateways for business phone systems. Grandstream IP phones and PBXs available on quotation.",
+    intro: [
+      "An IP phone system runs calls over your data network: an IP PBX handles extensions and lines, and VoIP gateways connect it to existing phone lines.",
+      "Grandstream IP phones, DECT phones and UCM IP PBXs are available on quotation. Send your extension count and we will propose a system.",
+    ],
+    subs: [
+      {
+        slug: "ip-pbx-voip-gateways",
+        name: "IP PBX & VoIP Gateways",
+        h1: "IP PBX & VoIP Gateways",
+        metaTitle: "IP PBX Systems & VoIP Gateways | HamtoS",
+        metaDescription: "D-Link IP PBX systems, PRI modules and VoIP trunk gateways for business phone systems.",
+        intro: "IP PBX systems and the gateways and modules that connect them to phone lines.",
+      },
+    ],
+  },
+  {
+    slug: "networking-accessories",
+    name: "Accessories",
+    h1: "Networking Accessories",
+    metaTitle: "Networking Accessories: PoE Injectors & more | HamtoS",
+    metaDescription:
+      "PoE injectors and adapters, power supplies, media converters and other networking accessories from TP-Link, Ubiquiti and D-Link.",
+    intro: [
+      "The parts that complete an installation: PoE injectors and adapters for single devices, power supplies, fibre media converters and hubs.",
+    ],
+    subs: [
+      {
+        slug: "poe-injectors-power",
+        name: "PoE Injectors & Power",
+        h1: "PoE Injectors, Adapters & Power Supplies",
+        metaTitle: "PoE Injectors, Adapters & Power Supplies | HamtoS",
+        metaDescription: "PoE injectors and adapters to power a single access point, camera or radio, plus EdgePower supplies.",
+        intro: "Power a single PoE device where there is no PoE switch, or add power to a cabinet.",
+      },
+      {
+        slug: "fiber-media-converters",
+        name: "Fibre & Media Converters",
+        h1: "Fibre & Media Converters",
+        metaTitle: "Fibre Media Converters | HamtoS",
+        metaDescription: "Media converters and fibre devices to connect copper Ethernet to fibre links.",
+        intro: "Convert copper Ethernet to fibre for longer runs between buildings or floors.",
+      },
+      {
+        slug: "other-accessories",
+        name: "Other Accessories",
+        h1: "Other Networking Accessories",
+        metaTitle: "Other Networking Accessories | HamtoS",
+        metaDescription: "Hubs and other accessories for workstations and network installations.",
+        intro: "Hubs and other accessories.",
+      },
+    ],
+  },
+]
+
+export const findHub = (slug: string | undefined) => CATEGORY_HUBS.find((h) => h.slug === slug)
+
+export const hubPath = (hub: CategoryHub) => `/category/${hub.slug}`
+export const subPath = (hub: CategoryHub, sub: SubCategory) => `/category/${hub.slug}/${sub.slug}`
+
+export const productsInSub = (hub: CategoryHub, sub: SubCategory) =>
+  CATEGORY_PRODUCTS.filter((p) => p.cats.includes(`${hub.slug}/${sub.slug}`))
+
+export const productsInHub = (hub: CategoryHub) =>
+  CATEGORY_PRODUCTS.filter((p) => p.cats.some((c) => c.startsWith(`${hub.slug}/`)))
+
+/** Brands with products in a list, most products first. */
+export function brandsIn(products: CategoryProduct[]) {
+  const counts = new Map<number, number>()
+  for (const p of products) if (p.brandId != null) counts.set(p.brandId, (counts.get(p.brandId) ?? 0) + 1)
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([id, count]) => ({ id, name: brandNameOf(id), href: brandHrefOf(id), count }))
+}
+
+/** Every hub and subcategory path, for routes, sitemap and prerender. */
+export const CATEGORY_PATHS = CATEGORY_HUBS.flatMap((hub) => [hubPath(hub), ...hub.subs.map((sub) => subPath(hub, sub))])

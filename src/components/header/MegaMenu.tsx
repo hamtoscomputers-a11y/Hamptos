@@ -168,6 +168,11 @@ const MegaMenu = ({ categories, onNavigate }: MegaMenuProps) => {
             Browse all products
           </Link>
         </li>
+        <li>
+          <Link to="/partners" onClick={onNavigate} className="block px-4 py-2.5 text-[13px] font-semibold text-link hover:underline">
+            Our brand partners
+          </Link>
+        </li>
       </ul>
       <RangePane key={range.label} range={range} categories={categories} onNavigate={onNavigate} />
     </div>

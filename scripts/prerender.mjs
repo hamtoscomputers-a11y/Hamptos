@@ -197,8 +197,19 @@ async function main() {
     write(c.route, page(template, c.head, `<main>${c.body}</main>`))
   }
 
+  // Category hubs and subcategories (src/content/categories.ts), with every
+  // product linked; and the Partners page. Same dead-link check as above.
+  const categories = r.categoryPages()
+  for (const c of categories) {
+    const missing = c.productSlugs.filter((s) => !bySlug.has(s))
+    if (missing.length) throw new Error(`/${c.route} links to unknown product slugs: ${missing.join(", ")}`)
+    write(c.route, page(template, c.head, `<main>${c.body}</main>`))
+  }
+  const partners = r.partnersPage()
+  write(partners.route, page(template, partners.head, `<main>${partners.body}</main>`))
+
   console.log(
-    `prerender: ${nProducts} products, ${nBrands} brands, 4 pages, ${countries.length} country pages (data: ${cat.source}, ${cat.taken})`,
+    `prerender: ${nProducts} products, ${nBrands} brands, 4 pages, ${countries.length} country pages, ${categories.length} category pages, partners (data: ${cat.source}, ${cat.taken})`,
   )
 }
 

@@ -24,7 +24,8 @@ const range = (
   term: string,
   categoryKeywords: RegExp,
   match?: (name: string) => boolean,
-): StoreRange => ({ label, icon, term, href: toSearchHref(term), categoryKeywords, match })
+  hub?: string,
+): StoreRange => ({ label, icon, term, href: hub ?? toSearchHref(term), categoryKeywords, match })
 
 /**
  * The product ranges the storefront leads with — header mega menu, homepage
@@ -32,19 +33,20 @@ const range = (
  *
  * Curated groupings, not ERP categories: the ERP files nearly the whole
  * catalogue under `Networking`, so a category link lands on an empty listing.
- * Each range resolves through the product search, as the header nav does.
+ * Ranges with a category hub page (/category/...) link there; the rest
+ * resolve through the product search. Products still come from the search.
  * Singular stems are searched where they are known to match far more of the
  * catalogue than the plural ("switch" ~380 products, "Switches" 8); the rest
  * reuse the exact labels the header nav already sent to search.
  */
 export const STORE_RANGES: StoreRange[] = [
-  range("Switches", Network, "switch", /switch/i, isSwitch),
-  range("Routers", Router, "router", /router|4g|5g|lte/i, isRouter),
-  range("Firewalls", ShieldCheck, "firewall", /firewall|security|utm/i, isFirewall),
-  range("Wireless", Wifi, "wireless", /wireless|wi-?fi|access point/i),
+  range("Switches", Network, "switch", /switch/i, isSwitch, "/category/network-switches"),
+  range("Routers", Router, "router", /router|4g|5g|lte/i, isRouter, "/category/routers-firewalls/routers"),
+  range("Firewalls", ShieldCheck, "firewall", /firewall|security|utm/i, isFirewall, "/category/routers-firewalls/firewalls"),
+  range("Wireless", Wifi, "wireless", /wireless|wi-?fi|access point/i, undefined, "/category/wireless"),
   range("Servers", Server, "server", /server/i),
   range("Storage", HardDrive, "Storages", /storage|nas|san|disk/i),
-  range("IP Phones", Phone, "IP Phones", /phone|voip|telephon/i),
+  range("IP Phones", Phone, "IP Phones", /phone|voip|telephon/i, undefined, "/category/ip-telephony"),
   range("Optical Network", Cable, "Optical Network", /optic|fib|sfp|transceiver/i),
 ]
 
