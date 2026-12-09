@@ -46,7 +46,7 @@ const DialSelect = ({ id, value, onChange, labelText }: { id: string; value: str
     aria-label={labelText}
     value={value}
     onChange={(event) => onChange(event.target.value)}
-    className={`${field} w-[118px] shrink-0 px-2.5`}
+    className={`${field.replace("w-full", "w-[120px]")} shrink-0 px-2.5`}
   >
     {DIAL_COUNTRIES.slice(0, PRIORITY_COUNT).map((country) => (
       <option key={country.iso} value={country.iso} title={country.name}>
@@ -176,7 +176,7 @@ export const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone?:
             title="Digits only, for example 712 345 678"
             value={form.phone}
             onChange={set("phone")}
-            className={field}
+            className={`${field} min-w-0 flex-1`}
           />
         </div>
       </div>
@@ -202,7 +202,7 @@ export const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone?:
             title="Digits only, for example 712 345 678"
             value={form.whatsapp}
             onChange={set("whatsapp")}
-            className={field}
+            className={`${field} min-w-0 flex-1`}
           />
         </div>
       </div>
