@@ -77,7 +77,7 @@ const App = () => (
               <Route path="/brand/:brandId" element={<BrandProductsPage />} />
               <Route path="/brand/:brandId/products" element={<LegacyBrandRedirect />} />
               <Route path="/order-confirmation" element={<><Seo title="Order Confirmation | Hamtos Computers" noindex /><OrderConfirmation /></>} />
-              <Route path="/get-quote" element={<><Seo title="Request a Quote | Hamtos Computers" description="Request a quote for IT and networking hardware from Hamtos Computers, distributor in Dubai, UAE." /><QuoteRequest /></>} />
+              <Route path="/get-quote" element={<><Seo title="Request a Quote | Hamtos Computers" description="Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai. Bulk order pricing, with delivery to the UAE and Africa." /><QuoteRequest /></>} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/returns-and-refund-policy" element={<ReturnsAndRefundPolicy />} />

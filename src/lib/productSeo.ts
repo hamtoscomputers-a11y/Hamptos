@@ -34,6 +34,44 @@ export interface ProductSeo {
   jsonLd: Record<string, unknown>[]
 }
 
+/** ERP test records (ticket P0-05). Kept out of search with noindex until the ERP switches them off; same ids as SKIP_IDS in scripts/prerender.mjs. */
+export const TEST_PRODUCT_IDS = new Set(["70", "71", "494"])
+
+const TITLE_MAX = 60
+const TITLE_SUFFIX = " | HamtoS"
+// Words and separators a shortened title must not end on.
+const DANGLING = /(?:\s+(?:with|and|for|in|of|to|w\/|&|\+|-|–|\/|\|))+$|[\s,;:\-–\/|+(&]+$/i
+
+/**
+ * The <title> for a product page, at most 60 characters (Ahrefs "Title too
+ * long"). Built only from the ERP product name, never from invented words:
+ *   name + " | HamtoS" when it fits, else the name alone, else the name cut at
+ *   a natural break (" with ", a dash, a comma or "(") or a word boundary.
+ * Model numbers lead the ERP names, so they survive the cut.
+ */
+export function productTitle(name: string, max = TITLE_MAX): string {
+  const n = String(name ?? "").replace(/\s+/g, " ").trim()
+  if (n.length + TITLE_SUFFIX.length <= max) return n + TITLE_SUFFIX
+  if (n.length <= max) return n
+  let t = n.slice(0, max + 1)
+  t = t.slice(0, t.lastIndexOf(" ") > 0 ? t.lastIndexOf(" ") : max)
+  for (const sep of [" with ", " – ", " - ", ", ", " ("]) {
+    const i = t.lastIndexOf(sep)
+    if (i >= 35) {
+      t = t.slice(0, i)
+      break
+    }
+  }
+  let prev: string
+  do {
+    prev = t
+    t = t.replace(DANGLING, "").trim()
+  } while (t !== prev)
+  const open = t.lastIndexOf("(")
+  if (open > t.lastIndexOf(")") && open >= 30) t = t.slice(0, open).replace(DANGLING, "").trim()
+  return t
+}
+
 export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   // One canonical URL per product: the name slug the product cards link to.
   // The same product also opens at its ERP code (/product/00294645); both
@@ -87,7 +125,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     },
   ]
   return {
-    title: content?.metaTitle ?? `${p.name} | ${SITE_NAME}`,
+    title: content?.metaTitle ?? productTitle(p.name),
     description: seoDescription,
     canonical: canonicalUrl,
     image: p.image.startsWith("http") ? p.image : undefined,

@@ -33,7 +33,7 @@ import type { AppDispatch, RootState } from "@/store"
 import { useDispatch, useSelector } from "react-redux"
 import { toast } from "@/hooks/use-toast"
 import Seo from "@/components/Seo"
-import { buildProductSeo } from "@/lib/productSeo"
+import { buildProductSeo, TEST_PRODUCT_IDS } from "@/lib/productSeo"
 import { getProductContent } from "@/content/productContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
@@ -273,6 +273,7 @@ const ProductDetail = () => {
         image={seo.image}
         type="product"
         jsonLd={seo.jsonLd}
+        noindex={TEST_PRODUCT_IDS.has(String(product.id))}
       />
       <div className="min-h-screen bg-canvas pb-20">
         <div className="bg-card">

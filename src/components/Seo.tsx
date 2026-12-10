@@ -5,7 +5,7 @@ export const SITE_URL = "https://hamtos.com"
 export const SITE_NAME = "Hamtos Computers"
 export const DEFAULT_TITLE = "Hamtos Computers - IT & Networking Hardware Distributor in Dubai"
 export const DEFAULT_DESCRIPTION =
-  "Switches, firewalls, routers, servers, access points and gateways from Huawei, MikroTik, Ubiquiti, D-Link and more. Trusted IT hardware distribution across Dubai and the UAE."
+  "Switches, routers, firewalls, servers and access points from Huawei, MikroTik, Ubiquiti, D-Link and more. Delivered from Dubai to the UAE and Africa."
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`
 
 // Query parameters that define a distinct, indexable listing. Everything else

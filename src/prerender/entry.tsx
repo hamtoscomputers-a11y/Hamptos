@@ -20,6 +20,9 @@ import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
 import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
 import { BRAND_PAGES, brandProducts } from "@/content/brandPages"
 import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
+import TermsAndConditions from "@/pages/TermsAndConditions"
+import PrivacyPolicy from "@/pages/PrivacyPolicy"
+import ReturnsAndRefundPolicy from "@/pages/ReturnsAndRefundPolicy"
 
 type SeoProps = Parameters<typeof Seo>[0]
 
@@ -117,6 +120,23 @@ export function brandPages() {
   })
 }
 
+/**
+ * Full body of a policy page, so the first response carries the whole text
+ * (Ahrefs "Low word count": the H1-only fallback had 7 to 11 words). These
+ * pages are static JSX; their <Seo> tags go to a throwaway Helmet context
+ * because head() already wrote them.
+ */
+export function policyBody(route: "terms-and-conditions" | "privacy-policy" | "returns-and-refund-policy"): string {
+  const Page = { "terms-and-conditions": TermsAndConditions, "privacy-policy": PrivacyPolicy, "returns-and-refund-policy": ReturnsAndRefundPolicy }[route]
+  return renderToString(
+    <HelmetProvider context={{}}>
+      <StaticRouter location={`/${route}`}>
+        <Page />
+      </StaticRouter>
+    </HelmetProvider>,
+  )
+}
+
 /** The Partners page. */
 export function partnersPage() {
   return {
@@ -139,23 +159,25 @@ export const pages = {
   quote: () =>
     head("/get-quote", {
       title: "Request a Quote | Hamtos Computers",
-      description: "Request a quote for IT and networking hardware from Hamtos Computers, distributor in Dubai, UAE.",
+      description: "Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai. Bulk order pricing, with delivery to the UAE and Africa.",
     }),
   terms: () =>
     head("/terms-and-conditions", {
       title: "Terms and Conditions - Hamtos Computers",
-      description: "Terms and Conditions for Hamtos Computers - Read our terms of service, policies, and user agreements.",
+      description: "Terms and Conditions for Hamtos Computers: website use, pricing and payment, orders, shipping, international orders, warranty and governing law.",
     }),
   privacy: () =>
     head("/privacy-policy", {
       title: "Privacy Policy - Hamtos Computers",
-      description: "Privacy Policy for Hamtos Computers - Learn how we collect, use, and protect your personal information.",
+      description: "Privacy Policy for Hamtos Computers: what personal data we collect, how we use it, cookies, data sharing and security, and your rights.",
     }),
   returns: () =>
     head("/returns-and-refund-policy", {
       title: "Returns and Refund Policy - Hamtos Computers",
-      description: "Returns and Refund Policy for Hamtos Computers - Learn about our return, exchange, and refund procedures.",
+      description: "Returns and Refund Policy for Hamtos Computers: return eligibility, damaged or incorrect items, cancellations, refunds, exchanges and international returns.",
     }),
+  /** Test records still live in the ERP (ticket P0-05): noindex until they are switched off there. */
+  noindex: (path: string, name: string) => head(path, { title: `${name} | Hamtos Computers`, noindex: true }),
   brand: (path: string, brandName: string) =>
     head(path, {
       title: `${brandName} Products | Hamtos Computers`,
