@@ -135,14 +135,34 @@ const SEEDS: BrandSeed[] = [
 
 const COUNTRIES = "Kenya, Nigeria, Ghana, Ethiopia, Tanzania and Uganda"
 
+/** At most 60 characters (Ahrefs "Title too long"): drops "Buy " first, then "Authorized Seller". */
+function brandMetaTitle(name: string, noun: string): string {
+  for (const t of [`Buy ${name} ${noun} | Authorized Seller | HamtoS`, `${name} ${noun} | Authorized Seller | HamtoS`, `Buy ${name} ${noun} | HamtoS`]) {
+    if (t.length <= 60) return t
+  }
+  return `${name} ${noun} | HamtoS`
+}
+
+/**
+ * At most 160 characters (Ahrefs "Meta description too long"): the six
+ * countries are named when they fit, otherwise "the UAE and Africa".
+ */
+function brandMetaDescription(name: string, range: string): string {
+  const long = `Authorized ${name} seller: ${range}. Delivery to Kenya, Nigeria, Ghana, Ethiopia, Tanzania, Uganda and the UAE. Bulk pricing on quotation.`
+  if (long.length <= 160) return long
+  const short = `Authorized ${name} seller: ${range}. Delivery to the UAE and Africa. Bulk pricing on quotation.`
+  if (short.length <= 160) return short
+  return `Authorized ${name} seller: ${range}. Delivery to the UAE and Africa.`
+}
+
 export const BRAND_PAGES: BrandPage[] = SEEDS.map((s) => ({
   slug: BRAND_SLUGS[String(s.brandId)],
   brandId: s.brandId,
   name: s.name,
   lines: s.lines,
   noun: s.noun,
-  metaTitle: `Buy ${s.name} ${s.noun} | Authorized Seller | HamtoS`,
-  metaDescription: `Authorized ${s.name} seller: ${s.range}. Delivery to Kenya, Nigeria, Ghana, Ethiopia, Tanzania, Uganda and the UAE. Bulk pricing on quotation.`,
+  metaTitle: brandMetaTitle(s.name, s.noun),
+  metaDescription: brandMetaDescription(s.name, s.range),
   intro: s.intro,
 }))
 

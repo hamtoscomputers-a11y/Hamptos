@@ -12,18 +12,24 @@
     <title>Hamtos Computers - IT &amp; Networking Hardware Distributor in Dubai</title>
     <!-- data-rh="true" lets react-helmet-async (src/components/Seo.tsx) replace
          these per route; they remain as the fallback for crawlers without JS. -->
-    <meta name="description" content="Switches, firewalls, routers, servers, access points and gateways from Huawei, MikroTik, Ubiquiti, D-Link and more. Trusted IT hardware distribution across Dubai and the UAE." data-rh="true" />
+    <meta name="description" content="Switches, routers, firewalls, servers and access points from Huawei, MikroTik, Ubiquiti, D-Link and more. Delivered from Dubai to the UAE and Africa." data-rh="true" />
     <meta name="author" content="Hamtos Computers" />
 
     <meta property="og:site_name" content="Hamtos Computers" data-rh="true" />
     <meta property="og:title" content="Hamtos Computers - IT &amp; Networking Hardware Distributor in Dubai" data-rh="true" />
-    <meta property="og:description" content="Switches, firewalls, routers, servers, access points and gateways from Huawei, MikroTik, Ubiquiti, D-Link and more. Trusted IT hardware distribution across Dubai and the UAE." data-rh="true" />
+    <meta property="og:description" content="Switches, routers, firewalls, servers and access points from Huawei, MikroTik, Ubiquiti, D-Link and more. Delivered from Dubai to the UAE and Africa." data-rh="true" />
     <meta property="og:type" content="website" data-rh="true" />
     <meta property="og:image" content="https://hamtos.com/og-image.png" data-rh="true" />
 
     <meta name="twitter:card" content="summary_large_image" data-rh="true" />
     <meta name="twitter:site" content="@hamtos" />
     <meta name="twitter:image" content="https://hamtos.com/og-image.png" data-rh="true" />
+
+    <!-- Organization and WebSite: the same JSON-LD the homepage renders
+         (src/pages/Index.tsx), present before any script runs. data-rh lets
+         Helmet replace it per route; scripts/prerender.mjs strips it from
+         prerendered pages, which carry their own JSON-LD. -->
+    <script type="application/ld+json" data-rh="true">[{"@context":"https://schema.org","@type":"Organization","name":"Hamtos Computers","legalName":"Hamtos Computers Trading LLC","url":"https://hamtos.com/","logo":"https://hamtos.com/logo.png","email":"info@hamtos.com","telephone":"+97142528481","address":{"@type":"PostalAddress","streetAddress":"Shop No. 14, Gateway Hotel Building","addressLocality":"Bur Dubai, Dubai","addressCountry":"AE"},"sameAs":["https://www.facebook.com/hamtoscomputers/","https://x.com/HamtosComputers"]},{"@context":"https://schema.org","@type":"WebSite","name":"Hamtos Computers","url":"https://hamtos.com/","potentialAction":{"@type":"SearchAction","target":"https://hamtos.com/products?search={search_term_string}","query-input":"required name=search_term_string"}}]</script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q4YD2RBC33"></script>
@@ -46,12 +52,12 @@
       <h1>Networking and IT hardware, delivered across the UAE</h1>
       <p>Hamtos Computers Trading LLC supplies switches, routers, firewalls, Wi-Fi, servers and storage to businesses across the United Arab Emirates. Order online or request a quote for a full project.</p>
       <ul>
-        <li><a href="/products?search=switch">Network switches</a></li>
-        <li><a href="/products?search=router">Routers</a></li>
-        <li><a href="/products?search=firewall">Firewalls</a></li>
-        <li><a href="/products?search=wireless">Wi-Fi and wireless</a></li>
-        <li><a href="/products?search=server">Servers</a></li>
-        <li><a href="/products?search=Storages">Storage</a></li>
+        <li><a href="/category/network-switches">Network switches</a></li>
+        <li><a href="/category/routers-firewalls">Routers, gateways and firewalls</a></li>
+        <li><a href="/category/wireless">Wi-Fi and wireless</a></li>
+        <li><a href="/category/ip-telephony">IP PBX and VoIP</a></li>
+        <li><a href="/category/networking-accessories">Networking accessories</a></li>
+        <li><a href="/partners">Brand partners</a></li>
         <li><a href="/products">All products</a></li>
         <li><a href="/get-quote">Request a quote</a></li>
       </ul>

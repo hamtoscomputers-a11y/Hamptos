@@ -6,7 +6,7 @@ const TermsAndConditions = () => {
     <>
       <Seo
         title="Terms and Conditions - Hamtos Computers"
-        description="Terms and Conditions for Hamtos Computers - Read our terms of service, policies, and user agreements."
+        description="Terms and Conditions for Hamtos Computers: website use, pricing and payment, orders, shipping, international orders, warranty and governing law."
       />
       <div className="min-h-screen bg-gray-50 py-8 sm:py-12">
         <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 max-w-8xl">

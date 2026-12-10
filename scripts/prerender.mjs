@@ -15,7 +15,8 @@
 // Deliberately NOT prerendered (they keep today's shell):
 //   /                    dist/index.html is also the SPA fallback for every route
 //   /products            its file would also answer /products?category=N
-//   test products        ERP ids in SKIP_IDS, pending ticket P0-05
+//   test products        ERP ids in SKIP_IDS, pending ticket P0-05 (they get a
+//                        noindex page instead of the product page)
 //   products with no name, and brands with no products.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs"
@@ -82,6 +83,7 @@ function page(template, headHtml, bodyHtml, { keepNoscript = false } = {}) {
   let html = template
     .replace(/\s*<title>[\s\S]*?<\/title>/, "")
     .replace(/\s*<meta [^>]*data-rh="true"[^>]*\/?>/g, "")
+    .replace(/\s*<script type="application\/ld\+json" data-rh="true">[\s\S]*?<\/script>/g, "")
   html = html.replace("</head>", `    ${headHtml}\n  </head>`)
   if (!keepNoscript) html = html.replace(/\s*<!--[^>]*crawlers that do not run JavaScript[\s\S]*?<\/noscript>/, "")
   if (bodyHtml) html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`)
@@ -130,7 +132,18 @@ async function main() {
     ["returns-and-refund-policy", r.pages.returns(), "Returns and Refund Policy"],
   ]
   for (const [route, head, h1] of simple) {
-    write(route, page(template, head, `<main style="${FALLBACK_STYLE}"><h1>${esc(h1)}</h1></main>`))
+    // Policy pages are static text: render the whole page, not just the H1.
+    const body = route === "get-quote" ? `<main style="${FALLBACK_STYLE}"><h1>${esc(h1)}</h1></main>` : `<main>${r.policyBody(route)}</main>`
+    write(route, page(template, head, body))
+  }
+
+  // Test products (SKIP_IDS) still answer 200 with the homepage shell and one
+  // of them gets search impressions. Until the ERP switches them off (ticket
+  // P0-05) they get a noindex page, so search engines drop them.
+  for (const p of cat.products) {
+    if (!p || !p.name || !SKIP_IDS.has(String(p.id))) continue
+    const route = `product/${r.createSlug(p.name)}`
+    write(route, page(template, r.pages.noindex(`/${route}`, p.name), `<main style="${FALLBACK_STYLE}"><h1>${esc(p.name)}</h1></main>`))
   }
 
   // Products. Where two records share a name slug the API answers the slug

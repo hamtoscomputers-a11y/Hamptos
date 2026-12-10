@@ -122,7 +122,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         h1: "Core, Aggregation & 10G Switches",
         metaTitle: "Core, Aggregation & 10G Switches | HamtoS",
         metaDescription:
-          "Aggregation and core switches with 10G SFP+ ports for backbones, server rooms and multi-building networks.",
+          "Core and aggregation switches with 10G SFP+ ports for backbones, server rooms and campus networks. Delivery to the UAE and Africa; bulk orders on quotation.",
         intro:
           "Aggregation and core switches link access switches together and carry traffic to servers and the internet, usually over 10G SFP+ fibre or copper ports.",
       },
@@ -132,7 +132,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         h1: "MikroTik Cloud Router Switches",
         metaTitle: "MikroTik Cloud Router Switches (CRS) | HamtoS",
         metaDescription:
-          "MikroTik CRS Cloud Router Switches, from compact 10G models to 25G and 100G rackmount switches.",
+          "MikroTik CRS Cloud Router Switches, from compact 10G models to 25G and 100G rackmount switches. Delivery to the UAE and Africa; bulk orders on quotation.",
         intro:
           "MikroTik's Cloud Router Switch (CRS) range combines switching with RouterOS features. Models run from small 10G switches to rackmount 25G and 100G units for ISP and data-centre work.",
       },
@@ -233,7 +233,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         name: "IP PBX & VoIP Gateways",
         h1: "IP PBX & VoIP Gateways",
         metaTitle: "IP PBX Systems & VoIP Gateways | HamtoS",
-        metaDescription: "D-Link IP PBX systems, PRI modules and VoIP trunk gateways for business phone systems.",
+        metaDescription: "D-Link IP PBX systems, PRI modules and VoIP trunk gateways for business phone systems. Delivery to the UAE and Africa; bulk orders on quotation.",
         intro: "IP PBX systems and the gateways and modules that connect them to phone lines.",
       },
     ],
@@ -254,7 +254,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         name: "PoE Injectors & Power",
         h1: "PoE Injectors, Adapters & Power Supplies",
         metaTitle: "PoE Injectors, Adapters & Power Supplies | HamtoS",
-        metaDescription: "PoE injectors and adapters to power a single access point, camera or radio, plus EdgePower supplies.",
+        metaDescription: "PoE injectors and adapters to power one access point, camera or radio, plus EdgePower supplies. Delivery to the UAE and Africa.",
         intro: "Power a single PoE device where there is no PoE switch, or add power to a cabinet.",
       },
       {
@@ -262,7 +262,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         name: "Fibre & Media Converters",
         h1: "Fibre & Media Converters",
         metaTitle: "Fibre Media Converters | HamtoS",
-        metaDescription: "Media converters and fibre devices to connect copper Ethernet to fibre links.",
+        metaDescription: "Media converters and fibre devices to connect copper Ethernet to fibre links. Delivery to the UAE and Africa; bulk orders on quotation.",
         intro: "Convert copper Ethernet to fibre for longer runs between buildings or floors.",
       },
       {
@@ -270,7 +270,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         name: "Other Accessories",
         h1: "Other Networking Accessories",
         metaTitle: "Other Networking Accessories | HamtoS",
-        metaDescription: "Hubs and other accessories for workstations and network installations.",
+        metaDescription: "Hubs and other accessories for workstations and network installations. Delivery to the UAE and Africa; bulk orders on quotation.",
         intro: "Hubs and other accessories.",
       },
     ],

@@ -769,7 +769,7 @@ export const PRODUCT_CONTENT: Record<number, ProductContent> = {
     related: [
       ["UniFi Pro Max 24 PoE", "ubiquiti-usw-pro-max-24-poe-400w-24-port-layer-3-etherlighting-switch"],
       ["UniFi Pro Max 48 PoE", "ubiquiti-usw-pro-max-48-poe-720w-switch-with-25-gbe-and-poe-output"],
-      ["UniFi Switch Lite 16 PoE", "ubiquiti-usw-lite-16-poe-unifi-switch-lite-16-poe"],
+      ["UniFi Switch Lite 16 PoE", "ubiquiti-usw-lite-16-poe-switch-lite-16-poe"],
     ],
     source: "https://techspecs.ui.com/unifi/switching/usw-pro-max-16-poe",
     checked: "2026-12-09",

@@ -5,7 +5,7 @@ const PrivacyPolicy = () => {
     <>
       <Seo
         title="Privacy Policy - Hamtos Computers"
-        description="Privacy Policy for Hamtos Computers - Learn how we collect, use, and protect your personal information."
+        description="Privacy Policy for Hamtos Computers: what personal data we collect, how we use it, cookies, data sharing and security, and your rights."
       />
       <div className="min-h-screen bg-gray-50 py-8 sm:py-12">
         <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-16 max-w-8xl">

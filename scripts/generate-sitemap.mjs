@@ -17,6 +17,9 @@ import path from "node:path"
 import { brandSlug } from "./brands.mjs"
 
 const SITE = "https://hamtos.com"
+// ERP test records (ticket P0-05): never listed. Same ids as SKIP_IDS in prerender.mjs.
+const TEST_IDS = new Set(["70", "71", "494"])
+const TEST_SLUGS = ["test", "test-products-new-testing", "asfdafsdf"]
 const API = process.env.SITEMAP_API_URL || "https://portal.hamtos.com/api/v1"
 // Same public storefront key the browser bundle sends (src/api/axios.ts).
 const KEY = process.env.VITE_API_KEY || "s40cs8wg4cwwo8cgsko0o4g88www8g4co8w4k004"
@@ -104,6 +107,7 @@ async function main() {
     if (slug) urls.add(`${SITE}/brand/${slug}`)
   }
   for (const p of products) {
+    if (TEST_IDS.has(String(p.id))) continue
     const slug = createSlug(String(p.name ?? ""))
     if (slug) urls.add(`${SITE}/product/${slug}`)
   }
@@ -117,7 +121,10 @@ async function main() {
 // When the API is unreachable the existing sitemap is kept, but static pages
 // added since it was written (the country pages) are still added to it.
 function addStaticToExisting() {
-  const xml = readFileSync(OUT, "utf8")
+  let xml = readFileSync(OUT, "utf8")
+  // Drop the ERP test products (noindex pages, see scripts/prerender.mjs).
+  for (const slug of TEST_SLUGS) xml = xml.replace(`  <url><loc>${SITE}/product/${slug}</loc></url>\n`, "")
+  writeFileSync(OUT, xml)
   const missing = STATIC_URLS.filter((u) => !xml.includes(`<loc>${xmlEscape(u)}</loc>`))
   if (!missing.length) return 0
   const add = missing.map((u) => `  <url><loc>${xmlEscape(u)}</loc></url>`).join("\n")
