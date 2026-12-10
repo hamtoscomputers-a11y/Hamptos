@@ -164,7 +164,8 @@ async function main() {
       categoryName: p.cat?.name || "", categoryId: p.cat?.id || "", meta: p.desc,
     })
     const crumbs = [`<a href="/">Home</a>`]
-    if (p.cat?.id && p.cat?.name) crumbs.push(`<a href="/products?category=${esc(p.cat.id)}">${esc(p.cat.name)}</a>`)
+    // Same trail as the BreadcrumbList: the prerendered /category/ hub pages.
+    for (const c of r.categoryTrailFor(p.id)) crumbs.push(`<a href="${esc(c.path)}">${esc(c.name)}</a>`)
     // Phase 2 copy (src/content/productContent.ts) is rendered in full so the
     // first response carries the same H1, specs and FAQ the page shows.
     const copy = r.productBody(p.id, p.name)

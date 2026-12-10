@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 import { useParams, Link, useLocation } from "react-router-dom"
 import { RecordRecentlyViewed } from "@/components/home/storefront/recentlyViewed"
 import { useProductById, useProductBySlug, useProducts, useProductSections } from "@/api/hooks/useProducts"
@@ -34,6 +34,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { toast } from "@/hooks/use-toast"
 import Seo from "@/components/Seo"
 import { buildProductSeo, TEST_PRODUCT_IDS } from "@/lib/productSeo"
+import { categoryTrailFor } from "@/content/categories"
 import { getProductContent } from "@/content/productContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
@@ -286,16 +287,16 @@ const ProductDetail = () => {
                     Home
                   </Link>
                 </li>
-                {categoryName && relatedCategoryId && (
-                  <>
+                {categoryTrailFor(product.id).map((c) => (
+                  <Fragment key={c.path}>
                     <li aria-hidden>›</li>
                     <li>
-                      <Link to={`/products?category=${relatedCategoryId}`} className="hover:text-link hover:underline">
-                        {categoryName}
+                      <Link to={c.path} className="hover:text-link hover:underline">
+                        {c.name}
                       </Link>
                     </li>
-                  </>
-                )}
+                  </Fragment>
+                ))}
                 <li aria-hidden>›</li>
                 <li aria-current="page" className="min-w-0 max-w-[60ch] truncate text-ink-body">
                   {product.name}

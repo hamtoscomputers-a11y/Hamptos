@@ -16,6 +16,7 @@ import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCop
 import { COUNTRY_PAGES } from "@/content/countryPages"
 import { CountryLandingBody, countryJsonLd } from "@/pages/CountryLandingPage"
 import { CATEGORY_HUBS, hubPath, productsInHub, productsInSub, subPath } from "@/content/categories"
+export { categoryTrailFor } from "@/content/categories"
 import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
 import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
 import { BRAND_PAGES, brandProducts } from "@/content/brandPages"

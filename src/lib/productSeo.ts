@@ -2,6 +2,7 @@ import { SITE_NAME, SITE_URL, toDescription } from "@/components/Seo"
 import { createSlug } from "@/lib/utils"
 import { getProductContent } from "@/content/productContent"
 import { brandDisplayName } from "@/lib/brands"
+import { categoryTrailFor } from "@/content/categories"
 
 /**
  * The product page's head tags, built in one place so the browser
@@ -87,8 +88,9 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     `${p.name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`
   const photos = p.photos ?? []
   const brandName = brandDisplayName(content?.brand ?? p.brandName ?? "")
-  const categoryName = p.categoryName ?? ""
-  const categoryId = p.categoryId ?? ""
+  // Breadcrumbs point at the prerendered /category/ hub pages. The old
+  // /products?category=<id> listing has no own head tags (SPA shell).
+  const trail = categoryTrailFor(p.id)
   const jsonLd: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
@@ -117,10 +119,8 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        ...(categoryName && categoryId
-          ? [{ "@type": "ListItem", position: 2, name: categoryName, item: `${SITE_URL}/products?category=${categoryId}` }]
-          : []),
-        { "@type": "ListItem", position: categoryName && categoryId ? 3 : 2, name: p.name, item: canonicalUrl },
+        ...trail.map((c, i) => ({ "@type": "ListItem", position: i + 2, name: c.name, item: `${SITE_URL}${c.path}` })),
+        { "@type": "ListItem", position: trail.length + 2, name: p.name, item: canonicalUrl },
       ],
     },
   ]

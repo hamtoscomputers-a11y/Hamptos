@@ -288,6 +288,25 @@ export const productsInSub = (hub: CategoryHub, sub: SubCategory) =>
 export const productsInHub = (hub: CategoryHub) =>
   CATEGORY_PRODUCTS.filter((p) => p.cats.some((c) => c.startsWith(`${hub.slug}/`)))
 
+/**
+ * Breadcrumb trail (hub, then subcategory) for a product, from its first
+ * category in categoryProducts.json. Empty when the product is not listed
+ * there, so callers can fall back to the ERP category.
+ */
+export function categoryTrailFor(productId: string | number | undefined): { name: string; path: string }[] {
+  if (productId == null || productId === "") return []
+  const row = CATEGORY_PRODUCTS.find((p) => String(p.id) === String(productId))
+  const first = row?.cats[0]
+  if (!first) return []
+  const [hubSlug, subSlug] = first.split("/")
+  const hub = findHub(hubSlug)
+  if (!hub) return []
+  const trail = [{ name: hub.name, path: hubPath(hub) }]
+  const sub = hub.subs.find((s) => s.slug === subSlug)
+  if (sub) trail.push({ name: sub.name, path: subPath(hub, sub) })
+  return trail
+}
+
 /** Brands with products in a list, most products first. */
 export function brandsIn(products: CategoryProduct[]) {
   const counts = new Map<number, number>()
