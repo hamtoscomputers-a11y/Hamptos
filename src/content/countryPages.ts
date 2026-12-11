@@ -80,8 +80,6 @@ const BRAND = {
   grandstream: brandPath(29),
 }
 
-const search = (q: string) => `/products?search=${encodeURIComponent(q)}`
-
 export const quoteHref = (country: string) =>
   `/get-quote?source=country-page&productName=${encodeURIComponent(`Networking equipment for ${country}`)}`
 
@@ -121,7 +119,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Desktop and rack PoE and PoE+ switches for access points, IP cameras and phones." },
       { label: "Managed switches", href: "/category/network-switches/managed-switches", text: "Smart and Layer 2+/Layer 3 managed switches with VLANs for multi-tenant buildings." },
       { label: "Routers and gateways", href: "/category/routers-firewalls/routers", text: "MikroTik, EdgeRouter and UniFi gateways for offices and ISP edge sites." },
-      { label: "SFP and fibre", href: search("sfp"), text: "Switches with SFP and SFP+ uplinks for fibre runs between buildings." },
+      { label: "SFP and fibre", href: "/category/network-switches/core-aggregation-switches", text: "Switches with SFP and SFP+ uplinks for fibre runs between buildings." },
     ],
     brands: [
       { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi switches and cloud gateways, plus EdgeRouter and UISP for operators." },
@@ -192,7 +190,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       { label: "Network switches", href: "/category/network-switches", text: "Unmanaged, smart and managed switches from 5 to 52 ports." },
       { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Power IP phones, access points and cameras from the switch." },
       { label: "IP PBX and voice", href: "/category/ip-telephony", text: "Grandstream GCC convergence devices and D-Link IP PBX and VoIP gateways." },
-      { label: "SFP and fibre uplinks", href: search("sfp"), text: "Switches with SFP and SFP+ ports for links between floors and buildings." },
+      { label: "SFP and fibre uplinks", href: "/category/network-switches/core-aggregation-switches", text: "Switches with SFP and SFP+ ports for links between floors and buildings." },
     ],
     brands: [
       { name: "Grandstream", href: BRAND.grandstream, text: "GCC IP PBX devices, GWN managed PoE switches and Wi-Fi access points." },
@@ -332,7 +330,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     categories: [
       { label: "Network switches", href: "/category/network-switches", text: "TP-Link and D-Link unmanaged, smart and managed switches." },
       { label: "Managed switches", href: "/category/network-switches/managed-switches", text: "VLANs, QoS and monitoring for larger and multi-building networks." },
-      { label: "SFP and fibre", href: search("sfp"), text: "Switches with SFP and SFP+ slots, plus D-Link fibre media converters." },
+      { label: "SFP and fibre", href: "/category/network-switches/core-aggregation-switches", text: "Switches with SFP and SFP+ slots, plus D-Link fibre media converters." },
       { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Power cameras, phones and access points from the switch." },
     ],
     brands: [
@@ -473,7 +471,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       { label: "Routers", href: "/category/routers-firewalls/routers", text: "MikroTik Cloud Core Routers, RouterBOARD and EdgeRouter models." },
       { label: "Gateways", href: "/category/routers-firewalls/gateways", text: "UniFi cloud and next-generation gateways." },
       { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Power access points, radios and cameras from the switch." },
-      { label: "10G and fibre", href: search("sfp"), text: "Aggregation and SFP+ switches for core and backhaul links." },
+      { label: "10G and fibre", href: "/category/network-switches/core-aggregation-switches", text: "Aggregation and SFP+ switches for core and backhaul links." },
     ],
     brands: [
       { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi gateways and switches, EdgeRouter and UISP routers." },
