@@ -83,7 +83,6 @@ async function main() {
 
   const urls = new Set([
     `${SITE}/`,
-    `${SITE}/products`,
     `${SITE}/get-quote`,
     `${SITE}/terms-and-conditions`,
     `${SITE}/privacy-policy`,
@@ -117,6 +116,9 @@ function addStaticToExisting() {
   let xml = readFileSync(OUT, "utf8")
   // Drop the ERP test products (noindex pages, see scripts/prerender.mjs).
   for (const slug of TEST_SLUGS) xml = xml.replace(`  <url><loc>${SITE}/product/${slug}</loc></url>\n`, "")
+  // /products and /products?category=N answer with the homepage shell (homepage
+  // title, no canonical), so they are not listed as indexable pages.
+  xml = xml.replace(/  <url><loc>https:\/\/hamtos\.com\/products(\?[^<]*)?<\/loc><\/url>\n/g, "")
   writeFileSync(OUT, xml)
   const missing = STATIC_URLS.filter((u) => !xml.includes(`<loc>${xmlEscape(u)}</loc>`))
   if (!missing.length) return 0

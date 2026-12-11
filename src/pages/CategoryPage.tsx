@@ -193,6 +193,20 @@ const ProductList = ({ products, label, showAll = false }: { products: CategoryP
   )
 }
 
+/** "What to check before you buy": short, general buying advice for the category. */
+const BuyingGuide = ({ title, points }: { title: string; points: string[] }) => (
+  <section aria-labelledby="buying-guide" className="container mx-auto px-4 pt-8">
+    <h2 id="buying-guide" className="text-[18px] font-semibold text-ink">
+      {title}: what to check before you buy
+    </h2>
+    <ul className={`mt-2 list-disc space-y-1.5 pl-5 ${PROSE}`}>
+      {points.map((p) => (
+        <li key={p.slice(0, 40)}>{p}</li>
+      ))}
+    </ul>
+  </section>
+)
+
 const QuoteBand = ({ label }: { label: string }) => (
   <section className="container mx-auto px-4 pt-8">
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-700/10 px-5 py-5 ring-1 ring-inset ring-brand-700/30 md:px-7">
@@ -266,6 +280,8 @@ export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; 
         label={sub ? `All ${sub.name.toLowerCase()}` : `All ${hub.name.toLowerCase()}`}
         showAll={showAll}
       />
+
+      {(sub ? sub.guide : hub.guide)?.length ? <BuyingGuide title={title} points={(sub ? sub.guide : hub.guide) ?? []} /> : null}
 
       <QuoteBand label={title} />
       <OtherHubs current={hub.slug} />
