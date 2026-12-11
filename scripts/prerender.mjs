@@ -110,7 +110,29 @@ function redirectPage(to, label) {
 `
 }
 
+// Keep in step with CATEGORY_HUBS (src/content/categories.ts), BRAND_PAGES
+// (src/content/brandPages.ts) and COUNTRY_PAGES (src/content/countryPages.ts).
+// The build fails below if one of these links has no prerendered page.
 const SITE_FOOTER_LINKS = [
+  ["/category/network-switches", "Network switches"],
+  ["/category/routers-firewalls", "Routers, gateways and firewalls"],
+  ["/category/wireless", "Wireless access points and controllers"],
+  ["/category/ip-telephony", "IP telephony and VoIP"],
+  ["/category/networking-accessories", "Networking accessories"],
+  ["/brand/tp-link", "TP-Link"],
+  ["/brand/ubiquiti", "Ubiquiti"],
+  ["/brand/mikrotik", "MikroTik"],
+  ["/brand/huawei", "Huawei"],
+  ["/brand/d-link", "D-Link"],
+  ["/brand/grandstream", "Grandstream"],
+  ["/brand/hikvision", "Hikvision"],
+  ["/brand/dahua", "Dahua"],
+  ["/kenya", "Kenya"],
+  ["/nigeria", "Nigeria"],
+  ["/ghana", "Ghana"],
+  ["/ethiopia", "Ethiopia"],
+  ["/tanzania", "Tanzania"],
+  ["/uganda", "Uganda"],
   ["/get-quote", "Request a quote"],
   ["/partners", "Partners"],
   ["/returns-and-refund-policy", "Returns and refunds"],
@@ -261,6 +283,9 @@ async function main() {
   }
   const partners = r.partnersPage()
   write(partners.route, page(template, partners.head, `<main>${partners.body}</main>`))
+
+  const deadFooter = SITE_FOOTER_LINKS.map(([href]) => href).filter((href) => !existsSync(path.join(DIST, href.slice(1), "index.html")))
+  if (deadFooter.length) throw new Error(`site footer links to pages that were not rendered: ${deadFooter.join(", ")}`)
 
   console.log(
     `prerender: ${nProducts} products, ${nBrands} brands, 4 pages, ${countries.length} country pages, ${categories.length} category pages, partners (data: ${cat.source}, ${cat.taken})`,
