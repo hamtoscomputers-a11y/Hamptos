@@ -161,6 +161,17 @@ const QUOTE_INTRO =
   ].map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("") +
   `</ul>`
 
+/** Raw-HTML "Related products" list for a product page (same subcategory). */
+function relatedHtml(items, sub) {
+  if (!items.length) return ""
+  const more = sub ? `<p><a href="${esc(sub.path)}">See all ${esc(sub.name)}</a></p>` : ""
+  return (
+    `<section aria-labelledby="related-products"><h2 id="related-products">Related products</h2><ul>` +
+    items.map((q) => `<li><a href="/product/${esc(q.slug)}">${esc(q.name)}</a></li>`).join("") +
+    `</ul>${more}</section>`
+  )
+}
+
 function write(route, html) {
   const dir = path.join(DIST, route)
   mkdirSync(dir, { recursive: true })
@@ -204,6 +215,9 @@ async function main() {
   const products = [...cat.products]
     .filter((p) => p && p.name && !p.FAILED && !SKIP_IDS.has(String(p.id)))
     .sort((a, b) => Number(a.id) - Number(b.id))
+  // Slugs that will get a product page, worked out first so the "Related
+  // products" lists below only ever link to pages that exist.
+  const renderedSlugs = new Set(products.map((p) => r.createSlug(p.name)).filter(Boolean))
   let nProducts = 0
   for (const p of products) {
     const slug = r.createSlug(p.name)
@@ -228,6 +242,7 @@ async function main() {
       (price > 0 ? `<p>AED ${esc(price.toFixed(2))}</p>` : "") +
       (copy ? copy.html : out.seo.description ? `<p>${esc(out.seo.description)}</p>` : "") +
       (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(brandSlug(p.brand.id, p.brand.name))}">${esc(brandDisplayName(p.brand.name))}</a></p>` : "") +
+      relatedHtml(r.relatedProductsFor(p.id).filter((q) => q.slug !== slug && renderedSlugs.has(q.slug)), r.categoryTrailFor(p.id).at(-1)) +
       `</main>`
     write(out.path, page(template, out.head, body))
     nProducts++
