@@ -374,6 +374,28 @@ export function categoryTrailFor(productId: string | number | undefined): { name
   return trail
 }
 
+/**
+ * Up to `limit` other products from the same subcategory as the product's
+ * first category, taken in list order starting just after the product and
+ * wrapping round, so every product in a subcategory receives links from its
+ * neighbours (raw-HTML "Related products" on prerendered product pages,
+ * mirroring the related-products rail the product page shows).
+ */
+export function relatedProductsFor(productId: string | number | undefined, limit = 8): CategoryProduct[] {
+  if (productId == null || productId === "") return []
+  const row = CATEGORY_PRODUCTS.find((p) => String(p.id) === String(productId))
+  const first = row?.cats[0]
+  if (!row || !first) return []
+  const pool = CATEGORY_PRODUCTS.filter((p) => p.cats.includes(first))
+  const at = pool.findIndex((p) => p.id === row.id)
+  const out: CategoryProduct[] = []
+  for (let k = 1; k < pool.length && out.length < limit; k++) {
+    const p = pool[(at + k) % pool.length]
+    if (p.id !== row.id && p.slug !== row.slug) out.push(p)
+  }
+  return out
+}
+
 /** Brands with products in a list, most products first. */
 export function brandsIn(products: CategoryProduct[]) {
   const counts = new Map<number, number>()
