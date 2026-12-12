@@ -5,26 +5,31 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import ProductDetail from "./pages/ProductDetail";
-import NotFound from "./pages/NotFound";
-import AllProductsPage from './pages/AllProductsPage';
 import MainLayout from './layout/MainLayout';
-import CartPage from './pages/CartPage';
-import CheckoutPage from './pages/CheckoutPage';
-import OrderConfirmation from './pages/OrderConfirmation';
 import QuoteRequest from "@/pages/QuoteRequest";
 import BrandProductsPage, { LegacyBrandRedirect } from './pages/BrandProductsPage';
 import TermsAndConditions from './pages/TermsAndConditions';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ReturnsAndRefundPolicy from './pages/ReturnsAndRefundPolicy';
+import CountryLandingPage from './pages/CountryLandingPage';
 import { QuoteProvider } from "@/components/quote/QuoteDialog";
 import { HelmetProvider } from 'react-helmet-async';
 import Seo from '@/components/Seo';
-import CountryLandingPage from './pages/CountryLandingPage';
 import { lazy, Suspense } from 'react';
 // Category pages carry the static category product list (~100 KB), so they
 // load as their own chunk instead of growing the main bundle.
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
 const PartnersPage = lazy(() => import('./pages/PartnersPage'));
+// Core Web Vitals: routes that are not prerendered landing pages (cart,
+// checkout, order confirmation, the API-driven /products listing and the
+// 404 page) load as their own chunks, so homepage, product, brand, country
+// and policy visitors download less JavaScript. Prerendered pages stay in
+// the entry bundle so their HTML is replaced without a blank frame.
+const AllProductsPage = lazy(() => import('./pages/AllProductsPage'));
+const CartPage = lazy(() => import('./pages/CartPage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const OrderConfirmation = lazy(() => import('./pages/OrderConfirmation'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 import { COUNTRY_PAGES } from '@/content/countryPages';
 const queryClient = new QueryClient({
   defaultOptions: {

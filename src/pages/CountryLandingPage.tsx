@@ -64,12 +64,12 @@ export const CountryLandingBody = ({ page }: { page: CountryPage }) => {
             <Link to={quote} className={CTA}>
               Request a quotation
             </Link>
-            <Link
-              to="/products"
+            <a
+              href="#categories"
               className="inline-flex h-10 items-center rounded-full px-5 text-[14px] font-semibold text-ink ring-1 ring-line hover:ring-brand-300"
             >
-              Browse all products
-            </Link>
+              Browse product categories
+            </a>
           </div>
         </div>
       </section>
