@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { Outlet } from 'react-router-dom';
@@ -10,7 +10,11 @@ const MainLayout: React.FC = () => (
     <ScrollToTop />
     <Header />
     <main className="flex-1">
-      <Outlet />
+      {/* Routes load as separate chunks (see App.tsx); header and footer stay
+          in place while a page chunk arrives, so the layout does not shift. */}
+      <Suspense fallback={<div className="min-h-[60vh]" />}>
+        <Outlet />
+      </Suspense>
     </main>
     <BackToTop />
     <Footer />
