@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import PdpSection from "./PdpSection"
-import { AUTHORIZED_BRANDS, COUNTRIES_SERVED, type ProductContent } from "@/content/productContent"
+import { AUTHORIZED_BRANDS, COUNTRIES_SERVED, type ProductContent } from "@/content/productContentTypes"
 import { brandPath } from "@/lib/brands"
 
 const PROSE = "max-w-[80ch] text-[15.5px] leading-[1.7] text-ink-body"

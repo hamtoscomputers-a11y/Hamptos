@@ -35,7 +35,7 @@ import { toast } from "@/hooks/use-toast"
 import Seo from "@/components/Seo"
 import { buildProductSeo, displayProductName, TEST_PRODUCT_IDS } from "@/lib/productSeo"
 import { categoryTrailFor } from "@/content/categories"
-import { getProductContent } from "@/content/productContent"
+import { useProductContent } from "@/content/useProductContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
 
@@ -93,6 +93,10 @@ const ProductDetail = () => {
   const { data: sectionData } = useProductSections(String((data as any)?.id || ""))
   const sections = sectionData ?? {}
 
+  // Phase 2 copy is a separate chunk; it loads alongside the product request.
+  // Wait for it before rendering so the title and H1 do not change mid-view.
+  const { ready: contentReady, content } = useProductContent((data as any)?.id)
+
   // Scroll to top when component mounts and when tab changes
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -104,7 +108,7 @@ const ProductDetail = () => {
   }, [])
 
   // Show loading only if we're fetching and don't have passed data
-  if (isLoading && !passedProductData)
+  if ((isLoading && !passedProductData) || (data && !contentReady))
     return <div className="container mx-auto px-4 py-8 text-center text-gray-600">Loading product details...</div>
   if ((error || !data) && !passedProductData) {
     console.error('Product detail error:', { error, responseData, data, productId, slug })
@@ -233,9 +237,9 @@ const ProductDetail = () => {
   const categoryId = typeof data.category === "object" && data.category ? (data.category as any).id : ""
   // Phase 2 copy written from the manufacturer's datasheet replaces the ERP
   // description, spec write-up and marketing sections for this product.
-  const content = getProductContent(product.id)
   const seo = buildProductSeo({
     id: product.id,
+    content,
     name: product.name,
     code: product.code,
     image: product.image,

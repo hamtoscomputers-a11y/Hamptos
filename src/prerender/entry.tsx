@@ -186,7 +186,7 @@ export const pages = {
       description: `${brandName} networking and IT hardware from Hamtos Computers. Browse the range and request a quotation for your project.`,
     }),
   product: (input: ProductSeoInput) => {
-    const seo = buildProductSeo(input)
+    const seo = buildProductSeo({ ...input, content: input.content ?? getProductContent(input.id) })
     const path = new URL(seo.canonical).pathname
     return {
       path,

@@ -13,7 +13,7 @@
  * scripts/generate-sitemap.mjs.
  */
 import data from "./categoryProducts.json"
-import { brandDisplayName, BRAND_SLUGS } from "@/lib/brands"
+import { brandDisplayName, BRAND_SLUGS, displayProductName } from "@/lib/brands"
 
 export interface CategoryProduct {
   id: number
@@ -61,7 +61,8 @@ const ERP_BRAND_NAMES: Record<string, string> = {
 }
 
 export const CATEGORY_PRODUCTS: CategoryProduct[] = (data.products as unknown as [number, string, string, string, number | null, string[]][]).map(
-  ([id, name, slug, image, brandId, cats]) => ({ id, name, slug, image, brandId, cats }),
+  // Display spelling only (TPLink -> TP-Link); `slug` stays the ERP slug.
+  ([id, name, slug, image, brandId, cats]) => ({ id, name: displayProductName(name), slug, image, brandId, cats }),
 )
 
 export const brandNameOf = (id: number | null) => (id == null ? "" : brandDisplayName(ERP_BRAND_NAMES[String(id)] ?? ""))
