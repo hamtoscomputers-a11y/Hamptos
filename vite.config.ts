@@ -84,24 +84,10 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   ssr: {
     noExternal: ["react-helmet-async"],
   },
-  // Core Web Vitals / caching: framework libraries change far less often than
-  // HamtoS code, so they ship as a separate vendor file. A content deploy then
-  // only invalidates the app chunk and returning visitors keep the vendor file
-  // in cache. Client build only; the prerender SSR build is left as is.
-  build: isSsrBuild
-    ? {}
-    : {
-        rollupOptions: {
-          output: {
-            manualChunks(id: string) {
-              if (!id.includes("node_modules")) return undefined;
-              if (/node_modules\/(react|react-dom|scheduler|react-router|react-router-dom|@remix-run)\//.test(id)) return "vendor-react";
-              if (/node_modules\/(@reduxjs|redux|react-redux|immer|reselect|@tanstack|axios)\//.test(id)) return "vendor-data";
-              return undefined;
-            },
-          },
-        },
-      },
+  // No manualChunks vendor split: the vendor-react/vendor-data split (PR 30)
+  // made vendor-data evaluate before React was initialised in the browser
+  // ("Cannot read properties of undefined (reading 'createContext')"), so the
+  // app never mounted. Hotfix 14 Dec 2026: let Rollup choose the chunks.
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
