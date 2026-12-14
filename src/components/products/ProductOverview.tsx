@@ -1,5 +1,6 @@
 import { useMemo } from "react"
 import PdpSection from "./PdpSection"
+import { fixBrandSpelling } from "@/lib/brands"
 
 interface ProductOverviewProps {
   overview?: string
@@ -25,8 +26,8 @@ const firstParagraph = (html: string): string => {
 const ProductOverview = ({ overview, productDetails }: ProductOverviewProps) => {
   const text = useMemo(() => {
     const own = (overview ?? "").trim()
-    if (own) return firstParagraph(own) || own
-    return productDetails ? firstParagraph(productDetails) : ""
+    if (own) return fixBrandSpelling(firstParagraph(own) || own)
+    return productDetails ? fixBrandSpelling(firstParagraph(productDetails)) : ""
   }, [overview, productDetails])
 
   if (!text) return null

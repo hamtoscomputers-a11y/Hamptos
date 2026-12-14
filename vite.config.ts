@@ -2,6 +2,37 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+import type { Plugin } from "vite";
+
+/**
+ * Core Web Vitals: the body font (Instrument Sans, latin subset) is only found
+ * after the CSS file has downloaded and parsed, so text first paints in the
+ * fallback font and shifts when the web font swaps in. A preload starts the
+ * font download together with the CSS. Only the latin file: the latin-ext
+ * subset is rarely needed on an English page. Client build only.
+ */
+function preloadLatinFont(): Plugin {
+  return {
+    name: "hamtos-preload-latin-font",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        const file = Object.keys(ctx.bundle ?? {}).find((f) =>
+          /instrument-sans-latin-wght-normal-[\w-]+\.woff2$/.test(f),
+        );
+        if (!file) return html;
+        return [
+          {
+            tag: "link",
+            attrs: { rel: "preload", as: "font", type: "font/woff2", href: `/${file}`, crossorigin: "" },
+            injectTo: "head",
+          },
+        ];
+      },
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, isSsrBuild }) => {
@@ -44,6 +75,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   },
   plugins: [
     react(),
+    !isSsrBuild && preloadLatinFont(),
     mode === 'development' &&
     componentTagger(),
   ].filter(Boolean),
