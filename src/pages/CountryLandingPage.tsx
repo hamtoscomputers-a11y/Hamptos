@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import Seo, { SITE_URL } from "@/components/Seo"
 import PdpSection from "@/components/products/PdpSection"
-import { COUNTRY_PAGES, deliveryFacts, quoteHref, type CountryPage } from "@/content/countryPages"
+import { COUNTRY_PAGES, RUIJIE_REYEE_PATH, deliveryFacts, quoteHref, type CountryPage } from "@/content/countryPages"
 
 const PROSE = "max-w-[80ch] text-[15.5px] leading-[1.7] text-ink-body"
 const LIST = "mt-2 list-disc space-y-1 pl-5 marker:text-ink-grey"
@@ -155,6 +155,17 @@ export const CountryLandingBody = ({ page }: { page: CountryPage }) => {
             <li key={s}>{s}</li>
           ))}
         </ul>
+      </PdpSection>
+
+      <PdpSection id="ruijie-reyee" title={page.ruijie.title}>
+        <div className={PROSE}>
+          <p>{page.ruijie.text}</p>
+          <p className="mt-3">
+            <Link to={RUIJIE_REYEE_PATH} className="font-semibold text-link hover:underline">
+              See the Ruijie Reyee range
+            </Link>
+          </p>
+        </div>
       </PdpSection>
 
       <PdpSection id="quote" title="Request a quotation">

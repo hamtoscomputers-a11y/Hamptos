@@ -299,11 +299,16 @@ async function main() {
   const partners = r.partnersPage()
   write(partners.route, page(template, partners.head, `<main>${partners.body}</main>`))
 
+  // Ruijie Reyee brand page and model pages (src/content/ruijieReyee.ts).
+  // Written after the ERP brands so an ERP "Ruijie" brand can't overwrite it.
+  const ruijie = r.ruijiePages()
+  for (const c of ruijie) write(c.route, page(template, c.head, `<main>${c.body}</main>`))
+
   const deadFooter = SITE_FOOTER_LINKS.map(([href]) => href).filter((href) => !existsSync(path.join(DIST, href.slice(1), "index.html")))
   if (deadFooter.length) throw new Error(`site footer links to pages that were not rendered: ${deadFooter.join(", ")}`)
 
   console.log(
-    `prerender: ${nProducts} products, ${nBrands} brands, 4 pages, ${countries.length} country pages, ${categories.length} category pages, partners (data: ${cat.source}, ${cat.taken})`,
+    `prerender: ${nProducts} products, ${nBrands} brands, 4 pages, ${countries.length} country pages, ${categories.length} category pages, partners, ${ruijie.length} Ruijie Reyee pages (data: ${cat.source}, ${cat.taken})`,
   )
 }
 

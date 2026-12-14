@@ -22,6 +22,8 @@ import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
 import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
 import { BRAND_PAGES, brandProducts } from "@/content/brandPages"
 import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
+import { RUIJIE_BRAND, RUIJIE_PATH, REYEE_PRODUCTS, reyeePath } from "@/content/ruijieReyee"
+import { ReyeeProductBody, RuijieBrandBody, reyeeProductJsonLd, ruijieBrandJsonLd } from "@/pages/RuijieReyeePage"
 import TermsAndConditions from "@/pages/TermsAndConditions"
 import PrivacyPolicy from "@/pages/PrivacyPolicy"
 import ReturnsAndRefundPolicy from "@/pages/ReturnsAndRefundPolicy"
@@ -155,6 +157,44 @@ export function partnersPage() {
       </StaticRouter>,
     ),
   }
+}
+
+/** Ruijie Reyee brand page and its model pages (static content, no ERP products). */
+export function ruijiePages() {
+  const brand = {
+    route: RUIJIE_PATH.slice(1),
+    head: head(RUIJIE_PATH, {
+      title: RUIJIE_BRAND.metaTitle,
+      description: RUIJIE_BRAND.metaDescription,
+      canonical: `${SITE_URL}${RUIJIE_PATH}`,
+      jsonLd: ruijieBrandJsonLd(),
+    }),
+    body: renderToString(
+      <StaticRouter location={RUIJIE_PATH}>
+        <RuijieBrandBody />
+      </StaticRouter>,
+    ),
+  }
+  const models = REYEE_PRODUCTS.map((p) => {
+    const path = reyeePath(p)
+    return {
+      route: path.slice(1),
+      head: head(path, {
+        title: p.metaTitle,
+        description: p.metaDescription,
+        canonical: `${SITE_URL}${path}`,
+        image: p.image,
+        type: "product",
+        jsonLd: reyeeProductJsonLd(p),
+      }),
+      body: renderToString(
+        <StaticRouter location={path}>
+          <ReyeeProductBody product={p} />
+        </StaticRouter>,
+      ),
+    }
+  })
+  return [brand, ...models]
 }
 
 export const pages = {
