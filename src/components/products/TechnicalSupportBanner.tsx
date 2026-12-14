@@ -1,7 +1,7 @@
 import { FileText, Mail, Phone } from "lucide-react"
 import { Link } from "react-router-dom"
 import { CONTACT } from "@/components/header/navigation"
-import supportAgent from "@/assets/support-agent.png"
+import supportAgent from "@/assets/support-agent.webp"
 
 interface TechnicalSupportBannerProps {
   /** Model code or name, so the copy names the product the buyer is on. */

@@ -86,7 +86,10 @@ function page(template, headHtml, bodyHtml, { keepNoscript = false } = {}) {
     .replace(/\s*<script type="application\/ld\+json" data-rh="true">[\s\S]*?<\/script>/g, "")
   html = html.replace("</head>", `    ${headHtml}\n  </head>`)
   if (!keepNoscript) html = html.replace(/\s*<!--[^>]*crawlers that do not run JavaScript[\s\S]*?<\/noscript>/, "")
-  if (bodyHtml) html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`)
+  // Every prerendered body ends with the same small site footer, so the
+  // policy, quote and partner pages have internal links in the first HTML
+  // response too (the React footer only exists after JavaScript runs).
+  if (bodyHtml) html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}${SITE_FOOTER}</div>`)
   return html
 }
 
@@ -107,7 +110,34 @@ function redirectPage(to, label) {
 `
 }
 
+const SITE_FOOTER_LINKS = [
+  ["/get-quote", "Request a quote"],
+  ["/partners", "Partners"],
+  ["/returns-and-refund-policy", "Returns and refunds"],
+  ["/terms-and-conditions", "Terms and conditions"],
+  ["/privacy-policy", "Privacy policy"],
+]
+const SITE_FOOTER =
+  `<footer style="max-width:72rem;margin:0 auto;padding:1rem;font-family:system-ui,sans-serif"><nav aria-label="Site"><ul>` +
+  SITE_FOOTER_LINKS.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("") +
+  `</ul></nav></footer>`
+
 const FALLBACK_STYLE = "max-width:72rem;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,sans-serif;line-height:1.5"
+
+// Same sentence the form page shows, plus the facts already in its meta
+// description, and links to the category hubs a buyer can quote from.
+const QUOTE_INTRO =
+  `<p>Tell us what you need and the sales team will reply with pricing.</p>` +
+  `<p>Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai, with bulk order pricing and delivery to the UAE and Africa.</p>` +
+  `<ul>` +
+  [
+    ["/category/network-switches", "Network switches"],
+    ["/category/routers-firewalls", "Routers and firewalls"],
+    ["/category/wireless", "Wireless"],
+    ["/category/ip-telephony", "IP telephony"],
+    ["/category/networking-accessories", "Networking accessories"],
+  ].map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("") +
+  `</ul>`
 
 function write(route, html) {
   const dir = path.join(DIST, route)
@@ -133,7 +163,7 @@ async function main() {
   ]
   for (const [route, head, h1] of simple) {
     // Policy pages are static text: render the whole page, not just the H1.
-    const body = route === "get-quote" ? `<main style="${FALLBACK_STYLE}"><h1>${esc(h1)}</h1></main>` : `<main>${r.policyBody(route)}</main>`
+    const body = route === "get-quote" ? `<main style="${FALLBACK_STYLE}"><h1>${esc(h1)}</h1>${QUOTE_INTRO}</main>` : `<main>${r.policyBody(route)}</main>`
     write(route, page(template, head, body))
   }
 

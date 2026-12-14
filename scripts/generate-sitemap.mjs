@@ -6,7 +6,7 @@
 // declares as canonical:
 //   products   /product/<createSlug(name)>
 //   brands     /brand/<brand-name-slug>   (scripts/brands.mjs)
-//   categories /products?category=<id>[&parent_id=<id>]   (non-empty only)
+//   categories /category/<hub>[/<sub>]   (prerendered hubs, CATEGORY_URLS)
 //
 // If the API cannot be reached the build still succeeds, but the existing
 // dist/sitemap.xml is kept rather than replaced with a partial one.
@@ -76,10 +76,9 @@ async function allProducts() {
 }
 
 async function main() {
-  const [products, brands, categories] = await Promise.all([
+  const [products, brands] = await Promise.all([
     allProducts(),
     get("brands", { limit: 500 }).then((r) => r.data ?? []),
-    get("products/categories").then((r) => r.data ?? []),
   ])
 
   const urls = new Set([
@@ -92,15 +91,9 @@ async function main() {
     ...STATIC_URLS,
   ])
 
-  for (const c of categories) {
-    if (!(Number(c.product_count) > 0)) continue
-    const parent = String(c.parent_id ?? "0")
-    urls.add(
-      parent === "0"
-        ? `${SITE}/products?category=${c.id}`
-        : `${SITE}/products?category=${parent}&parent_id=${c.id}`,
-    )
-  }
+  // Category listings (/products?category=N) are not listed: they are the SPA
+  // shell with the homepage head and no canonical in the first response. The
+  // prerendered /category/ hubs in CATEGORY_URLS replace them.
   for (const b of brands) {
     if (b.product_count !== undefined && !(Number(b.product_count) > 0)) continue
     const slug = brandSlug(b.id, b.name)

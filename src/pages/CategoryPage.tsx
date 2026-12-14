@@ -84,7 +84,8 @@ const SubTiles = ({ hub, current }: { hub: CategoryHub; current?: string }) => (
   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
     {hub.subs.map((sub) => {
       const items = productsInSub(hub, sub)
-      const cover = items.find((p) => p.image)?.image
+      const coverItem = items.find((p) => p.image)
+      const cover = coverItem?.image
       const active = sub.slug === current
       return (
         <li key={sub.slug}>
@@ -97,7 +98,7 @@ const SubTiles = ({ hub, current }: { hub: CategoryHub; current?: string }) => (
           >
             <span className="m-2 flex aspect-[4/3] items-center justify-center rounded-lg bg-white p-3">
               {cover && (
-                <img src={cover} alt="" width={160} height={120} loading="lazy" className="max-h-full w-auto object-contain" />
+                <img src={cover} alt={coverItem?.name || sub.name} width={160} height={120} loading="lazy" className="max-h-full w-auto object-contain" />
               )}
             </span>
             <span className="px-3 pb-3 pt-1">
