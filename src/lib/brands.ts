@@ -74,3 +74,16 @@ export function displayProductName(name: string): string {
     .replace(/\bTP ?Link\b/gi, "TP-Link")
     .replace(/\bMikrotik\b/g, "MikroTik")
 }
+
+/**
+ * Brand spelling inside ERP prose (meta description, Product JSON-LD
+ * description, overview text). Only capitalised forms are corrected
+ * ("TPLink", "TpLink", "Tplink", "TP Link", "Mikrotik"); lowercase "tplink"
+ * and domain names such as "tplink.com" are left alone, so URLs and slugs in
+ * the text never change.
+ */
+export function fixBrandSpelling(text: string): string {
+  return String(text ?? "")
+    .replace(/\bT[Pp] ?[Ll]ink\b(?![.\-]\w)/g, "TP-Link")
+    .replace(/\bMikrotik\b(?![.\-]\w)/g, "MikroTik")
+}

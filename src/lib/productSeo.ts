@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL, toDescription } from "@/components/Seo"
 import { createSlug } from "@/lib/utils"
 import type { ProductContent } from "@/content/productContentTypes"
-import { brandDisplayName, displayProductName } from "@/lib/brands"
+import { brandDisplayName, displayProductName, fixBrandSpelling } from "@/lib/brands"
 import { categoryTrailFor } from "@/content/categories"
 
 /**
@@ -89,10 +89,10 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   const content = p.content
   const seoDescription =
     content?.metaDescription ||
-    toDescription(p.meta) ||
-    toDescription(p.overview) ||
-    toDescription(p.details) ||
-    toDescription(p.product_details) ||
+    toDescription(fixBrandSpelling(p.meta ?? "")) ||
+    toDescription(fixBrandSpelling(p.overview ?? "")) ||
+    toDescription(fixBrandSpelling(p.details ?? "")) ||
+    toDescription(fixBrandSpelling(p.product_details ?? "")) ||
     `${name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`
   const photos = p.photos ?? []
   const brandName = brandDisplayName(content?.brand ?? p.brandName ?? "")
