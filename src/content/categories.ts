@@ -31,6 +31,8 @@ export interface SubCategory {
   metaTitle: string
   metaDescription: string
   intro: string
+  /** Optional "What to check before you buy" points: general buying advice only, no product claims. */
+  guide?: string[]
 }
 
 export interface CategoryHub {
@@ -41,6 +43,8 @@ export interface CategoryHub {
   metaTitle: string
   metaDescription: string
   intro: string[]
+  /** Optional "What to check before you buy" points: general buying advice only, no product claims. */
+  guide?: string[]
   subs: SubCategory[]
 }
 
@@ -159,6 +163,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Business and ISP routers from MikroTik (Cloud Core Router, RouterBOARD), Ubiquiti EdgeRouter and UISP, and D-Link.",
         intro:
           "Wired routers for offices, branch sites and service providers, from compact five-port units to rackmount Cloud Core Routers with SFP+ ports.",
+        guide: [
+          "Throughput with your real settings: firewall rules, NAT, VPN and traffic shaping all lower the speed a router can route, so compare the figures for the features you will switch on.",
+          "WAN and uplink ports: the number of internet connections you need for load balancing or failover, and whether your link is copper or fibre (SFP/SFP+).",
+          "VPN needs: how many branch offices or remote users will connect, and which VPN protocols your other sites use.",
+          "Management: a local web interface, a command line, or a cloud controller shared with your switches and access points.",
+        ],
       },
       {
         slug: "gateways",
@@ -169,6 +179,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "UniFi cloud gateways, D-Link Nuclias SD-WAN, Huawei multi-service gateways and Grandstream GCC convergence devices.",
         intro:
           "Gateways combine routing, firewall and network management in one device. UniFi Dream Machine models also run the UniFi Network application that manages your UniFi switches and access points.",
+        guide: [
+          "The ecosystem you already use: a gateway from the same family as your switches and access points lets you manage the whole network from one place.",
+          "Number of users and internet speed: pick a gateway whose routing throughput, with security features on, stays above your internet line speed.",
+          "Ports: how many WAN links you need, whether you need built-in LAN or PoE ports, and SFP for a fibre connection.",
+          "Remote access and site-to-site VPN if you link branches or let staff work from home.",
+        ],
       },
       {
         slug: "firewalls",
@@ -179,6 +195,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Huawei USG6000E next-generation firewalls for small and mid-sized businesses. Request a quotation for your project.",
         intro:
           "Next-generation firewalls inspect and control traffic between your network and the internet. Each Huawei USG6000E listing is a distinct part number, so check the part number on your bill of materials.",
+        guide: [
+          "Sizing: plan on the throughput with intrusion prevention and antivirus enabled, not the plain firewall figure, and leave room for growth in users and bandwidth.",
+          "Licences: security services such as threat signatures and URL filtering usually need a subscription; confirm what your project requires before ordering.",
+          "Interfaces: the number of copper and SFP ports, and whether you need a second unit for high availability.",
+        ],
       },
     ],
   },
@@ -193,6 +214,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Business Wi-Fi needs access points placed for coverage and, on larger sites, a controller to manage them together. The models listed here are a small part of what HamtoS can supply.",
       "Access points from Ubiquiti UniFi, TP-Link Omada, Grandstream and Ruijie Reyee that are not listed yet are available on quotation. Tell us the models or the site size.",
     ],
+    guide: [
+      "Plan by area and users: each access point serves a limited number of devices well, so busy rooms may need more than one.",
+      "Keep one family for the whole site so access points, controller and switches can be managed together.",
+      "Check PoE power on your switches for every access point you add.",
+    ],
     subs: [
       {
         slug: "access-points",
@@ -203,6 +229,13 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Business Wi-Fi access points. Ubiquiti UniFi, TP-Link Omada, Grandstream and Ruijie models are also available on quotation.",
         intro:
           "Ceiling, wall and desk access points for offices, hotels and shops. If the model you need is not listed, request a quotation.",
+        guide: [
+          "Wi-Fi standard: Wi-Fi 6 (802.11ax) handles many devices at once better than Wi-Fi 5; Wi-Fi 6E and Wi-Fi 7 add more channels where local rules allow them.",
+          "Indoor or outdoor: outdoor models are weatherproof and usually need a different mounting kit.",
+          "Power: most business access points take PoE, so check the PoE standard (802.3af, at or bt) against your switch or injector.",
+          "Management: choose access points from the same family as your controller or gateway so they can be managed together.",
+          "Coverage: walls, floors and the number of users decide how many access points a site needs; share your floor plan when you request a quotation.",
+        ],
       },
       {
         slug: "controllers",
@@ -213,6 +246,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Hardware controllers that manage access points and switches from one place, including the TP-Link Omada OC400 and Huawei AC650.",
         intro:
           "A hardware controller manages many access points, and on Omada also switches and gateways, from one interface, without a server or cloud subscription.",
+        guide: [
+          "Compatibility: a controller only manages devices from its own family, so match it to the access points, switches and gateways on the site.",
+          "Capacity: check how many devices the controller can manage and allow for future access points.",
+          "Hardware or software: a hardware controller runs on site without a PC or server; some families also offer software or cloud controllers.",
+        ],
       },
     ],
   },
@@ -227,6 +265,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "An IP phone system runs calls over your data network: an IP PBX handles extensions and lines, and VoIP gateways connect it to existing phone lines.",
       "Grandstream IP phones, DECT phones and UCM IP PBXs are available on quotation. Send your extension count and we will propose a system.",
     ],
+    guide: [
+      "Start with the number of extensions, the lines from your phone provider and any branch offices; these decide the PBX and gateway.",
+      "Check that your network switches can power the phones over PoE and that voice traffic can be prioritised with QoS or a voice VLAN.",
+    ],
     subs: [
       {
         slug: "ip-pbx-voip-gateways",
@@ -235,6 +277,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         metaTitle: "IP PBX Systems & VoIP Gateways | HamtoS",
         metaDescription: "D-Link IP PBX systems, PRI modules and VoIP trunk gateways for business phone systems. Delivery to the UAE and Africa; bulk orders on quotation.",
         intro: "IP PBX systems and the gateways and modules that connect them to phone lines.",
+        guide: [
+          "Extensions and concurrent calls: count the phones you need today and the number of calls that may run at the same time.",
+          "Lines: the type of connection from your provider (SIP trunk, analogue lines or ISDN PRI) decides which gateway or module you need.",
+          "Phones: confirm the IP phones you plan to use work with the PBX and that your switch can power them over PoE.",
+          "Features: voicemail, call recording, IVR menus and branch-office links vary by model.",
+        ],
       },
     ],
   },
@@ -248,6 +296,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     intro: [
       "The parts that complete an installation: PoE injectors and adapters for single devices, power supplies, fibre media converters and hubs.",
     ],
+    guide: [
+      "Match PoE injectors to the PoE standard of the device they power.",
+      "Match fibre converters and modules to the fibre type (single-mode or multi-mode), connector and speed at both ends.",
+      "Send your bill of materials for one quotation covering the main equipment and the accessories.",
+    ],
     subs: [
       {
         slug: "poe-injectors-power",
@@ -256,6 +309,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         metaTitle: "PoE Injectors, Adapters & Power Supplies | HamtoS",
         metaDescription: "PoE injectors and adapters to power one access point, camera or radio, plus EdgePower supplies. Delivery to the UAE and Africa.",
         intro: "Power a single PoE device where there is no PoE switch, or add power to a cabinet.",
+        guide: [
+          "PoE standard: match the injector to the device, 802.3af (up to 15.4 W), 802.3at PoE+ (30 W) or 802.3bt (60 W and more). Some devices use passive 24 V PoE instead, which is not compatible with the 802.3 standards.",
+          "Speed: use a Gigabit injector for Gigabit devices such as access points, otherwise the link drops to 100 Mbps.",
+          "Several powered devices on one site are usually easier to run from a PoE switch than from separate injectors.",
+        ],
       },
       {
         slug: "fiber-media-converters",
@@ -264,6 +322,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         metaTitle: "Fibre Media Converters | HamtoS",
         metaDescription: "Media converters and fibre devices to connect copper Ethernet to fibre links. Delivery to the UAE and Africa; bulk orders on quotation.",
         intro: "Convert copper Ethernet to fibre for longer runs between buildings or floors.",
+        guide: [
+          "Fibre type: single-mode fibre covers long distances, multi-mode suits shorter runs inside a building; the converter or SFP module must match the cable.",
+          "Distance and connector: check the rated distance and the connector type (for example LC or SC) against your link.",
+          "Speed: use converters with the same speed at both ends of the link, Fast Ethernet or Gigabit.",
+        ],
       },
       {
         slug: "other-accessories",
@@ -272,6 +335,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         metaTitle: "Other Networking Accessories | HamtoS",
         metaDescription: "Hubs and other accessories for workstations and network installations. Delivery to the UAE and Africa; bulk orders on quotation.",
         intro: "Hubs and other accessories.",
+        guide: [
+          "Check the port type and speed against the devices you will connect.",
+          "If you cannot find a part for your installation, send the model or a description and we will quote it.",
+        ],
       },
     ],
   },

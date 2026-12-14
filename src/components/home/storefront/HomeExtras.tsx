@@ -13,7 +13,7 @@ import { useRecentlyViewed } from "./recentlyViewed"
 export const HomeIntro = () => (
   <section aria-labelledby="home-heading" className="container mx-auto px-4 pb-2 pt-7 md:pt-9">
     <h1 id="home-heading" className="text-[22px] font-semibold leading-tight tracking-[-0.015em] text-ink md:text-[28px]">
-      Networking and IT hardware, delivered across the UAE
+      Networking and IT hardware, delivered across the UAE and Africa
     </h1>
     <p className="mt-1.5 max-w-[70ch] text-[15px] leading-relaxed text-ink-body">
       Switches, routers, firewalls, Wi-Fi, servers and storage from the brands IT teams rely on.
