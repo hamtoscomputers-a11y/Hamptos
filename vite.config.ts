@@ -4,7 +4,7 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   /**
    * Which backend the dev server proxies `/api` and `/upload` to.
    *
@@ -52,6 +52,24 @@ export default defineConfig(({ mode }) => {
   ssr: {
     noExternal: ["react-helmet-async"],
   },
+  // Core Web Vitals / caching: framework libraries change far less often than
+  // HamtoS code, so they ship as a separate vendor file. A content deploy then
+  // only invalidates the app chunk and returning visitors keep the vendor file
+  // in cache. Client build only; the prerender SSR build is left as is.
+  build: isSsrBuild
+    ? {}
+    : {
+        rollupOptions: {
+          output: {
+            manualChunks(id: string) {
+              if (!id.includes("node_modules")) return undefined;
+              if (/node_modules\/(react|react-dom|scheduler|react-router|react-router-dom|@remix-run)\//.test(id)) return "vendor-react";
+              if (/node_modules\/(@reduxjs|redux|react-redux|immer|reselect|@tanstack|axios)\//.test(id)) return "vendor-data";
+              return undefined;
+            },
+          },
+        },
+      },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

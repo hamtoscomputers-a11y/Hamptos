@@ -38,6 +38,19 @@ export interface ProductSeo {
 /** ERP test records (ticket P0-05). Kept out of search with noindex until the ERP switches them off; same ids as SKIP_IDS in scripts/prerender.mjs. */
 export const TEST_PRODUCT_IDS = new Set(["70", "71", "494"])
 
+/**
+ * The product name as shown to people and search engines (title, H1,
+ * JSON-LD, breadcrumb). ERP names spell some brands differently from the
+ * manufacturers ("TPLink", "Tplink", "Mikrotik"); this only corrects the
+ * brand spelling to the official one. URLs keep using the raw ERP name
+ * (createSlug(p.name)), so no slug or canonical changes.
+ */
+export function displayProductName(name: string): string {
+  return String(name ?? "")
+    .replace(/\bTP ?Link\b/gi, "TP-Link")
+    .replace(/\bMikrotik\b/g, "MikroTik")
+}
+
 const TITLE_MAX = 60
 const TITLE_SUFFIX = " | HamtoS"
 // Words and separators a shortened title must not end on.
@@ -78,6 +91,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   // The same product also opens at its ERP code (/product/00294645); both
   // forms point search engines here.
   const canonicalUrl = `${SITE_URL}/product/${createSlug(p.name || "")}`
+  const name = displayProductName(p.name)
   const content = getProductContent(p.id)
   const seoDescription =
     content?.metaDescription ||
@@ -85,7 +99,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     toDescription(p.overview) ||
     toDescription(p.details) ||
     toDescription(p.product_details) ||
-    `${p.name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`
+    `${name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`
   const photos = p.photos ?? []
   const brandName = brandDisplayName(content?.brand ?? p.brandName ?? "")
   // Breadcrumbs point at the prerendered /category/ hub pages. The old
@@ -95,7 +109,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     {
       "@context": "https://schema.org",
       "@type": "Product",
-      name: p.name,
+      name,
       ...(p.image.startsWith("http") ? { image: [p.image, ...photos.filter((u) => u.startsWith("http"))] } : {}),
       description: seoDescription,
       ...(p.code ? { sku: p.code } : {}),
@@ -120,12 +134,12 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
         ...trail.map((c, i) => ({ "@type": "ListItem", position: i + 2, name: c.name, item: `${SITE_URL}${c.path}` })),
-        { "@type": "ListItem", position: trail.length + 2, name: p.name, item: canonicalUrl },
+        { "@type": "ListItem", position: trail.length + 2, name, item: canonicalUrl },
       ],
     },
   ]
   return {
-    title: content?.metaTitle ?? productTitle(p.name),
+    title: content?.metaTitle ?? productTitle(name),
     description: seoDescription,
     canonical: canonicalUrl,
     image: p.image.startsWith("http") ? p.image : undefined,

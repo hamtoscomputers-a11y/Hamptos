@@ -33,7 +33,7 @@ import type { AppDispatch, RootState } from "@/store"
 import { useDispatch, useSelector } from "react-redux"
 import { toast } from "@/hooks/use-toast"
 import Seo from "@/components/Seo"
-import { buildProductSeo, TEST_PRODUCT_IDS } from "@/lib/productSeo"
+import { buildProductSeo, displayProductName, TEST_PRODUCT_IDS } from "@/lib/productSeo"
 import { categoryTrailFor } from "@/content/categories"
 import { getProductContent } from "@/content/productContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
@@ -299,7 +299,7 @@ const ProductDetail = () => {
                 ))}
                 <li aria-hidden>›</li>
                 <li aria-current="page" className="min-w-0 max-w-[60ch] truncate text-ink-body">
-                  {product.name}
+                  {displayProductName(product.name)}
                 </li>
               </ol>
             </nav>
@@ -310,7 +310,7 @@ const ProductDetail = () => {
               <ProductPurchase
               image={product.image}
                 name={product.name}
-                heading={content?.h1}
+                heading={content?.h1 ?? displayProductName(product.name)}
                 brand={content?.brand ?? product.brand}
                 productId={String(product.id)}
                 brandId={brandId}
