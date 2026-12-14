@@ -20,15 +20,11 @@ import { lazy, Suspense } from 'react';
 // load as their own chunk instead of growing the main bundle.
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
 const PartnersPage = lazy(() => import('./pages/PartnersPage'));
-// Core Web Vitals: routes that are not prerendered landing pages (cart,
-// checkout, order confirmation, the API-driven /products listing and the
-// 404 page) load as their own chunks, so homepage, product, brand, country
+// Core Web Vitals: routes that are not prerendered landing pages (the
+// API-driven /products listing and the 404 page) load as their own chunks, so homepage, product, brand, country
 // and policy visitors download less JavaScript. Prerendered pages stay in
 // the entry bundle so their HTML is replaced without a blank frame.
 const AllProductsPage = lazy(() => import('./pages/AllProductsPage'));
-const CartPage = lazy(() => import('./pages/CartPage'));
-const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
-const OrderConfirmation = lazy(() => import('./pages/OrderConfirmation'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 import { COUNTRY_PAGES } from '@/content/countryPages';
 const queryClient = new QueryClient({
@@ -75,13 +71,17 @@ const App = () => (
               <Route path="/electronics" element={<Navigate to="/products" replace />} />
               <Route path="/new-releases" element={<Navigate to="/products" replace />} />
               <Route path="/clearance-sale" element={<Navigate to="/products" replace />} />
-              <Route path="/cart" element={<><Seo title="Shopping Cart | Hamtos Computers" noindex /><CartPage /></>} />
-              <Route path="/cart/checkout" element={<><Seo title="Checkout | Hamtos Computers" noindex /><CheckoutPage /></>} />
+              {/* Quotation-only store (14 Dec 2026): the cart, checkout and
+                  order confirmation pages are retired. Old links and bookmarks
+                  land on the quote form instead of a blank or 404 page. */}
+              <Route path="/cart" element={<Navigate to="/get-quote" replace />} />
+              <Route path="/cart/*" element={<Navigate to="/get-quote" replace />} />
+              <Route path="/checkout" element={<Navigate to="/get-quote" replace />} />
+              <Route path="/order-confirmation" element={<Navigate to="/get-quote" replace />} />
               <Route path="/product/:slug" element={<ProductDetail />} />
               <Route path="products" element={<AllProductsPage />} />
               <Route path="/brand/:brandId" element={<BrandProductsPage />} />
               <Route path="/brand/:brandId/products" element={<LegacyBrandRedirect />} />
-              <Route path="/order-confirmation" element={<><Seo title="Order Confirmation | Hamtos Computers" noindex /><OrderConfirmation /></>} />
               <Route path="/get-quote" element={<><Seo title="Request a Quote | Hamtos Computers" description="Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai. Bulk order pricing, with delivery to the UAE and Africa." /><QuoteRequest /></>} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />

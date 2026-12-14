@@ -126,7 +126,7 @@ export const CountryLandingBody = ({ page }: { page: CountryPage }) => {
         </ul>
       </PdpSection>
 
-      <PdpSection id="products" title="Popular products" description="Listed models you can order online or add to a quotation.">
+      <PdpSection id="products" title="Popular products" description="Listed models. Ask for a quotation with price, availability and delivery.">
         <ul className={`${LIST} ${PROSE} sm:columns-2`}>
           {page.products.map(([label, slug]) => (
             <li key={slug}>

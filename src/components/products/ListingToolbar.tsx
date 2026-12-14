@@ -2,8 +2,6 @@ import { LayoutGrid, List, SlidersHorizontal, X } from "lucide-react"
 
 export const SORT_OPTIONS = [
   { value: "popularity", label: "Popularity" },
-  { value: "price_asc", label: "Price: Low to High" },
-  { value: "price_desc", label: "Price: High to Low" },
   { value: "name_asc", label: "Name: A to Z" },
 ] as const
 

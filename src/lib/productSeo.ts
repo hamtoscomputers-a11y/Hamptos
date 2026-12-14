@@ -109,18 +109,9 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
       ...(p.code ? { sku: p.code } : {}),
       ...(content ? { mpn: content.model } : {}),
       ...(brandName && brandName !== "Hamtos" ? { brand: { "@type": "Brand", name: brandName } } : {}),
-      ...(p.price > 0
-        ? {
-            offers: {
-              "@type": "Offer",
-              url: canonicalUrl,
-              priceCurrency: "AED",
-              price: p.price.toFixed(2),
-              availability: p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-              seller: { "@type": "Organization", name: SITE_NAME },
-            },
-          }
-        : {}),
+      // No Offer: HamtoS is quotation-only (14 Dec 2026), so the page states
+      // no price, stock or cart. An Offer with a price would contradict the
+      // visible page, which Google treats as misleading markup.
     },
     {
       "@context": "https://schema.org",

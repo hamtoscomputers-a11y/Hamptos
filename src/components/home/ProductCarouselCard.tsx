@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import { createSlug } from "@/lib/utils"
-import { formatAed, type CardProduct } from "./productCard"
+import type { CardProduct } from "./productCard"
 import { displayProductName } from "@/lib/brands"
 
 interface ProductCarouselCardProps {
@@ -19,12 +19,11 @@ interface ProductCarouselCardProps {
  * whose Fill is an image covers the frame regardless. Reading it as an inset
  * is what left the product floating in a field of white.
  *
- * The sale badge, discount chip and struck-through price are all conditional
- * on the ERP returning `promo_price`. No product currently carries one, so
- * they stay hidden until real promo data exists — they are not decoration.
+ * Quotation-only store (14 Dec 2026): no price, discount or stock on cards;
+ * the one action is "Ask for Quotation".
  */
 const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
-  const { name, image, price, originalPrice, discountPercent, inStock } = product
+  const { name, image } = product
   const to = `/product/${createSlug(name)}`
 
   return (
@@ -39,11 +38,6 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
         tabIndex={-1}
         aria-hidden
       >
-        {discountPercent !== undefined && (
-          <span className="tabular absolute left-2 top-2 z-10 rounded-md bg-deal px-2 py-0.5 text-[12px] font-bold text-ink-ribbon">
-            -{discountPercent}%
-          </span>
-        )}
         {image && (
           <img
             src={image}
@@ -69,36 +63,15 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
           {displayProductName(name)}
         </Link>
 
-        <div className="mt-3">
-          {price > 0 ? (
-            <p className="tabular text-ink">
-              <span className="text-[12px] font-medium text-ink-body">AED </span>
-              <span className={`text-[19px] font-bold ${originalPrice ? "text-deal" : ""}`}>{formatAed(price)}</span>
-            </p>
-          ) : (
-            <p className="text-[15px] font-semibold text-ink">Price on request</p>
-          )}
-          {originalPrice && (
-            <p className="tabular text-[12px] text-ink-grey">
-              Was <span className="line-through">AED {formatAed(originalPrice)}</span>
-            </p>
-          )}
-        </div>
-
-        <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-[12.5px]">
-          <p className={`flex items-center gap-1.5 ${inStock ? "text-success-dark" : "text-ink-grey"}`}>
-            <span className={`h-1.5 w-1.5 rounded-full ${inStock ? "bg-success-dark" : "bg-ink-grey"}`} aria-hidden />
-            {inStock ? "In stock" : "Out of stock"}
-          </p>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-[13px]">
+          <p className="text-ink-body">Price on quotation</p>
           {/* Above the card-wide link overlay, so it stays its own target. */}
-          {!inStock && (
-            <Link
-              to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`}
-              className="relative z-10 font-semibold text-link hover:underline"
-            >
-              Get a quote
-            </Link>
-          )}
+          <Link
+            to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`}
+            className="relative z-10 font-semibold text-link hover:underline"
+          >
+            Ask for Quotation
+          </Link>
         </div>
       </div>
     </article>

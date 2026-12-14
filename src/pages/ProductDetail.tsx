@@ -8,7 +8,6 @@ import { useProductsByCategory } from "@/api/hooks/useCategories"
 import ProductGallery from "@/components/products/ProductGallery"
 import ProductPurchase from "@/components/products/ProductPurchase"
 import { RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
-import BundleAccessories from "@/components/products/BundleAccessories"
 import ProductOverview from "@/components/products/ProductOverview"
 import PromoMosaic from "@/components/products/PromoMosaic"
 import PromoStrip from "@/components/products/PromoStrip"
@@ -27,11 +26,6 @@ import RelatedProducts from "@/components/products/RelatedProducts"
 import ProductContentSection from "@/components/products/ProductContentSection"
 import RelatedCategories from "@/components/products/RelatedCategories"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
-import { addToCart } from "@/store/cartSlice"
-import { toggleWishlistItem } from "@/store/wishlistSlice"
-import type { AppDispatch, RootState } from "@/store"
-import { useDispatch, useSelector } from "react-redux"
-import { toast } from "@/hooks/use-toast"
 import Seo from "@/components/Seo"
 import { buildProductSeo, displayProductName, TEST_PRODUCT_IDS } from "@/lib/productSeo"
 import { categoryTrailFor } from "@/content/categories"
@@ -50,7 +44,6 @@ const PAGE_SECTIONS = [
 const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>()
   const location = useLocation()
-  const [quantity, setQuantity] = useState(1)
 
   // Click-through from a card passes the id (and sometimes the payload) in
   // router state. A direct URL, refresh or shared link has only `:slug`.
@@ -68,9 +61,6 @@ const ProductDetail = () => {
   const responseData = productId ? byId.data : bySlug.data
   const isLoading = productId ? byId.isLoading : bySlug.isLoading
   const error = productId ? byId.error : bySlug.error
-  const dispatch = useDispatch<AppDispatch>()
-  // Read before the early returns below, so the hook order stays stable.
-  const wishlistItems = useSelector((state: RootState) => state.wishlist.items)
 
   // Use passed data if available, otherwise use fetched data
   const apiResponse = passedProductData || responseData
@@ -163,64 +153,6 @@ const ProductDetail = () => {
     meta: (data as any)?.metadata || "",
     BXGY: (data as any)?.BXGY || null,
     key_information: (data as any)?.key_information || "",
-  }
-
-  const isWishlisted = wishlistItems.some((item) => item.id === Number(product.id))
-
-  const handleToggleWishlist = () => {
-    dispatch(
-      toggleWishlistItem({
-        id: Number(product.id),
-        name: product.name,
-        brand: product.brand,
-        price: product.price,
-        promoPrice: product.originalPrice,
-        image: product.image,
-        slug: (data as any)?.slug,
-      }),
-    )
-    toast({
-      title: isWishlisted ? "Removed from wishlist" : "Saved to wishlist",
-      description: product.name,
-    })
-  }
-
-  const handleAddToCart = ({
-    unitPrice,
-    listPrice,
-    optionSummary,
-    optionsKey,
-  }: {
-    unitPrice: number
-    listPrice: number
-    optionSummary?: string
-    optionsKey?: string
-  }) => {
-    const onSale = listPrice > unitPrice
-    dispatch(
-      addToCart({
-        item: {
-          id: Number(product.id),
-          name: product.name,
-          // CartPage charges `promoPrice || price` and strikes through `price`
-          // when promoPrice is set. So `price` is the list, `promoPrice` is
-          // the amount actually charged.
-          price: onSale ? listPrice : unitPrice,
-          promoPrice: onSale ? unitPrice : undefined,
-          image: product.image,
-          brand: product.brand,
-          BXGY: product.BXGY,
-          quantity_available: availableQty,
-          optionSummary,
-          optionsKey,
-        },
-        quantity: quantity,
-      }),
-    )
-    toast({
-      title: "Added to cart!",
-      description: `${quantity} ${product.name} added to cart`,
-    })
   }
 
   const categoryName = typeof data.category === "object" && data.category ? (data.category as any).name : ""
@@ -320,23 +252,11 @@ const ProductDetail = () => {
                 brandId={brandId}
                 model={content?.model ?? product.code}
                 categoryName={categoryName}
-                price={product.price}
-                originalPrice={product.originalPrice}
-                inStock={product.inStock}
-                availableQty={availableQty}
                 keyInformation={content ? "" : product.key_information}
-                quantity={quantity}
-                onQuantityChange={setQuantity}
-                onAddToCart={handleAddToCart}
-                isWishlisted={isWishlisted}
-                onToggleWishlist={handleToggleWishlist}
               />
             </div>
           </div>
         </div>
-
-        {/* Accessories curated in the ERP, Amazon's "frequently bought together". */}
-        <BundleAccessories currentId={String(product.id)} />
 
         {/* Jump links to the long page's main parts, pinned under the header. */}
         <nav

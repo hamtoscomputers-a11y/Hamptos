@@ -4,8 +4,8 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { sendContactQuote } from "@/api/services/websiteService"
 
-const TITLE = "New stock and price drops, by email"
-const SUBTITLE = "Hear when new ranges arrive and when prices fall."
+const TITLE = "New ranges and product news, by email"
+const SUBTITLE = "Hear when new ranges and models arrive."
 
 /**
  * Newsletter capture panel.

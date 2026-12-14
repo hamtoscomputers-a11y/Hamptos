@@ -86,8 +86,6 @@ const ProductGrid: React.FC<ProductGridProps> = ({
   // name and brand, then price, stock and the next action on the right.
   const ProductListItem = ({ product }: { product: Product }) => {
     const to = `/product/${createSlug(product.name)}`
-    const price = product.promoPrice && product.promoPrice < product.price ? product.promoPrice : product.price
-    const was = price < product.price ? product.price : undefined
     return (
       <article className="group relative flex gap-4 rounded-xl bg-card p-3 ring-1 ring-line transition hover:ring-brand-300/60 sm:p-4">
         <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-well p-2 sm:h-32 sm:w-32">
@@ -101,30 +99,15 @@ const ProductGrid: React.FC<ProductGridProps> = ({
                 {displayProductName(product.name)}
               </Link>
             </h3>
-            <p className={`mt-1.5 text-[13px] ${product.inStock ? "text-success-dark" : "text-ink-grey"}`}>
-              {product.inStock ? "In stock" : "Out of stock"}
-            </p>
           </div>
           <div className="shrink-0 sm:text-right">
-            <p className="tabular text-ink">
-              <span className="text-[12px] text-ink-body">AED </span>
-              <span className={`text-[19px] font-bold ${was ? "text-deal" : ""}`}>
-                {price.toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-              </span>
-            </p>
-            {was && (
-              <p className="tabular text-[12px] text-ink-grey line-through">
-                AED {was.toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-              </p>
-            )}
-            {!product.inStock && (
-              <Link
-                to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`}
-                className="relative z-10 mt-2 inline-block text-[13px] font-semibold text-link hover:underline"
-              >
-                Get a quote
-              </Link>
-            )}
+            <p className="text-[14px] font-semibold text-ink">Price on quotation</p>
+            <Link
+              to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`}
+              className="relative z-10 mt-2 inline-block text-[13px] font-semibold text-link hover:underline"
+            >
+              Ask for Quotation
+            </Link>
           </div>
         </div>
       </article>
