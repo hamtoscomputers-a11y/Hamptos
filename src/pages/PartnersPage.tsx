@@ -4,6 +4,7 @@ import { useWebsiteBrands } from "@/api/hooks/useProducts"
 import { readBrands } from "@/components/home/storefront/types"
 import { BRAND_SLUGS } from "@/lib/brands"
 import { CATEGORY_PRODUCTS, CATEGORY_HUBS, hubPath, subPath } from "@/content/categories"
+import { REYEE_PRODUCTS, RUIJIE_PATH } from "@/content/ruijieReyee"
 
 export const PARTNERS_META = {
   title: "Our Brand Partners | HamtoS Computers",
@@ -15,6 +16,8 @@ interface Partner {
   name: string
   /** ERP brand id, where the brand has a store page and listed products. */
   brandId?: number
+  /** Static store page for a brand with no ERP products, and its model count. */
+  page?: { path: string; count: number }
   lines?: string
   text: string
   /** Category pages to suggest, as "hub/sub" or "hub". */
@@ -72,8 +75,9 @@ export const PARTNERS: Partner[] = [
   {
     name: "Ruijie",
     lines: "Reyee",
-    text: "Reyee and Ruijie switches, access points, gateways and wireless bridges, supplied on quotation.",
-    links: ["wireless"],
+    page: { path: RUIJIE_PATH, count: REYEE_PRODUCTS.length },
+    text: "Reyee Wi-Fi 6 and Wi-Fi 7 access points, smart PoE switches for CCTV, cloud-managed routers and wireless bridges, supplied on quotation.",
+    links: ["wireless/access-points", "network-switches/poe-switches", "routers-firewalls/routers"],
   },
   {
     name: "Hikvision",
@@ -116,7 +120,7 @@ export function partnersJsonLd() {
           "@type": "ListItem",
           position: i + 1,
           name: p.name,
-          ...(p.brandId != null ? { url: `${SITE_URL}/brand/${BRAND_SLUGS[String(p.brandId)]}` } : {}),
+          ...(p.page ? { url: `${SITE_URL}${p.page.path}` } : p.brandId != null ? { url: `${SITE_URL}/brand/${BRAND_SLUGS[String(p.brandId)]}` } : {}),
         })),
       },
     },
@@ -158,8 +162,8 @@ export const PartnersBody = ({ logos = {} }: { logos?: Record<string, string> })
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PARTNERS.map((p) => {
           const slug = p.brandId != null ? BRAND_SLUGS[String(p.brandId)] : undefined
-          const href = slug ? `/brand/${slug}` : null
-          const count = productCount(p.brandId)
+          const href = p.page?.path ?? (slug ? `/brand/${slug}` : null)
+          const count = p.page?.count ?? productCount(p.brandId)
           const logo = p.brandId != null ? logos[String(p.brandId)] : undefined
           return (
             <li key={p.name} className="flex flex-col rounded-2xl bg-card p-5 ring-1 ring-line">

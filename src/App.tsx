@@ -20,6 +20,8 @@ import { lazy, Suspense } from 'react';
 // load as their own chunk instead of growing the main bundle.
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
 const PartnersPage = lazy(() => import('./pages/PartnersPage'));
+const RuijieBrandPage = lazy(() => import('./pages/RuijieReyeePage'));
+const ReyeeProductPage = lazy(() => import('./pages/RuijieReyeePage').then((m) => ({ default: m.ReyeeProductPage })));
 // Core Web Vitals: routes that are not prerendered landing pages (the
 // API-driven /products listing and the 404 page) load as their own chunks, so homepage, product, brand, country
 // and policy visitors download less JavaScript. Prerendered pages stay in
@@ -80,6 +82,8 @@ const App = () => (
               <Route path="/order-confirmation" element={<Navigate to="/get-quote" replace />} />
               <Route path="/product/:slug" element={<ProductDetail />} />
               <Route path="products" element={<AllProductsPage />} />
+              <Route path="/brand/ruijie-reyee" element={<Suspense fallback={<div className="min-h-[60vh]" />}><RuijieBrandPage /></Suspense>} />
+              <Route path="/brand/ruijie-reyee/:model" element={<Suspense fallback={<div className="min-h-[60vh]" />}><ReyeeProductPage /></Suspense>} />
               <Route path="/brand/:brandId" element={<BrandProductsPage />} />
               <Route path="/brand/:brandId/products" element={<LegacyBrandRedirect />} />
               <Route path="/get-quote" element={<><Seo title="Request a Quote | Hamtos Computers" description="Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai. Bulk order pricing, with delivery to the UAE and Africa." /><QuoteRequest /></>} />

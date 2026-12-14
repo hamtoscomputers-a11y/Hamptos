@@ -49,7 +49,20 @@ const CATEGORY_URLS = [
   "networking-accessories", "networking-accessories/poe-injectors-power",
   "networking-accessories/fiber-media-converters", "networking-accessories/other-accessories",
 ].map((c) => `${SITE}/category/${c}`)
-const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/partners`]
+// Ruijie Reyee brand page and model pages. Keep in step with REYEE_PRODUCTS
+// in src/content/ruijieReyee.ts (slug = model number).
+const RUIJIE_URLS = [
+  "",
+  ...[
+    "rg-rap2260g", "rg-rap2266", "rg-rap2260h", "rg-rap2200e", "rg-rap2200f", "rg-rap1200f",
+    "rg-rap6262g", "rg-rap6260h", "rg-rap62-od", "rg-rap72pro", "rg-rap72pro-od",
+    "rg-eg105g-p-v3", "rg-eg105g-v3", "rg-eg210g-p-v3", "rg-eg305gh-p-e", "rg-eg406xs",
+    "rg-es206gs-p", "rg-es209gc-p", "rg-es210gs-p", "rg-es205gc-p", "rg-es110gs-p-l", "rg-es118gs-p-l",
+    "rg-es220gs-p", "rg-es228gs-lp", "rg-es228gs-p", "rg-es05g-l",
+    "rg-airmetro460g", "rg-airmetro550g-b", "rg-est310-v2", "rg-poe-af15",
+  ].map((m) => `/${m}`),
+].map((m) => `${SITE}/brand/ruijie-reyee${m}`)
+const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/partners`, ...RUIJIE_URLS]
 
 const xmlEscape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")

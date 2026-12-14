@@ -70,7 +70,12 @@ export interface CountryPage {
   /** Supply notes beyond the shared delivery facts. */
   supply: string[]
   faq: CountryFaq[]
+  /** Short Ruijie Reyee note for this market, linking the Ruijie Reyee page. */
+  ruijie: { title: string; text: string }
 }
+
+/** Ruijie Reyee brand page (static content, see src/content/ruijieReyee.ts). */
+export const RUIJIE_REYEE_PATH = "/brand/ruijie-reyee"
 
 const BRAND = {
   tplink: brandPath(26),
@@ -126,7 +131,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       { name: "MikroTik", href: BRAND.mikrotik, text: "Cloud Core Routers, Cloud Router Switches and RouterBOARD units." },
       { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada and JetStream switches and the OC400 hardware controller." },
       { name: "Grandstream", href: BRAND.grandstream, text: "GWN managed PoE switches and GCC all-in-one IP PBX devices." },
-      { name: "Ruijie / Reyee", href: null, text: "Reyee switches and access points, supplied on quotation." },
+      { name: "Ruijie / Reyee", href: RUIJIE_REYEE_PATH, text: "Reyee access points, smart PoE switches and cloud routers, supplied on quotation." },
     ],
     products: [
       ["Ubiquiti UniFi Switch Lite 8 PoE", "ubiquiti-usw-lite-8-poe-unifi-switch-lite-8-poe"],
@@ -163,6 +168,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say which currency you need the figure in.",
       },
     ],
+    ruijie: {
+      title: "Ruijie Reyee in Kenya",
+      text: "We supply the full Reyee range to installers and offices in Kenya, from the RG-ES209GC-P switch with 8 PoE+ ports for camera and AP installs to the RAP2260 series ceiling access points. Switches, APs and routers all sit in one free Ruijie Cloud account, so you can check a site without driving to it. Send us your list for a quotation.",
+    },
   },
   {
     slug: "nigeria",
@@ -233,6 +242,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say if you need the figure in naira.",
       },
     ],
+    ruijie: {
+      title: "Ruijie Reyee for CCTV and office projects in Nigeria",
+      text: "Nigerian installers often pair cameras with a PoE switch that powers and watches them. Reyee's smart switches (RG-ES206GS-P up to RG-ES228GS-P) flag a camera that goes offline and reboot its port from the app. HamtoS is an authorized Ruijie partner and quotes Reyee switches, APs and routers for Nigerian projects.",
+    },
   },
   {
     slug: "ghana",
@@ -267,7 +280,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       { name: "TP-Link Omada", href: BRAND.tplink, text: "Unmanaged, Easy Smart and Omada managed PoE switches." },
       { name: "MikroTik", href: BRAND.mikrotik, text: "RouterBOARD and Cloud Core Routers and Cloud Router Switches." },
       { name: "Grandstream", href: BRAND.grandstream, text: "GWN PoE switches and the GWN7604 Wi-Fi 6 access point." },
-      { name: "Ruijie / Reyee", href: null, text: "Reyee switches and access points, supplied on quotation." },
+      { name: "Ruijie / Reyee", href: RUIJIE_REYEE_PATH, text: "Reyee access points, smart PoE switches and cloud routers, supplied on quotation." },
     ],
     products: [
       ["TP-Link Omada SG2428P 24-Port PoE+ Switch", "tplink-tl-sg2428p-jetstream-28-port-gigabit-smart-switch-with-24-port-poe"],
@@ -304,6 +317,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Yes. Bulk and project orders are priced by quotation, with volume pricing for larger quantities.",
       },
     ],
+    ruijie: {
+      title: "Ruijie Reyee access points for Ghana",
+      text: "Reyee's Wi-Fi 6 range runs from the RG-RAP2260(G) for offices to the IP68 RG-RAP6262(G) for outdoor areas, all managed from one Ruijie Cloud account. Ask us for a quotation on Reyee APs and the PoE switches to power them.",
+    },
   },
   {
     slug: "ethiopia",
@@ -374,6 +391,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Every product on hamtos.com is priced by quotation, with discounted pricing for bulk and project orders.",
       },
     ],
+    ruijie: {
+      title: "Ruijie Reyee Wi-Fi for Ethiopia",
+      text: "For offices, hotels and campuses in Ethiopia, Reyee APs and cloud routers can be set up and then monitored remotely from the Ruijie Cloud app, which helps when sites are spread across regions. HamtoS supplies Ruijie Reyee as an authorized partner.",
+    },
   },
   {
     slug: "tanzania",
@@ -444,6 +465,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Yes. UniFi and Omada access points are supplied on quotation, and the Grandstream GWN7604 is listed on our site.",
       },
     ],
+    ruijie: {
+      title: "Ruijie Reyee for hotels in Tanzania",
+      text: "Hotels and resorts often need Wi-Fi by the pool, on terraces and in gardens as well as in rooms. Reyee's outdoor APs (RG-RAP62-OD, RG-RAP6262(G)) cover the outside, and the RG-RAP1200(F) wall-plate AP covers each room. Send us your room count for a Reyee quotation.",
+    },
   },
   {
     slug: "uganda",
@@ -478,7 +503,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       { name: "MikroTik", href: BRAND.mikrotik, text: "Cloud Core Routers, Cloud Router Switches and RouterBOARD units." },
       { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada switches, controller and PoE injectors." },
       { name: "Grandstream", href: BRAND.grandstream, text: "GWN switches and GCC IP PBX devices." },
-      { name: "Ruijie / Reyee", href: null, text: "Reyee switches and access points, supplied on quotation." },
+      { name: "Ruijie / Reyee", href: RUIJIE_REYEE_PATH, text: "Reyee access points, smart PoE switches and cloud routers, supplied on quotation." },
     ],
     products: [
       ["Ubiquiti UniFi Gateway Pro (UXG-Pro)", "ubiquiti-uxg-pro-next-generation-gateway-pro"],
@@ -515,6 +540,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say which currency you need the figure in.",
       },
     ],
+    ruijie: {
+      title: "Ruijie Reyee in Uganda",
+      text: "If you are comparing cloud-managed Wi-Fi brands for a Ugandan office or school, Reyee is worth adding to the list: APs, PoE switches and routers in one free Ruijie Cloud account. HamtoS is an authorized Ruijie partner and quotes Reyee equipment for projects in Uganda.",
+    },
   },
 ]
 
