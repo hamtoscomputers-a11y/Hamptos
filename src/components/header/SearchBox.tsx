@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom"
 import { useSearchSuggestions } from "@/api/hooks/useProducts"
 import type { SearchSuggestion } from "@/api/types"
 import { createSlug } from "@/lib/utils"
-import { formatAed } from "@/components/home/productCard"
 
 interface SearchBoxProps {
   value: string
@@ -142,7 +141,6 @@ const SearchBox = ({ value, onChange, onSubmit, className = "", idSuffix = "" }:
           className="page-theme absolute inset-x-0 top-full z-[120] mt-2 overflow-hidden rounded-xl border border-line bg-raised py-1 text-ink shadow-2xl shadow-black/25"
         >
           {suggestions.map((item, index) => {
-            const price = Number(item.promo_price) > 0 ? Number(item.promo_price) : Number(item.price)
             return (
               <li
                 key={`${item.id}-${index}`}
@@ -163,9 +161,6 @@ const SearchBox = ({ value, onChange, onSubmit, className = "", idSuffix = "" }:
                   <span className="line-clamp-1 text-[14px] text-ink">{item.text}</span>
                   {item.code && <span className="block text-[12px] text-ink-grey">Model {item.code}</span>}
                 </span>
-                {price > 0 && (
-                  <span className="tabular shrink-0 text-[13px] font-semibold text-ink">AED {formatAed(price)}</span>
-                )}
               </li>
             )
           })}

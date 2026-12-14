@@ -4,7 +4,6 @@ import { Link } from "react-router-dom"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
 import { STORE_RANGES, type StoreRange } from "@/components/home/storefront/ranges"
 import { useRangeProducts } from "@/components/home/storefront/useRangeProducts"
-import { formatAed } from "@/components/home/productCard"
 import { createSlug } from "@/lib/utils"
 import { readBrands, type ErpCategory } from "@/components/home/storefront/types"
 import { brandDisplayName, brandPath, displayProductName } from "@/lib/brands"
@@ -64,9 +63,7 @@ const RangePane = ({ range, categories, onNavigate }: { range: StoreRange } & Me
                     <span className="mt-2 line-clamp-2 min-h-[34px] text-[12.5px] leading-[17px] text-ink-body group-hover:text-ink">
                       {displayProductName(product.name)}
                     </span>
-                    <span className="tabular mt-1 block text-[13px] font-semibold text-ink">
-                      {product.price > 0 ? `AED ${formatAed(product.price)}` : "Price on request"}
-                    </span>
+                    <span className="mt-1 block text-[12.5px] font-semibold text-link">Ask for Quotation</span>
                   </Link>
                 </li>
               ))}

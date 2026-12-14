@@ -11,7 +11,7 @@ import { brandDisplayName, brandPath } from "@/lib/brands"
  * a search engine very little to read. This block states what the shop sells,
  * where it delivers and how businesses buy, in text, with a link to every
  * range and brand. Every claim in it is one the site already makes elsewhere
- * (header shipping notice, checkout payment options, the quote form).
+ * (header shipping notice, the quote form).
  */
 const AboutHamtos = () => {
   const { data } = useWebsiteBrands()
@@ -48,7 +48,7 @@ const AboutHamtos = () => {
             </p>
             <h3 className="pt-2 text-[16px] font-semibold text-ink">Delivery and payment</h3>
             <p>
-              Orders ship across the UAE with express shipping, and cash on delivery is available at checkout. See the{" "}
+              Orders ship to the UAE and Africa with express shipping. Payment terms are confirmed on your quotation. See the{" "}
               <Link to="/returns-and-refund-policy" className="text-link hover:underline">
                 returns and refund policy
               </Link>{" "}

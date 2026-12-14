@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ArrowRight, Banknote, FileText, Network, PhoneCall, Truck, type LucideIcon } from "lucide-react"
+import { ArrowRight, FileText, Network, PhoneCall, Truck, type LucideIcon } from "lucide-react"
 import { Link } from "react-router-dom"
 import { CONTACT } from "@/components/header/navigation"
 import { usePromoBanners } from "@/api/hooks/useProducts"
@@ -64,11 +64,11 @@ interface Fallback {
   cta: string
 }
 const FALLBACKS: Fallback[] = [
-  { icon: Truck, heading: "Express shipping across the UAE", body: "Delivered by DHL, FedEx and UPS.", href: "/products", cta: "Shop now" },
+  { icon: Truck, heading: "Express shipping across the UAE", body: "Delivered by DHL, FedEx and UPS.", href: "/products", cta: "View products" },
   { icon: FileText, heading: "Business and project quotes", body: "Send your list and get one priced quote.", href: "/get-quote?source=promo-tile", cta: "Request a quote" },
-  { icon: Banknote, heading: "Cash on delivery", body: "Pay when your order arrives.", href: "/products", cta: "Shop now" },
+  { icon: FileText, heading: "Bulk order pricing", body: "Discounted pricing on bulk and project orders.", href: "/get-quote?source=promo-tile", cta: "Ask for Quotation" },
   { icon: PhoneCall, heading: "Talk to a specialist", body: "Advice on compatibility, licensing and lead times.", href: CONTACT.phoneHref, cta: "Call us" },
-  { icon: Network, heading: "Networking and IT hardware", body: "Switches, firewalls, Wi-Fi and servers in one place.", href: "/products", cta: "Shop now" },
+  { icon: Network, heading: "Networking and IT hardware", body: "Switches, firewalls, Wi-Fi and servers in one place.", href: "/products", cta: "View products" },
 ]
 
 const Tile = ({ tile, className, ratio, fallback }: { tile?: PromoTile; className: string; ratio: string; fallback: Fallback }) => {

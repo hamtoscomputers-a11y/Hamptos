@@ -128,7 +128,7 @@ const ProductTile = ({ product }: { product: CategoryProduct }) => (
       </span>
       {product.brandId != null && <span className="mt-2 text-[12px] font-semibold uppercase tracking-wide text-ink-grey">{brandNameOf(product.brandId)}</span>}
       <span className="mt-0.5 line-clamp-3 text-[13.5px] leading-[19px] text-ink-body group-hover:text-ink">{product.name}</span>
-      <span className="mt-auto pt-2 text-[13px] font-semibold text-link">View price &amp; details</span>
+      <span className="mt-auto pt-2 text-[13px] font-semibold text-link">View details &amp; ask for quotation</span>
     </Link>
   </li>
 )

@@ -15,8 +15,8 @@
  *  - Delivery to Africa takes 2–6 business days.
  *  - HamtoS is an authorized partner for the brands it sells. No
  *    country-specific authorization is claimed.
- *  - Listed products show AED prices and can be ordered online; models not
- *    listed are supplied on quotation ("Ask for Quotation").
+ *  - Quotation-only store (14 Dec 2026): no prices, cart or online ordering;
+ *    every product is supplied on quotation ("Ask for Quotation").
  *  - Bulk and project orders are priced by quotation.
  * Payment methods, customs and duties, warehouses and local offices are NOT
  * stated: they are unverified and are left to the quotation.
@@ -87,7 +87,7 @@ export const quoteHref = (country: string) =>
 export const deliveryFacts = (country: string): string[] => [
   `HamtoS Computers is based in Dubai, United Arab Emirates, and delivers to ${country} and the rest of our African markets.`,
   `Delivery to ${country} takes 2–6 business days.`,
-  "Listed products show their price in UAE dirhams (AED) and can be ordered online. Models not yet listed are supplied on quotation.",
+  "Every product is supplied on quotation: ask for a quotation with the models and quantities, and we reply with price, availability and lead time.",
   "Bulk and project orders are priced by quotation, with volume pricing for larger quantities.",
   "Ask about payment terms and import paperwork when you request your quotation; we confirm them per order.",
 ]
@@ -159,8 +159,8 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Yes. Send the device list or a drawing through the quotation form and we will price everything together, with volume pricing for larger quantities.",
       },
       {
-        q: "Which currency are prices shown in?",
-        a: "Prices on hamtos.com are shown in UAE dirhams (AED). Ask in your quotation request if you need a figure in another currency.",
+        q: "Which currency are quotations in?",
+        a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say which currency you need the figure in.",
       },
     ],
   },
@@ -229,8 +229,8 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Yes. Send the number of users, phones and access points, or your bill of materials, and we will quote the whole order with volume pricing.",
       },
       {
-        q: "Are network switch prices on your site in naira?",
-        a: "No, prices on hamtos.com are shown in UAE dirhams (AED). Ask in your quotation request if you need another currency.",
+        q: "Can I get network switch prices in naira?",
+        a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say if you need the figure in naira.",
       },
     ],
   },
@@ -371,7 +371,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       },
       {
         q: "How are prices shown?",
-        a: "Prices on hamtos.com are in UAE dirhams (AED). Bulk and project orders are priced by quotation.",
+        a: "Every product on hamtos.com is priced by quotation, with discounted pricing for bulk and project orders.",
       },
     ],
   },
@@ -511,8 +511,8 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "It routes and firewalls your internet connection. Cloud gateways such as the Dream Machine Pro Max also run the UniFi controller, so switches and access points are managed from the same device.",
       },
       {
-        q: "Which currency are prices in?",
-        a: "Prices on hamtos.com are shown in UAE dirhams (AED). Ask in your quotation request if you need another currency.",
+        q: "Which currency are quotations in?",
+        a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say which currency you need the figure in.",
       },
     ],
   },

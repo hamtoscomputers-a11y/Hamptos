@@ -168,29 +168,7 @@ const ProductFilters = ({
       </div>
     </Section>
 
-    <Section title="Price (AED)">
-      <div className="flex items-center gap-2.5">
-        <input
-          type="number"
-          inputMode="numeric"
-          aria-label="Minimum price"
-          value={priceMin}
-          onChange={(event) => onPriceMinChange(event.target.value)}
-          onBlur={onPriceCommit}
-          className="w-[76px] rounded-lg border border-line bg-card px-2 py-1.5 text-center text-[13.5px] text-ink-body focus:outline-none focus:ring-1 focus:ring-brand-700"
-        />
-        <span className="flex-shrink-0 text-[13.5px] text-ink-body">To</span>
-        <input
-          type="number"
-          inputMode="numeric"
-          aria-label="Maximum price"
-          value={priceMax}
-          onChange={(event) => onPriceMaxChange(event.target.value)}
-          onBlur={onPriceCommit}
-          className="w-[76px] rounded-lg border border-line bg-card px-2 py-1.5 text-center text-[13.5px] text-ink-body focus:outline-none focus:ring-1 focus:ring-brand-700"
-        />
-      </div>
-    </Section>
+    {/* No price filter: HamtoS is quotation-only (14 Dec 2026). */}
 
     <Section title="Out of Stock">
       <CheckOption

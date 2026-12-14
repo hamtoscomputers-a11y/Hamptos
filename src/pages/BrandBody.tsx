@@ -131,7 +131,7 @@ export const BrandBody = ({ brand, logo }: { brand: BrandPage; logo?: string }) 
               ))}
               <p className="mt-2">
                 <strong className="font-semibold text-ink">HamtoS Computers is an authorized {brand.name} partner and seller.</strong>{" "}
-                Order listed {brand.name} models online, or request a quotation for bulk and project orders. We deliver from
+                Ask for a quotation on any {brand.name} model, with discounted pricing for bulk and project orders. We deliver from
                 Dubai to the UAE and to {BRAND_COUNTRIES}.
               </p>
             </div>
@@ -205,8 +205,8 @@ export const BrandBody = ({ brand, logo }: { brand: BrandPage; logo?: string }) 
         </h2>
         <p className={`mt-2 ${PROSE}`}>
           <Truck size={16} className="mr-1.5 inline align-[-2px] text-link" aria-hidden />
-          HamtoS delivers {brand.name} products from Dubai to six African markets in 2–6 business days. Prices for listed
-          models are shown in UAE dirhams (AED); bulk and project orders are priced by quotation.
+          HamtoS delivers {brand.name} products from Dubai to six African markets in 2–6 business days. Every model is
+          priced by quotation, with discounted pricing for bulk and project orders.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {notes.map((n) => (

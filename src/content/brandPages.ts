@@ -7,8 +7,8 @@
  *  - HamtoS Computers is based in Dubai and is an authorized partner and
  *    seller of every brand it lists. No country-specific authorization.
  *  - Delivery to the UAE and Africa; Africa takes 2–6 business days.
- *  - Listed products show AED prices and can be ordered online; other models
- *    and bulk orders are priced by quotation.
+ *  - Quotation-only store (14 Dec 2026): every product, including bulk
+ *    orders, is priced by quotation. No online ordering.
  * Brand descriptions state only well-known public facts about each maker
  * (home country, best-known product lines).
  *
@@ -215,8 +215,8 @@ export function brandCountryNotes(brand: BrandPage): BrandCountryNote[] {
   const text: Record<string, string> = {
     kenya: `Buy ${n} ${a} and ${b} in Kenya, for offices, schools and installers in Nairobi, Mombasa and beyond, delivered to Kenya in 2–6 business days.`,
     nigeria: `Looking for ${n} in Nigeria? Order ${a} for projects in Lagos, Abuja or Port Harcourt, and send the full list for one quotation with bulk pricing.`,
-    ghana: `${n} ${a} for Accra, Kumasi and the rest of Ghana, from an authorized ${n} partner. Order listed models online or ask for a quotation.`,
-    ethiopia: `Buy ${n} in Ethiopia: ${a} and ${b} for Addis Ababa offices, campuses and integrators, ordered online or supplied on quotation.`,
+    ghana: `${n} ${a} for Accra, Kumasi and the rest of Ghana, from an authorized ${n} partner. Ask for a quotation on any model.`,
+    ethiopia: `Buy ${n} in Ethiopia: ${a} and ${b} for Addis Ababa offices, campuses and integrators, supplied on quotation.`,
     tanzania: `${n} ${b} and ${a} for Dar es Salaam, Arusha and Dodoma, with delivery to Tanzania in 2–6 business days.`,
     uganda: `Order ${n} in Uganda for Kampala and Entebbe projects: ${a}, ${b} and models on request, with bulk pricing for larger orders.`,
   }

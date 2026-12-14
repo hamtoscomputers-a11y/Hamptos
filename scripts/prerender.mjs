@@ -239,7 +239,7 @@ async function main() {
       `<main style="${FALLBACK_STYLE}">` +
       `<nav aria-label="Breadcrumb">${crumbs.join(" &rsaquo; ")}</nav>` +
       `<h1>${esc(copy?.h1 || r.displayProductName(p.name))}</h1>` +
-      (price > 0 ? `<p>AED ${esc(price.toFixed(2))}</p>` : "") +
+      `<p><a href="/get-quote?source=ask-for-product&amp;productName=${encodeURIComponent(p.name)}">Ask for Quotation</a></p>` +
       (copy ? copy.html : out.seo.description ? `<p>${esc(out.seo.description)}</p>` : "") +
       (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(brandSlug(p.brand.id, p.brand.name))}">${esc(brandDisplayName(p.brand.name))}</a></p>` : "") +
       relatedHtml(r.relatedProductsFor(p.id).filter((q) => q.slug !== slug && renderedSlugs.has(q.slug)), r.categoryTrailFor(p.id).at(-1)) +

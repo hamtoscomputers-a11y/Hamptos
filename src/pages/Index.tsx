@@ -11,7 +11,6 @@ import PromoTileBand from "@/components/home/PromoTileBand"
 import AboutHamtos from "@/components/home/storefront/AboutHamtos"
 import BrandStores from "@/components/home/storefront/BrandStores"
 import BusinessQuoteBand from "@/components/home/storefront/BusinessQuoteBand"
-import DealsRail from "@/components/home/storefront/DealsRail"
 import HomeHero from "@/components/home/storefront/HomeHero"
 import { CategoryCircles, HomeIntro, PopularSearches, PromoPair, RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
 import { ShopCardsMore, ShopCardsTop } from "@/components/home/storefront/ShopCards"
@@ -88,7 +87,6 @@ const Index = () => {
 
       <ServiceStrip />
 
-      <DealsRail />
 
       <RecentlyViewedRail />
 

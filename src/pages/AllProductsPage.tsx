@@ -635,10 +635,6 @@ const ProductsPage = () => {
   const sortedProducts = useMemo(() => {
     const copy = [...products]
     switch (sort) {
-      case "price_asc":
-        return copy.sort((a: any, b: any) => Number(a.price) - Number(b.price))
-      case "price_desc":
-        return copy.sort((a: any, b: any) => Number(b.price) - Number(a.price))
       case "name_asc":
         return copy.sort((a: any, b: any) => String(a.name || "").localeCompare(String(b.name || "")))
       default:

@@ -1,4 +1,4 @@
-import { Banknote, FileText, PhoneCall, Truck, type LucideIcon } from "lucide-react"
+import { FileText, PhoneCall, Truck, type LucideIcon } from "lucide-react"
 import { Link } from "react-router-dom"
 import { CONTACT, SHIPPING_NOTICE } from "@/components/header/navigation"
 
@@ -18,14 +18,15 @@ const displayPhone = CONTACT.phone.replace(/^\+971(\d)(\d{3})(\d{4})$/, "+971 $1
 
 /**
  * Only promises the site already makes elsewhere: the header's shipping
- * notice, Cash On Delivery at checkout, the quote form, and the phone line.
+ * notice, the quote form, and the phone line. No payment claims: the site is
+ * quotation-only (14 Dec 2026).
  * Nothing here is new marketing copy — add a claim only once the business has
  * confirmed it.
  */
 const SERVICES: ServiceItem[] = [
   { icon: Truck, title: SHIPPING_NOTICE.replace("United Arab Emirates", "the UAE"), detail: "Delivered by DHL, FedEx and UPS" },
-  { icon: Banknote, title: "Cash on delivery", detail: "Pay when your order arrives" },
-  { icon: FileText, title: "Business quotes", detail: "Project and bulk pricing", href: "/get-quote" },
+  { icon: FileText, title: "Ask for Quotation", detail: "Price, availability and lead time in one reply", href: "/get-quote" },
+  { icon: FileText, title: "Bulk orders", detail: "Discounted project and bulk pricing", href: "/get-quote" },
   { icon: PhoneCall, title: "Talk to a specialist", detail: displayPhone, href: CONTACT.phoneHref },
 ]
 

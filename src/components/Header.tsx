@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react"
-import { ChevronDown, FileText, LayoutGrid, Menu, PhoneCall, ShoppingCart, Truck } from "lucide-react"
+import { ChevronDown, FileText, LayoutGrid, Menu, PhoneCall, Truck } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
-import { useSelector } from "react-redux"
-import type { RootState } from "../store"
 import { CATEGORY_TREE_PARAMS, useCategories } from "../api/hooks/useCategories"
 import logo from "../assets/mainLogo-light.png"
 import MegaMenu from "./header/MegaMenu"
@@ -22,7 +20,7 @@ const HOVER_CLOSE_MS = 180
  * Site header, dark storefront edition.
  *
  * Three bands, in the order the reference marketplaces use: a thin utility
- * strip that scrolls away, then the logo/search/cart bar and the department
+ * strip that scrolls away, then the logo/search/quote bar and the department
  * row, which stay pinned to the top so search is always one tap away.
  */
 const Header = () => {
@@ -33,8 +31,6 @@ const Header = () => {
   const location = useLocation()
   const { query, setQuery, submit } = useHeaderSearch()
 
-  const cartItems = useSelector((state: RootState) => state.cart.items)
-  const cartCount = cartItems.reduce((sum, item) => sum + (item.quantity || 0), 0)
 
   const { data } = useCategories(CATEGORY_TREE_PARAMS)
   const categories = data?.data ?? []
@@ -111,30 +107,20 @@ const Header = () => {
             className="hidden flex-1 md:block lg:mx-2"
           />
 
-          <nav aria-label="Account and cart" className="ml-auto flex items-center gap-1 md:ml-0">
+          {/* Quotation-only store (Ikshama, 14 Dec 2026): no cart. The header's
+              action is the quote form, visible at every width. */}
+          <nav aria-label="Account and quotation" className="ml-auto flex items-center gap-1 md:ml-0">
             <ThemeToggle />
             <Link
               to="/get-quote"
-              className="hidden items-center gap-2 rounded-lg px-3 py-2 text-ink hover:bg-fg/[0.06] lg:flex"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-ink hover:bg-fg/[0.06]"
             >
-              <FileText size={20} strokeWidth={1.75} aria-hidden />
-              <span className="text-left text-[12px] leading-tight text-ink-body">
+              <FileText size={22} strokeWidth={1.75} aria-hidden />
+              <span className="hidden text-left text-[12px] leading-tight text-ink-body sm:block">
                 Business
-                <span className="block text-[14px] font-semibold text-ink">Get a quote</span>
+                <span className="block text-[14px] font-semibold text-ink">Ask for Quotation</span>
               </span>
-            </Link>
-            <Link
-              to="/cart"
-              className="relative flex items-center gap-2 rounded-lg px-3 py-2 text-ink hover:bg-fg/[0.06]"
-              aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
-            >
-              <span className="relative">
-                <ShoppingCart size={24} strokeWidth={1.75} aria-hidden />
-                <span className="tabular absolute -right-2.5 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-deal px-1 text-[11px] font-bold text-ink-ribbon">
-                  {cartCount > 99 ? "99+" : cartCount}
-                </span>
-              </span>
-              <span className="hidden text-[14px] font-semibold sm:block">Cart</span>
+              <span className="sr-only sm:hidden">Ask for Quotation</span>
             </Link>
           </nav>
         </div>

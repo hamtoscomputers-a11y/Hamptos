@@ -1,15 +1,12 @@
 import { useEffect, useRef, useState } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import {
   Award,
   BadgePlus,
-  Banknote,
   Clock,
   FileText,
   Headphones,
-  Heart,
   MapPin,
-  ShoppingCart,
   RefreshCw,
   ShieldCheck,
   ThumbsUp,
@@ -20,15 +17,7 @@ import RatingStars from "./RatingStars"
 import { useProductOptions, useProductQuestions, useProductReviews, useTrustBadges, useWebsiteBrands } from "@/api/hooks/useProducts"
 import { readBrands } from "@/components/home/storefront/types"
 import type { ProductOptionGroup } from "@/api/types"
-import { formatAed } from "@/components/home/productCard"
 import { brandDisplayName, brandPath } from "@/lib/brands"
-
-export interface PurchasePayload {
-  unitPrice: number
-  listPrice: number
-  optionSummary?: string
-  optionsKey?: string
-}
 
 interface ProductPurchaseProps {
   /** Main photo, shown in the sticky bar once the buy box scrolls away. */
@@ -41,16 +30,7 @@ interface ProductPurchaseProps {
   brandId?: string | number
   model: string
   categoryName?: string
-  price: number
-  originalPrice?: number
-  inStock: boolean
-  availableQty: number
   keyInformation?: string
-  quantity: number
-  onQuantityChange: (quantity: number) => void
-  onAddToCart: (payload: PurchasePayload) => void
-  isWishlisted?: boolean
-  onToggleWishlist?: () => void
 }
 
 const BADGE_ICONS: Record<string, LucideIcon> = {
@@ -71,37 +51,11 @@ const FALLBACK_BADGES = [
   { id: -3, icon: "award", title: "10 Years Expertise", subtitle: "Proven, Deployment-Focused" },
 ]
 
-/** Amazon caps its quantity picker; the stock level caps it lower when needed. */
-const QTY_CAP = 30
-
 const scrollToSection = (id: string) => (event: React.MouseEvent) => {
   const target = document.getElementById(id)
   if (!target) return
   event.preventDefault()
   target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
-}
-
-const Price = ({ price, originalPrice, size = "lg" }: { price: number; originalPrice?: number; size?: "lg" | "md" }) => {
-  const onSale = typeof originalPrice === "number" && originalPrice > price
-  const pct = onSale ? Math.round((1 - price / (originalPrice as number)) * 100) : 0
-  return (
-    <div>
-      <p className="tabular flex items-baseline gap-2.5">
-        <span className="text-ink">
-          <span className={`align-top font-medium ${size === "lg" ? "text-[14px]" : "text-[12px]"}`}>AED </span>
-          <span className={`font-semibold tracking-tight ${size === "lg" ? "text-[30px] leading-none" : "text-[24px] leading-none"}`}>
-            {price > 0 ? formatAed(price) : "On request"}
-          </span>
-        </span>
-      </p>
-      {onSale && (
-        <p className="tabular mt-1.5 flex items-center gap-2 text-[13px] text-ink-grey">
-          <span className="rounded bg-success-dark/15 px-1.5 py-0.5 text-[12px] font-semibold text-success-dark">{pct}% OFF</span>
-          Was <span className="line-through">AED {formatAed(originalPrice as number)}</span>
-        </p>
-      )}
-    </div>
-  )
 }
 
 const OptionGroup = ({ group, selected, onSelect }: { group: ProductOptionGroup; selected: number; onSelect: (index: number) => void }) => (
@@ -121,7 +75,6 @@ const OptionGroup = ({ group, selected, onSelect }: { group: ProductOptionGroup;
           }`}
         >
           {option.name}
-          {option.price > 0 && <span className="text-ink-grey"> + AED {formatAed(option.price)}</span>}
         </button>
       ))}
     </div>
@@ -129,11 +82,10 @@ const OptionGroup = ({ group, selected, onSelect }: { group: ProductOptionGroup;
 )
 
 /**
- * The product page's details column and buy box, Amazon's layout: what the
- * product is in the middle (title, rating, price, options, "about this item"),
- * and how to get it on the right (price, delivery, stock, quantity, Add to
- * cart, Buy now, quote). One component so the options and quantity chosen in
- * one column price the other, and the phone's sticky bar adds the same line.
+ * The product page's details column and quote box. HamtoS is a
+ * quotation-only store (Ikshama, 14 Dec 2026): no prices, cart or checkout.
+ * Every product's one action is "Ask for Quotation", which opens the quote
+ * form with the product (and any chosen options) prefilled.
  */
 const ProductPurchase = ({
   image,
@@ -143,20 +95,10 @@ const ProductPurchase = ({
   productId,
   brandId,
   model,
-  price,
-  originalPrice,
-  inStock,
-  availableQty,
   keyInformation,
-  quantity,
-  onQuantityChange,
-  onAddToCart,
-  isWishlisted = false,
-  onToggleWishlist,
 }: ProductPurchaseProps) => {
-  const navigate = useNavigate()
-  // The bar along the bottom appears once the buy box has scrolled out of
-  // view, so the price and the cart / quote buttons are always one click away.
+  // The bar along the bottom appears once the quote box has scrolled out of
+  // view, so the quote button is always one click away.
   const buyBoxRef = useRef<HTMLDivElement>(null)
   const [buyBoxVisible, setBuyBoxVisible] = useState(true)
   useEffect(() => {
@@ -182,9 +124,6 @@ const ProductPurchase = ({
   const questionCount = questionData?.length ?? 0
 
   const groups = optionGroups ?? []
-  const optionsTotal = groups.reduce((sum, group) => sum + (group.options[chosen[group.name] ?? 0]?.price ?? 0), 0)
-  const unitPrice = price + optionsTotal
-  const listPrice = (typeof originalPrice === "number" ? originalPrice : price) + optionsTotal
   const optionSummary = groups
     .map((group) => {
       const option = group.options[chosen[group.name] ?? 0]
@@ -192,26 +131,9 @@ const ProductPurchase = ({
     })
     .filter((line): line is string => Boolean(line))
     .join(" · ")
-  const optionsKey = groups
-    .map((group) => String(group.options[chosen[group.name] ?? 0]?.id ?? ""))
-    .filter(Boolean)
-    .join(",")
-
-  const maxQty = Math.max(1, Math.min(QTY_CAP, availableQty || 1))
-  const payload = { unitPrice, listPrice, optionSummary: optionSummary || undefined, optionsKey: optionsKey || undefined }
-  const addToCart = () => onAddToCart(payload)
-  const buyNow = () => {
-    onAddToCart(payload)
-    navigate("/cart/checkout")
-  }
-  const quoteHref = `/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`
+  const quoteProduct = optionSummary ? `${name} (${optionSummary})` : name
+  const quoteHref = `/get-quote?source=ask-for-product&productName=${encodeURIComponent(quoteProduct)}`
   const title = heading || name
-  const stock = inStock
-    ? availableQty > 0 && availableQty <= 5
-      ? `Only ${availableQty} left in stock`
-      : "In stock"
-    : "Out of stock"
-
   return (
     <>
       {/* Details column */}
@@ -239,19 +161,6 @@ const ProductPurchase = ({
             </span>
           )}
         </p>
-
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          {typeof originalPrice === "number" && originalPrice > price && (
-            <span className="rounded-md bg-deal px-2 py-0.5 text-[12px] font-bold text-ink-ribbon">Offer</span>
-          )}
-          <span
-            className={`rounded-md px-2 py-0.5 text-[12px] font-semibold ${
-              inStock ? "bg-success-dark/15 text-success-dark" : "bg-fg/[0.06] text-ink-grey"
-            }`}
-          >
-            {inStock ? "In stock" : "Out of stock"}
-          </span>
-        </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
           <a href="#reviews" onClick={scrollToSection("reviews")} className="flex items-center gap-1.5 hover:underline">
@@ -295,24 +204,13 @@ const ProductPurchase = ({
           })}
         </ul>
 
-        <div className="mt-5 flex items-center justify-between gap-4 border-y border-line py-3">
-          <button
-            type="button"
-            onClick={onToggleWishlist}
-            aria-pressed={isWishlisted}
-            className="flex items-center gap-2 text-[14px] text-ink-body hover:text-ink"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-line">
-              <Heart size={17} className={isWishlisted ? "fill-red-500 text-red-500" : ""} aria-hidden />
-            </span>
-            {isWishlisted ? "Saved to wishlist" : "Add to wishlist"}
-          </button>
-          {brandLogo && brandId && (
+        {brandLogo && brandId && (
+          <div className="mt-5 flex items-center justify-end gap-4 border-y border-line py-3">
             <Link to={brandPath(brandId, brand)} aria-label={`${brand} products`} className="flex h-12 w-24 items-center justify-center rounded-lg bg-well p-2 ring-1 ring-line">
               <img src={brandLogo} alt={`${brand} logo`} width={88} height={40} className="max-h-full w-auto object-contain" />
             </Link>
-          )}
-        </div>
+          </div>
+        )}
 
         {keyInformation && (
           <div className="mt-5">
@@ -326,64 +224,25 @@ const ProductPurchase = ({
         )}
       </div>
 
-      {/* Buy box */}
-      <aside aria-label="Buy" className="lg:sticky lg:top-[124px] lg:self-start">
+      {/* Quote box */}
+      <aside aria-label="Ask for quotation" className="lg:sticky lg:top-[124px] lg:self-start">
         <div ref={buyBoxRef} className="rounded-xl bg-card p-5 ring-1 ring-line">
-          <Price price={unitPrice} originalPrice={typeof originalPrice === "number" ? listPrice : undefined} />
+          <p className="text-[20px] font-semibold leading-snug text-ink">Price on quotation</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-ink-body">
+            Send us your quantity and delivery country. The sales team replies with price, availability and lead time.
+            Bulk orders get discounted pricing.
+          </p>
 
           <p className="mt-4 text-[14px] text-ink-body">
             Sold by: <span className="font-semibold text-ink">Hamtos Computers</span>
           </p>
 
-          <p className={`mt-3 text-[17px] font-semibold ${inStock ? (availableQty <= 5 ? "text-deal" : "text-success-dark") : "text-ink-grey"}`}>{stock}</p>
-
-          {inStock ? (
-            <>
-              <div className="mt-3 flex gap-2">
-                <label className="sr-only" htmlFor="buy-qty">
-                  Quantity
-                </label>
-                <select
-                  id="buy-qty"
-                  value={quantity}
-                  onChange={(event) => onQuantityChange(Number(event.target.value))}
-                  className="h-11 w-16 shrink-0 rounded-lg border border-line bg-raised px-2 text-[14px] text-ink focus:border-brand-300 focus:outline-none"
-                >
-                  {Array.from({ length: maxQty }, (_, i) => i + 1).map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  onClick={addToCart}
-                  className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-brand-700 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
-                >
-                  <ShoppingCart size={17} aria-hidden />
-                  Add to cart
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={buyNow}
-                className="mt-2.5 h-11 w-full rounded-lg bg-deal text-[15px] font-semibold text-ink-ribbon transition hover:brightness-110"
-              >
-                Buy now
-              </button>
-            </>
-          ) : (
-            <p className="mt-2 text-[14px] text-ink-body">Ask the sales team for price and lead time on this item.</p>
-          )}
-
           <Link
             to={quoteHref}
-            className={`mt-2.5 flex h-11 w-full items-center justify-center gap-2 rounded-lg text-[14.5px] font-semibold transition-colors ${
-              inStock ? "text-ink ring-1 ring-line hover:bg-fg/[0.04]" : "bg-brand-700 text-white hover:bg-brand-600"
-            }`}
+            className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-700 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
           >
             <FileText size={17} aria-hidden />
-            {inStock ? "Bulk quote" : "Request a quote"}
+            Ask for Quotation
           </Link>
         </div>
 
@@ -397,15 +256,11 @@ const ProductPurchase = ({
             <Truck size={17} className="mt-0.5 shrink-0 text-ink-grey" aria-hidden />
             Express shipping, estimated 2–6 business days.
           </p>
-          <p className="flex gap-2">
-            <Banknote size={17} className="mt-0.5 shrink-0 text-ink-grey" aria-hidden />
-            Cash on delivery available.
-          </p>
         </div>
       </aside>
 
-      {/* Tablet and desktop: once the buy box scrolls away, a bar along the
-          bottom keeps the price and the cart / quote buttons in reach. */}
+      {/* Tablet and desktop: once the quote box scrolls away, a bar along the
+          bottom keeps the quote button in reach. */}
       <div
         aria-hidden={buyBoxVisible}
         className={`fixed inset-x-0 bottom-0 z-[90] hidden border-t border-line bg-card/95 shadow-[0_-8px_24px_-12px_rgb(0_0_0/0.25)] backdrop-blur transition-transform duration-200 md:block ${
@@ -419,72 +274,29 @@ const ProductPurchase = ({
             </span>
           )}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[14.5px] font-semibold text-ink">{name}</p>
-            <p className={`text-[13px] ${inStock ? (availableQty > 0 && availableQty <= 5 ? "text-deal" : "text-success-dark") : "text-ink-grey"}`}>{stock}</p>
+            <p className="truncate text-[14.5px] font-semibold text-ink">{title}</p>
+            <p className="text-[13px] text-ink-grey">Price on quotation</p>
           </div>
-          <div className="shrink-0 text-right">
-            <p className="tabular text-[20px] font-semibold leading-tight text-ink">
-              {unitPrice > 0 ? (
-                <>
-                  <span className="mr-1 align-top text-[12px] font-medium">AED</span>
-                  {formatAed(unitPrice)}
-                </>
-              ) : (
-                "Price on request"
-              )}
-            </p>
-            {typeof originalPrice === "number" && listPrice > unitPrice && (
-              <p className="tabular text-[12.5px] text-ink-grey line-through">AED {formatAed(listPrice)}</p>
-            )}
-          </div>
-          {inStock ? (
-            <>
-              <Link
-                to={quoteHref}
-                tabIndex={buyBoxVisible ? -1 : undefined}
-                className="hidden h-11 shrink-0 items-center gap-2 rounded-lg px-4 text-[14.5px] font-semibold text-ink ring-1 ring-line hover:bg-fg/[0.04] lg:flex"
-              >
-                <FileText size={17} aria-hidden />
-                Bulk quote
-              </Link>
-              <button
-                type="button"
-                onClick={addToCart}
-                tabIndex={buyBoxVisible ? -1 : undefined}
-                className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
-              >
-                <ShoppingCart size={17} aria-hidden />
-                Add to cart
-              </button>
-            </>
-          ) : (
-            <Link
-              to={quoteHref}
-              tabIndex={buyBoxVisible ? -1 : undefined}
-              className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
-            >
-              <FileText size={17} aria-hidden />
-              Request a quote
-            </Link>
-          )}
+          <Link
+            to={quoteHref}
+            tabIndex={buyBoxVisible ? -1 : undefined}
+            className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
+          >
+            <FileText size={17} aria-hidden />
+            Ask for Quotation
+          </Link>
         </div>
       </div>
 
-      {/* Phones: price and the main action stay within thumb reach. */}
+      {/* Phones: the quote action stays within thumb reach. */}
       <div className="fixed inset-x-0 bottom-0 z-[90] flex items-center gap-3 border-t border-line bg-card/95 px-4 py-3 backdrop-blur md:hidden">
         <div className="min-w-0 flex-1">
-          <p className="tabular truncate text-[17px] font-semibold text-ink">{unitPrice > 0 ? `AED ${formatAed(unitPrice)}` : "Price on request"}</p>
-          <p className={`text-[12px] ${inStock ? "text-success-dark" : "text-ink-grey"}`}>{stock}</p>
+          <p className="truncate text-[15px] font-semibold text-ink">Price on quotation</p>
+          <p className="text-[12px] text-ink-grey">Bulk pricing available</p>
         </div>
-        {inStock ? (
-          <button type="button" onClick={addToCart} className="h-11 shrink-0 rounded-full bg-brand-700 px-6 text-[15px] font-semibold text-white">
-            Add to cart
-          </button>
-        ) : (
-          <Link to={quoteHref} className="flex h-11 shrink-0 items-center rounded-full bg-brand-700 px-6 text-[15px] font-semibold text-white">
-            Request a quote
-          </Link>
-        )}
+        <Link to={quoteHref} className="flex h-11 shrink-0 items-center rounded-full bg-brand-700 px-6 text-[15px] font-semibold text-white">
+          Ask for Quotation
+        </Link>
       </div>
     </>
   )
