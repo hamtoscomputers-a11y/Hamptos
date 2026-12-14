@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { toast } from '@/hooks/use-toast';
 import { ProductService } from '@/api/services';
 import { createSlug } from '@/lib/utils';
+import { displayProductName } from "@/lib/brands"
 
 interface ProductCardProps {
   id: string;
@@ -76,7 +77,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
       <Link to={`/product/${slug}`} onClick={handleProductClick} className="relative block">
         <div className="m-2 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-well p-3">
-          <img src={image} alt={name} loading="lazy" width={320} height={240} className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" />
+          <img src={image} alt={displayProductName(name)} loading="lazy" width={320} height={240} className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" />
         </div>
 
         {(isOnSale || isDiscounted) && (
@@ -98,7 +99,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
         <Link to={`/product/${slug}`} onClick={handleProductClick}>
           <h3 className="mb-2 line-clamp-2 min-h-[40px] text-[14px] leading-[20px] text-ink transition-colors hover:text-link">
-            {name}
+            {displayProductName(name)}
           </h3>
         </Link>
 

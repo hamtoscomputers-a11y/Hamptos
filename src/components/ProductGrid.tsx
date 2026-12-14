@@ -4,6 +4,8 @@ import { Link } from "react-router-dom"
 import { Search } from "lucide-react" // Only Search is used from lucide-react
 import arrowRight from "../assets/arrow.svg"
 import { createSlug } from "@/lib/utils"
+import { displayProductName } from "@/lib/brands"
+
 interface Product {
   id: string
   name: string
@@ -96,7 +98,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
             <p className="text-[12.5px] text-ink-grey">{product.brand}</p>
             <h3 className="mt-0.5 line-clamp-2 text-[15px] leading-snug text-ink">
               <Link to={to} state={{ productId: product.id }} className="after:absolute after:inset-0 after:content-[''] group-hover:text-link">
-                {product.name}
+                {displayProductName(product.name)}
               </Link>
             </h3>
             <p className={`mt-1.5 text-[13px] ${product.inStock ? "text-success-dark" : "text-ink-grey"}`}>

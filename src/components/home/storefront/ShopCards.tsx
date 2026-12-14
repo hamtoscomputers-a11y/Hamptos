@@ -7,7 +7,7 @@ import { createSlug } from "@/lib/utils"
 import { STORE_RANGES, type StoreRange } from "./ranges"
 import { readBrands } from "./types"
 import { useRangeProducts } from "./useRangeProducts"
-import { brandDisplayName, brandPath } from "@/lib/brands"
+import { brandDisplayName, brandPath, displayProductName } from "@/lib/brands"
 
 /**
  * Amazon's homepage card: a heading, four pictures in a 2x2 grid, and one
@@ -62,12 +62,12 @@ const RangeCard = ({ range, title, enabled }: { range: StoreRange; title: string
         <ul className="grid grid-cols-2 gap-3">
           {products.map((product) => (
             <li key={product.id}>
-              <Link to={`/product/${createSlug(product.name)}`} state={{ productId: product.id }} className="group block" title={product.name}>
+              <Link to={`/product/${createSlug(product.name)}`} state={{ productId: product.id }} className="group block" title={displayProductName(product.name)}>
                 <span className="block aspect-square overflow-hidden rounded-lg bg-well">
                   {product.image && (
                     <img
                       src={product.image}
-                      alt={product.name}
+                      alt={displayProductName(product.name)}
                       width={150}
                       height={150}
                       loading="lazy"
@@ -75,7 +75,7 @@ const RangeCard = ({ range, title, enabled }: { range: StoreRange; title: string
                     />
                   )}
                 </span>
-                <span className="mt-1.5 line-clamp-1 text-[12.5px] text-ink-body group-hover:text-ink">{product.name}</span>
+                <span className="mt-1.5 line-clamp-1 text-[12.5px] text-ink-body group-hover:text-ink">{displayProductName(product.name)}</span>
               </Link>
             </li>
           ))}

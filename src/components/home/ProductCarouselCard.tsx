@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { createSlug } from "@/lib/utils"
 import { formatAed, type CardProduct } from "./productCard"
+import { displayProductName } from "@/lib/brands"
 
 interface ProductCarouselCardProps {
   product: CardProduct
@@ -63,9 +64,9 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
           to={to}
           state={{ productId: product.id }}
           className="line-clamp-2 min-h-[42px] text-[14.5px] leading-[21px] text-ink after:absolute after:inset-0 after:content-['']"
-          title={name}
+          title={displayProductName(name)}
         >
-          {name}
+          {displayProductName(name)}
         </Link>
 
         <div className="mt-3">

@@ -61,3 +61,16 @@ export function findBrand<T extends { id: string | number; name?: string }>(
   const s = segment.toLowerCase()
   return brands.find((b) => String(b.id) === s || brandSlug(b.id, b.name) === s)
 }
+
+/**
+ * The product name as shown to people and search engines (title, H1,
+ * JSON-LD, breadcrumb, product lists). ERP names spell some brands differently from the
+ * manufacturers ("TPLink", "Tplink", "Mikrotik"); this only corrects the
+ * brand spelling to the official one. URLs keep using the raw ERP name
+ * (createSlug(p.name)), so no slug or canonical changes.
+ */
+export function displayProductName(name: string): string {
+  return String(name ?? "")
+    .replace(/\bTP ?Link\b/gi, "TP-Link")
+    .replace(/\bMikrotik\b/g, "MikroTik")
+}

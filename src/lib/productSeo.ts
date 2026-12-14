@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL, toDescription } from "@/components/Seo"
 import { createSlug } from "@/lib/utils"
-import { getProductContent } from "@/content/productContent"
-import { brandDisplayName } from "@/lib/brands"
+import type { ProductContent } from "@/content/productContentTypes"
+import { brandDisplayName, displayProductName } from "@/lib/brands"
 import { categoryTrailFor } from "@/content/categories"
 
 /**
@@ -10,8 +10,13 @@ import { categoryTrailFor } from "@/content/categories"
  * cannot drift apart.
  */
 export interface ProductSeoInput {
-  /** ERP product id, used to look up Phase 2 copy in src/content/productContent.ts. */
+  /** ERP product id. */
   id?: string | number
+  /**
+   * Phase 2 copy for this product (src/content/productContent.ts), passed in
+   * by the caller so this module stays out of the copy's chunk.
+   */
+  content?: ProductContent
   name: string
   code?: string
   image: string
@@ -38,18 +43,7 @@ export interface ProductSeo {
 /** ERP test records (ticket P0-05). Kept out of search with noindex until the ERP switches them off; same ids as SKIP_IDS in scripts/prerender.mjs. */
 export const TEST_PRODUCT_IDS = new Set(["70", "71", "494"])
 
-/**
- * The product name as shown to people and search engines (title, H1,
- * JSON-LD, breadcrumb). ERP names spell some brands differently from the
- * manufacturers ("TPLink", "Tplink", "Mikrotik"); this only corrects the
- * brand spelling to the official one. URLs keep using the raw ERP name
- * (createSlug(p.name)), so no slug or canonical changes.
- */
-export function displayProductName(name: string): string {
-  return String(name ?? "")
-    .replace(/\bTP ?Link\b/gi, "TP-Link")
-    .replace(/\bMikrotik\b/g, "MikroTik")
-}
+export { displayProductName }
 
 const TITLE_MAX = 60
 const TITLE_SUFFIX = " | HamtoS"
@@ -92,7 +86,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   // forms point search engines here.
   const canonicalUrl = `${SITE_URL}/product/${createSlug(p.name || "")}`
   const name = displayProductName(p.name)
-  const content = getProductContent(p.id)
+  const content = p.content
   const seoDescription =
     content?.metaDescription ||
     toDescription(p.meta) ||

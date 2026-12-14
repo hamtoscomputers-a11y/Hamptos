@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { createSlug } from "@/lib/utils"
 import { useProductAccessories } from "@/api/hooks/useProducts"
+import { displayProductName } from "@/lib/brands"
 
 interface AccessoriesTableProps {
   /** Current product id — the accessory groups are looked up against it. */
@@ -70,7 +71,7 @@ const AccessoriesTable = ({ currentId, code, name }: AccessoriesTableProps) => {
                       </Link>
                     </td>
                     <td className="break-words border border-surface-grid px-2 py-[11px] align-top md:px-2.5">
-                      {product.name}
+                      {displayProductName(product.name)}
                     </td>
                   </tr>
                 )),
