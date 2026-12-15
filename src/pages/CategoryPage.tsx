@@ -1,3 +1,4 @@
+import { quoteHref as buildQuoteHref } from "@/lib/quote"
 import { useMemo, useState } from "react"
 import { Link, Navigate, useParams } from "react-router-dom"
 import { FileText } from "lucide-react"
@@ -21,7 +22,7 @@ const PAGE_SIZE = 24
 const PROSE = "max-w-[80ch] text-[15px] leading-[1.7] text-ink-body"
 
 const quoteHref = (label: string) =>
-  `/get-quote?source=category-page&productName=${encodeURIComponent(label)}`
+  buildQuoteHref("category-page", label)
 
 /** Structured data: CollectionPage, breadcrumbs, and the listed product URLs. */
 export function categoryJsonLd(hub: CategoryHub, sub: SubCategory | null) {
@@ -299,7 +300,7 @@ export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; 
       </section>
 
       <section aria-label={`${hub.name} categories`} className="container mx-auto px-4 pt-6">
-        {sub && <h2 className="mb-3 text-[16px] font-semibold text-ink">More in {hub.name}</h2>}
+        {sub && <h2 className="mb-3 text-[16px] font-semibold text-ink">{hub.name} besides {sub.name}</h2>}
         <SubTiles hub={hub} current={sub?.slug} />
       </section>
 

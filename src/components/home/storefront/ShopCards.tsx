@@ -8,6 +8,7 @@ import { STORE_RANGES, type StoreRange } from "./ranges"
 import { readBrands } from "./types"
 import { useRangeProducts } from "./useRangeProducts"
 import { brandDisplayName, brandPath, displayProductName } from "@/lib/brands"
+import { quoteHref } from "@/lib/quote"
 
 /**
  * Amazon's homepage card: a heading, four pictures in a 2x2 grid, and one
@@ -150,7 +151,7 @@ const QuoteCard = () => (
     </div>
     <div className="space-y-3">
       <Link
-        to="/get-quote?source=homepage"
+        to={quoteHref("homepage")}
         className="flex h-11 items-center justify-center rounded-lg bg-brand-700 text-[15px] font-semibold text-white hover:bg-brand-600"
       >
         Request a quote

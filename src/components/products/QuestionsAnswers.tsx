@@ -2,6 +2,7 @@ import { ChevronDown, MessageCircleQuestion } from "lucide-react"
 import { Link } from "react-router-dom"
 import PdpSection from "./PdpSection"
 import { useProductQuestions } from "@/api/hooks/useProducts"
+import { quoteHref } from "@/lib/quote"
 
 interface QaItem {
   question: string
@@ -28,7 +29,7 @@ const QuestionsAnswers = ({ productId, name, code, items }: QuestionsAnswersProp
 
   const ask = (
     <Link
-      to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product)}`}
+      to={quoteHref("ask-for-product", product)}
       className="flex h-10 items-center gap-2 rounded-lg px-4 text-[14px] font-semibold text-ink ring-1 ring-line transition-colors hover:bg-fg/[0.04]"
     >
       <MessageCircleQuestion size={17} aria-hidden />

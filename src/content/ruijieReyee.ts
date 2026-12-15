@@ -1,3 +1,5 @@
+import { quoteHref } from "@/lib/quote"
+
 /**
  * Ruijie Reyee brand page (/brand/ruijie-reyee) and its 30 model pages
  * (/brand/ruijie-reyee/<model>). Ruijie has no products in the ERP, so this
@@ -58,7 +60,7 @@ export const RUIJIE_PATH = `/brand/${RUIJIE_SLUG}`;
 export const reyeePath = (p: Pick<ReyeeProduct, "slug">) =>
   `${RUIJIE_PATH}/${p.slug}`;
 export const reyeeQuoteHref = (what: string) =>
-  `/get-quote?source=ruijie-reyee&productName=${encodeURIComponent(what)}`;
+  quoteHref("ruijie-reyee", what);
 
 export const RUIJIE_BRAND = {
   metaTitle: "Ruijie Reyee Access Points, PoE Switches & Routers | HamtoS",

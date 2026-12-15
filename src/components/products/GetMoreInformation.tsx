@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { CONTACT } from "@/components/header/navigation"
+import { quoteHref } from "@/lib/quote"
 
 interface GetMoreInformationProps {
   /** The ERP product `code` — the copy names the product being asked about. */
@@ -15,7 +16,7 @@ interface GetMoreInformationProps {
 /** Shared by both variants — brand-blue chat link, black email. */
 const ContactLinks = () => (
   <>
-    <Link to="/get-quote?source=live-chat" className="font-semibold text-link hover:underline">
+    <Link to={quoteHref("live-chat")} className="font-semibold text-link hover:underline">
       Live Chat
     </Link>{" "}
     or{" "}

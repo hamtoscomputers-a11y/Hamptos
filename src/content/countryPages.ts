@@ -26,6 +26,7 @@
  */
 
 import { brandPath } from "@/lib/brands"
+import { quoteHref as buildQuoteHref } from "@/lib/quote"
 
 export interface CountryLink {
   label: string
@@ -86,7 +87,7 @@ const BRAND = {
 }
 
 export const quoteHref = (country: string) =>
-  `/get-quote?source=country-page&productName=${encodeURIComponent(`Networking equipment for ${country}`)}`
+  buildQuoteHref("country-page", `Networking equipment for ${country}`)
 
 /** Shared, verified supply facts. Shown on every page under the country's own notes. */
 export const deliveryFacts = (country: string): string[] => [
@@ -102,7 +103,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     slug: "kenya",
     country: "Kenya",
     code: "KE",
-    metaTitle: "Networking Equipment Supplier in Kenya | UniFi, PoE Switches",
+    metaTitle: "Network Equipment Supplier in Kenya | UniFi, PoE Switches",
     metaDescription:
       "Ubiquiti UniFi, TP-Link Omada, MikroTik and Grandstream networking equipment for Kenya. PoE switches, gateways and access points. Request a quote.",
     h1: "Networking Equipment Supplier for Kenya",
@@ -251,7 +252,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     slug: "ghana",
     country: "Ghana",
     code: "GH",
-    metaTitle: "Networking Equipment Supplier in Ghana | PoE Switches, UniFi",
+    metaTitle: "Network Equipment Supplier in Ghana | PoE Switches, UniFi",
     metaDescription:
       "PoE switches, network switches, routers and UniFi gear for businesses in Ghana from Ubiquiti, TP-Link, MikroTik and Grandstream. Request a quotation.",
     h1: "Networking Equipment Supplier for Ghana",
@@ -400,7 +401,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     slug: "tanzania",
     country: "Tanzania",
     code: "TZ",
-    metaTitle: "Networking Equipment Supplier in Tanzania | Omada and UniFi",
+    metaTitle: "Network Equipment Supplier in Tanzania | Omada and UniFi",
     metaDescription:
       "TP-Link Omada and Ubiquiti UniFi switches, gateways, PoE switches and access points for businesses in Tanzania. Delivery in 2–6 business days.",
     h1: "Networking Equipment Supplier for Tanzania",

@@ -18,6 +18,7 @@ import { useProductOptions, useProductQuestions, useProductReviews, useTrustBadg
 import { readBrands } from "@/components/home/storefront/types"
 import type { ProductOptionGroup } from "@/api/types"
 import { brandDisplayName, brandPath } from "@/lib/brands"
+import { quoteHref as buildQuoteHref } from "@/lib/quote"
 
 interface ProductPurchaseProps {
   /** Main photo, shown in the sticky bar once the buy box scrolls away. */
@@ -132,7 +133,7 @@ const ProductPurchase = ({
     .filter((line): line is string => Boolean(line))
     .join(" · ")
   const quoteProduct = optionSummary ? `${name} (${optionSummary})` : name
-  const quoteHref = `/get-quote?source=ask-for-product&productName=${encodeURIComponent(quoteProduct)}`
+  const quoteHref = buildQuoteHref("ask-for-product", quoteProduct)
   const title = heading || name
   return (
     <>

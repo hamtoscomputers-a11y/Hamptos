@@ -5,6 +5,7 @@ import { Search } from "lucide-react" // Only Search is used from lucide-react
 import arrowRight from "../assets/arrow.svg"
 import { createSlug } from "@/lib/utils"
 import { displayProductName } from "@/lib/brands"
+import { quoteHref } from "@/lib/quote"
 
 interface Product {
   id: string
@@ -103,7 +104,7 @@ const ProductGrid: React.FC<ProductGridProps> = ({
           <div className="shrink-0 sm:text-right">
             <p className="text-[14px] font-semibold text-ink">Price on quotation</p>
             <Link
-              to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(product.name)}`}
+              to={quoteHref("ask-for-product", product.name)}
               className="relative z-10 mt-2 inline-block text-[13px] font-semibold text-link hover:underline"
             >
               Ask for Quotation

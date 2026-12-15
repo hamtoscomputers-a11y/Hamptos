@@ -2,6 +2,7 @@ import { FileText, Mail, Phone } from "lucide-react"
 import { Link } from "react-router-dom"
 import { CONTACT } from "@/components/header/navigation"
 import supportAgent from "@/assets/support-agent.webp"
+import { quoteHref } from "@/lib/quote"
 
 interface TechnicalSupportBannerProps {
   /** Model code or name, so the copy names the product the buyer is on. */
@@ -35,7 +36,7 @@ const TechnicalSupportBanner = ({ product, image = supportAgent }: TechnicalSupp
       icon: FileText,
       label: "Get a quote",
       detail: "Pricing for bulk and projects",
-      to: `/get-quote?source=technical-support${product ? `&productName=${encodeURIComponent(product)}` : ""}`,
+      to: quoteHref("technical-support", product || undefined),
     },
   ]
 

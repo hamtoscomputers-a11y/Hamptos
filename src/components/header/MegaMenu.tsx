@@ -7,6 +7,7 @@ import { useRangeProducts } from "@/components/home/storefront/useRangeProducts"
 import { createSlug } from "@/lib/utils"
 import { readBrands, type ErpCategory } from "@/components/home/storefront/types"
 import { brandDisplayName, brandPath, displayProductName } from "@/lib/brands"
+import { quoteHref } from "@/lib/quote"
 
 interface MegaMenuProps {
   categories: ErpCategory[]
@@ -114,7 +115,7 @@ const RangePane = ({ range, categories, onNavigate }: { range: StoreRange } & Me
           </div>
         )}
         <Link
-          to="/get-quote?source=mega-menu"
+          to={quoteHref("mega-menu")}
           onPointerDown={onNavigate}
           className="mt-auto rounded-lg bg-brand-700/15 p-4 ring-1 ring-inset ring-brand-700/40 hover:bg-brand-700/25"
         >

@@ -27,7 +27,7 @@ import ProductContentSection from "@/components/products/ProductContentSection"
 import RelatedCategories from "@/components/products/RelatedCategories"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
 import Seo from "@/components/Seo"
-import { buildProductSeo, displayProductName, TEST_PRODUCT_IDS } from "@/lib/productSeo"
+import { buildProductSeo, displayProductName, productH1, TEST_PRODUCT_IDS } from "@/lib/productSeo"
 import { categoryTrailFor } from "@/content/categories"
 import { useProductContent } from "@/content/useProductContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
@@ -246,7 +246,7 @@ const ProductDetail = () => {
               <ProductPurchase
               image={product.image}
                 name={product.name}
-                heading={content?.h1 ?? displayProductName(product.name)}
+                heading={productH1(product.name, content?.h1)}
                 brand={content?.brand ?? product.brand}
                 productId={String(product.id)}
                 brandId={brandId}

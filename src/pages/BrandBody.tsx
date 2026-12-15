@@ -1,3 +1,4 @@
+import { quoteHref as buildQuoteHref } from "@/lib/quote"
 import { Link } from "react-router-dom"
 import { BadgeCheck, FileText, Truck } from "lucide-react"
 import { SITE_URL } from "@/components/Seo"
@@ -17,7 +18,7 @@ const PROSE = "max-w-[80ch] text-[15.5px] leading-[1.7] text-ink-body"
 const NEW_ARRIVALS = 12
 
 const quoteHref = (brand: BrandPage) =>
-  `/get-quote?source=brand-page&productName=${encodeURIComponent(`${brand.name} products`)}`
+  buildQuoteHref("brand-page", `${brand.name} products`)
 
 /** Structured data: CollectionPage about the brand, its product list, and breadcrumbs. */
 export function brandJsonLd(brand: BrandPage) {

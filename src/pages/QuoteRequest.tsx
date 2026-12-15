@@ -1,13 +1,10 @@
 import { useLocation } from "react-router-dom"
 import { QuoteForm } from "@/components/quote/QuoteDialog"
+import { readQuoteParams } from "@/lib/quote"
 
 /** Direct visits, shared links and new-tab clicks on /get-quote: same form as the popup. */
 const QuoteRequest = () => {
-  const searchParams = new URLSearchParams(useLocation().search)
-  const request = {
-    productName: searchParams.get("productName") || undefined,
-    source: searchParams.get("source") || undefined,
-  }
+  const request = readQuoteParams(useLocation())
 
   return (
     <div className="bg-canvas px-4 py-10 sm:py-14">
@@ -18,6 +15,15 @@ const QuoteRequest = () => {
         </p>
         <QuoteForm request={request} />
       </div>
+      {/* Same text as the prerendered page (QUOTE_INTRO in scripts/prerender.mjs). */}
+      <section className="mx-auto mt-6 max-w-[600px] px-1 text-[14px] leading-relaxed text-ink-body">
+        <h2 className="text-[16px] font-semibold text-ink">What to put in your request</h2>
+        <p className="mt-1.5">
+          List the model numbers and how many of each you need. No model numbers yet? Describe the job instead, say 24 PoE
+          cameras in a warehouse or Wi-Fi for a 40-room guesthouse.
+        </p>
+        <p className="mt-2">Tell us which country the order ships to, so the quote covers delivery to the right place.</p>
+      </section>
     </div>
   )
 }
