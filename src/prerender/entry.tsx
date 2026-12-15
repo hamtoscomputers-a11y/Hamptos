@@ -23,6 +23,7 @@ import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
 import { BRAND_PAGES, brandProducts } from "@/content/brandPages"
 import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
 import { RUIJIE_BRAND, RUIJIE_PATH, REYEE_PRODUCTS, reyeePath } from "@/content/ruijieReyee"
+import { REYEE_LINKS } from "@/content/ruijieReyeeIndex"
 import { ReyeeProductBody, RuijieBrandBody, reyeeProductJsonLd, ruijieBrandJsonLd } from "@/pages/RuijieReyeePage"
 import TermsAndConditions from "@/pages/TermsAndConditions"
 import PrivacyPolicy from "@/pages/PrivacyPolicy"
@@ -161,6 +162,11 @@ export function partnersPage() {
 
 /** Ruijie Reyee brand page and its model pages (static content, no ERP products). */
 export function ruijiePages() {
+  // Category hubs link to the Ruijie pages through the light REYEE_LINKS list.
+  const key = (l: { slug: string; name: string; hub: string }[]) =>
+    l.map((p) => `${p.slug}|${p.name}|${p.hub}`).join("\n")
+  if (key(REYEE_LINKS) !== key(REYEE_PRODUCTS))
+    throw new Error("src/content/ruijieReyeeIndex.ts is out of step with REYEE_PRODUCTS in ruijieReyee.ts")
   const brand = {
     route: RUIJIE_PATH.slice(1),
     head: head(RUIJIE_PATH, {
