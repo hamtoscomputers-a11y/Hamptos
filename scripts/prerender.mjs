@@ -159,14 +159,17 @@ const QUOTE_INTRO =
     ["/category/ip-telephony", "IP telephony"],
     ["/category/networking-accessories", "Networking accessories"],
   ].map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("") +
-  `</ul>`
+  `</ul>` +
+  `<h2>What to put in your request</h2>` +
+  `<p>List the model numbers and how many of each you need. No model numbers yet? Describe the job instead, say 24 PoE cameras in a warehouse or Wi-Fi for a 40-room guesthouse.</p>` +
+  `<p>Tell us which country the order ships to, so the quote covers delivery to the right place.</p>`
 
 /** Raw-HTML "Related products" list for a product page (same subcategory). */
-function relatedHtml(items, sub) {
+function relatedHtml(items, sub, heading) {
   if (!items.length) return ""
   const more = sub ? `<p><a href="${esc(sub.path)}">See all ${esc(sub.name)}</a></p>` : ""
   return (
-    `<section aria-labelledby="related-products"><h2 id="related-products">Related products</h2><ul>` +
+    `<section aria-labelledby="related-products"><h2 id="related-products">${esc(heading)}</h2><ul>` +
     items.map((q) => `<li><a href="/product/${esc(q.slug)}">${esc(q.name)}</a></li>`).join("") +
     `</ul>${more}</section>`
   )
@@ -187,6 +190,22 @@ async function main() {
   // dist/index.html is left untouched on purpose: nginx also serves it as the
   // fallback for every route without a file (cart, /products?category=N,
   // unknown URLs), so homepage-only tags there would leak onto those pages.
+
+  // Homepage copy for nginx's `location = /` (Screaming Frog 15 Dec 2026:
+  // homepage had no canonical and 0 words, because "/" is served the shared
+  // SPA shell). dist/home.html = the shell's homepage head + a canonical, with
+  // the noscript intro moved into #root so crawlers read it as page text.
+  // React's createRoot replaces #root on mount. Until nginx points "/" at this
+  // file it is unused; its canonical keeps /home.html itself out of search.
+  {
+    const ns = template.match(/<noscript>([\s\S]*?)<\/noscript>/)
+    if (!ns) throw new Error("index.html has no noscript homepage intro")
+    let home = template
+      .replace(/\s*<!--[^>]*crawlers that do not run JavaScript[\s\S]*?<\/noscript>/, "")
+      .replace("</head>", `    <link rel="canonical" href="${r.SITE_URL}/" />\n  </head>`)
+      .replace('<div id="root"></div>', `<div id="root"><main style="${FALLBACK_STYLE}">${ns[1].trim()}</main>${SITE_FOOTER}</div>`)
+    writeFileSync(path.join(DIST, "home.html"), home)
+  }
 
   const simple = [
     ["get-quote", r.pages.quote(), "Request a Quote"],
@@ -238,11 +257,11 @@ async function main() {
     const body =
       `<main style="${FALLBACK_STYLE}">` +
       `<nav aria-label="Breadcrumb">${crumbs.join(" &rsaquo; ")}</nav>` +
-      `<h1>${esc(copy?.h1 || r.displayProductName(p.name))}</h1>` +
-      `<p><a href="/get-quote?source=ask-for-product&amp;productName=${encodeURIComponent(p.name)}">Ask for Quotation</a></p>` +
+      `<h1>${esc(r.productH1(p.name, copy?.h1))}</h1>` +
+      `<p><a href="${esc(r.quoteHref("ask-for-product", p.name))}">Ask for Quotation</a></p>` +
       (copy ? copy.html : out.seo.description ? `<p>${esc(out.seo.description)}</p>` : "") +
       (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(brandSlug(p.brand.id, p.brand.name))}">${esc(brandDisplayName(p.brand.name))}</a></p>` : "") +
-      relatedHtml(r.relatedProductsFor(p.id).filter((q) => q.slug !== slug && renderedSlugs.has(q.slug)), r.categoryTrailFor(p.id).at(-1)) +
+      relatedHtml(r.relatedProductsFor(p.id).filter((q) => q.slug !== slug && renderedSlugs.has(q.slug)), r.categoryTrailFor(p.id).at(-1), `Similar to ${r.fitName(r.productH1(p.name, copy?.h1), 45)}`) +
       `</main>`
     write(out.path, page(template, out.head, body))
     nProducts++

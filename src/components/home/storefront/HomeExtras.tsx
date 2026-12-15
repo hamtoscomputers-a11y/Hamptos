@@ -4,6 +4,7 @@ import { toSearchHref } from "@/components/header/navigation"
 import ProductCarouselSection from "../ProductCarouselSection"
 import { STORE_RANGES } from "./ranges"
 import { useRecentlyViewed } from "./recentlyViewed"
+import { quoteHref } from "@/lib/quote"
 
 /**
  * The page's H1 and one line of what the shop sells — the words a search
@@ -47,7 +48,7 @@ export const CategoryCircles = () => (
         </Link>
       </li>
       <li className="shrink-0">
-        <Link to="/get-quote?source=homepage" className="group flex w-[76px] flex-col items-center gap-2 text-center md:w-auto">
+        <Link to={quoteHref("homepage")} className="group flex w-[76px] flex-col items-center gap-2 text-center md:w-auto">
           <span className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-brand-700 transition group-hover:bg-brand-600 md:h-20 md:w-20">
             <FileText size={30} strokeWidth={1.5} className="text-white" aria-hidden />
           </span>

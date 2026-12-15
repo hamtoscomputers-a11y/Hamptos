@@ -1,3 +1,4 @@
+import { quoteHref } from "@/lib/quote"
 import { Link } from "react-router-dom"
 import Seo, { SITE_URL } from "@/components/Seo"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
@@ -208,7 +209,7 @@ export const PartnersBody = ({ logos = {} }: { logos?: Record<string, string> })
                     Shop {p.name} ({count} products)
                   </Link>
                 ) : (
-                  <Link to={`/get-quote?source=partners&productName=${encodeURIComponent(`${p.name} products`)}`} className="text-link hover:underline">
+                  <Link to={quoteHref("partners", `${p.name} products`)} className="text-link hover:underline">
                     Request a {p.name} quotation
                   </Link>
                 )}

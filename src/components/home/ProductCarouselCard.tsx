@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { createSlug } from "@/lib/utils"
 import type { CardProduct } from "./productCard"
 import { displayProductName } from "@/lib/brands"
+import { quoteHref } from "@/lib/quote"
 
 interface ProductCarouselCardProps {
   product: CardProduct
@@ -67,7 +68,7 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
           <p className="text-ink-body">Price on quotation</p>
           {/* Above the card-wide link overlay, so it stays its own target. */}
           <Link
-            to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`}
+            to={quoteHref("ask-for-product", name)}
             className="relative z-10 font-semibold text-link hover:underline"
           >
             Ask for Quotation

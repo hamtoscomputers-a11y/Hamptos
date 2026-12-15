@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import PdpSection from "./PdpSection"
 import { AUTHORIZED_BRANDS, COUNTRIES_SERVED, type ProductContent } from "@/content/productContentTypes"
 import { brandPath } from "@/lib/brands"
+import { quoteHref as buildQuoteHref } from "@/lib/quote"
 
 const PROSE = "max-w-[80ch] text-[15.5px] leading-[1.7] text-ink-body"
 const LIST = "mt-2 list-disc space-y-1 pl-5 marker:text-ink-grey"
@@ -13,10 +14,10 @@ const LIST = "mt-2 list-disc space-y-1 pl-5 marker:text-ink-grey"
  * markup with no browser-only APIs so the prerender can render it too.
  */
 export const ProductCopy = ({ content, name }: { content: ProductContent; name: string }) => {
-  const quoteHref = `/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`
+  const quoteHref = buildQuoteHref("ask-for-product", name)
   return (
     <>
-      <PdpSection id="product-overview" title="Overview">
+      <PdpSection id="product-overview" title={`${content.model} overview`}>
         <div className={PROSE}>
           <p>{content.intro}</p>
           {content.overview.map((para) => (
@@ -35,7 +36,7 @@ export const ProductCopy = ({ content, name }: { content: ProductContent; name: 
 
       <PdpSection
         id="product-specs"
-        title="Technical specifications"
+        title={`${content.model} technical specifications`}
         description={
           <>
             From the manufacturer's official specifications (

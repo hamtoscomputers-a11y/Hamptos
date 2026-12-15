@@ -1,3 +1,4 @@
+import { fitName, H1_MAX_CHARS } from "@/lib/textFit"
 import type { ReactNode } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import {
@@ -459,7 +460,7 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
               <BadgeCheck size={15} aria-hidden /> Authorized Ruijie partner
             </p>
             <h1 className="mt-3 text-[24px] font-bold leading-tight text-ink md:text-[30px]">
-              {p.name}
+              {reyeeH1(p.name)}
             </h1>
             <p className="mt-2 text-[14px] text-ink-grey">
               Model <span className="font-semibold text-ink-body">{p.sku}</span>{" "}
@@ -828,3 +829,8 @@ export const ReyeeProductPage = () => {
 };
 
 export default RuijieBrandPage;
+
+/** Model page H1 at most 70 characters: long names drop the "Reyee" sub-brand first. */
+function reyeeH1(name: string): string {
+  return fitName(name.length > H1_MAX_CHARS ? name.replace(/^Ruijie Reyee /, "Ruijie ") : name, H1_MAX_CHARS)
+}

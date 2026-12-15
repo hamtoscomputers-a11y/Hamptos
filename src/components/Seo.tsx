@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async"
 import { useLocation } from "react-router-dom"
+import { fitDescription, fitTitle } from "@/lib/textFit"
 
 export const SITE_URL = "https://hamtos.com"
 export const SITE_NAME = "Hamtos Computers"
@@ -66,8 +67,10 @@ const Seo = ({
   jsonLd,
 }: SeoProps) => {
   const location = useLocation()
-  const fullTitle = title?.trim() || DEFAULT_TITLE
-  const desc = description?.trim() || DEFAULT_DESCRIPTION
+  // Titles too: 60 characters and ~550 px at most (Screaming Frog, 15 Dec 2026).
+  const fullTitle = fitTitle(title?.trim() || DEFAULT_TITLE)
+  // Every page goes through the same length check (155 characters, ~960 px).
+  const desc = fitDescription(description?.trim() || DEFAULT_DESCRIPTION)
   const url = canonical || canonicalFor(location.pathname, location.search)
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 

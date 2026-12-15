@@ -4,6 +4,7 @@ import { toast } from '@/hooks/use-toast';
 import { ProductService } from '@/api/services';
 import { createSlug } from '@/lib/utils';
 import { displayProductName } from "@/lib/brands"
+import { quoteHref } from "@/lib/quote"
 
 interface ProductCardProps {
   id: string;
@@ -88,7 +89,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
         )}
 
         <Link
-          to={`/get-quote?source=ask-for-product&productName=${encodeURIComponent(name)}`}
+          to={quoteHref("ask-for-product", name)}
           className="-mx-4 -mb-4 mt-auto block border-t border-line py-3 text-center text-[13px] font-semibold text-link transition-colors hover:bg-fg/[0.04]"
         >
           Ask for Quotation

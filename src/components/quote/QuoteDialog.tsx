@@ -5,6 +5,7 @@ import { sendContactQuote } from "@/api/services/websiteService"
 import { CONTACT } from "@/components/header/navigation"
 import { DIAL_COUNTRIES, PRIORITY_COUNT, findDialCountry } from "./countryCodes"
 import { useVisitorCountry } from "./useVisitorCountry"
+import { readQuoteParams } from "@/lib/quote"
 
 export interface QuoteRequest {
   /** The product the quote is for, when opened from a product. */
@@ -276,10 +277,7 @@ export const QuoteProvider = ({ children }: { children: React.ReactNode }) => {
 
       event.preventDefault()
       event.stopPropagation()
-      openQuote({
-        productName: url.searchParams.get("productName") || undefined,
-        source: url.searchParams.get("source") || undefined,
-      })
+      openQuote(readQuoteParams(url))
     }
     // Capture phase on the document runs before React's own listener on the
     // root, so the router never sees the click and the page stays put.

@@ -3,6 +3,7 @@ import { createSlug } from "@/lib/utils"
 import type { ProductContent } from "@/content/productContentTypes"
 import { brandDisplayName, displayProductName, fixBrandSpelling } from "@/lib/brands"
 import { categoryTrailFor } from "@/content/categories"
+import { fitDescription, fitName, H1_MAX_CHARS, TITLE_MAX_CHARS, TITLE_MAX_EM, textWidthEm } from "@/lib/textFit"
 
 /**
  * The product page's head tags, built in one place so the browser
@@ -45,39 +46,24 @@ export const TEST_PRODUCT_IDS = new Set(["70", "71", "494"])
 
 export { displayProductName }
 
-const TITLE_MAX = 60
 const TITLE_SUFFIX = " | HamtoS"
-// Words and separators a shortened title must not end on.
-const DANGLING = /(?:\s+(?:with|and|for|in|of|to|w\/|&|\+|-|–|\/|\|))+$|[\s,;:\-–\/|+(&]+$/i
 
 /**
- * The <title> for a product page, at most 60 characters (Ahrefs "Title too
- * long"). Built only from the ERP product name, never from invented words:
- *   name + " | HamtoS" when it fits, else the name alone, else the name cut at
- *   a natural break (" with ", a dash, a comma or "(") or a word boundary.
- * Model numbers lead the ERP names, so they survive the cut.
+ * The <title> for a product page: at most 60 characters and about 550 px
+ * (Screaming Frog flags over 561 px). Built only from the ERP product name,
+ * never from invented words: name + " | HamtoS" when it fits, else the name
+ * alone, else the name cut at a natural break or a word (see fitName).
  */
-export function productTitle(name: string, max = TITLE_MAX): string {
+export function productTitle(name: string, max = TITLE_MAX_CHARS): string {
   const n = String(name ?? "").replace(/\s+/g, " ").trim()
-  if (n.length + TITLE_SUFFIX.length <= max) return n + TITLE_SUFFIX
-  if (n.length <= max) return n
-  let t = n.slice(0, max + 1)
-  t = t.slice(0, t.lastIndexOf(" ") > 0 ? t.lastIndexOf(" ") : max)
-  for (const sep of [" with ", " – ", " - ", ", ", " ("]) {
-    const i = t.lastIndexOf(sep)
-    if (i >= 35) {
-      t = t.slice(0, i)
-      break
-    }
-  }
-  let prev: string
-  do {
-    prev = t
-    t = t.replace(DANGLING, "").trim()
-  } while (t !== prev)
-  const open = t.lastIndexOf("(")
-  if (open > t.lastIndexOf(")") && open >= 30) t = t.slice(0, open).replace(DANGLING, "").trim()
-  return t
+  const withSuffix = n + TITLE_SUFFIX
+  if (withSuffix.length <= max && textWidthEm(withSuffix) <= TITLE_MAX_EM) return withSuffix
+  return fitName(n, max, TITLE_MAX_EM)
+}
+
+/** The product page H1: the Phase 2 H1 or the display name, at most 70 characters. */
+export function productH1(name: string, contentH1?: string): string {
+  return fitName(contentH1 || displayProductName(name), H1_MAX_CHARS)
 }
 
 export function buildProductSeo(p: ProductSeoInput): ProductSeo {
@@ -87,13 +73,14 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   const canonicalUrl = `${SITE_URL}/product/${createSlug(p.name || "")}`
   const name = displayProductName(p.name)
   const content = p.content
-  const seoDescription =
+  const seoDescription = fitDescription(
     content?.metaDescription ||
-    toDescription(fixBrandSpelling(p.meta ?? "")) ||
-    toDescription(fixBrandSpelling(p.overview ?? "")) ||
-    toDescription(fixBrandSpelling(p.details ?? "")) ||
-    toDescription(fixBrandSpelling(p.product_details ?? "")) ||
-    `${name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`
+    toDescription(fixBrandSpelling(p.meta ?? ""), 400) ||
+    toDescription(fixBrandSpelling(p.overview ?? ""), 400) ||
+    toDescription(fixBrandSpelling(p.details ?? ""), 400) ||
+    toDescription(fixBrandSpelling(p.product_details ?? ""), 400) ||
+    `${name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`,
+  )
   const photos = p.photos ?? []
   const brandName = brandDisplayName(content?.brand ?? p.brandName ?? "")
   // Breadcrumbs point at the prerendered /category/ hub pages. The old
@@ -124,7 +111,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     },
   ]
   return {
-    title: content?.metaTitle ?? productTitle(name),
+    title: content?.metaTitle ? fitName(content.metaTitle, TITLE_MAX_CHARS, TITLE_MAX_EM) : productTitle(name),
     description: seoDescription,
     canonical: canonicalUrl,
     image: p.image.startsWith("http") ? p.image : undefined,
