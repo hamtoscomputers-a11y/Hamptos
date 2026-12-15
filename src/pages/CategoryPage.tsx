@@ -15,6 +15,7 @@ import {
   type CategoryProduct,
   type SubCategory,
 } from "@/content/categories"
+import { reyeeLinksInHub } from "@/content/ruijieReyeeIndex"
 
 const PAGE_SIZE = 24
 const PROSE = "max-w-[80ch] text-[15px] leading-[1.7] text-ink-body"
@@ -207,6 +208,34 @@ const BuyingGuide = ({ title, points }: { title: string; points: string[] }) => 
   </section>
 )
 
+/**
+ * Ruijie Reyee models for this hub. Ruijie is not in the ERP, so these model
+ * pages live under /brand/ruijie-reyee and are not in the product list above.
+ */
+const ReyeeModels = ({ hub }: { hub: CategoryHub }) => {
+  const models = reyeeLinksInHub(hub.name, hub.h1)
+  if (!models.length) return null
+  return (
+    <section aria-labelledby="reyee-models" className="container mx-auto px-4 pt-8">
+      <h2 id="reyee-models" className="text-[18px] font-semibold text-ink">
+        Ruijie Reyee {hub.name.toLowerCase()}
+      </h2>
+      <p className={`mt-1 ${PROSE}`}>
+        We supply {models.length === 1 ? "this Reyee model" : `these ${models.length} Reyee models`} on quotation. Each page has the full specifications.
+      </p>
+      <ul className="mt-2 grid gap-x-6 gap-y-1.5 text-[14.5px] sm:grid-cols-2 lg:grid-cols-3">
+        {models.map((m) => (
+          <li key={m.slug}>
+            <Link to={`/brand/ruijie-reyee/${m.slug}`} className="text-link hover:underline">
+              {m.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 const QuoteBand = ({ label }: { label: string }) => (
   <section className="container mx-auto px-4 pt-8">
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-700/10 px-5 py-5 ring-1 ring-inset ring-brand-700/30 md:px-7">
@@ -282,6 +311,8 @@ export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; 
       />
 
       {(sub ? sub.guide : hub.guide)?.length ? <BuyingGuide title={title} points={(sub ? sub.guide : hub.guide) ?? []} /> : null}
+
+      {!sub && <ReyeeModels hub={hub} />}
 
       <QuoteBand label={title} />
       <OtherHubs current={hub.slug} />
