@@ -335,9 +335,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         h1: "Other Networking Accessories",
         metaTitle: "Other Networking Accessories | HamtoS",
         metaDescription: "Hubs and other accessories for workstations and network installations. Delivery to the UAE and Africa; bulk orders on quotation.",
-        intro: "Hubs and other accessories.",
+        intro: "USB-C hubs and the other small parts that finish an installation. The range here is short, so if the part you need is not listed, send the model number and we will quote it.",
         guide: [
           "Check the port type and speed against the devices you will connect.",
+          "For a USB-C hub, check that the laptop's USB-C port carries video and power delivery if you want a screen or charging through the hub.",
           "If you cannot find a part for your installation, send the model or a description and we will quote it.",
         ],
       },

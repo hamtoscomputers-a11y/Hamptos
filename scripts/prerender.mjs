@@ -162,7 +162,10 @@ const QUOTE_INTRO =
   `</ul>` +
   `<h2>What to put in your request</h2>` +
   `<p>List the model numbers and how many of each you need. No model numbers yet? Describe the job instead, say 24 PoE cameras in a warehouse or Wi-Fi for a 40-room guesthouse.</p>` +
-  `<p>Tell us which country the order ships to, so the quote covers delivery to the right place.</p>`
+  `<p>Tell us which country the order ships to, so the quote covers delivery to the right place.</p>` +
+  `<h2>Bulk and project orders</h2>` +
+  `<p>Buying for more than one site, or the same switch by the dozen? Put it all in one request. Bulk quantities are priced lower than single units, and one quote is easier to get signed off than five.</p>` +
+  `<p>If your team already runs UniFi, Omada or another controller, say so and ask us to keep the quote within that range, so the new kit joins the network you have.</p>`
 
 /** Raw-HTML "Related products" list for a product page (same subcategory). */
 function relatedHtml(items, sub, heading) {
@@ -259,9 +262,9 @@ async function main() {
       `<nav aria-label="Breadcrumb">${crumbs.join(" &rsaquo; ")}</nav>` +
       `<h1>${esc(r.productH1(p.name, copy?.h1))}</h1>` +
       `<p><a href="${esc(r.quoteHref("ask-for-product", p.name))}">Ask for Quotation</a></p>` +
-      (copy ? copy.html : out.seo.description ? `<p>${esc(out.seo.description)}</p>` : "") +
+      (copy ? copy.html : out.seo.description ? `<h2>About the ${esc(r.productH1(p.name))}</h2><p>${esc(out.seo.description)}</p>` : "") +
       (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(brandSlug(p.brand.id, p.brand.name))}">${esc(brandDisplayName(p.brand.name))}</a></p>` : "") +
-      relatedHtml(r.relatedProductsFor(p.id).filter((q) => q.slug !== slug && renderedSlugs.has(q.slug)), r.categoryTrailFor(p.id).at(-1), `Similar to ${r.fitName(r.productH1(p.name, copy?.h1), 45)}`) +
+      relatedHtml(r.relatedProductsFor(p.id).filter((q) => q.slug !== slug && renderedSlugs.has(q.slug)), r.categoryTrailFor(p.id).at(-1), `Similar to ${r.productH1(p.name, copy?.h1)}`) +
       `</main>`
     write(out.path, page(template, out.head, body))
     nProducts++

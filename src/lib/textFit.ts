@@ -67,7 +67,12 @@ export function fitName(name: string, maxChars: number, maxEm = Infinity): strin
   if (code) {
     const tail = ` – ${code[1]}`
     const head = fitName(n.slice(0, code.index), maxChars - tail.length, maxEm - textWidthEm(tail))
-    if (head.length >= 15) return head + tail
+    // Keep the part number unless that leaves too short a name (under 30
+    // characters reads as a stub; Screaming Frog flags titles below 30).
+    if (head.length + tail.length >= 30) return head + tail
+    const plain = fitName(n.slice(0, code.index), maxChars, maxEm)
+    if (plain.length > head.length + tail.length) return plain
+    return head + tail
   }
   // Longest word-boundary prefix that fits.
   const words = n.split(" ")

@@ -537,7 +537,7 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
           aria-labelledby="features-heading"
           className="scroll-mt-24 rounded-2xl bg-card p-5 ring-1 ring-line md:p-8"
         >
-          <SectionTitle id="features">Features</SectionTitle>
+          <SectionTitle id="features">{p.sku} features</SectionTitle>
           <div className={`mt-3 ${PROSE}`}>
             {p.description.map((t) => (
               <p key={t.slice(0, 32)} className="mt-3 first:mt-0">
@@ -575,7 +575,7 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
           aria-labelledby="specifications-heading"
           className="scroll-mt-24 rounded-2xl bg-card p-5 ring-1 ring-line md:p-8"
         >
-          <SectionTitle id="specifications">Key specifications</SectionTitle>
+          <SectionTitle id="specifications">{p.sku} key specifications</SectionTitle>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <SpecTable title="Product information" rows={p.productInfo} />
             <div className="space-y-4">
@@ -608,7 +608,7 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
           aria-labelledby="order-heading"
           className="scroll-mt-24 rounded-2xl bg-card p-5 ring-1 ring-line md:p-8"
         >
-          <SectionTitle id="order">Order information</SectionTitle>
+          <SectionTitle id="order">{p.sku} order information</SectionTitle>
           <div className="mt-4 overflow-x-auto rounded-xl ring-1 ring-line">
             <table className="w-full min-w-[520px] text-[14px]">
               <thead className="bg-black/[0.03] text-left text-ink">
@@ -672,7 +672,7 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
           aria-labelledby="resources-heading"
           className="scroll-mt-24 rounded-2xl bg-card p-5 ring-1 ring-line md:p-8"
         >
-          <SectionTitle id="resources">Resources</SectionTitle>
+          <SectionTitle id="resources">{p.sku} datasheet and resources</SectionTitle>
           <ul className="mt-4 grid gap-3 sm:grid-cols-3">
             {p.resources.map((r) => (
               <li key={r.href}>
@@ -708,7 +708,7 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
           aria-labelledby="faq-heading"
           className="scroll-mt-24 rounded-2xl bg-card p-5 ring-1 ring-line md:p-8"
         >
-          <SectionTitle id="faq">FAQs</SectionTitle>
+          <SectionTitle id="faq">{p.sku} FAQs</SectionTitle>
           <div className="mt-3 divide-y divide-line">
             {[
               ...p.faqs,
@@ -749,9 +749,9 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
               className="flex flex-col rounded-2xl bg-card p-5 ring-1 ring-line md:p-6"
             >
               <b.icon size={24} className="text-link" aria-hidden />
-              <h2 className="mt-3 text-[17px] font-semibold text-ink">
+              <h3 className="mt-3 text-[17px] font-semibold text-ink">
                 {b.title}
-              </h2>
+              </h3>
               {b.text.map((t) => (
                 <p
                   key={t.slice(0, 32)}
@@ -793,7 +793,7 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
               id="related-reyee"
               className="text-[20px] font-semibold text-ink"
             >
-              Related Reyee models
+              Other Reyee models like the {p.sku}
             </h2>
             <Link
               to={RUIJIE_PATH}
