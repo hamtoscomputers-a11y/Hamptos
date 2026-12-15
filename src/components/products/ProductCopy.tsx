@@ -62,7 +62,7 @@ export const ProductCopy = ({ content, name }: { content: ProductContent; name: 
         </table>
       </PdpSection>
 
-      <PdpSection id="product-benefits" title="Benefits and applications">
+      <PdpSection id="product-benefits" title={`${content.model} benefits and applications`}>
         <div className={`grid gap-6 md:grid-cols-2 ${PROSE}`}>
           <div>
             <h3 className="text-[16px] font-semibold text-ink">Main benefits</h3>
@@ -106,7 +106,7 @@ export const ProductCopy = ({ content, name }: { content: ProductContent; name: 
         </div>
       </PdpSection>
 
-      <PdpSection id="product-quote" title="Request a quotation">
+      <PdpSection id="product-quote" title={`Request a quotation for the ${content.model}`}>
         <div className={PROSE}>
           <p>
             {AUTHORIZED_BRANDS.has(content.brand) ? `HamtoS is an authorized partner for ${content.brand}. ` : ""}

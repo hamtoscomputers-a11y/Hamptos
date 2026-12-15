@@ -22,7 +22,7 @@ const PrivacyPolicy = () => {
               </p>
 
               <section className="mt-8">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">1. Company Information</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">1. Who We Are</h2>
                 <ul className="list-none space-y-2">
                   <li><strong>Business Name:</strong> Hamtos Computers</li>
                   <li><strong>Website:</strong> <a href="https://hamtos.com/" className="text-link hover:underline">https://hamtos.com/</a></li>

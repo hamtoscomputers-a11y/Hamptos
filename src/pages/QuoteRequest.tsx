@@ -23,6 +23,15 @@ const QuoteRequest = () => {
           cameras in a warehouse or Wi-Fi for a 40-room guesthouse.
         </p>
         <p className="mt-2">Tell us which country the order ships to, so the quote covers delivery to the right place.</p>
+        <h2 className="mt-5 text-[16px] font-semibold text-ink">Bulk and project orders</h2>
+        <p className="mt-1.5">
+          Buying for more than one site, or the same switch by the dozen? Put it all in one request. Bulk quantities are
+          priced lower than single units, and one quote is easier to get signed off than five.
+        </p>
+        <p className="mt-2">
+          If your team already runs UniFi, Omada or another controller, say so and ask us to keep the quote within that
+          range, so the new kit joins the network you have.
+        </p>
       </section>
     </div>
   )
