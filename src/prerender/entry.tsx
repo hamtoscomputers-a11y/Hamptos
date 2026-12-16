@@ -169,6 +169,11 @@ export function ruijiePages() {
     l.map((p) => `${p.slug}|${p.name}|${p.hub}`).join("\n")
   if (key(REYEE_LINKS) !== key(REYEE_PRODUCTS))
     throw new Error("src/content/ruijieReyeeIndex.ts is out of step with REYEE_PRODUCTS in ruijieReyee.ts")
+  // Subcategory pages list the models tagged with their slug; a typo would drop them silently.
+  for (const l of REYEE_LINKS)
+    for (const s of l.subs ?? [])
+      if (!CATEGORY_HUBS.some((h) => (h.name === l.hub || h.h1 === l.hub) && h.subs.some((x) => x.slug === s)))
+        throw new Error(`ruijieReyeeIndex.ts: ${l.slug} names subcategory "${s}", which is not in hub "${l.hub}"`)
   const brand = {
     route: RUIJIE_PATH.slice(1),
     head: head(RUIJIE_PATH, {

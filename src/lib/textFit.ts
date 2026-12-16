@@ -116,7 +116,11 @@ const CTA = /^(request|ask|get|send|contact|enquire|call)\b/i
 export function fitDescription(desc: string, maxChars = DESC_MAX_CHARS, maxEm = DESC_MAX_EM): string {
   const d = String(desc ?? "").replace(/\s+/g, " ").trim()
   if (fits(d, maxChars, maxEm)) return d
-  const sentences = d.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g)?.map((s) => s.trim()) ?? [d]
+  // Split only where a stop is followed by a space, so decimals such as
+  // "2.5 GbE" or "3.5 Gbps" stay inside their sentence. (The earlier match()
+  // pattern skipped the text before such a decimal: "12 GbE and 4 2.5 GbE"
+  // came out as "5 GbE".)
+  const sentences = d.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean)
   const candidates: string[] = []
   if (sentences.length > 1 && CTA.test(sentences.at(-1)!)) {
     const body = sentences.slice(0, -1)
