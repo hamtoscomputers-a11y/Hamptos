@@ -62,7 +62,14 @@ const RUIJIE_URLS = [
     "rg-airmetro460g", "rg-airmetro550g-b", "rg-est310-v2", "rg-poe-af15",
   ].map((m) => `/${m}`),
 ].map((m) => `${SITE}/brand/ruijie-reyee${m}`)
-const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/partners`, ...RUIJIE_URLS]
+// Static model pages /brand/<brand>/<model>, read from src/content/modelIndex.ts
+// (generated, one `"brand": "...", "slug": "..."` pair per model).
+const MODEL_URLS = [
+  ...readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "content", "modelIndex.ts"), "utf8").matchAll(
+    /"brand": "([a-z0-9-]+)",\s*"slug": "([a-z0-9-]+)"/g,
+  ),
+].map((m) => `${SITE}/brand/${m[1]}/${m[2]}`)
+const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/partners`, ...RUIJIE_URLS, ...MODEL_URLS]
 
 const xmlEscape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")

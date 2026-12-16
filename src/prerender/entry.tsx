@@ -27,6 +27,10 @@ import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPag
 import { RUIJIE_BRAND, RUIJIE_PATH, REYEE_PRODUCTS, reyeePath } from "@/content/ruijieReyee"
 import { REYEE_LINKS } from "@/content/ruijieReyeeIndex"
 import { ReyeeProductBody, RuijieBrandBody, reyeeProductJsonLd, ruijieBrandJsonLd } from "@/pages/RuijieReyeePage"
+import { TPLINK_MODELS } from "@/content/models/tpLink"
+import { MODEL_LINKS } from "@/content/modelIndex"
+import { modelPath, type ModelProduct } from "@/content/models/types"
+import { ModelProductBody, modelProductJsonLd } from "@/pages/ModelProductPage"
 import TermsAndConditions from "@/pages/TermsAndConditions"
 import PrivacyPolicy from "@/pages/PrivacyPolicy"
 import ReturnsAndRefundPolicy from "@/pages/ReturnsAndRefundPolicy"
@@ -208,6 +212,42 @@ export function ruijiePages() {
     }
   })
   return [brand, ...models]
+}
+
+/** Static model pages, /brand/<brand>/<model> (src/content/models). One list per brand. */
+const MODEL_BRAND_DATA: Record<string, ModelProduct[]> = { "tp-link": TPLINK_MODELS }
+
+export function modelPages() {
+  const all = Object.values(MODEL_BRAND_DATA).flat()
+  // Category hubs and brand pages link through the light MODEL_LINKS list.
+  const key = (l: { brand: string; slug: string; name: string; hub: string; group: string; subs: string[] }[]) =>
+    l.map((p) => `${p.brand}|${p.slug}|${p.name}|${p.hub}|${p.group}|${p.subs.join(",")}`).join("\n")
+  if (key(MODEL_LINKS) !== key(all)) throw new Error("src/content/modelIndex.ts is out of step with src/content/models/*.ts")
+  for (const l of MODEL_LINKS) {
+    if (!CATEGORY_HUBS.some((h) => h.name === l.hub || h.h1 === l.hub)) throw new Error(`modelIndex.ts: ${l.slug} names unknown hub "${l.hub}"`)
+    for (const s of l.subs)
+      if (!CATEGORY_HUBS.some((h) => (h.name === l.hub || h.h1 === l.hub) && h.subs.some((x) => x.slug === s)))
+        throw new Error(`modelIndex.ts: ${l.slug} names subcategory "${s}", which is not in hub "${l.hub}"`)
+  }
+  return all.map((p) => {
+    const path = modelPath(p)
+    return {
+      route: path.slice(1),
+      head: head(path, {
+        title: p.metaTitle,
+        description: p.metaDescription,
+        canonical: `${SITE_URL}${path}`,
+        image: p.image.startsWith("/") ? `${SITE_URL}${p.image}` : p.image,
+        type: "product",
+        jsonLd: modelProductJsonLd(p),
+      }),
+      body: renderToString(
+        <StaticRouter location={path}>
+          <ModelProductBody product={p} all={MODEL_BRAND_DATA[p.brand]} />
+        </StaticRouter>,
+      ),
+    }
+  })
 }
 
 export const pages = {
