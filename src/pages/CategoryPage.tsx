@@ -17,6 +17,8 @@ import {
   type SubCategory,
 } from "@/content/categories"
 import { reyeeLinksInHub, reyeeLinksInSub } from "@/content/ruijieReyeeIndex"
+import { MODEL_LINKS } from "@/content/modelIndex"
+import { MODEL_BRANDS, modelPath } from "@/content/models/types"
 
 const PAGE_SIZE = 24
 const PROSE = "max-w-[80ch] text-[15px] leading-[1.7] text-ink-body"
@@ -237,6 +239,44 @@ const ReyeeModels = ({ hub, sub }: { hub: CategoryHub; sub: SubCategory | null }
   )
 }
 
+/**
+ * Models from src/content/models (static pages under /brand/<brand>/<model>,
+ * not in the ERP), one block per brand.
+ */
+const StaticModels = ({ hub, sub }: { hub: CategoryHub; sub: SubCategory | null }) => {
+  const inHub = MODEL_LINKS.filter((m) => m.hub === hub.name || m.hub === hub.h1)
+  const models = sub ? inHub.filter((m) => m.subs.includes(sub.slug)) : inHub
+  const brands = [...new Set(models.map((m) => m.brand))]
+  return (
+    <>
+      {brands.map((b) => {
+        const list = models.filter((m) => m.brand === b)
+        const label = MODEL_BRANDS[b].label
+        return (
+          <section key={b} aria-labelledby={`models-${b}`} className="container mx-auto px-4 pt-8">
+            <h2 id={`models-${b}`} className="text-[18px] font-semibold text-ink">
+              More {label} {(sub ?? hub).name.toLowerCase()} on quotation
+            </h2>
+            <p className={`mt-1 ${PROSE}`}>
+              {list.length === 1 ? "This model has" : `These ${list.length} models have`} a full specification page and can be
+              quoted with the rest of your order.
+            </p>
+            <ul className="mt-2 grid gap-x-6 gap-y-1.5 text-[14.5px] sm:grid-cols-2 lg:grid-cols-3">
+              {list.map((m) => (
+                <li key={m.slug}>
+                  <Link to={modelPath(m)} className="text-link hover:underline">
+                    {m.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      })}
+    </>
+  )
+}
+
 const QuoteBand = ({ label }: { label: string }) => (
   <section className="container mx-auto px-4 pt-8">
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-700/10 px-5 py-5 ring-1 ring-inset ring-brand-700/30 md:px-7">
@@ -314,6 +354,7 @@ export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; 
       {(sub ? sub.guide : hub.guide)?.length ? <BuyingGuide title={title} points={(sub ? sub.guide : hub.guide) ?? []} /> : null}
 
       <ReyeeModels hub={hub} sub={sub} />
+      <StaticModels hub={hub} sub={sub} />
 
       <QuoteBand label={title} />
       <OtherHubs current={hub.slug} />

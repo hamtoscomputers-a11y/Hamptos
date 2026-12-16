@@ -3,6 +3,8 @@ import { Link } from "react-router-dom"
 import { BadgeCheck, FileText, Truck } from "lucide-react"
 import { SITE_URL } from "@/components/Seo"
 import type { CategoryProduct } from "@/content/categories"
+import { MODEL_LINKS } from "@/content/modelIndex"
+import { MODEL_BRANDS, modelPath } from "@/content/models/types"
 import {
   BRAND_COUNTRIES,
   BRAND_PAGES,
@@ -21,6 +23,42 @@ const quoteHref = (brand: BrandPage) =>
   buildQuoteHref("brand-page", `${brand.name} products`)
 
 /** Structured data: CollectionPage about the brand, its product list, and breadcrumbs. */
+/** Static model pages for this brand (src/content/models), grouped as on the model pages. */
+const BrandModels = ({ brand }: { brand: BrandPage }) => {
+  const models = MODEL_LINKS.filter((m) => m.brand === brand.slug)
+  if (!models.length) return null
+  const groups = [...new Set(models.map((m) => m.group))]
+  const label = MODEL_BRANDS[brand.slug]?.label ?? brand.name
+  return (
+    <section id="more-models" aria-labelledby="brand-more-models" className="container mx-auto scroll-mt-24 px-4 pt-8">
+      <h2 id="brand-more-models" className="text-[20px] font-semibold text-ink">
+        More {label} models on quotation
+      </h2>
+      <p className={`mt-1 ${PROSE}`}>
+        Each of these {models.length} models has its own page with specifications checked against {brand.name}'s official data.
+      </p>
+      <div className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {groups.map((g) => (
+          <div key={g}>
+            <h3 className="text-[15px] font-semibold text-ink">{label} {g.toLowerCase()}</h3>
+            <ul className="mt-1.5 space-y-1 text-[14.5px]">
+              {models
+                .filter((m) => m.group === g)
+                .map((m) => (
+                  <li key={m.slug}>
+                    <Link to={modelPath(m)} className="text-link hover:underline">
+                      {m.name}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function brandJsonLd(brand: BrandPage) {
   const url = `${SITE_URL}/brand/${brand.slug}`
   const products = brandProducts(brand)
@@ -199,6 +237,8 @@ export const BrandBody = ({ brand, logo }: { brand: BrandPage; logo?: string }) 
           <Row products={c.products} label={`${brand.name} ${c.sub.name}`} />
         </section>
       ))}
+
+      <BrandModels brand={brand} />
 
       <section aria-labelledby="buy-in-africa" className="container mx-auto px-4 pt-10">
         <h2 id="buy-in-africa" className="text-[20px] font-semibold text-ink">
