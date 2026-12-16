@@ -16,7 +16,7 @@ import {
   type CategoryProduct,
   type SubCategory,
 } from "@/content/categories"
-import { reyeeLinksInHub } from "@/content/ruijieReyeeIndex"
+import { reyeeLinksInHub, reyeeLinksInSub } from "@/content/ruijieReyeeIndex"
 
 const PAGE_SIZE = 24
 const PROSE = "max-w-[80ch] text-[15px] leading-[1.7] text-ink-body"
@@ -213,13 +213,13 @@ const BuyingGuide = ({ title, points }: { title: string; points: string[] }) => 
  * Ruijie Reyee models for this hub. Ruijie is not in the ERP, so these model
  * pages live under /brand/ruijie-reyee and are not in the product list above.
  */
-const ReyeeModels = ({ hub }: { hub: CategoryHub }) => {
-  const models = reyeeLinksInHub(hub.name, hub.h1)
+const ReyeeModels = ({ hub, sub }: { hub: CategoryHub; sub: SubCategory | null }) => {
+  const models = sub ? reyeeLinksInSub(sub.slug, hub.name, hub.h1) : reyeeLinksInHub(hub.name, hub.h1)
   if (!models.length) return null
   return (
     <section aria-labelledby="reyee-models" className="container mx-auto px-4 pt-8">
       <h2 id="reyee-models" className="text-[18px] font-semibold text-ink">
-        Ruijie Reyee {hub.name.toLowerCase()}
+        Ruijie Reyee {(sub ?? hub).name.toLowerCase()}
       </h2>
       <p className={`mt-1 ${PROSE}`}>
         We supply {models.length === 1 ? "this Reyee model" : `these ${models.length} Reyee models`} on quotation. Each page has the full specifications.
@@ -313,7 +313,7 @@ export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; 
 
       {(sub ? sub.guide : hub.guide)?.length ? <BuyingGuide title={title} points={(sub ? sub.guide : hub.guide) ?? []} /> : null}
 
-      {!sub && <ReyeeModels hub={hub} />}
+      <ReyeeModels hub={hub} sub={sub} />
 
       <QuoteBand label={title} />
       <OtherHubs current={hub.slug} />

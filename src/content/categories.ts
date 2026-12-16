@@ -127,7 +127,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         h1: "Core, Aggregation & 10G Switches",
         metaTitle: "Core, Aggregation & 10G Switches | HamtoS",
         metaDescription:
-          "Core and aggregation switches with 10G SFP+ ports for backbones, server rooms and campus networks. Delivery to the UAE and Africa; bulk orders on quotation.",
+          "Core and aggregation switches with 10G SFP+ ports for backbones, server rooms and campus networks. Delivery to the UAE and Africa, bulk quotes.",
         intro:
           "Aggregation and core switches link access switches together and carry traffic to servers and the internet, usually over 10G SFP+ fibre or copper ports.",
       },
@@ -137,7 +137,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         h1: "MikroTik Cloud Router Switches",
         metaTitle: "MikroTik Cloud Router Switches (CRS) | HamtoS",
         metaDescription:
-          "MikroTik CRS Cloud Router Switches, from compact 10G models to 25G and 100G rackmount switches. Delivery to the UAE and Africa; bulk orders on quotation.",
+          "MikroTik CRS Cloud Router Switches, from compact 10G models to 25G and 100G rackmount units. Delivery to the UAE and Africa, bulk orders on quote.",
         intro:
           "MikroTik's Cloud Router Switch (CRS) range combines switching with RouterOS features. Models run from small 10G switches to rackmount 25G and 100G units for ISP and data-centre work.",
       },
