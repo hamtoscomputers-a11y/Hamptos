@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL, toDescription } from "@/components/Seo"
 import { createSlug } from "@/lib/utils"
 import type { ProductContent } from "@/content/productContentTypes"
-import { brandDisplayName, displayProductName, fixBrandSpelling } from "@/lib/brands"
+import { displayProductName, fixBrandSpelling } from "@/lib/brands"
 import { categoryTrailFor } from "@/content/categories"
 import { fitDescription, fitName, H1_MAX_CHARS, TITLE_MAX_CHARS, TITLE_MAX_EM, textWidthEm } from "@/lib/textFit"
 
@@ -81,25 +81,14 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     toDescription(fixBrandSpelling(p.product_details ?? ""), 400) ||
     `${name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`,
   )
-  const photos = p.photos ?? []
-  const brandName = brandDisplayName(content?.brand ?? p.brandName ?? "")
   // Breadcrumbs point at the prerendered /category/ hub pages. The old
   // /products?category=<id> listing has no own head tags (SPA shell).
   const trail = categoryTrailFor(p.id)
+  // No Product JSON-LD (16 Dec 2026, Ikshama's decision): HamtoS is
+  // quotation-only, so there is no price, review or rating to give, and
+  // Google flags Product markup without one of those as a critical
+  // "Product snippets" error. Breadcrumbs stay.
   const jsonLd: Record<string, unknown>[] = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name,
-      ...(p.image.startsWith("http") ? { image: [p.image, ...photos.filter((u) => u.startsWith("http"))] } : {}),
-      description: seoDescription,
-      ...(p.code ? { sku: p.code } : {}),
-      ...(content ? { mpn: content.model } : {}),
-      ...(brandName && brandName !== "Hamtos" ? { brand: { "@type": "Brand", name: brandName } } : {}),
-      // No Offer: HamtoS is quotation-only (14 Dec 2026), so the page states
-      // no price, stock or cart. An Offer with a price would contradict the
-      // visible page, which Google treats as misleading markup.
-    },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
