@@ -543,5 +543,217 @@ export const MODEL_LINKS: ModelLink[] = [
       "poe-injectors-power"
     ],
     "group": "PoE injectors"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gwn7821p",
+    "sku": "GWN7821P",
+    "name": "Grandstream GWN7821P Layer 3 Multi-Gigabit PoE Switch, 8 x 2.5G",
+    "hub": "Network Switches",
+    "subs": [
+      "poe-switches",
+      "managed-switches"
+    ],
+    "group": "PoE switches"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gwn7660",
+    "sku": "GWN7660",
+    "name": "Grandstream GWN7660 Wi-Fi 6 Indoor Access Point, 2x2:2",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gwn7664",
+    "sku": "GWN7664",
+    "name": "Grandstream GWN7664 4x4:4 Wi-Fi 6 Access Point, 2.5G Port",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gwn7665",
+    "sku": "GWN7665",
+    "name": "Grandstream GWN7665 Tri-Band Wi-Fi 6E Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gwn7660lr",
+    "sku": "GWN7660LR",
+    "name": "Grandstream GWN7660LR Outdoor Long-Range Wi-Fi 6 Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Outdoor access points"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gwn7664elr",
+    "sku": "GWN7664ELR",
+    "name": "Grandstream GWN7664ELR Outdoor 4x4:4 Wi-Fi 6 AP, 2.5G SFP",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Outdoor access points"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gwn7003",
+    "sku": "GWN7003",
+    "name": "Grandstream GWN7003 Multi-WAN Gigabit VPN Router, 2.5G SFP",
+    "hub": "Routers & Firewalls",
+    "subs": [
+      "routers"
+    ],
+    "group": "VPN routers"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gwn7062",
+    "sku": "GWN7062",
+    "name": "Grandstream GWN7062 Dual-Band Wi-Fi 6 Router",
+    "hub": "Routers & Firewalls",
+    "subs": [
+      "routers"
+    ],
+    "group": "Wi-Fi routers"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "grp2602p",
+    "sku": "GRP2602P",
+    "name": "Grandstream GRP2602P 2-Line Essential IP Phone with PoE",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "IP phones"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "grp2612p",
+    "sku": "GRP2612P",
+    "name": "Grandstream GRP2612P 4-Line Professional IP Phone, Colour LCD",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "IP phones"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "grp2615",
+    "sku": "GRP2615",
+    "name": "Grandstream GRP2615 10-Line IP Phone, Wi-Fi and Bluetooth",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "IP phones"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "grp2624",
+    "sku": "GRP2624",
+    "name": "Grandstream GRP2624 8-Line IP Phone, Wi-Fi and Bluetooth",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "IP phones"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "grp2670",
+    "sku": "GRP2670",
+    "name": "Grandstream GRP2670 12-Line IP Phone, 7-Inch Touchscreen",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "IP phones"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "ucm6302a",
+    "sku": "UCM6302A",
+    "name": "Grandstream UCM6302A IP PBX, 500 Users, 2 FXS and 2 FXO",
+    "hub": "IP Telephony",
+    "subs": [
+      "ip-pbx-voip-gateways"
+    ],
+    "group": "IP PBX"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "ucm6304a",
+    "sku": "UCM6304A",
+    "name": "Grandstream UCM6304A IP PBX, 1,000 Users, 4 FXS and 4 FXO",
+    "hub": "IP Telephony",
+    "subs": [
+      "ip-pbx-voip-gateways"
+    ],
+    "group": "IP PBX"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "ht802",
+    "sku": "HT802",
+    "name": "Grandstream HT802 2-Port Analog Telephone Adapter (ATA)",
+    "hub": "IP Telephony",
+    "subs": [
+      "ip-pbx-voip-gateways"
+    ],
+    "group": "ATAs and gateways"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "dp750",
+    "sku": "DP750",
+    "name": "Grandstream DP750 DECT VoIP Base Station, 5 Handsets",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "DECT phones"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "dp720",
+    "sku": "DP720",
+    "name": "Grandstream DP720 DECT Cordless HD Handset",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "DECT phones"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "guv3005",
+    "sku": "GUV3005",
+    "name": "Grandstream GUV3005 HD USB Headset with Busy Light",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "Headsets"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gsc3516",
+    "sku": "GSC3516",
+    "name": "Grandstream GSC3516 SIP Multicast Talk-Back Speaker",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "Paging and intercom"
+  },
+  {
+    "brand": "grandstream",
+    "slug": "gds3710",
+    "sku": "GDS3710",
+    "name": "Grandstream GDS3710 HD IP Video Door System with RFID",
+    "hub": "IP Telephony",
+    "subs": [],
+    "group": "Paging and intercom"
   }
 ]
