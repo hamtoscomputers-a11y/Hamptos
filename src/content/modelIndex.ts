@@ -198,5 +198,218 @@ export const MODEL_LINKS: ModelLink[] = [
       "poe-injectors-power"
     ],
     "group": "PoE injectors"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "u6-plus",
+    "sku": "U6+",
+    "name": "Ubiquiti UniFi U6+ Wi-Fi 6 Ceiling Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "u6-pro",
+    "sku": "U6-Pro",
+    "name": "Ubiquiti UniFi U6-Pro Wi-Fi 6 Ceiling Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "u7-lite",
+    "sku": "U7-Lite",
+    "name": "Ubiquiti UniFi U7-Lite Wi-Fi 7 Ceiling Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "u7-pro",
+    "sku": "U7-Pro",
+    "name": "Ubiquiti UniFi U7-Pro Wi-Fi 7 Tri-Band Ceiling Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "u7-pro-max",
+    "sku": "U7-Pro-Max",
+    "name": "Ubiquiti UniFi U7-Pro-Max Wi-Fi 7 Ceiling Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "u6-mesh",
+    "sku": "U6-Mesh",
+    "name": "Ubiquiti UniFi U6-Mesh Indoor/Outdoor Wi-Fi 6 Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Outdoor access points"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "u7-outdoor",
+    "sku": "U7-Outdoor",
+    "name": "Ubiquiti UniFi U7-Outdoor Wi-Fi 7 Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Outdoor access points"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "ubb",
+    "sku": "UBB",
+    "name": "Ubiquiti UniFi Building-to-Building Bridge (UBB) 60 GHz",
+    "hub": "Wireless",
+    "subs": [],
+    "group": "Wireless bridges"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "ucg-ultra",
+    "sku": "UCG-Ultra",
+    "name": "Ubiquiti UniFi Cloud Gateway Ultra (UCG-Ultra)",
+    "hub": "Routers & Firewalls",
+    "subs": [
+      "gateways"
+    ],
+    "group": "Cloud gateways"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "udm-pro",
+    "sku": "UDM-Pro",
+    "name": "Ubiquiti UniFi Dream Machine Pro (UDM-Pro) 10G Gateway",
+    "hub": "Routers & Firewalls",
+    "subs": [
+      "gateways"
+    ],
+    "group": "Cloud gateways"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "udm-se",
+    "sku": "UDM-SE",
+    "name": "Ubiquiti UniFi Dream Machine SE (UDM-SE) PoE Gateway",
+    "hub": "Routers & Firewalls",
+    "subs": [
+      "gateways"
+    ],
+    "group": "Cloud gateways"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "uxg-lite",
+    "sku": "UXG-Lite",
+    "name": "Ubiquiti UniFi Gateway Lite (UXG-Lite) Router",
+    "hub": "Routers & Firewalls",
+    "subs": [
+      "gateways"
+    ],
+    "group": "Gateways"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "usw-enterprise-24-poe",
+    "sku": "USW-Enterprise-24-PoE",
+    "name": "Ubiquiti UniFi Switch Enterprise 24 PoE (USW-Enterprise-24-PoE)",
+    "hub": "Network Switches",
+    "subs": [
+      "poe-switches",
+      "managed-switches"
+    ],
+    "group": "PoE switches"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "loco5ac",
+    "sku": "Loco5AC",
+    "name": "Ubiquiti airMAX NanoStation 5AC Loco (Loco5AC)",
+    "hub": "Wireless",
+    "subs": [],
+    "group": "airMAX outdoor radios"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "lbe-5ac-gen2",
+    "sku": "LBE-5AC-Gen2",
+    "name": "Ubiquiti airMAX LiteBeam 5AC Gen2 (LBE-5AC-Gen2)",
+    "hub": "Wireless",
+    "subs": [],
+    "group": "airMAX outdoor radios"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "pbe-5ac-gen2",
+    "sku": "PBE-5AC-Gen2",
+    "name": "Ubiquiti airMAX PowerBeam 5AC Gen2 (PBE-5AC-Gen2) Bridge",
+    "hub": "Wireless",
+    "subs": [],
+    "group": "airMAX outdoor radios"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "uacc-dac-sfp10",
+    "sku": "UACC-DAC-SFP10",
+    "name": "Ubiquiti UACC-DAC-SFP10 10G SFP+ Direct Attach Cable",
+    "hub": "Networking Accessories",
+    "subs": [
+      "fiber-media-converters"
+    ],
+    "group": "SFP modules and cables"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "uacc-om-mm-10g-d",
+    "sku": "UACC-OM-MM-10G-D",
+    "name": "Ubiquiti UACC-OM-MM-10G-D 10G Multi-Mode SFP+ Module",
+    "hub": "Networking Accessories",
+    "subs": [
+      "fiber-media-converters"
+    ],
+    "group": "SFP modules and cables"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "uacc-cm-rj45-mg",
+    "sku": "UACC-CM-RJ45-MG",
+    "name": "Ubiquiti UACC-CM-RJ45-MG 10G SFP+ to RJ45 Module",
+    "hub": "Networking Accessories",
+    "subs": [
+      "fiber-media-converters"
+    ],
+    "group": "SFP modules and cables"
+  },
+  {
+    "brand": "ubiquiti",
+    "slug": "u-poe-plus",
+    "sku": "U-PoE+",
+    "name": "Ubiquiti UniFi PoE+ Adapter 30 W (U-PoE+)",
+    "hub": "Networking Accessories",
+    "subs": [
+      "poe-injectors-power"
+    ],
+    "group": "PoE injectors"
   }
 ]

@@ -28,6 +28,7 @@ import { RUIJIE_BRAND, RUIJIE_PATH, REYEE_PRODUCTS, reyeePath } from "@/content/
 import { REYEE_LINKS } from "@/content/ruijieReyeeIndex"
 import { ReyeeProductBody, RuijieBrandBody, reyeeProductJsonLd, ruijieBrandJsonLd } from "@/pages/RuijieReyeePage"
 import { TPLINK_MODELS } from "@/content/models/tpLink"
+import { UBIQUITI_MODELS } from "@/content/models/ubiquiti"
 import { MODEL_LINKS } from "@/content/modelIndex"
 import { modelPath, type ModelProduct } from "@/content/models/types"
 import { ModelProductBody, modelProductJsonLd } from "@/pages/ModelProductPage"
@@ -215,7 +216,7 @@ export function ruijiePages() {
 }
 
 /** Static model pages, /brand/<brand>/<model> (src/content/models). One list per brand. */
-const MODEL_BRAND_DATA: Record<string, ModelProduct[]> = { "tp-link": TPLINK_MODELS }
+const MODEL_BRAND_DATA: Record<string, ModelProduct[]> = { "tp-link": TPLINK_MODELS, ubiquiti: UBIQUITI_MODELS }
 
 export function modelPages() {
   const all = Object.values(MODEL_BRAND_DATA).flat()
