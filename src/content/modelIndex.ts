@@ -411,5 +411,137 @@ export const MODEL_LINKS: ModelLink[] = [
       "poe-injectors-power"
     ],
     "group": "PoE injectors"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dgs-1100-08pv2",
+    "sku": "DGS-1100-08PV2",
+    "name": "D-Link DGS-1100-08PV2 8-Port Gigabit Easy Smart PoE Switch",
+    "hub": "Network Switches",
+    "subs": [
+      "poe-switches",
+      "smart-switches"
+    ],
+    "group": "PoE switches"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dgs-1510-28xmp",
+    "sku": "DGS-1510-28XMP",
+    "name": "D-Link DGS-1510-28XMP 24-Port PoE Stackable Smart Switch, 10G",
+    "hub": "Network Switches",
+    "subs": [
+      "poe-switches",
+      "managed-switches"
+    ],
+    "group": "PoE switches"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dap-x2810",
+    "sku": "DAP-X2810",
+    "name": "D-Link DAP-X2810 AX1800 Wi-Fi 6 Ceiling Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dap-x3060",
+    "sku": "DAP-X3060",
+    "name": "D-Link DAP-X3060 AX3000 Wi-Fi 6 Access Point, 2.5 GbE",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dap-2680",
+    "sku": "DAP-2680",
+    "name": "D-Link DAP-2680 AC1750 Wave 2 Dual-Band PoE Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Ceiling access points"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dap-3666",
+    "sku": "DAP-3666",
+    "name": "D-Link DAP-3666 AC1200 Wave 2 Outdoor PoE Access Point",
+    "hub": "Wireless",
+    "subs": [
+      "access-points"
+    ],
+    "group": "Outdoor access points"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dap-3712",
+    "sku": "DAP-3712",
+    "name": "D-Link DAP-3712 20 km Long Range Wireless AC Bridge",
+    "hub": "Wireless",
+    "subs": [],
+    "group": "Wireless bridges"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dsr-250v2",
+    "sku": "DSR-250V2",
+    "name": "D-Link DSR-250V2 Unified Services VPN Router, Dual WAN",
+    "hub": "Routers & Firewalls",
+    "subs": [
+      "routers"
+    ],
+    "group": "VPN routers"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dem-311gt",
+    "sku": "DEM-311GT",
+    "name": "D-Link DEM-311GT 1000BASE-SX Multi-Mode SFP Transceiver",
+    "hub": "Networking Accessories",
+    "subs": [
+      "fiber-media-converters"
+    ],
+    "group": "SFP modules"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dem-310gt",
+    "sku": "DEM-310GT",
+    "name": "D-Link DEM-310GT 1000BASE-LX Single-Mode SFP Module, 10 km",
+    "hub": "Networking Accessories",
+    "subs": [
+      "fiber-media-converters"
+    ],
+    "group": "SFP modules"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dem-432xt",
+    "sku": "DEM-432XT",
+    "name": "D-Link DEM-432XT 10GBASE-LR SFP+ Transceiver, 10 km",
+    "hub": "Networking Accessories",
+    "subs": [
+      "fiber-media-converters"
+    ],
+    "group": "SFP modules"
+  },
+  {
+    "brand": "d-link",
+    "slug": "dpe-301gi",
+    "sku": "DPE-301GI",
+    "name": "D-Link DPE-301GI Gigabit PoE+ Injector, 30 W",
+    "hub": "Networking Accessories",
+    "subs": [
+      "poe-injectors-power"
+    ],
+    "group": "PoE injectors"
   }
 ]
