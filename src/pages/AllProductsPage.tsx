@@ -719,7 +719,10 @@ const ProductsPage = () => {
     <Seo
       title={`${listingHeading} | Hamtos Computers UAE`}
       description={`Shop ${listingSubject} from Hamtos Computers, IT and networking hardware distributor in Dubai. Delivery across the UAE.`}
-      noindex={!!search}
+      // Every /products listing variant is noindex, follow: the prerendered
+      // /category/ hubs are the indexable listing pages. Google reported the
+      // ?category/?brand/?search variants as soft 404s and duplicates.
+      noindex
     />
     <div className="container mx-auto flex flex-col gap-6 px-4 py-6 lg:flex-row lg:gap-8">
       {/* Mobile Filter Button */}

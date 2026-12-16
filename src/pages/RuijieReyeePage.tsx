@@ -328,19 +328,8 @@ export const RuijieBrandPage = () => (
 
 export function reyeeProductJsonLd(p: ReyeeProduct) {
   const url = `${SITE_URL}${reyeePath(p)}`;
+  // No Product JSON-LD: quotation-only (same rule as src/lib/productSeo.ts).
   return [
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: p.name,
-      image: [p.image],
-      description: p.short,
-      sku: p.sku,
-      mpn: p.sku,
-      brand: { "@type": "Brand", name: "Ruijie" },
-      url,
-      // No Offer: quotation-only, no price shown (same rule as src/lib/productSeo.ts).
-    },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
