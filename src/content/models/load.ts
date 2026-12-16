@@ -3,6 +3,7 @@ import type { ModelProduct } from "./types"
 /** One chunk per brand, so a model page only downloads its own brand's data. */
 const LOADERS: Record<string, () => Promise<ModelProduct[]>> = {
   "tp-link": () => import("./tpLink").then((m) => m.TPLINK_MODELS),
+  ubiquiti: () => import("./ubiquiti").then((m) => m.UBIQUITI_MODELS),
 }
 
 export const hasModelBrand = (brand: string | undefined) => !!brand && brand in LOADERS
