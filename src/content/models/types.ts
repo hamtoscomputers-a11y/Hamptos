@@ -28,7 +28,8 @@ export interface ModelProduct {
   productInfo: [string, string][]
   hardware: [string, string][]
   software: [string, string][]
-  inBox: [string, string][]
+  /** Box contents: [item, quantity] pairs, or the item alone where the maker lists no quantity. */
+  inBox: (string | [string, string])[]
   faqs: { q: string; a: string }[]
   resources: { label: string; href: string }[]
   alt: string
