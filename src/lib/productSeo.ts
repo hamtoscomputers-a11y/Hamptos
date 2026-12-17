@@ -66,6 +66,40 @@ export function productH1(name: string, contentH1?: string): string {
   return fitName(contentH1 || displayProductName(name), H1_MAX_CHARS)
 }
 
+/**
+ * Old ERP marketing copy written for the UAE only ("…for small offices in
+ * Abu Dhabi", "24 port switch GCC solution"). HamtoS now serves the UAE and
+ * six African markets, so these lines make poor search snippets.
+ * "GCC" followed by a model number or "convergence"/"series" is the
+ * Grandstream GCC product line, not the Gulf region.
+ */
+const UAE_ONLY_COPY = /\b(Dubai|Abu Dhabi|Sharjah|UAE|Emirates)\b|\bGCC\b(?!\s*(?:\d|convergence|series))/i
+
+/** ERP descriptions too short (under 110 characters) or UAE-only get the neutral snippet instead. */
+export function needsNeutralDescription(desc: string): boolean {
+  const d = String(desc ?? "").replace(/\s+/g, " ").trim()
+  return d.length < 110 || UAE_ONLY_COPY.test(d)
+}
+
+/**
+ * A meta description built only from facts we hold for every product: its
+ * ERP name, its HamtoS subcategory, and how HamtoS sells (quotation only,
+ * delivery to the UAE and Africa). The longest version that fits 160
+ * characters / ~960 px wins; no specs, prices or stock are added.
+ */
+export function neutralDescription(name: string, categoryName?: string): string {
+  const n = String(name ?? "").replace(/\s+/g, " ").trim()
+  const range = categoryName ? `, part of the ${SITE_NAME} ${categoryName} range` : ` from ${SITE_NAME}`
+  const candidates = [
+    `${n}${range}. Delivery to the UAE and Africa, with bulk and project pricing on quotation.`,
+    `${n}${range}. Delivery to the UAE and Africa. Request a quotation.`,
+    `${n}. Delivery to the UAE and Africa, with bulk and project pricing on quotation from ${SITE_NAME}.`,
+    `${n}. Delivery to the UAE and Africa. Request a quotation from ${SITE_NAME}.`,
+  ]
+  for (const c of candidates) if (fitDescription(c) === c) return c
+  return fitDescription(candidates[candidates.length - 1])
+}
+
 export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   // One canonical URL per product: the name slug the product cards link to.
   // The same product also opens at its ERP code (/product/00294645); both
@@ -73,17 +107,19 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   const canonicalUrl = `${SITE_URL}/product/${createSlug(p.name || "")}`
   const name = displayProductName(p.name)
   const content = p.content
-  const seoDescription = fitDescription(
-    content?.metaDescription ||
-    toDescription(fixBrandSpelling(p.meta ?? ""), 400) ||
-    toDescription(fixBrandSpelling(p.overview ?? ""), 400) ||
-    toDescription(fixBrandSpelling(p.details ?? ""), 400) ||
-    toDescription(fixBrandSpelling(p.product_details ?? ""), 400) ||
-    `${name} from ${SITE_NAME}, supplier of business networking and IT hardware. Request a quotation.`,
-  )
   // Breadcrumbs point at the prerendered /category/ hub pages. The old
   // /products?category=<id> listing has no own head tags (SPA shell).
   const trail = categoryTrailFor(p.id)
+  const erpDescription =
+    toDescription(fixBrandSpelling(p.meta ?? ""), 400) ||
+    toDescription(fixBrandSpelling(p.overview ?? ""), 400) ||
+    toDescription(fixBrandSpelling(p.details ?? ""), 400) ||
+    toDescription(fixBrandSpelling(p.product_details ?? ""), 400)
+  const seoDescription = content?.metaDescription
+    ? fitDescription(content.metaDescription)
+    : erpDescription && !needsNeutralDescription(erpDescription)
+      ? fitDescription(erpDescription)
+      : neutralDescription(name, trail.at(-1)?.name)
   // No Product JSON-LD (16 Dec 2026, Ikshama's decision): HamtoS is
   // quotation-only, so there is no price, review or rating to give, and
   // Google flags Product markup without one of those as a critical

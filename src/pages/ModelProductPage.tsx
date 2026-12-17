@@ -445,14 +445,21 @@ export const ModelProductBody = ({ product: p, all }: { product: ModelProduct; a
             <div className="mt-5">
               <h3 className="text-[15px] font-semibold text-ink">In the box</h3>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {p.inBox.map(([item, qty]) => (
-                  <li
-                    key={item}
-                    className="rounded-full px-3 py-1 text-[13.5px] text-ink-body ring-1 ring-line"
-                  >
-                    {item} <span className="text-ink-grey">× {qty}</span>
-                  </li>
-                ))}
+                {p.inBox.map((entry) => {
+                  // D-Link, Ubiquiti and Grandstream list plain items with
+                  // no quantity; destructuring those strings printed single
+                  // letters ("G × W").
+                  const [item, qty] = typeof entry === "string" ? [entry, ""] : entry
+                  return (
+                    <li
+                      key={item}
+                      className="rounded-full px-3 py-1 text-[13.5px] text-ink-body ring-1 ring-line"
+                    >
+                      {item}
+                      {qty && <span className="text-ink-grey"> × {qty}</span>}
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           )}
