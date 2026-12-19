@@ -115,10 +115,13 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     toDescription(fixBrandSpelling(p.overview ?? ""), 400) ||
     toDescription(fixBrandSpelling(p.details ?? ""), 400) ||
     toDescription(fixBrandSpelling(p.product_details ?? ""), 400)
+  // fitDescription can cut long ERP copy back to its first sentence; when
+  // that leaves fewer than 110 characters, the neutral snippet is used too.
+  const fittedErp = erpDescription ? fitDescription(erpDescription) : ""
   const seoDescription = content?.metaDescription
     ? fitDescription(content.metaDescription)
-    : erpDescription && !needsNeutralDescription(erpDescription)
-      ? fitDescription(erpDescription)
+    : fittedErp && !needsNeutralDescription(erpDescription) && !needsNeutralDescription(fittedErp)
+      ? fittedErp
       : neutralDescription(name, trail.at(-1)?.name)
   // No Product JSON-LD (16 Dec 2026, Ikshama's decision): HamtoS is
   // quotation-only, so there is no price, review or rating to give, and
