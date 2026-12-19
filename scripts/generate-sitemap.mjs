@@ -133,7 +133,8 @@ async function main() {
 // When the API is unreachable the existing sitemap is kept, but static pages
 // added since it was written (the country pages) are still added to it.
 function addStaticToExisting() {
-  let xml = readFileSync(OUT, "utf8")
+  // <lastmod> is added again afterwards by scripts/sitemap-lastmod.mjs.
+  let xml = readFileSync(OUT, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/g, "")
   // Drop the ERP test products (noindex pages, see scripts/prerender.mjs).
   for (const slug of TEST_SLUGS) xml = xml.replace(`  <url><loc>${SITE}/product/${slug}</loc></url>\n`, "")
   // /products and /products?category=N answer with the homepage shell (homepage
