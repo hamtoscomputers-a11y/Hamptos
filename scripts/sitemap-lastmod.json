@@ -1,7 +1,7 @@
 {
  "https://hamtos.com/": {
-  "hash": "f39ed3de609bf88d5346ae32b8f0646f1d3bcdbf85ce902f8a502f7afe5bed28",
-  "lastmod": "2026-12-15"
+  "hash": "5f7b0908c19f49976cf9645c7548ec7fc31fef763c341c19dc8fc6a1702fc8f3",
+  "lastmod": "2026-12-20"
  },
  "https://hamtos.com/brand/d-link": {
   "hash": "322b4af82f40af6d5813570ccd3a8b29bd117248dcba9ccb8762a19c0c064cf4",
@@ -452,32 +452,32 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/category/network-switches": {
-  "hash": "2cb1f125bfc5dc0c0f5fdd244989b464bd4b24097d16e6b9b5c8a2bf46b36818",
-  "lastmod": "2026-12-16"
+  "hash": "786a3881337f0f33133bd0e3d34b2a66dbeca48eef8707bda061ae6a1d3eeaa5",
+  "lastmod": "2026-12-20"
  },
  "https://hamtos.com/category/network-switches/cloud-router-switches": {
-  "hash": "99655929f8d6973c64028e6ddcfea155ef1185c662acbc2d6ee388a4b75b01b0",
-  "lastmod": "2026-12-16"
+  "hash": "b8d567a00227a489029dfa2bf8b099136a8476c9518f998b52c92ee58c30b021",
+  "lastmod": "2026-12-20"
  },
  "https://hamtos.com/category/network-switches/core-aggregation-switches": {
-  "hash": "cff510c3c4c9dde99e1655846ae679a86f124d296f6b51295d48727461f4d21a",
-  "lastmod": "2026-12-16"
+  "hash": "2c8d167ced7e815d88936bee9472a4e723b3c7b56f4219830d083174bb720d37",
+  "lastmod": "2026-12-20"
  },
  "https://hamtos.com/category/network-switches/managed-switches": {
-  "hash": "f30ee90781eccf9ee943db909ab81ac1e4ec8789c1be23f46d5864129669da58",
-  "lastmod": "2026-12-16"
+  "hash": "390b8fc50de641cf0a72c849a7d3dc1e869702d758fcd4312560407e93ce44de",
+  "lastmod": "2026-12-20"
  },
  "https://hamtos.com/category/network-switches/poe-switches": {
-  "hash": "4cc8d4b1f968cf003a08ef5fec9e7b4cdd8d87740b5f4098724ecbb7b4abf703",
-  "lastmod": "2026-12-16"
+  "hash": "c8e89e653a47066fa310b28d2de7d2653d7aba03689e09b7a321a11bc5d1d231",
+  "lastmod": "2026-12-20"
  },
  "https://hamtos.com/category/network-switches/smart-switches": {
-  "hash": "0cd505b2a26c5a843f35439d89ebf57a0b6c35749079aa62f30fc023b811a554",
-  "lastmod": "2026-12-16"
+  "hash": "6b3a39e1b4ad3aee2be53ac1eaa7f11df22850c279de6e5835f32981e734264a",
+  "lastmod": "2026-12-20"
  },
  "https://hamtos.com/category/network-switches/unmanaged-switches": {
-  "hash": "df87bde7e200a07a849bc3d04331fc468c84df8b1da77153a7e9534078b9e846",
-  "lastmod": "2026-12-16"
+  "hash": "6beebafc718c6019afb955b3a56eb93a7d3a53d9195eff0979fbad1da80da962",
+  "lastmod": "2026-12-20"
  },
  "https://hamtos.com/category/networking-accessories": {
   "hash": "9f5832d1908015fbb89416dab5bd7c557ddec8fc5360164a442c2dcb05d25d21",
@@ -496,8 +496,8 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/category/routers-firewalls": {
-  "hash": "541f5ee1d3c28ec9300132a07a08aede76f4f2bbd1d5eba872677bd84fadd5f7",
-  "lastmod": "2026-12-16"
+  "hash": "692a6b137e99b43d84b4d1323c70f03417bfb04a079e582ffde4930ed604cea1",
+  "lastmod": "2026-12-20"
  },
  "https://hamtos.com/category/routers-firewalls/firewalls": {
   "hash": "a721a4a8ff180040fdba13da2b10733be21671ac48f1ee5489dadbebd7f2e986",

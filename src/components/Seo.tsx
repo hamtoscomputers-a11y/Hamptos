@@ -4,7 +4,7 @@ import { fitDescription, fitTitle } from "@/lib/textFit"
 
 export const SITE_URL = "https://hamtos.com"
 export const SITE_NAME = "Hamtos Computers"
-export const DEFAULT_TITLE = "Hamtos - IT & Networking Hardware Distributor in Dubai"
+export const DEFAULT_TITLE = "Hamtos - IT & Networking Hardware Distributor, UAE & Africa"
 export const DEFAULT_DESCRIPTION =
   "Switches, routers, firewalls, servers and access points from Huawei, MikroTik, Ubiquiti, D-Link and more. Delivered from Dubai to the UAE and Africa."
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`
