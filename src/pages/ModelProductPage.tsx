@@ -15,7 +15,7 @@ import Seo, { SITE_URL } from "@/components/Seo";
 import { COUNTRY_PAGES } from "@/content/countryPages";
 import { quoteHref } from "@/lib/quote";
 import { MODEL_BRANDS, modelPath, type ModelBrand, type ModelProduct } from "@/content/models/types";
-import { hasModelBrand, loadBrandModels } from "@/content/models/load";
+import { hasModelBrand, loadBrandModels, loadedBrandModels } from "@/content/models/load";
 
 /**
  * Static model pages, /brand/<brand>/<model>: models HamtoS supplies on
@@ -615,10 +615,13 @@ export const ModelProductBody = ({ product: p, all }: { product: ModelProduct; a
 
 export const ModelProductPage = () => {
   const { brandId, model } = useParams<{ brandId: string; model: string }>();
-  const [all, setAll] = useState<ModelProduct[] | null>(null);
+  // main.tsx loads the brand's models before a direct visit renders. State only
+  // triggers the re-render when they arrive later; the list is always this brand's.
+  const [, setLoadedBrand] = useState<string | null>(null);
+  const all = loadedBrandModels(brandId);
   useEffect(() => {
     let live = true;
-    if (hasModelBrand(brandId)) loadBrandModels(brandId!).then((m) => live && setAll(m));
+    if (hasModelBrand(brandId) && !loadedBrandModels(brandId)) loadBrandModels(brandId!).then(() => live && setLoadedBrand(brandId!));
     return () => {
       live = false;
     };

@@ -7,7 +7,7 @@ import Index from "./pages/Index";
 import ProductDetail from "./pages/ProductDetail";
 import MainLayout from './layout/MainLayout';
 import QuoteRequest from "@/pages/QuoteRequest";
-import BrandProductsPage, { LegacyBrandRedirect } from './pages/BrandProductsPage';
+import LegacyBrandRedirect from './pages/LegacyBrandRedirect';
 import TermsAndConditions from './pages/TermsAndConditions';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ReturnsAndRefundPolicy from './pages/ReturnsAndRefundPolicy';
@@ -15,18 +15,20 @@ import CountryLandingPage from './pages/CountryLandingPage';
 import { QuoteProvider } from "@/components/quote/QuoteDialog";
 import { HelmetProvider } from 'react-helmet-async';
 import Seo from '@/components/Seo';
-import { lazy, Suspense } from 'react';
-// Category pages carry the static category product list (~100 KB), so they
-// load as their own chunk instead of growing the main bundle.
-const CategoryPage = lazy(() => import('./pages/CategoryPage'));
-const PartnersPage = lazy(() => import('./pages/PartnersPage'));
-const RuijieBrandPage = lazy(() => import('./pages/RuijieReyeePage'));
-const ModelProductPage = lazy(() => import('./pages/ModelProductPage'));
-const ReyeeProductPage = lazy(() => import('./pages/RuijieReyeePage').then((m) => ({ default: m.ReyeeProductPage })));
+import { lazy } from 'react';
+import { lazyPage } from '@/lib/routeChunks';
+// Category and brand pages carry the static category product list (~120 KB), so
+// they load as their own chunks instead of growing the main bundle. main.tsx
+// waits for the chunk on a direct visit, so prerendered text stays on screen.
+const CategoryPage = lazyPage('category');
+const PartnersPage = lazyPage('partners');
+const RuijieBrandPage = lazyPage('ruijie');
+const ModelProductPage = lazyPage('model');
+const BrandProductsPage = lazyPage('brand');
+const ReyeeProductPage = lazyPage('reyeeModel');
 // Core Web Vitals: routes that are not prerendered landing pages (the
-// API-driven /products listing and the 404 page) load as their own chunks, so homepage, product, brand, country
-// and policy visitors download less JavaScript. Prerendered pages stay in
-// the entry bundle so their HTML is replaced without a blank frame.
+// API-driven /products listing and the 404 page) load as their own chunks, so homepage, product, country
+// and policy visitors download less JavaScript.
 const AllProductsPage = lazy(() => import('./pages/AllProductsPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 import { COUNTRY_PAGES } from '@/content/countryPages';
@@ -83,18 +85,18 @@ const App = () => (
               <Route path="/order-confirmation" element={<Navigate to="/get-quote" replace />} />
               <Route path="/product/:slug" element={<ProductDetail />} />
               <Route path="products" element={<AllProductsPage />} />
-              <Route path="/brand/ruijie-reyee" element={<Suspense fallback={<div className="min-h-[60vh]" />}><RuijieBrandPage /></Suspense>} />
-              <Route path="/brand/ruijie-reyee/:model" element={<Suspense fallback={<div className="min-h-[60vh]" />}><ReyeeProductPage /></Suspense>} />
+              <Route path="/brand/ruijie-reyee" element={<RuijieBrandPage />} />
+              <Route path="/brand/ruijie-reyee/:model" element={<ReyeeProductPage />} />
               <Route path="/brand/:brandId" element={<BrandProductsPage />} />
-              <Route path="/brand/:brandId/:model" element={<Suspense fallback={<div className="min-h-[60vh]" />}><ModelProductPage /></Suspense>} />
+              <Route path="/brand/:brandId/:model" element={<ModelProductPage />} />
               <Route path="/brand/:brandId/products" element={<LegacyBrandRedirect />} />
               <Route path="/get-quote" element={<><Seo title="Request a Quote | Hamtos Computers" description="Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai. Bulk order pricing, with delivery to the UAE and Africa." /><QuoteRequest /></>} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/returns-and-refund-policy" element={<ReturnsAndRefundPolicy />} />
-              <Route path="/category/:hubSlug" element={<Suspense fallback={<div className="min-h-[60vh]" />}><CategoryPage /></Suspense>} />
-              <Route path="/category/:hubSlug/:subSlug" element={<Suspense fallback={<div className="min-h-[60vh]" />}><CategoryPage /></Suspense>} />
-              <Route path="/partners" element={<Suspense fallback={<div className="min-h-[60vh]" />}><PartnersPage /></Suspense>} />
+              <Route path="/category/:hubSlug" element={<CategoryPage />} />
+              <Route path="/category/:hubSlug/:subSlug" element={<CategoryPage />} />
+              <Route path="/partners" element={<PartnersPage />} />
               {COUNTRY_PAGES.map((page) => (
                 <Route key={page.slug} path={`/${page.slug}`} element={<CountryLandingPage page={page} />} />
               ))}
