@@ -80,6 +80,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Switches connect every wired device on a network, from a few desks in a small office to the core of a campus. HamtoS lists unmanaged desktop switches, smart and fully managed models, PoE switches that power cameras, phones and access points, and aggregation switches with 10G uplinks.",
       "Choose a type below, or filter by brand. For a project with several switches, send your list and we will quote the whole order, with bulk pricing where it applies.",
     ],
+    guide: [
+      "Count the devices you need to connect now, then add room for growth. Running out of ports a year later is common.",
+      "Decide whether you need PoE. Cameras, VoIP phones and access points can take power from the switch instead of separate adapters.",
+      "Unmanaged switches suit small, flat networks. Once you need VLANs for guests, cameras or voice, look at smart or managed models.",
+      "For a multi-floor or multi-building site, plan the fibre uplinks between switches as well as the access ports.",
+    ],
     subs: [
       {
         slug: "poe-switches",
@@ -90,6 +96,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "PoE and PoE+ switches that power IP cameras, VoIP phones and access points over the network cable. Unmanaged, smart and managed models.",
         intro:
           "A PoE switch sends power and data over the same Ethernet cable, so IP cameras, VoIP phones and access points need no separate power supply. Check the PoE budget (total watts) and the number of PoE ports against the devices you plan to connect.",
+        guide: [
+          "PoE budget: add up the watts each device draws and compare the total with the switch's PoE budget. A PTZ camera or a Wi-Fi 7 access point can draw far more than a desk phone.",
+          "Standard: 802.3af gives up to 15.4 W per port, 802.3at (PoE+) up to 30 W and 802.3bt (PoE++) 60 W or more. Some outdoor radios use passive 24 V PoE, which needs a matching switch or injector.",
+          "Managed or unmanaged: a managed PoE switch can restart a frozen camera or access point remotely by turning its port off and on.",
+          "For CCTV, a switch with long-range (extend) mode can reach cameras up to about 250 m away at reduced speed. Check that the model you pick lists this.",
+        ],
       },
       {
         slug: "managed-switches",
@@ -100,6 +112,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Managed L2, L2+ and L3 switches with VLANs, QoS and remote management from Huawei, TP-Link Omada, Ubiquiti UniFi, D-Link and more.",
         intro:
           "Managed switches add VLANs, QoS, link aggregation, monitoring and, on Layer 3 models, routing between networks. They suit offices, hotels, schools and any network that needs separating traffic or central management.",
+        guide: [
+          "Layer 2 or Layer 3: Layer 2 switches handle VLANs and QoS, while Layer 3 models can also route between VLANs, which saves a separate router in larger offices and campuses.",
+          "Uplinks and stacking: check the number and speed of SFP or SFP+ uplink ports, and whether the model stacks if you expect to add switches later.",
+          "Management platform: Omada, UniFi and Huawei switches can be run from their own controller or cloud along with the rest of the network. Pick the family that matches the access points and gateways on the site.",
+          "Power: PoE versions of the same switch cost more, so choose them only where cameras, phones or access points connect.",
+        ],
       },
       {
         slug: "smart-switches",
@@ -110,6 +128,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Smart and easy smart switches with basic VLAN, QoS and monitoring through a web interface, from TP-Link, D-Link and Hikvision.",
         intro:
           "Smart switches sit between unmanaged and fully managed models: a web interface gives you VLANs, QoS and port monitoring without the full feature set, or cost, of an enterprise switch.",
+        guide: [
+          "Features: compare the VLAN, QoS and link aggregation support listed for each model. Smart switches cover the basics, and the exact list differs by brand and series.",
+          "Management: most are set up through a web page on the switch itself. Some, such as TP-Link Omada smart switches, can also be run from a controller together with the access points.",
+          "Uplinks: an SFP slot lets you link the switch to another building or a server room over fibre.",
+        ],
       },
       {
         slug: "unmanaged-switches",
@@ -120,6 +143,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Plug-and-play unmanaged switches, 5 to 48 ports, Fast Ethernet and Gigabit, desktop and rackmount, from TP-Link, D-Link, Hikvision and more.",
         intro:
           "Unmanaged switches are plug and play: no setup, no configuration. They are the simple way to add ports in a home office, a shop or a small business network.",
+        guide: [
+          "Ports and speed: count the devices you will plug in and leave a few spare. Gigabit is the normal choice now; Fast Ethernet (10/100) models suit only printers, phones and other slow devices.",
+          "Desktop or rackmount: switches with up to 8 or 16 ports usually sit on a desk or shelf, while 24 and 48 port models fit a 19-inch rack.",
+          "An unmanaged switch has no VLANs and no monitoring. If cameras, guest Wi-Fi and office PCs share it, a smart or managed switch lets you keep that traffic apart.",
+        ],
       },
       {
         slug: "core-aggregation-switches",
@@ -130,6 +158,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Core and aggregation switches with 10G SFP+ ports for backbones, server rooms and campus networks. Delivery to the UAE and Africa, bulk quotes.",
         intro:
           "Aggregation and core switches link access switches together and carry traffic to servers and the internet, usually over 10G SFP+ fibre or copper ports.",
+        guide: [
+          "Port mix: count the access switches, servers and storage that will connect, and the speed each needs, 1G, 10G or 25G.",
+          "Fibre or copper: SFP+ ports need modules or DAC cables that match the switch and the far end. Copper 10G ports use Cat6a cable over shorter runs.",
+          "Redundancy: dual power supplies, stacking or MLAG keep the network up when one unit fails. Not every model has these.",
+          "Layer 3 routing between VLANs is standard on most core switches; check the routing features if you plan to run OSPF or connect several sites.",
+        ],
       },
       {
         slug: "cloud-router-switches",
@@ -140,6 +174,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "MikroTik CRS Cloud Router Switches, from compact 10G models to 25G and 100G rackmount units. Delivery to the UAE and Africa, bulk orders on quote.",
         intro:
           "MikroTik's Cloud Router Switch (CRS) range combines switching with RouterOS features. Models run from small 10G switches to rackmount 25G and 100G units for ISP and data-centre work.",
+        guide: [
+          "RouterOS or SwOS: many CRS models can boot either. SwOS is simpler for plain switching; RouterOS gives the full feature set but takes more configuration.",
+          "Routing load: switching runs at full speed on the switch chip, but routing that the chip cannot offload falls back to the CPU and is much slower. For heavy routing, pair the CRS with a MikroTik router.",
+          "SFP modules: check which SFP, SFP+ or QSFP modules and DAC cables you need for each port before you order.",
+        ],
       },
     ],
   },
@@ -153,6 +192,12 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     intro: [
       "Routers and gateways connect your network to the internet and to other sites; firewalls protect it. HamtoS lists MikroTik Cloud Core Routers and RouterBOARD units, Ubiquiti UniFi gateways and EdgeRouters, and Huawei USG6000E firewalls.",
       "Pick a type below. If you need help sizing a gateway or firewall for your number of users, request a quotation and tell us about the site.",
+    ],
+    guide: [
+      "Internet lines: count your WAN connections. Two lines need a router or gateway with dual WAN and failover.",
+      "Users and throughput: the number of users and the speed of your internet line decide the size of gateway or firewall. Firewall throughput drops when inspection features are turned on, so compare those figures, not only the headline speed.",
+      "Licences: next-generation firewalls often need subscriptions for threat protection, URL filtering or support. Ask for these on the same quote.",
+      "Several sites: check the VPN features if branches need to connect to the head office.",
     ],
     subs: [
       {
