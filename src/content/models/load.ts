@@ -10,4 +10,13 @@ const LOADERS: Record<string, () => Promise<ModelProduct[]>> = {
 
 export const hasModelBrand = (brand: string | undefined) => !!brand && brand in LOADERS
 
-export const loadBrandModels = (brand: string): Promise<ModelProduct[]> => (LOADERS[brand] ? LOADERS[brand]() : Promise.resolve([]))
+const loaded: Record<string, ModelProduct[]> = {}
+
+/** The brand's models if their chunk has already loaded, so a page can render without an empty first frame. */
+export const loadedBrandModels = (brand: string | undefined): ModelProduct[] | undefined => (brand ? loaded[brand] : undefined)
+
+export async function loadBrandModels(brand: string): Promise<ModelProduct[]> {
+  if (!hasModelBrand(brand)) return []
+  loaded[brand] ??= await LOADERS[brand]()
+  return loaded[brand]
+}

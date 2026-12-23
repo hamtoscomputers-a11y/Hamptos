@@ -2,7 +2,6 @@ import { SITE_NAME, SITE_URL, toDescription } from "@/components/Seo"
 import { createSlug } from "@/lib/utils"
 import type { ProductContent } from "@/content/productContentTypes"
 import { displayProductName, fixBrandSpelling } from "@/lib/brands"
-import { categoryTrailFor } from "@/content/categories"
 import { fitDescription, fitName, H1_MAX_CHARS, TITLE_MAX_CHARS, TITLE_MAX_EM, textWidthEm } from "@/lib/textFit"
 
 /**
@@ -18,6 +17,12 @@ export interface ProductSeoInput {
    * by the caller so this module stays out of the copy's chunk.
    */
   content?: ProductContent
+  /**
+   * Category breadcrumb trail (categoryTrailFor in src/content/categories.ts),
+   * passed in for the same reason: that module carries the ~120 KB category
+   * product list, which must not end up in the entry bundle.
+   */
+  trail: { name: string; path: string }[]
   name: string
   code?: string
   image: string
@@ -109,7 +114,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   const content = p.content
   // Breadcrumbs point at the prerendered /category/ hub pages. The old
   // /products?category=<id> listing has no own head tags (SPA shell).
-  const trail = categoryTrailFor(p.id)
+  const trail = p.trail
   const erpDescription =
     toDescription(fixBrandSpelling(p.meta ?? ""), 400) ||
     toDescription(fixBrandSpelling(p.overview ?? ""), 400) ||

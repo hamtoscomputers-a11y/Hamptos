@@ -28,7 +28,6 @@ import RelatedCategories from "@/components/products/RelatedCategories"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
 import Seo from "@/components/Seo"
 import { buildProductSeo, displayProductName, productH1, TEST_PRODUCT_IDS } from "@/lib/productSeo"
-import { categoryTrailFor } from "@/content/categories"
 import { useProductContent } from "@/content/useProductContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
@@ -85,7 +84,7 @@ const ProductDetail = () => {
 
   // Phase 2 copy is a separate chunk; it loads alongside the product request.
   // Wait for it before rendering so the title and H1 do not change mid-view.
-  const { ready: contentReady, content } = useProductContent((data as any)?.id)
+  const { ready: contentReady, content, trail } = useProductContent((data as any)?.id)
 
   // Scroll to top when component mounts and when tab changes
   useEffect(() => {
@@ -172,6 +171,7 @@ const ProductDetail = () => {
   const seo = buildProductSeo({
     id: product.id,
     content,
+    trail,
     name: product.name,
     code: product.code,
     image: product.image,
@@ -223,7 +223,7 @@ const ProductDetail = () => {
                     Home
                   </Link>
                 </li>
-                {categoryTrailFor(product.id).map((c) => (
+                {trail.map((c) => (
                   <Fragment key={c.path}>
                     <li aria-hidden>›</li>
                     <li>

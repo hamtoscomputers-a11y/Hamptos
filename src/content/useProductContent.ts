@@ -1,18 +1,26 @@
 import { useEffect, useState } from "react"
 import type { ProductContent } from "./productContentTypes"
 
-type Lookup = (id: string | number | undefined | null) => ProductContent | undefined
+type Trail = { name: string; path: string }[]
+
+type Lookup = (id: string | number | undefined | null) => { content: ProductContent | undefined; trail: Trail }
+
+const NO_TRAIL: Trail = []
 
 // The Phase 2 copy is ~210 KB of source, so it is a separate chunk that only
-// the product page downloads (once, then cached). The prerender imports
-// productContent.ts directly, so raw HTML is unaffected.
+// the product page downloads (once, then cached). The category list behind the
+// breadcrumb trail (~120 KB) loads the same way, from the chunk the category
+// pages use. The prerender imports both directly, so raw HTML is unaffected.
 let lookup: Lookup | null = null
 let pending: Promise<Lookup> | null = null
 
 function loadLookup(): Promise<Lookup> {
   if (!pending) {
-    pending = import("./productContent").then((m) => {
-      lookup = m.getProductContent
+    pending = Promise.all([import("./productContent"), import("./categories")]).then(([copy, categories]) => {
+      lookup = (id) => ({
+        content: copy.getProductContent(id),
+        trail: categories.categoryTrailFor(id ?? undefined),
+      })
       return lookup
     })
   }
@@ -20,13 +28,15 @@ function loadLookup(): Promise<Lookup> {
 }
 
 /**
- * Returns `ready` once the copy chunk has loaded and `content` for the given
- * ERP product id (undefined when the product has no Phase 2 copy). Start it
+ * Returns `ready` once both chunks have loaded, `content` for the given ERP
+ * product id (undefined when the product has no Phase 2 copy) and the category
+ * breadcrumb `trail` (empty when the product is not in a category). Start it
  * as early as possible so it loads alongside the product API request.
  */
 export function useProductContent(id: string | number | undefined | null): {
   ready: boolean
   content: ProductContent | undefined
+  trail: Trail
 } {
   const [fn, setFn] = useState<Lookup | null>(() => lookup)
   useEffect(() => {
@@ -39,5 +49,5 @@ export function useProductContent(id: string | number | undefined | null): {
       alive = false
     }
   }, [fn])
-  return { ready: !!fn, content: fn ? fn(id) : undefined }
+  return fn ? { ready: true, ...fn(id) } : { ready: false, content: undefined, trail: NO_TRAIL }
 }

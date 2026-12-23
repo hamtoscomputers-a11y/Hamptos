@@ -207,9 +207,3 @@ const BrandProductsPage = () => {
 }
 
 export default BrandProductsPage
-
-/** Old /brand/<id>/products URLs: send them to the brand-name URL. */
-export const LegacyBrandRedirect = () => {
-  const { brandId } = useParams<{ brandId: string }>()
-  return <Navigate to={brandPath(brandId)} replace />
-}

@@ -18,7 +18,7 @@ import { getProductContent } from "@/content/productContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { COUNTRY_PAGES } from "@/content/countryPages"
 import { CountryLandingBody, countryJsonLd } from "@/pages/CountryLandingPage"
-import { CATEGORY_HUBS, hubPath, productsInHub, productsInSub, subPath } from "@/content/categories"
+import { CATEGORY_HUBS, categoryTrailFor, hubPath, productsInHub, productsInSub, subPath } from "@/content/categories"
 export { categoryTrailFor, relatedProductsFor } from "@/content/categories"
 import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
 import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
@@ -281,8 +281,8 @@ export const pages = {
       title: `${brandName} Products | Hamtos Computers`,
       description: `${brandName} networking and IT hardware from Hamtos Computers. Browse the range and request a quotation for your project.`,
     }),
-  product: (input: ProductSeoInput) => {
-    const seo = buildProductSeo({ ...input, content: input.content ?? getProductContent(input.id) })
+  product: (input: Omit<ProductSeoInput, "trail">) => {
+    const seo = buildProductSeo({ ...input, content: input.content ?? getProductContent(input.id), trail: categoryTrailFor(input.id) })
     const path = new URL(seo.canonical).pathname
     return {
       path,
