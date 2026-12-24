@@ -31,12 +31,18 @@ export const useProductById = (id: string, include?: string, options?: { enabled
   });
 };
 
+/** Shared by the hook below and the pre-render load in src/lib/routeChunks.tsx, so both use one cache entry. */
+export const productBySlugQuery = (slug: string, include?: string) => ({
+  queryKey: ['products', 'slug', slug, include],
+  queryFn: () => ProductService.getProductBySlug(slug, include),
+  // Long enough that the copy main.tsx loaded is not requested again on mount.
+  staleTime: 30 * 1000,
+});
+
 export const useProductBySlug = (slug: string, include?: string, options?: { enabled?: boolean }) => {
   return useQuery({
-    queryKey: ['products', 'slug', slug, include],
-    queryFn: () => ProductService.getProductBySlug(slug, include),
+    ...productBySlugQuery(slug, include),
     enabled: options?.enabled !== undefined ? options.enabled : !!slug,
-    staleTime: 0,
     refetchOnMount: true,
     refetchOnWindowFocus: true,
   });

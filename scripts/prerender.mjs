@@ -262,7 +262,11 @@ async function main() {
       `<nav aria-label="Breadcrumb">${crumbs.join(" &rsaquo; ")}</nav>` +
       `<h1>${esc(r.productH1(p.name, copy?.h1))}</h1>` +
       `<p><a href="${esc(r.quoteHref("ask-for-product", p.name))}">Ask for Quotation</a></p>` +
-      (copy ? copy.html : out.seo.description ? `<h2>About the ${esc(r.productH1(p.name))}</h2><p>${esc(out.seo.description)}</p>` : "") +
+      (copy
+        ? copy.html
+        : `<h2>About the ${esc(r.productH1(p.name))}</h2>` +
+          // The ERP excerpt and the snippet are the same text when the excerpt fits.
+          [...new Set([out.seo.excerpt, out.seo.description])].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("")) +
       (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(brandSlug(p.brand.id, p.brand.name))}">${esc(brandDisplayName(p.brand.name))}</a></p>` : "") +
       relatedHtml(r.relatedProductsFor(p.id).filter((q) => q.slug !== slug && renderedSlugs.has(q.slug)), r.categoryTrailFor(p.id).at(-1), `Similar to ${r.productH1(p.name, copy?.h1)}`) +
       `</main>`
