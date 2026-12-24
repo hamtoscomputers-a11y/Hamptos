@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import ProductDetail from "./pages/ProductDetail";
@@ -17,6 +17,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import Seo from '@/components/Seo';
 import { lazy } from 'react';
 import { lazyPage } from '@/lib/routeChunks';
+import { queryClient } from '@/lib/queryClient';
 // Category and brand pages carry the static category product list (~120 KB), so
 // they load as their own chunks instead of growing the main bundle. main.tsx
 // waits for the chunk on a direct visit, so prerendered text stays on screen.
@@ -32,24 +33,6 @@ const ReyeeProductPage = lazyPage('reyeeModel');
 const AllProductsPage = lazy(() => import('./pages/AllProductsPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 import { COUNTRY_PAGES } from '@/content/countryPages';
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      // Retries live in the axios layer (src/api/axios.ts), which also holds
-      // the concurrency gate — so a replay queues behind live traffic instead
-      // of adding to it. React-query's default is three more attempts per
-      // query, which against this API turns one overloaded moment into four
-      // times the requests that caused it.
-      retry: false,
-      // The catalogue does not change between page views. Without this every
-      // remount refetches the lot, so returning to the homepage reopens the
-      // same ~25 requests. Queries that genuinely need freshness — the
-      // category listing behind the product filters — set their own.
-      staleTime: 5 * 60 * 1000,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
 
 const App = () => (
   <HelmetProvider>
@@ -70,7 +53,7 @@ const App = () => (
                   land on a blank listing. The rest open the full listing, which
                   is always populated. Kept as redirects rather than deleted so
                   existing links and bookmarks still resolve. */}
-              <Route path="/network-switches" element={<Navigate to="/products?search=switch" replace />} />
+              <Route path="/network-switches" element={<Navigate to="/category/network-switches" replace />} />
               <Route path="/computers-laptops" element={<Navigate to="/products" replace />} />
               <Route path="/mobiles-tablets" element={<Navigate to="/products" replace />} />
               <Route path="/electronics" element={<Navigate to="/products" replace />} />

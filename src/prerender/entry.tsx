@@ -272,7 +272,7 @@ export const pages = {
   returns: () =>
     head("/returns-and-refund-policy", {
       title: "Returns and Refund Policy - Hamtos Computers",
-      description: "Returns and Refund Policy for Hamtos Computers: return eligibility, damaged or incorrect items, cancellations, refunds, exchanges and international returns.",
+      description: "How returns work at Hamtos Computers: what can be returned, damaged or incorrect items, cancellations, refunds, exchanges and international returns.",
     }),
   /** Test records still live in the ERP (ticket P0-05): noindex until they are switched off there. */
   noindex: (path: string, name: string) => head(path, { title: `${name} | Hamtos Computers`, noindex: true }),

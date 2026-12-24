@@ -14,7 +14,8 @@ const NO_TRAIL: Trail = []
 let lookup: Lookup | null = null
 let pending: Promise<Lookup> | null = null
 
-function loadLookup(): Promise<Lookup> {
+/** Loads both chunks. Also called before the first render on a direct product visit (src/lib/routeChunks.tsx). */
+export function loadProductContent(): Promise<Lookup> {
   if (!pending) {
     pending = Promise.all([import("./productContent"), import("./categories")]).then(([copy, categories]) => {
       lookup = (id) => ({
@@ -42,7 +43,7 @@ export function useProductContent(id: string | number | undefined | null): {
   useEffect(() => {
     if (fn) return
     let alive = true
-    loadLookup().then((l) => {
+    loadProductContent().then((l) => {
       if (alive) setFn(() => l)
     })
     return () => {

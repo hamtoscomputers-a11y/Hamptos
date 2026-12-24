@@ -1,5 +1,8 @@
 import { createElement, lazy, Suspense, useState, type ComponentType } from "react"
 import { loadBrandModels } from "@/content/models/load"
+import { loadProductContent } from "@/content/useProductContent"
+import { productBySlugQuery } from "@/api/hooks/useProducts"
+import { queryClient } from "@/lib/queryClient"
 
 /**
  * Page chunks that are loaded on demand, and which URL needs which chunk.
@@ -55,11 +58,42 @@ export function routeChunkFor(pathname: string): ChunkName | null {
   return null
 }
 
+/** The relations the product page asks the ERP for; part of the cache key. */
+export const PRODUCT_INCLUDE = "brand,category,photos"
+
+/** Longest a slow ERP may hold back the first render of a product page. */
+const PRODUCT_WAIT_MS = 4000
+
+/** The slug of a /product/<slug> path, or null. */
+function productSlugFor(pathname: string): string | null {
+  const [first, slug, ...rest] = pathname.split("/").filter(Boolean)
+  if (first !== "product" || !slug || rest.length) return null
+  try {
+    return decodeURIComponent(slug)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Loads the product and its copy before the first render, so the prerendered
+ * text stays on screen instead of giving way to "Loading product details...".
+ * After PRODUCT_WAIT_MS the app mounts anyway and shows its loading state.
+ */
+async function preloadProduct(slug: string): Promise<void> {
+  await Promise.race([
+    Promise.all([queryClient.prefetchQuery(productBySlugQuery(slug, PRODUCT_INCLUDE)), loadProductContent()]),
+    new Promise((resolve) => setTimeout(resolve, PRODUCT_WAIT_MS)),
+  ])
+}
+
 /** Resolves when the page's chunk is ready. Never rejects: on a failed download the app still mounts. */
 export async function preloadRouteChunk(pathname: string): Promise<void> {
+  const slug = productSlugFor(pathname)
   const name = routeChunkFor(pathname)
-  if (!name) return
+  if (!slug && !name) return
   try {
+    if (slug) return await preloadProduct(slug)
     // A model page also needs its brand's model data (src/content/models).
     const brand = name === "model" ? pathname.split("/").filter(Boolean)[1] : null
     await Promise.all([loadChunk(name), brand ? loadBrandModels(brand) : null])

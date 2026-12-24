@@ -41,6 +41,8 @@ export interface ProductSeoInput {
 export interface ProductSeo {
   title: string
   description: string
+  /** The opening of the ERP description, for the prerendered page body. Empty when there is none or it is UAE-only copy. */
+  excerpt: string
   canonical: string
   image?: string
   jsonLd: Record<string, unknown>[]
@@ -122,10 +124,12 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     toDescription(fixBrandSpelling(p.product_details ?? ""), 400)
   // fitDescription can cut long ERP copy back to its first sentence; when
   // that leaves fewer than 110 characters, the neutral snippet is used too.
+  // The same goes for copy whose first sentence is too long for a snippet: it
+  // would end mid-sentence on "…", with no model, delivery or quote message.
   const fittedErp = erpDescription ? fitDescription(erpDescription) : ""
   const seoDescription = content?.metaDescription
     ? fitDescription(content.metaDescription)
-    : fittedErp && !needsNeutralDescription(erpDescription) && !needsNeutralDescription(fittedErp)
+    : fittedErp && !fittedErp.endsWith("…") && !needsNeutralDescription(erpDescription) && !needsNeutralDescription(fittedErp)
       ? fittedErp
       : neutralDescription(name, trail.at(-1)?.name)
   // No Product JSON-LD (16 Dec 2026, Ikshama's decision): HamtoS is
@@ -146,6 +150,7 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
   return {
     title: content?.metaTitle ? fitName(content.metaTitle, TITLE_MAX_CHARS, TITLE_MAX_EM) : productTitle(name),
     description: seoDescription,
+    excerpt: fittedErp && !needsNeutralDescription(erpDescription) ? fittedErp : "",
     canonical: canonicalUrl,
     image: p.image.startsWith("http") ? p.image : undefined,
     jsonLd,

@@ -28,6 +28,7 @@ import RelatedCategories from "@/components/products/RelatedCategories"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
 import Seo from "@/components/Seo"
 import { buildProductSeo, displayProductName, productH1, TEST_PRODUCT_IDS } from "@/lib/productSeo"
+import { PRODUCT_INCLUDE } from "@/lib/routeChunks"
 import { useProductContent } from "@/content/useProductContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
@@ -49,7 +50,7 @@ const ProductDetail = () => {
   const stateData = location.state as { productData?: any; productId?: string } | null
   const productId = stateData?.productId
   const passedProductData = stateData?.productData
-  const include = "brand,category,photos"
+  const include = PRODUCT_INCLUDE
 
   const byId = useProductById(productId || "", include, {
     enabled: !passedProductData && !!productId,
@@ -98,7 +99,7 @@ const ProductDetail = () => {
 
   // Show loading only if we're fetching and don't have passed data
   if ((isLoading && !passedProductData) || (data && !contentReady))
-    return <div className="container mx-auto px-4 py-8 text-center text-gray-600">Loading product details...</div>
+    return <div className="container mx-auto min-h-screen px-4 py-8 text-center text-gray-600">Loading product details...</div>
   if ((error || !data) && !passedProductData) {
     console.error('Product detail error:', { error, responseData, data, productId, slug })
     return (
