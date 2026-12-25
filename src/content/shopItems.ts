@@ -1,0 +1,99 @@
+import {
+  CATEGORY_HUBS,
+  CATEGORY_PRODUCTS,
+  brandNameOf,
+  productsInHub,
+  productsInSub,
+  type CategoryHub,
+  type CategoryProduct,
+  type SubCategory,
+} from "@/content/categories"
+import { brandCategories, brandProducts, type BrandPage } from "@/content/brandPages"
+import { reyeeLinksInHub, reyeeLinksInSub } from "@/content/ruijieReyeeIndex"
+import { MODEL_LINKS } from "@/content/modelIndex"
+import { MODEL_BRANDS, modelPath } from "@/content/models/types"
+import { productFacets, type ProductFacets } from "@/lib/productFacets"
+import type { ShopCardProduct } from "@/components/ShopCard"
+
+/** One row of a product listing, whichever source it comes from. */
+export interface ListItem extends ShopCardProduct {
+  brand: string
+  facets: ProductFacets
+  /** Product types, for listings that offer them as a filter (brand pages). */
+  types?: string[]
+}
+
+const erpItem = (p: CategoryProduct) => ({
+  id: p.id,
+  name: p.name,
+  href: `/product/${p.slug}`,
+  image: p.image,
+  brand: brandNameOf(p.brandId),
+  cats: p.cats,
+})
+
+const modelItem = (m: (typeof MODEL_LINKS)[number], hubSlug: string) => ({
+  name: m.name,
+  href: modelPath(m),
+  image: `/images/models/${m.brand}/${m.slug}.webp`,
+  brand: MODEL_BRANDS[m.brand].name,
+  cats: m.subs.map((x) => `${hubSlug}/${x}`),
+})
+
+const withFacets = <T extends { name: string; cats: string[] }>(i: T) => ({ ...i, facets: productFacets(i.name, i.cats) })
+
+/**
+ * Everything the page lists: the ERP products first, then the models HamtoS
+ * supplies on quotation that live on static pages (Omada, UniFi, D-Link,
+ * Grandstream and Ruijie Reyee). A buyer has no reason to see two lists.
+ */
+export function categoryItems(hub: CategoryHub, sub: SubCategory | null): ListItem[] {
+  const erp = (sub ? productsInSub(hub, sub) : productsInHub(hub)).map(erpItem)
+  const models = MODEL_LINKS.filter((m) => (m.hub === hub.name || m.hub === hub.h1) && (!sub || m.subs.includes(sub.slug))).map((m) =>
+    modelItem(m, hub.slug),
+  )
+  const reyee = (sub ? reyeeLinksInSub(sub.slug, hub.name, hub.h1) : reyeeLinksInHub(hub.name, hub.h1)).map((m) => ({
+    name: m.name,
+    href: `/brand/ruijie-reyee/${m.slug}`,
+    image: m.image,
+    brand: "Ruijie Reyee",
+    cats: (m.subs ?? []).map((x) => `${hub.slug}/${x}`),
+  }))
+  return [...erp, ...models, ...reyee].map(withFacets)
+}
+
+/** A brand's ERP products (newest first), then its models on static pages, each with its product types. */
+export function brandItems(brand: BrandPage): ListItem[] {
+  const typeOf = new Map<string, string>(CATEGORY_HUBS.flatMap((h) => h.subs.map((x) => [`${h.slug}/${x.slug}`, x.name] as const)))
+  const models = MODEL_LINKS.filter((m) => m.brand === brand.slug).map((m) =>
+    modelItem(m, CATEGORY_HUBS.find((h) => h.name === m.hub || h.h1 === m.hub)?.slug ?? ""),
+  )
+  return [...brandProducts(brand).map(erpItem), ...models].map((i) => ({
+    ...withFacets(i),
+    brand: brand.name,
+    types: i.cats.map((c) => typeOf.get(c)).filter((x): x is string => Boolean(x)),
+  }))
+}
+
+/** The brand's product types with a cover photo, most products first. Counts match the page's listing. */
+export const brandTypes = (brand: BrandPage) => {
+  const items = brandItems(brand)
+  return brandCategories(brand)
+    .map((c) => {
+      const own = items.filter((i) => i.types?.includes(c.sub.name))
+      return { name: c.sub.name, href: c.href, count: own.length, image: own.find((i) => i.image)?.image }
+    })
+    .sort((a, b) => b.count - a.count)
+}
+
+/** Listed products by slug, in the order asked for; unknown slugs are left out. */
+export const itemsBySlug = (slugs: string[]) =>
+  slugs.flatMap((slug) => CATEGORY_PRODUCTS.filter((p) => p.slug === slug).slice(0, 1).map(erpItem))
+
+/** First product photo of a category path ("/category/hub" or "/category/hub/sub"). */
+export function coverFor(href: string): string | undefined {
+  const [, hubSlug, subSlug] = href.split("/").filter(Boolean)
+  const hub = CATEGORY_HUBS.find((h) => h.slug === hubSlug)
+  if (!hub) return undefined
+  return categoryItems(hub, hub.subs.find((x) => x.slug === subSlug) ?? null).find((p) => p.image)?.image
+}

@@ -133,7 +133,7 @@ export function brandPages() {
       }),
       body: renderToString(
         <StaticRouter location={path}>
-          <BrandBody brand={brand} />
+          <BrandBody brand={brand} showAll />
         </StaticRouter>,
       ),
     }

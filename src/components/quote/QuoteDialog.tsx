@@ -39,6 +39,14 @@ const SOURCE_LABELS: Record<string, string> = {
   "product-panel": "Form on the product page",
   "category-panel": "Form on a category page",
   "listing-panel": "Form on the product listing",
+  "brand-panel": "Form on a brand page",
+  "country-panel": "Form on a country page",
+  "partners-panel": "Form on the Partners page",
+  "category-help": "Asked for a recommendation (category page)",
+  "listing-help": "Asked for a recommendation (product listing)",
+  "category-no-match": "Search with no match (category page)",
+  "listing-no-match": "Search with no match (product listing)",
+  "product-not-found": "Product page that did not load",
 }
 
 const emptyForm = { full_name: "", phone: "", email: "", whatsapp: "", notes: "" }

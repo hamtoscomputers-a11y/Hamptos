@@ -4,7 +4,7 @@
   "lastmod": "2026-12-20"
  },
  "https://hamtos.com/brand/d-link": {
-  "hash": "cfc00f9c32e6eb7773da205af3ffd4a24b1db80b2ad9cb4e8d758bfea4fdf14f",
+  "hash": "0687887ffd89c67566fc5e5cdf1b343ccffddfc772a4a56784664135c5598fab",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/d-link/dap-2680": {
@@ -56,11 +56,11 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/dahua": {
-  "hash": "b42e42a3fe4b54e56b1e75387c87c7d1679b57896f0eb6684afc1a0ed40f3c88",
+  "hash": "a1866253142777a7aa22368de27e8c8b7c4dc01f2ba20611804c440fbdb3931b",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/grandstream": {
-  "hash": "c2636c0db697559655ccefac8c378935d12d2b43f3d8f0ee4e10fc296f929a29",
+  "hash": "d4269600335e6dc74f446e07762899d4f4ed78ef3a27c11265e6d8031d93b32e",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/grandstream/dp720": {
@@ -148,15 +148,15 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/hikvision": {
-  "hash": "de511fdf8a5b1761628bf9ede56a9946254ced936950a763bf760cb16f845c6a",
+  "hash": "87fe4a412bbc5b36e092449040010b23f789c2845b72e9d36d06ccb7a9e6e69a",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/huawei": {
-  "hash": "6ae68ee05be423979709c8b39d8565d40d0c90ef79253ab0678108e6fb00b435",
+  "hash": "5ff0c85c5747c2bd502f076533b58f3f06898e07ad0f6e1a70efd07993885462",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/mikrotik": {
-  "hash": "51b0eadd5c610d8a61d9daea8df2a0c1205d96e049578faa25a991ebb7e9a173",
+  "hash": "9bb5f3c511e0e278d64f3f0a40709b7abf21150af751f1744e4b6ab74383d880",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/ruijie-reyee": {
@@ -284,7 +284,7 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/tp-link": {
-  "hash": "63d6fd34a231ab40c4ef9675bf62b8ffa079b0c8b44be7d8d48bf54ea1811208",
+  "hash": "36db59ca935277f96b6d142d5ea1e98809a3c7dfb805370606f1bd93fe72ef43",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap211-bridge-kit": {
@@ -360,7 +360,7 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/brand/ubiquiti": {
-  "hash": "38e93b0507f198ea1aed067b3049b14b4942268f098fc1b5e53fa34ee54198e8",
+  "hash": "2933ea7b39d5c41310b570d35994046a63c075048355dc1b133e2ba75a6804b1",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/ubiquiti/lbe-5ac-gen2": {
@@ -444,87 +444,87 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/category/ip-telephony": {
-  "hash": "784c628dfa1211bc80544ff34193c00841629b2acd2819ebddf0529ed0d56c33",
+  "hash": "ced5454f3a50d6fa26f4ac10afe27848fd2b0c151d2bbf93f8cc1850c775bd54",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/ip-telephony/ip-pbx-voip-gateways": {
-  "hash": "1d8e2a813344b2b6ef626367c341c3f7a78df0f410b1616719e3fec8d3977010",
+  "hash": "dfe1b16fb4c5c7a44bc3bc5fef8977cb5155ec4949d736b18687a29beb7b221b",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches": {
-  "hash": "edf8355113d1bab050752d807f0d3cb87233bfbe1a43b10229ed0ba0c418e7a6",
+  "hash": "6f3f2bbffd86756a774157d0ccb78508e4b3e7bf65566bfb7ed2b64da7567155",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/cloud-router-switches": {
-  "hash": "6561362a96fc94b6814ebb9cecf3ddc382ffed2db4d26af64eaf7c4240a8e790",
+  "hash": "bca4ca96fb99cef32bcc49250faec5025efac9aac42ac0dc0d9d41aefc888acf",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/core-aggregation-switches": {
-  "hash": "c6fda6307d2a4591919e1bc15d94506e2175d9397ea7984e1c7d5955d5805331",
+  "hash": "7a2c413379e0ef6513f80e4a8778da9f14b888b25d7b2ee801748db697f3af32",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/managed-switches": {
-  "hash": "543a795b86e8d6076038e34a3e8e7f4cb668a3171c117673b8f4daa3249266b6",
+  "hash": "1cbdf58bf9e98a39ee12de3933f1a98907d815d90d1bbc4a0d6d46d66dcde5bb",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/poe-switches": {
-  "hash": "bc842a5d9ef23a28f78486b5704e5dff5d91713ab0ebe6989192d9e2f19ea114",
+  "hash": "1269b94cf629ebcb3b281987e9f7ce3496762d72a54a5b202d75cc511c93faa2",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/smart-switches": {
-  "hash": "ef668c087650ccf63f0d5067d5e8f432bc991790d84a239fb60c0d7cde15dea7",
+  "hash": "b4cb8ff3a9ccd9a4e1457f602b7af47cba554d28870f4805da08266e01dfea87",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/unmanaged-switches": {
-  "hash": "cd7be09bf349ccaf30b207016790441d84d6f58bdcb3d8278e97242dd3ab5fa9",
+  "hash": "af29932c9fede484298940ea6a4de5b859a2cf0007607c278dbd9cd1cb91cf3d",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/networking-accessories": {
-  "hash": "5fb7949f52f01706932019e67695b8bd53012a2b30b82c8f2adf6328b0c78ab6",
+  "hash": "61ce192c64a66f2c6afdd9ebf8f8ba44ac4abd3e6acb3ae84504aa45e518a8f4",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/networking-accessories/fiber-media-converters": {
-  "hash": "7e45880ce39668ab8a422ebb924b1c39ae85a369f8b51962961f20b06a7fd90d",
+  "hash": "a8f9217bc8b4a890aa289dadf79be366a9a780b31d3d0e520e912f9df3a1c071",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/networking-accessories/other-accessories": {
-  "hash": "da0a3d90a80a95ec39e4c724b6f4fb610cd01c4cd110c1b2afd5ccea14d55a5a",
+  "hash": "0fdb69446967b56d0eec3f2f3f4dae28ed7ff73b7a92aac470658a701b087f40",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/networking-accessories/poe-injectors-power": {
-  "hash": "291eaeadf4433c3abe6bd08e66241b0c432b8f8aa42fff37da9ae997eaaa8cb1",
+  "hash": "4b85f37254d8b4b3e7bb590757af12bb956d302107b09c13e33095527efc0705",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/routers-firewalls": {
-  "hash": "9b6a08a99e5eab2b8c86690c65014dad56e2531d2ab7d3a63982b262c9cbad95",
+  "hash": "e61b3b894996ae75170fb7800e76e90871bc64e255f285e13d9df95a0b737a0e",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/routers-firewalls/firewalls": {
-  "hash": "e76cd98bdcee4e9f0f54ad9f4fefef15fc0d819c59427c385935be7b86eab3b8",
+  "hash": "74a99dfdc8a327ccdb9cb16963cb4bf2ed24719fd83a7e8c3e7e9d0d687a3484",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/routers-firewalls/gateways": {
-  "hash": "74fc7b516e004783b999b73dd846bd99fa32e3086509b5844c0b41a5e304c079",
+  "hash": "590da66f1a27d515fc7c1cd0fdfe0b64c4810703f85235182d89d635ff8e109a",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/routers-firewalls/routers": {
-  "hash": "4a8d967e6e369a0fa41be766525c61ab0a9928a8cfb474b00e659bbae1c3b3b9",
+  "hash": "42012e532e9692e9882f2157201bcab6500063db4970c9a09c024912f1db51e1",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/wireless": {
-  "hash": "789d55feec2ba1f575ede2620126d69ea1396fec9ae607a2f8e28202dd88821e",
+  "hash": "d746357d974946e3a4f711552be4986e4b4bb3fcbe7795e85d6be967c17a0bf9",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/wireless/access-points": {
-  "hash": "6c19f9764c4ab8cbdba597910b44877d7a68dd1d818ec9ce10a7036ff156671c",
+  "hash": "f9a54d19e738867ea1aa1f57aeb8ca4928ee92bd971e5143490b8ebf5bb2cae6",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/wireless/controllers": {
-  "hash": "414384648af481687ba84ea4ee55cecf5ea0e939d16fb6b0c1fcfa676cbad5cb",
+  "hash": "2637eaaf59ea70694ef77e1b8674db2084641e37d8e9deca8b896fe6d63b16ec",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/ethiopia": {
-  "hash": "84c4aaa44a9794e9b86f3baabd1b8d3509d43d49d28fa89beb9594f7d35b08f8",
+  "hash": "5a36390c2385148024480a589f3fa50856f154981d9a360677a053bba1547c86",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/get-quote": {
@@ -532,19 +532,19 @@
   "lastmod": "2026-12-15"
  },
  "https://hamtos.com/ghana": {
-  "hash": "d569e0b0b6c85d6f85a9f448a2a15073a99325e77d9461d0037a586c310b91d5",
+  "hash": "2d66dad3d5d0c4a228f3d1749cd2ef12af30a12526bb9da173933ab99eafa67d",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/kenya": {
-  "hash": "768ae59dfdcef2cdfaa125cbf7aa2d40685a4d2caafb0f54f1012c780276ff02",
+  "hash": "9b2ba57229a73642af299ef5505570484a37d6e5124baa290a7c8f4b0b2ca618",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/nigeria": {
-  "hash": "35ed3df574ed0e410eea3f4ba4528ea58798432818fe3f5d401f1b6b4e5509bf",
+  "hash": "08b33a3919c19811e880fd45d11c1103b76e71457020e21d9a6c23b5f6f6e5f5",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/partners": {
-  "hash": "dec8b0bb4a5a8f52bb087f1644aa23b8345b0cfc5734194310d0b562a05f9991",
+  "hash": "44ec352d19eae6c5e827ff153342cd0a97658096539340ac267118b016439724",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/privacy-policy": {
@@ -2252,7 +2252,7 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/tanzania": {
-  "hash": "c4b4eadf0c7a5607ce9801b9b2341db4e11d1124366bb42026c6518decfc6fbe",
+  "hash": "541c76777a4fbb51e32ea9e15e5a11558c6f301a877f32aa33b26aa5a207224f",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/terms-and-conditions": {
@@ -2260,7 +2260,7 @@
   "lastmod": "2026-12-14"
  },
  "https://hamtos.com/uganda": {
-  "hash": "990fe781ba0ff48ecc0a6d0b93d455f90d59c2090accff2a387517d4d3214a3f",
+  "hash": "d12aed647049b220bf1759bd771aae59c7a5309dff45b3abd06573e3c1e59e87",
   "lastmod": "2026-12-25"
  }
 }
