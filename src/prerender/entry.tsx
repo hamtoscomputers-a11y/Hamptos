@@ -23,6 +23,7 @@ import { CATEGORY_HUBS, categoryTrailFor, hubPath, productsInHub, productsInSub,
 export { categoryTrailFor, relatedProductsFor } from "@/content/categories"
 import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
 import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
+import { priceNoteProductSlugs } from "@/content/priceNote"
 import { BRAND_PAGES, brandProducts } from "@/content/brandPages"
 import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
 import { RUIJIE_BRAND, RUIJIE_PATH, REYEE_PRODUCTS, reyeePath } from "@/content/ruijieReyee"
@@ -99,7 +100,7 @@ export function categoryPages() {
       const path = sub ? subPath(hub, sub) : hubPath(hub)
       return {
         route: path.slice(1),
-        productSlugs: (sub ? productsInSub(hub, sub) : productsInHub(hub)).map((p) => p.slug),
+        productSlugs: [...(sub ? productsInSub(hub, sub) : productsInHub(hub)).map((p) => p.slug), ...priceNoteProductSlugs((sub ?? hub).priceNote)],
         head: head(path, {
           title: sub ? sub.metaTitle : hub.metaTitle,
           description: sub ? sub.metaDescription : hub.metaDescription,
@@ -123,7 +124,7 @@ export function brandPages() {
     return {
       route: path.slice(1),
       brandId: brand.brandId,
-      productSlugs: brandProducts(brand).map((p) => p.slug),
+      productSlugs: [...brandProducts(brand).map((p) => p.slug), ...priceNoteProductSlugs(brand.priceNote)],
       head: head(path, {
         title: brand.metaTitle,
         description: brand.metaDescription,

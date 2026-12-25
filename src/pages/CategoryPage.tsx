@@ -17,6 +17,7 @@ import {
   type SubCategory,
 } from "@/content/categories"
 import { reyeeLinksInHub, reyeeLinksInSub } from "@/content/ruijieReyeeIndex"
+import { PriceNoteSection } from "@/components/PriceNoteBlock"
 import { MODEL_LINKS } from "@/content/modelIndex"
 import { MODEL_BRANDS, modelPath } from "@/content/models/types"
 
@@ -157,7 +158,7 @@ const ProductList = ({ products, label, showAll = false }: { products: CategoryP
   return (
     <section aria-labelledby="products-heading" className="container mx-auto px-4 pt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="products-heading" className="text-[20px] font-semibold text-ink">
+        <h2 id="products-heading" className="scroll-mt-24 text-[20px] font-semibold text-ink">
           {label}
         </h2>
         <p className="tabular text-[13px] text-ink-grey">
@@ -325,6 +326,7 @@ const OtherHubs = ({ current }: { current: string }) => (
 export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; sub: SubCategory | null; showAll?: boolean }) => {
   const products = sub ? productsInSub(hub, sub) : productsInHub(hub)
   const title = sub ? sub.h1 : hub.h1
+  const priceNote = (sub ?? hub).priceNote
   return (
     <div className="pb-10">
       <section className="container mx-auto px-4 pt-6 md:pt-8">
@@ -336,6 +338,17 @@ export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; 
               {p}
             </p>
           ))}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link
+            to={quoteHref(title)}
+            className="inline-flex h-10 items-center rounded-full bg-brand-700 px-5 text-[14px] font-semibold text-white hover:bg-brand-600"
+          >
+            Get a quote
+          </Link>
+          <a href="#products-heading" className="inline-flex h-10 items-center rounded-full px-5 text-[14px] font-semibold text-ink ring-1 ring-line hover:ring-brand-300">
+            See {products.length} products
+          </a>
         </div>
       </section>
 
@@ -350,6 +363,8 @@ export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; 
         label={sub ? `All ${sub.name.toLowerCase()}` : `All ${hub.name.toLowerCase()}`}
         showAll={showAll}
       />
+
+      {priceNote && <PriceNoteSection note={priceNote} quoteHref={quoteHref(title)} />}
 
       {(sub ? sub.guide : hub.guide)?.length ? <BuyingGuide title={title} points={(sub ? sub.guide : hub.guide) ?? []} /> : null}
 

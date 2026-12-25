@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom"
 import Seo, { SITE_URL } from "@/components/Seo"
+import { PriceNoteBody } from "@/components/PriceNoteBlock"
 import PdpSection from "@/components/products/PdpSection"
 import { COUNTRY_PAGES, RUIJIE_REYEE_PATH, deliveryFacts, getCountryPage, quoteHref, type CountryPage } from "@/content/countryPages"
 
@@ -92,6 +93,10 @@ export const CountryLandingBody = ({ page }: { page: CountryPage }) => {
             </p>
           ))}
         </div>
+      </PdpSection>
+
+      <PdpSection id="prices" title={page.priceNote.title}>
+        <PriceNoteBody note={page.priceNote} quoteHref={quote} />
       </PdpSection>
 
       <PdpSection id="brands" title="Featured brands">

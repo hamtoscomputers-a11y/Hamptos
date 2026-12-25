@@ -13,6 +13,7 @@
  * scripts/generate-sitemap.mjs.
  */
 import data from "./categoryProducts.json"
+import type { PriceNote } from "./priceNote"
 import { brandDisplayName, BRAND_SLUGS, displayProductName } from "@/lib/brands"
 
 export interface CategoryProduct {
@@ -33,6 +34,8 @@ export interface SubCategory {
   intro: string
   /** Optional "What to check before you buy" points: general buying advice only, no product claims. */
   guide?: string[]
+  /** Optional block for price and quote searches. */
+  priceNote?: PriceNote
 }
 
 export interface CategoryHub {
@@ -45,6 +48,8 @@ export interface CategoryHub {
   intro: string[]
   /** Optional "What to check before you buy" points: general buying advice only, no product claims. */
   guide?: string[]
+  /** Optional block for price and quote searches. */
+  priceNote?: PriceNote
   subs: SubCategory[]
 }
 
@@ -73,9 +78,9 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     slug: "network-switches",
     name: "Network Switches",
     h1: "Network Switches",
-    metaTitle: "Network Switches: PoE, Managed & Unmanaged | HamtoS",
+    metaTitle: "Network Switches for Sale: PoE & Managed | HamtoS",
     metaDescription:
-      "PoE, managed, smart and unmanaged network switches from TP-Link, D-Link, Ubiquiti, Huawei, MikroTik and more. Delivery to the UAE and Africa.",
+      "Buy network switches from a Dubai supplier: PoE, managed and unmanaged, from TP-Link, Huawei and D-Link. Delivery to the UAE and Africa.",
     intro: [
       "Switches connect every wired device on a network, from a few desks in a small office to the core of a campus. HamtoS lists unmanaged desktop switches, smart and fully managed models, PoE switches that power cameras, phones and access points, and aggregation switches with 10G uplinks.",
       "Choose a type below, or filter by brand. For a project with several switches, send your list and we will quote the whole order, with bulk pricing where it applies.",
@@ -86,6 +91,20 @@ export const CATEGORY_HUBS: CategoryHub[] = [
       "Unmanaged switches suit small, flat networks. Once you need VLANs for guests, cameras or voice, look at smart or managed models.",
       "For a multi-floor or multi-building site, plan the fibre uplinks between switches as well as the access ports.",
     ],
+    priceNote: {
+      title: "Network switch prices and supply from Dubai",
+      text: [
+        "HamtoS supplies network switches from Dubai to buyers in the UAE and Africa. Prices are given by quotation, because the figure depends on the model, the quantity and where the order is going.",
+        "Four things move the price of a switch most: the number of ports, whether they carry PoE, the uplink speed and how much management it has. A 24-port unmanaged switch and a 24-port managed PoE switch with 10G uplinks look alike in a rack and sit far apart on a price list.",
+        "Know the model? Send it with the quantity. If you don't, tell us what has to be connected and we will suggest one.",
+      ],
+      links: [
+        ["PoE switch quotes", "/category/network-switches/poe-switches"],
+        ["Managed switch quotes", "/category/network-switches/managed-switches"],
+        ["Unmanaged switches", "/category/network-switches/unmanaged-switches"],
+        ["Brands we supply", "/partners"],
+      ],
+    },
     subs: [
       {
         slug: "poe-switches",
@@ -108,9 +127,9 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         slug: "managed-switches",
         name: "Managed Switches",
         h1: "Managed Switches",
-        metaTitle: "Managed Network Switches (L2, L2+ & L3) | HamtoS",
+        metaTitle: "Managed Switches: Get a Quote, L2 & L3 | HamtoS",
         metaDescription:
-          "Managed L2, L2+ and L3 switches with VLANs, QoS and remote management from Huawei, TP-Link Omada, Ubiquiti UniFi, D-Link and more.",
+          "Get a managed switch quote online. L2, L2+ and L3 models from Huawei, TP-Link Omada, UniFi and D-Link, delivered to the UAE and Africa.",
         intro:
           "Managed switches add VLANs, QoS, link aggregation, monitoring and, on Layer 3 models, routing between networks. They suit offices, hotels, schools and any network that needs separating traffic or central management.",
         guide: [
@@ -119,6 +138,20 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Management platform: Omada, UniFi and Huawei switches can be run from their own controller or cloud along with the rest of the network. Pick the family that matches the access points and gateways on the site.",
           "Power: PoE versions of the same switch cost more, so choose them only where cameras, phones or access points connect.",
         ],
+        priceNote: {
+          title: "How to get a managed switch quote",
+          text: [
+            "You can buy managed switches from HamtoS by sending a request online. There is no cart: you send the model and quantity, and the sales team replies with pricing.",
+            "No model yet? Give us the number of wired devices, how many of them need PoE, the uplink speed you want and whether the switch has to route between VLANs. Those four answers rule out most of the list.",
+            "Buying a full set for one site, such as a core switch and six access switches? Ask for one quote. Bulk quantities are priced lower than single units.",
+          ],
+          links: [
+            ["Managed switches with PoE", "/category/network-switches/poe-switches"],
+            ["Core and 10G switches", "/category/network-switches/core-aggregation-switches"],
+            ["Huawei switches", "/brand/huawei"],
+            ["TP-Link Omada switches", "/brand/tp-link"],
+          ],
+        },
       },
       {
         slug: "smart-switches",
@@ -205,9 +238,9 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         slug: "routers",
         name: "Routers",
         h1: "Business Routers",
-        metaTitle: "Business Routers: MikroTik, EdgeRouter & more | HamtoS",
+        metaTitle: "Business Routers: MikroTik & EdgeRouter Quotes | HamtoS",
         metaDescription:
-          "Business and ISP routers from MikroTik (Cloud Core Router, RouterBOARD), Ubiquiti EdgeRouter and UISP, and D-Link.",
+          "Router distributor in Dubai for the UAE and Africa: MikroTik Cloud Core and RouterBOARD, Ubiquiti EdgeRouter and UISP, and D-Link. Get a quote.",
         intro:
           "Wired routers for offices, branch sites and service providers, from compact five-port units to rackmount Cloud Core Routers with SFP+ ports.",
         guide: [
@@ -216,6 +249,17 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "VPN needs: how many branch offices or remote users will connect, and which VPN protocols your other sites use.",
           "Management: a local web interface, a command line, or a cloud controller shared with your switches and access points.",
         ],
+        priceNote: {
+          title: "Router prices and distribution",
+          text: [
+            "HamtoS supplies MikroTik, Ubiquiti and D-Link routers from Dubai to the UAE and six African markets. Installers and ISPs can put several models on one request and get one price for the lot.",
+            "A five-port RouterBOARD for a branch office and a rackmount Cloud Core Router for an ISP are priced for very different traffic loads. Tell us your internet speed, the number of WAN lines and how many VPN tunnels you run, and we will quote a router sized for that.",
+          ],
+          links: [
+            ["MikroTik routers", "/brand/mikrotik"],
+            ["Ubiquiti EdgeRouter and UniFi gateways", "/brand/ubiquiti"],
+          ],
+        },
       },
       {
         slug: "gateways",
@@ -237,9 +281,9 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         slug: "firewalls",
         name: "Firewalls",
         h1: "Firewalls",
-        metaTitle: "Huawei USG6000E Firewalls | HamtoS",
+        metaTitle: "Firewall Supplier: Huawei USG6000E Quotes | HamtoS",
         metaDescription:
-          "Huawei USG6000E next-generation firewalls for small and mid-sized businesses. Request a quotation for your project.",
+          "Buy Huawei USG6000E firewalls from a Dubai supplier. Send your part number or user count for a price, with delivery to the UAE and Africa.",
         intro:
           "Next-generation firewalls inspect and control traffic between your network and the internet. Each Huawei USG6000E listing is a distinct part number, so check the part number on your bill of materials.",
         guide: [
@@ -247,6 +291,19 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Licences: security services such as threat signatures and URL filtering usually need a subscription; confirm what your project requires before ordering.",
           "Interfaces: the number of copper and SFP ports, and whether you need a second unit for high availability.",
         ],
+        priceNote: {
+          title: "Firewall prices: what changes the quote",
+          text: [
+            "The part number matters more here than in any other category. Two USG6000E listings can share a model name and still be different part numbers, so copy the full number from your bill of materials when you ask for a price.",
+            "For the USG6000E-S03, part number 02355YXH is the AC-powered unit itself. Huawei rates it at 5 Gbit/s as a plain firewall and 650 Mbit/s with application control, intrusion prevention and antivirus all switched on. Size it on the second figure.",
+            "If you only know the site, send the number of users, the internet speed and whether you need site-to-site VPN. Ask for licences on the same quote.",
+          ],
+          links: [
+            ["Huawei USG6000E-S03 (02355YXH)", "/product/huawei-usg6000e-s03-ekitengine-firewall-switch-02355yxh"],
+            ["All Huawei products", "/brand/huawei"],
+            ["Security gateways from other brands", "/category/routers-firewalls/gateways"],
+          ],
+        },
       },
     ],
   },
@@ -358,7 +415,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         slug: "poe-injectors-power",
         name: "PoE Injectors & Power",
         h1: "PoE Injectors, Adapters & Power Supplies",
-        metaTitle: "PoE Injectors, Adapters & Power Supplies | HamtoS",
+        metaTitle: "PoE Injectors & Adapters: Get a Price | HamtoS",
         metaDescription: "PoE injectors and adapters to power one access point, camera or radio, plus EdgePower supplies. Delivery to the UAE and Africa.",
         intro: "Power a single PoE device where there is no PoE switch, or add power to a cabinet.",
         guide: [
@@ -366,6 +423,15 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Speed: use a Gigabit injector for Gigabit devices such as access points, otherwise the link drops to 100 Mbps.",
           "Several powered devices on one site are usually easier to run from a PoE switch than from separate injectors.",
         ],
+        priceNote: {
+          title: "PoE injector prices",
+          text: [
+            "Wattage and port speed set the price of an injector. A 15 W unit for one IP phone sits at the low end, and a 60 W unit for a PTZ camera costs more.",
+            "Send the model of the device you want to power and the quantity. We will match the injector to it and price the batch.",
+            "Powering five or more devices in the same room? Ask us to quote a small PoE switch next to the injectors, so you can compare the two.",
+          ],
+          links: [["PoE switches", "/category/network-switches/poe-switches"]],
+        },
       },
       {
         slug: "fiber-media-converters",

@@ -16,6 +16,7 @@
  * hubs). "Newest" = highest ERP id, i.e. most recently added to the catalogue.
  */
 import { CATEGORY_HUBS, CATEGORY_PRODUCTS, subPath, type CategoryHub, type CategoryProduct, type SubCategory } from "@/content/categories"
+import type { PriceNote } from "@/content/priceNote"
 import { COUNTRY_INDEX } from "@/content/countryIndex"
 import { BRAND_SLUGS } from "@/lib/brands"
 
@@ -30,6 +31,8 @@ export interface BrandPage {
   metaTitle: string
   metaDescription: string
   intro: string[]
+  /** Optional block for price and supplier searches. */
+  priceNote?: PriceNote
 }
 
 interface BrandSeed {
@@ -40,6 +43,10 @@ interface BrandSeed {
   /** Short meta-description middle: what HamtoS lists. */
   range: string
   intro: string[]
+  /** Title and description written for a buying search; the templates below are used when absent. */
+  metaTitle?: string
+  metaDescription?: string
+  priceNote?: PriceNote
 }
 
 const SEEDS: BrandSeed[] = [
@@ -53,6 +60,19 @@ const SEEDS: BrandSeed[] = [
       "TP-Link is one of the world's best-known networking brands, and its Omada range is built for business networks: managed and PoE switches, gateways and controllers that are set up and monitored from one Omada dashboard.",
       "HamtoS lists TP-Link unmanaged desktop switches, Easy Smart and JetStream switches, Omada PoE+ switches for cameras and access points, the Omada OC400 hardware controller and PoE injectors.",
     ],
+    priceNote: {
+      title: "TP-Link switch prices",
+      text: [
+        "TP-Link makes a small desktop switch and a 48-port managed PoE switch under the same name, so there is no single TP-Link switch price. Port count comes first, then PoE, then whether the switch can be managed from an Omada controller.",
+        "If you plan to run Omada access points later, ask for an Omada-managed switch now. An unmanaged switch cannot be added to the controller afterwards.",
+      ],
+      links: [
+        ["TP-Link TL-SG105, 5-port Gigabit", "/product/tplink-tl-sg105-5-port-gigabit-desktop-switch"],
+        ["TP-Link TL-SG108, 8-port Gigabit", "/product/tplink-tl-sg108-8-port-gigabit-desktop-switch"],
+        ["TP-Link TL-SG2210MP, 8 PoE+ ports", "/product/tplink-tl-sg2210mp-jetstream-10-port-gigabit-smart-switch-with-8-port-poe"],
+        ["TP-Link TL-SG3428MP, 24 PoE+ ports", "/product/tplink-tl-sg3428mp-jetstream-28-port-gigabit-l2-managed-switch-with-24-port-poe"],
+      ],
+    },
   },
   {
     brandId: 27,
@@ -60,6 +80,20 @@ const SEEDS: BrandSeed[] = [
     lines: "UniFi, UISP, EdgeMAX",
     noun: "UniFi Switches & Gateways",
     range: "UniFi switches, cloud gateways and EdgeRouters",
+    metaTitle: "Ubiquiti UniFi Supplier for Africa & UAE | HamtoS",
+    metaDescription:
+      "Authorized Ubiquiti partner in Dubai: UniFi switches, gateways and EdgeRouters for Kenya, Nigeria, Ghana, Ethiopia, Tanzania and Uganda.",
+    priceNote: {
+      title: "Looking for a Ubiquiti distributor in Africa?",
+      text: [
+        "HamtoS is an authorized Ubiquiti partner in Dubai. We supply UniFi, UISP and EdgeMAX equipment to installers, resellers and IT teams in Kenya, Nigeria, Ghana, Ethiopia, Tanzania and Uganda, with delivery in 2-6 business days.",
+        "Resellers can send a mixed list. UniFi switches, a gateway and access points go on one quotation, and access points that are not listed on the site can be quoted too.",
+      ],
+      links: [
+        ["UniFi and business gateways", "/category/routers-firewalls/gateways"],
+        ["Access points", "/category/wireless/access-points"],
+      ],
+    },
     intro: [
       "Ubiquiti is a US networking company known for UniFi, its self-hosted or cloud-managed platform for switching, Wi-Fi, gateways and cameras, and for UISP and EdgeMAX gear used by internet service providers.",
       "HamtoS lists UniFi Pro, Enterprise and Ultra switches, UniFi cloud gateways such as the Dream Machine Pro Max, EdgeRouter and UISP routers, EdgeSwitch models and PoE adapters.",
@@ -71,6 +105,22 @@ const SEEDS: BrandSeed[] = [
     lines: "Cloud Core Router, Cloud Router Switch, RouterBOARD",
     noun: "Routers & Switches",
     range: "Cloud Core Routers and Cloud Router Switches",
+    metaTitle: "Buy MikroTik Routers & Switches | UAE & Africa | HamtoS",
+    metaDescription:
+      "MikroTik routers for sale by quotation: Cloud Core Router, RouterBOARD and CRS switches from a Dubai supplier. Delivery to the UAE and Africa.",
+    priceNote: {
+      title: "MikroTik routers for sale",
+      text: [
+        "Start with the traffic, not the model name. A RouterBOARD such as the RB750r2 suits a small branch. For an ISP edge or a busy head office, look at the Cloud Core Router range instead.",
+        "Every MikroTik router and switch here is sold by quotation from Dubai, to the UAE and to Africa. ISPs buying the same router for many towers should send the full quantity, since bulk orders are priced lower.",
+      ],
+      links: [
+        ["MikroTik RB750r2, 5 ports", "/product/mikrotik-rb750r2-5-port-router"],
+        ["MikroTik RB1100AHx4, rackmount", "/product/mikrotik-1u-rackmount-router-rb1100ahx4-rb1100x4"],
+        ["MikroTik CCR2004-16G-2S+", "/product/mikrotik-ccr2004-16g-2s-cloud-core-router"],
+        ["MikroTik CCR2004-1G-12S+2XS", "/product/mikrotik-ccr2004-1g-12s2xs-ethernet-router"],
+      ],
+    },
     intro: [
       "MikroTik is a Latvian maker of routers and switches that run RouterOS, its own operating system. ISPs, campuses and network engineers use it for routing, bandwidth management and VPNs at a low cost per port.",
       "HamtoS lists MikroTik Cloud Core Routers, Cloud Router Switches with SFP+ and 10G uplinks, and RouterBOARD units for offices and service-provider networks.",
@@ -82,6 +132,22 @@ const SEEDS: BrandSeed[] = [
     lines: "CloudEngine, eKitEngine, HiSecEngine USG",
     noun: "Switches & Firewalls",
     range: "CloudEngine switches and USG6000E firewalls",
+    metaTitle: "Huawei Switch Price & Quotes | Authorized Seller | HamtoS",
+    metaDescription:
+      "Ask for a Huawei switch price: S110, S220, S310 and S5735 models with 8 to 48 ports, plus USG6000E firewalls. Delivery to the UAE and Africa.",
+    priceNote: {
+      title: "Huawei switch prices",
+      text: [
+        "Huawei switch names tell you most of what you are paying for. In S310-24P4X, 24 is the number of access ports, P means they supply PoE+, and 4X means four 10G SFP+ uplinks. The same switch without PoE is the S310-24T4X.",
+        "Looking for a 24-port switch with 10G uplinks? The models below all fit. Send us the one you want, or the whole bill of materials with Huawei part numbers, and we will price it.",
+      ],
+      links: [
+        ["Huawei S220-24T4X, 24 ports, no PoE", "/product/huawei-s220-24t4x-gigabit-ethernet-switch"],
+        ["Huawei S310-24T4X, 24 ports, no PoE", "/product/huawei-s310-24t4x-gigabit-ethernet-switch-98012381"],
+        ["Huawei S310-24P4X, 24 PoE+ ports", "/product/huawei-s310-24p4x-cloudengine-series-24-port-poe-gigabit-switch-98012382"],
+        ["Huawei S220S-24P4JX, 24 PoE+ ports", "/product/huawei-s220s-24p4jx-24-port-gigabit-poe-switch-with-10ge-and-25ge-uplinks"],
+      ],
+    },
     intro: [
       "Huawei is a global ICT company whose enterprise networking range covers campus and data-centre switching, Wi-Fi and network security.",
       "HamtoS lists Huawei CloudEngine managed and PoE switches, eKitEngine switches for small business, USG6000E next-generation firewalls, multi-service gateways and the AC650 wireless controller.",
@@ -93,6 +159,19 @@ const SEEDS: BrandSeed[] = [
     lines: "Nuclias, DGS and DES switches",
     noun: "Switches & Networking",
     range: "unmanaged, smart, managed and PoE switches",
+    priceNote: {
+      title: "D-Link switch prices by port count",
+      text: [
+        "For a 24-port D-Link PoE switch, the first question is whether you need management. The DGS-F1024P is unmanaged. The DGS-1210-28P adds VLANs and a web interface, and the DGS-1210-28MP is its higher-power version.",
+        "HamtoS supplies D-Link from Dubai to the UAE and Africa. Tell us the model and how many, or the devices you need to power, and we will send a price.",
+      ],
+      links: [
+        ["D-Link DGS-F1024P, 24 PoE ports", "/product/d-link-dgs-f1024p-24-port-gigabit-unmanaged-poe-switch-with-2-sfp-ports-250w"],
+        ["D-Link DGS-1210-28P, smart managed", "/product/d-link-dgs-1210-28p-28-port-gigabit-smart-managed-poe-switch"],
+        ["D-Link DGS-1210-28MP, smart managed", "/product/d-link-dgs-1210-28mp-28-port-gigabit-smart-managed-poe-switch"],
+        ["D-Link DGS-F1016P, 16 PoE ports", "/product/d-link-dgs-f1016p-16-port-gigabit-unmanaged-poe-switch-2-sfp"],
+      ],
+    },
     intro: [
       "D-Link is a Taiwan-based networking company with a long record in office and home networking, and a business range of smart and managed switches and Nuclias cloud-managed networking.",
       "HamtoS lists D-Link unmanaged and smart switches, managed and surveillance PoE switches, Nuclias gateways, IP PBX systems and VoIP gateways.",
@@ -115,6 +194,24 @@ const SEEDS: BrandSeed[] = [
     lines: "Hikvision network switches",
     noun: "PoE Switches",
     range: "PoE, smart and unmanaged switches for IP cameras",
+    metaTitle: "Hikvision PoE Switch Price: 4, 8, 16, 24 Port | HamtoS",
+    metaDescription:
+      "Get a price on Hikvision PoE switches with 4, 8, 16 or 24 ports, Gigabit or Fast Ethernet. Authorized seller, delivery to the UAE and Africa.",
+    priceNote: {
+      title: "Hikvision PoE switch prices by port count",
+      text: [
+        "One port per camera is the starting point, plus a spare or two. After that, the choice is Gigabit or Fast Ethernet and unmanaged or smart. Fast Ethernet is enough for most single cameras, while the uplink to the recorder is where Gigabit matters.",
+        "The list below has a Gigabit model at each size. Send the number of cameras and their wattage if you would rather have us pick.",
+      ],
+      links: [
+        ["4 ports: DS-3E0505P-E", "/product/hikvision-ds-3e0505p-e-4-port-gigabit-unmanaged-poe-switch"],
+        ["4 ports with 60 W Hi-PoE: DS-3E0505HP-E", "/product/hikvision-ds-3e0505hp-e-4-port-gigabit-unmanaged-poe-switch"],
+        ["8 ports: DS-3E0510P-E/M", "/product/hikvision-ds-3e0510p-em-8-port-gigabit-unmanaged-poe-switch"],
+        ["8 ports, smart: DS-3E1510P-EI", "/product/hikvision-ds-3e1510p-ei-8-port-gigabit-smart-poe-switch"],
+        ["16 ports: DS-3E0518P-E/M", "/product/hikvision-ds-3e0518p-em-16-port-gigabit-unmanaged-poe-switch"],
+        ["24 ports: DS-3E0526P-E/M", "/product/hikvision-ds-3e0526p-em-24-port-gigabit-unmanaged-poe-switch-301801428"],
+      ],
+    },
     intro: [
       "Hikvision is one of the largest makers of video surveillance equipment, and its network switches are designed for IP camera systems, with long-range PoE and port priority for video.",
       "HamtoS lists Hikvision PoE switches, smart and unmanaged switches for surveillance installations of every size.",
@@ -161,9 +258,10 @@ export const BRAND_PAGES: BrandPage[] = SEEDS.map((s) => ({
   name: s.name,
   lines: s.lines,
   noun: s.noun,
-  metaTitle: brandMetaTitle(s.name, s.noun),
-  metaDescription: brandMetaDescription(s.name, s.range),
+  metaTitle: s.metaTitle ?? brandMetaTitle(s.name, s.noun),
+  metaDescription: s.metaDescription ?? brandMetaDescription(s.name, s.range),
   intro: s.intro,
+  priceNote: s.priceNote,
 }))
 
 export const findBrandPage = (slug: string | undefined) => BRAND_PAGES.find((b) => b.slug === slug)

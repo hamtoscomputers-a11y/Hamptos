@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import { BadgeCheck, FileText, Truck } from "lucide-react"
 import { SITE_URL } from "@/components/Seo"
 import type { CategoryProduct } from "@/content/categories"
+import { PriceNoteSection } from "@/components/PriceNoteBlock"
 import { MODEL_LINKS } from "@/content/modelIndex"
 import { MODEL_BRANDS, modelPath } from "@/content/models/types"
 import {
@@ -114,7 +115,7 @@ const Tile = ({ product }: { product: CategoryProduct }) => (
         />
       </span>
       <span className="mt-2 line-clamp-3 text-[13.5px] leading-[19px] text-ink-body group-hover:text-ink">{product.name}</span>
-      <span className="mt-auto pt-2 text-[13px] font-semibold text-link">View price &amp; details</span>
+      <span className="mt-auto pt-2 text-[13px] font-semibold text-link">View details &amp; ask for quotation</span>
     </Link>
   </li>
 )
@@ -212,6 +213,8 @@ export const BrandBody = ({ brand, logo }: { brand: BrandPage; logo?: string }) 
           ))}
         </ul>
       </section>
+
+      {brand.priceNote && <PriceNoteSection note={brand.priceNote} quoteHref={quoteHref(brand)} />}
 
       <section aria-labelledby="new-arrivals" className="container mx-auto px-4 pt-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3">

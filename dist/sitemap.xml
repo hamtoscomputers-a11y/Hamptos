@@ -5,14 +5,14 @@
   <url><loc>https://hamtos.com/terms-and-conditions</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://hamtos.com/privacy-policy</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://hamtos.com/returns-and-refund-policy</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://hamtos.com/brand/d-link</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/brand/dahua</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/brand/grandstream</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/brand/hikvision</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/brand/huawei</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/brand/mikrotik</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/brand/tp-link</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/brand/ubiquiti</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://hamtos.com/brand/d-link</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/brand/dahua</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/brand/grandstream</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/brand/hikvision</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/brand/huawei</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/brand/mikrotik</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/brand/tp-link</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/brand/ubiquiti</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/product/mikrotik-crs326-4c20g2qrm-25-gigabit-port-switch</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-rp108ge-8-port-gigabit-managed-reverse-poe-switch</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-sf1016-16-port-10100mbps-rackmount-switch</loc><lastmod>2026-12-17</lastmod></url>
@@ -20,7 +20,7 @@
   <url><loc>https://hamtos.com/product/ubiquiti-usw-pro-24-unifi-switch-pro-24</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-t2600g-28mps-jetstream-24-port-gigabit-managed-poe-switch</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamtos.com/product/ubiquiti-usg-pro-4-unifi-security-gateway-pro</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hamtos.com/product/huawei-s220s-24p4jx-24-port-gigabit-poe-switch-with-10ge-and-25ge-uplinks</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://hamtos.com/product/huawei-s220s-24p4jx-24-port-gigabit-poe-switch-with-10ge-and-25ge-uplinks</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/product/d-link-dgs-f1024p-24-port-gigabit-unmanaged-poe-switch-with-2-sfp-ports-250w</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-sl1218mp-16-port-10100-mbps-poe-switch-with-2-gigabit-ports</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-sl1226p-24-port-10100mbps-2-port-gigabit-unmanaged-poe-switch</loc><lastmod>2026-12-17</lastmod></url>
@@ -55,7 +55,7 @@
   <url><loc>https://hamtos.com/product/mikrotik-crs328-4c-20s-4srm-switch-cloud-router</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/d-link-dgs-1016c-16-port-gigabit-unmanaged-switch</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/mikrotik-css326-24g-2srm-24-port-gigabit-ethernet-switch</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hamtos.com/product/huawei-s310-24p4x-cloudengine-series-24-port-poe-gigabit-switch-98012382</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hamtos.com/product/huawei-s310-24p4x-cloudengine-series-24-port-poe-gigabit-switch-98012382</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-sg3428mp-jetstream-28-port-gigabit-l2-managed-switch-with-24-port-poe</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/product/dahua-pfs3009-8et-65-8-port-poe-switch</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamtos.com/product/grandstream-gcc6010-built-in-ippbx</loc><lastmod>2026-12-16</lastmod></url>
@@ -80,7 +80,7 @@
   <url><loc>https://hamtos.com/product/huawei-s220s-26pn4jx-24-port-gigabit-poe-switch-with-10ge-sfp-uplinks</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-sg3210x-m2-omada-8-port-25g-l2-managed-switch</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/product/d-link-dgs-3130-30ps-30-port-lite-layer-3-stackable-managed-poe-switch</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://hamtos.com/product/huawei-ac650-128ap-wireless-access-controller-02355ncg</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://hamtos.com/product/huawei-ac650-128ap-wireless-access-controller-02355ncg</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/product/d-link-dgs-f1210-26ps-e-26-port-poe-smart-managed-switch</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/d-link-dgs-1024c-24-port-gigabit-unmanaged-switch</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-sg2210mp-jetstream-10-port-gigabit-smart-switch-with-8-port-poe</loc><lastmod>2026-12-16</lastmod></url>
@@ -290,7 +290,7 @@
   <url><loc>https://hamtos.com/product/ubiquiti-usw-enterprise-8-poe-switch-enterprise</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/product/hikvision-ds-3e0505d-e-5-port-gigabit-unmanaged-desktop-switch</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-ls106p-6-port-10100-mbps-desktop-switch-with-4-port-poe</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://hamtos.com/product/hikvision-ds-3e1326p-eim-24-port-fast-ethernet-smart-poe-switch</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hamtos.com/product/hikvision-ds-3e1326p-eim-24-port-fast-ethernet-smart-poe-switch</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/product/huawei-s310s-10pn4jx-gigabit-poe-switch-8x-gpoe-2x-25g-poe-2x-25g-sfp-2x-sfp</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-sg1016d-16-port-gigabit-desktoprackmount-switch</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/d-link-dgs-1210-52-48-port-gigabit-switch</loc><lastmod>2026-12-17</lastmod></url>
@@ -353,7 +353,7 @@
   <url><loc>https://hamtos.com/product/mikrotik-ccr2216-1g-12xs-2xq-cloud-router-switch</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-sg116p-16-port-gigabit-desktop-poe-switch</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/dahua-dh-pfs4218-16et-190-16-port-poe-switch</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hamtos.com/product/huawei-usg6000e-s03-ekitengine-firewall-switch-02355yxh</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://hamtos.com/product/huawei-usg6000e-s03-ekitengine-firewall-switch-02355yxh</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-sg2008p-jetstream-8-port-gigabit-smart-switch-with-4-port-poe</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/product/huawei-s530-24t4xe-24x101001000base-t-ports-switch-98012554</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamtos.com/product/ubiquiti-usw-ultra-210w-poe-switch-202w</loc><lastmod>2026-12-24</lastmod></url>
@@ -382,7 +382,7 @@
   <url><loc>https://hamtos.com/product/d-link-dgs-3130-54ts-54-port-lite-layer-3-stackable-managed-gigabit-switch</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamtos.com/product/ubiquiti-usw-pro-max-16-poe-180w-16-port-layer-3-switch</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/product/ubiquiti-usw-pro-24-poe-unifi-switch-pro-24-poe</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/product/hikvision-ds-3e0505hp-e-4-port-gigabit-unmanaged-poe-switch</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://hamtos.com/product/hikvision-ds-3e0505hp-e-4-port-gigabit-unmanaged-poe-switch</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/product/mikrotik-ccr1036-12g-4s-cloud-core-router</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/ubiquiti-usw-enterprisexg-24-switch-24-port-layer-3-switch</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/mikrotik-ccr2004-1g-12s2xs-ethernet-router</loc><lastmod>2026-12-24</lastmod></url>
@@ -437,33 +437,33 @@
   <url><loc>https://hamtos.com/product/huawei-ekit-s310s-8t2x-8x101001000base-t-ports-2x10ge-sfp-ports-fanless-switch</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamtos.com/product/hikvision-ds-3e1310p-eim-8-port-fast-ethernet-smart-poe-switch</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://hamtos.com/product/ubiquiti-networks-es-24-250w-managed-poe-gigabit-switches</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hamtos.com/kenya</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/nigeria</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/ghana</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/ethiopia</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/tanzania</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/uganda</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/category/network-switches</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://hamtos.com/kenya</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/nigeria</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/ghana</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/ethiopia</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/tanzania</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/uganda</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/network-switches</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/network-switches/poe-switches</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/category/network-switches/managed-switches</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://hamtos.com/category/network-switches/smart-switches</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://hamtos.com/category/network-switches/unmanaged-switches</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://hamtos.com/category/network-switches/core-aggregation-switches</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://hamtos.com/category/network-switches/cloud-router-switches</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://hamtos.com/category/routers-firewalls</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://hamtos.com/category/routers-firewalls/routers</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/category/routers-firewalls/gateways</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/category/routers-firewalls/firewalls</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://hamtos.com/category/wireless</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/category/wireless/access-points</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/category/wireless/controllers</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://hamtos.com/category/ip-telephony</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/category/ip-telephony/ip-pbx-voip-gateways</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://hamtos.com/category/networking-accessories</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/category/networking-accessories/poe-injectors-power</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/category/networking-accessories/fiber-media-converters</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://hamtos.com/category/networking-accessories/other-accessories</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://hamtos.com/partners</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://hamtos.com/category/network-switches/managed-switches</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/network-switches/smart-switches</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/network-switches/unmanaged-switches</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/network-switches/core-aggregation-switches</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/network-switches/cloud-router-switches</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/routers-firewalls</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/routers-firewalls/routers</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/routers-firewalls/gateways</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/routers-firewalls/firewalls</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/wireless</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/wireless/access-points</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/wireless/controllers</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/ip-telephony</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/ip-telephony/ip-pbx-voip-gateways</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/networking-accessories</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/networking-accessories/poe-injectors-power</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/networking-accessories/fiber-media-converters</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/networking-accessories/other-accessories</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/partners</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/brand/ruijie-reyee</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://hamtos.com/brand/ruijie-reyee/rg-rap2260g</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/brand/ruijie-reyee/rg-rap2266</loc><lastmod>2026-12-16</lastmod></url>
