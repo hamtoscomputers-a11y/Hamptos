@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom"
 import Seo, { SITE_URL } from "@/components/Seo"
 import { PriceNoteCard } from "@/components/PriceNoteBlock"
 import { QuotePanel } from "@/components/quote/QuotePanel"
+import { CountryShopBody } from "@/components/country/CountryShopBody"
 import { ShopCard } from "@/components/ShopCard"
 import { DeliveryMap } from "@/components/shop/DeliveryMap"
 import { Assurances, FaqList, PageBanner, PhotoTile } from "@/components/shop/PageParts"
@@ -60,7 +61,10 @@ const brandPhoto = (b: { name: string; href: string | null }) =>
  * ask about, then buying advice, delivery, questions and the quote form.
  * Plain markup with no browser-only APIs so the prerender renders exactly this.
  */
-export const CountryLandingBody = ({ page }: { page: CountryPage }) => {
+export const CountryLandingBody = ({ page }: { page: CountryPage }) =>
+  page.sections ? <CountryShopBody page={page} sections={page.sections} /> : <CountryStandardBody page={page} />
+
+const CountryStandardBody = ({ page }: { page: CountryPage }) => {
   const quote = quoteHref(page.country)
   const others = COUNTRY_PAGES.filter((c) => c.slug !== page.slug)
   const products = itemsBySlug(page.products.map(([, slug]) => slug))
