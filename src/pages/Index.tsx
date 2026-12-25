@@ -14,6 +14,7 @@ import BusinessQuoteBand from "@/components/home/storefront/BusinessQuoteBand"
 import HomeHero from "@/components/home/storefront/HomeHero"
 import { CategoryCircles, HomeIntro, PopularSearches, PromoPair, RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
 import { ShopCardsMore, ShopCardsTop } from "@/components/home/storefront/ShopCards"
+import { CustomEnquiry } from "@/components/quote/CustomEnquiry"
 import ServiceStrip from "@/components/home/storefront/ServiceStrip"
 
 import { usePromoBanners, useWebsiteSlider } from "@/api/hooks/useProducts"
@@ -72,7 +73,7 @@ const Index = () => {
       <Seo canonical={`${SITE_URL}/`} jsonLd={homeJsonLd} />
 
       {/* Order, after Amazon and Sharaf DG: the promotions slider, the H1,
-          round range buttons, Amazon's four-card row, reassurance, deals and
+          round range buttons, the ask-for-any-product band, Amazon's four-card row, reassurance, deals and
           the visitor's own history, best sellers, banners, a second card row,
           brands, then range rails broken up by the business prompt, and text
           for search engines last. The slider shows slides 1–3 and the banner
@@ -82,6 +83,12 @@ const Index = () => {
       <HomeIntro />
 
       <CategoryCircles />
+
+      {/* High up on purpose (Ikshama, 25 Dec 2026): buyers should know at once
+          that they can ask for products the site does not list. */}
+      <div className="mb-8">
+        <CustomEnquiry place="the UAE or Africa" delivery="Delivery to Africa in 2–6 business days" />
+      </div>
 
       <ShopCardsTop />
 

@@ -119,14 +119,7 @@ export const CountryShopBody = ({ page, sections }: { page: CountryPage; section
       <CountryProducts page={page} sections={sections} />
     </div>
 
-    <section id="enquiry" aria-labelledby="enquiry-heading" className="scroll-mt-28 bg-card">
-      <div className="container mx-auto px-4 py-10 md:py-16">
-        <CustomEnquiry
-          title="Want a product that is not listed?"
-          text={`We can supply more than you see here. Type the brand and model, or describe what it has to do, and we will check it and reply with pricing and delivery for ${page.country}.`}
-        />
-      </div>
-    </section>
+    <CustomEnquiry place={page.country} delivery={`Delivery to ${page.country} in 2–6 business days`} />
 
     <section aria-label={`Buying in ${page.country}`} className="container mx-auto grid gap-x-16 gap-y-10 px-4 py-10 md:py-16 lg:grid-cols-2">
       {[
