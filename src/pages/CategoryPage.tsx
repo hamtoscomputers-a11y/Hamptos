@@ -56,7 +56,7 @@ const SubTiles = ({ hub }: { hub: CategoryHub }) => (
     <h2 id="shop-by-type" className="text-[20px] font-semibold text-ink">
       Choose a type
     </h2>
-    <ul className={`mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 ${hub.subs.length > 3 ? "lg:grid-cols-6" : hub.subs.length === 2 ? "sm:!grid-cols-2" : ""}`}>
+    <ul className={`mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 ${hub.subs.length === 5 ? "lg:grid-cols-5" : hub.subs.length > 3 ? "lg:grid-cols-6" : hub.subs.length === 2 ? "sm:!grid-cols-2" : ""}`}>
       {hub.subs.map((sub) => {
         const items = categoryItems(hub, sub)
         return (
@@ -148,7 +148,7 @@ const OtherHubs = ({ current }: { current: string }) => (
     <h2 id="other-categories" className="text-[20px] font-semibold text-ink">
       Other categories
     </h2>
-    <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-5">
+    <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-3">
       {CATEGORY_HUBS.filter((h) => h.slug !== current).map((h) => {
         const cover = categoryItems(h, null).find((p) => p.image)
         return (

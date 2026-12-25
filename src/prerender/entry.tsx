@@ -5,6 +5,7 @@
  * react-helmet-async would write after JavaScript runs. Helmet marks them
  * data-rh="true" and replaces them on hydration, so nothing is duplicated.
  */
+import { readFileSync, readdirSync } from "node:fs"
 import { renderToString } from "react-dom/server"
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async"
 import { StaticRouter } from "react-router-dom/server"
@@ -30,7 +31,7 @@ import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPag
 import { RUIJIE_BRAND, RUIJIE_PATH, REYEE_PRODUCTS, reyeePath } from "@/content/ruijieReyee"
 import { REYEE_LINKS } from "@/content/ruijieReyeeIndex"
 import { ReyeeProductBody, RuijieBrandBody, reyeeProductJsonLd, ruijieBrandJsonLd } from "@/pages/RuijieReyeePage"
-import { TPLINK_MODELS } from "@/content/models/tpLink"
+import { withRelated } from "@/content/models/load"
 import { UBIQUITI_MODELS } from "@/content/models/ubiquiti"
 import { DLINK_MODELS } from "@/content/models/dLink"
 import { GRANDSTREAM_MODELS } from "@/content/models/grandstream"
@@ -224,8 +225,17 @@ export function ruijiePages() {
   return [brand, ...models]
 }
 
+/** One JSON file per model (public/data/models/<brand>), in the order of MODEL_LINKS. The build runs in the repo root. */
+function modelFiles(brand: string): ModelProduct[] {
+  const dir = `public/data/models/${brand}`
+  const slugs = MODEL_LINKS.filter((l) => l.brand === brand).map((l) => l.slug)
+  const files = readdirSync(dir).length
+  if (files !== slugs.length) throw new Error(`${dir} has ${files} files, modelIndex.ts lists ${slugs.length}`)
+  return slugs.map((slug) => JSON.parse(readFileSync(`${dir}/${slug}.json`, "utf8")) as ModelProduct)
+}
+
 /** Static model pages, /brand/<brand>/<model> (src/content/models). One list per brand. */
-const MODEL_BRAND_DATA: Record<string, ModelProduct[]> = { "tp-link": TPLINK_MODELS, ubiquiti: UBIQUITI_MODELS, "d-link": DLINK_MODELS, grandstream: GRANDSTREAM_MODELS }
+const MODEL_BRAND_DATA: Record<string, ModelProduct[]> = { "tp-link": modelFiles("tp-link"), ubiquiti: UBIQUITI_MODELS, "d-link": DLINK_MODELS, grandstream: GRANDSTREAM_MODELS }
 
 export function modelPages() {
   const all = Object.values(MODEL_BRAND_DATA).flat()
@@ -253,7 +263,7 @@ export function modelPages() {
       }),
       body: renderToString(
         <StaticRouter location={path}>
-          <ModelProductBody product={p} all={MODEL_BRAND_DATA[p.brand]} />
+          <ModelProductBody product={withRelated(p, MODEL_BRAND_DATA[p.brand])} />
         </StaticRouter>,
       ),
     }

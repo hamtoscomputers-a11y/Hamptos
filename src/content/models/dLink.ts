@@ -810,7 +810,9 @@ export const DLINK_MODELS: ModelProduct[] = [
     "slug": "dap-3712",
     "name": "D-Link DAP-3712 20 km Long Range Wireless AC Bridge",
     "hub": "Wireless",
-    "subs": [],
+    "subs": [
+      "wireless-bridges"
+    ],
     "group": "Wireless bridges",
     "keyword": "D-Link DAP-3712",
     "metaTitle": "D-Link DAP-3712 20 km 5 GHz Wireless Bridge | HamtoS",

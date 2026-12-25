@@ -1119,7 +1119,9 @@ export const UBIQUITI_MODELS: ModelProduct[] = [
     "slug": "ubb",
     "name": "Ubiquiti UniFi Building-to-Building Bridge (UBB) 60 GHz",
     "hub": "Wireless",
-    "subs": [],
+    "subs": [
+      "wireless-bridges"
+    ],
     "group": "Wireless bridges",
     "keyword": "Ubiquiti UBB",
     "metaTitle": "UniFi UBB 60 GHz Building Bridge, 1.7 Gbps | HamtoS",
@@ -1998,7 +2000,9 @@ export const UBIQUITI_MODELS: ModelProduct[] = [
     "slug": "loco5ac",
     "name": "Ubiquiti airMAX NanoStation 5AC Loco (Loco5AC)",
     "hub": "Wireless",
-    "subs": [],
+    "subs": [
+      "wireless-bridges"
+    ],
     "group": "airMAX outdoor radios",
     "keyword": "Ubiquiti NanoStation 5AC Loco",
     "metaTitle": "NanoStation 5AC Loco (Loco5AC) airMAX CPE | HamtoS",
@@ -2125,7 +2129,9 @@ export const UBIQUITI_MODELS: ModelProduct[] = [
     "slug": "lbe-5ac-gen2",
     "name": "Ubiquiti airMAX LiteBeam 5AC Gen2 (LBE-5AC-Gen2)",
     "hub": "Wireless",
-    "subs": [],
+    "subs": [
+      "wireless-bridges"
+    ],
     "group": "airMAX outdoor radios",
     "keyword": "Ubiquiti LiteBeam 5AC Gen2",
     "metaTitle": "LiteBeam 5AC Gen2 LBE-5AC-Gen2 23 dBi Radio | HamtoS",
@@ -2265,7 +2271,9 @@ export const UBIQUITI_MODELS: ModelProduct[] = [
     "slug": "pbe-5ac-gen2",
     "name": "Ubiquiti airMAX PowerBeam 5AC Gen2 (PBE-5AC-Gen2) Bridge",
     "hub": "Wireless",
-    "subs": [],
+    "subs": [
+      "wireless-bridges"
+    ],
     "group": "airMAX outdoor radios",
     "keyword": "Ubiquiti PowerBeam 5AC Gen2",
     "metaTitle": "PowerBeam 5AC Gen2 PBE-5AC-Gen2 PtP Bridge | HamtoS",

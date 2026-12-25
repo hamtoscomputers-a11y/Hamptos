@@ -14,8 +14,8 @@ import {
 import Seo, { SITE_URL } from "@/components/Seo";
 import { COUNTRY_INDEX } from "@/content/countryIndex";
 import { quoteHref } from "@/lib/quote";
-import { MODEL_BRANDS, modelPath, type ModelBrand, type ModelProduct } from "@/content/models/types";
-import { hasModelBrand, loadBrandModels, loadedBrandModels } from "@/content/models/load";
+import { MODEL_BRANDS, modelPath, type ModelBrand, type ModelProduct, type RelatedModel } from "@/content/models/types";
+import { hasModelBrand, loadModel, loadedModel } from "@/content/models/load";
 
 /**
  * Static model pages, /brand/<brand>/<model>: models HamtoS supplies on
@@ -58,13 +58,6 @@ function buyingNotes(b: ModelBrand) {
   };
 }
 
-/** Same group first, then the rest of the same hub, from the same brand. */
-export function relatedModels(p: ModelProduct, all: ModelProduct[], max = 5): ModelProduct[] {
-  const same = all.filter((q) => q.slug !== p.slug && q.group === p.group);
-  const hub = all.filter((q) => q.slug !== p.slug && q.group !== p.group && q.hub === p.hub);
-  return [...same, ...hub].slice(0, max);
-}
-
 const Breadcrumb = ({ product: p }: { product: ModelProduct }) => (
   <nav aria-label="Breadcrumb" className="text-[13px] text-ink-grey">
     <Link to="/" className="hover:text-ink">
@@ -82,7 +75,7 @@ const Breadcrumb = ({ product: p }: { product: ModelProduct }) => (
   </nav>
 );
 
-const Tile = ({ product }: { product: ModelProduct }) => (
+const Tile = ({ product }: { product: RelatedModel }) => (
   <li>
     <Link
       to={modelPath(product)}
@@ -116,7 +109,7 @@ const Grid = ({
   products,
   label,
 }: {
-  products: ModelProduct[];
+  products: RelatedModel[];
   label: string;
 }) => (
   <ul
@@ -219,12 +212,12 @@ const SectionTitle = ({
   </div>
 );
 
-export const ModelProductBody = ({ product: p, all }: { product: ModelProduct; all: ModelProduct[] }) => {
+export const ModelProductBody = ({ product: p }: { product: ModelProduct }) => {
   const b = brand(p);
   const quote = quoteHref(b.slug, p.sku);
-  const related = relatedModels(p, all);
+  const related = p.related ?? [];
   const KEY = /^(Ports|PoE budget|Max WAN|Maximum devices|Recommended devices|Max distance|Output power|Ethernet ports|Wavelength|Enclosure)$/;
-  const keyFacts = [
+  const keyFacts = p.keyFacts ?? [
     ...p.hardware.filter(([k]) => /data rate|throughput|Range/i.test(k)),
     ...p.productInfo.filter(([k]) => KEY.test(k)),
     ...p.hardware,
@@ -615,21 +608,37 @@ export const ModelProductBody = ({ product: p, all }: { product: ModelProduct; a
 
 export const ModelProductPage = () => {
   const { brandId, model } = useParams<{ brandId: string; model: string }>();
-  // main.tsx loads the brand's models before a direct visit renders. State only
-  // triggers the re-render when they arrive later; the list is always this brand's.
-  const [, setLoadedBrand] = useState<string | null>(null);
-  const all = loadedBrandModels(brandId);
+  // main.tsx loads the model before a direct visit renders. State only
+  // triggers the re-render when it arrives later, or says that it could not.
+  const [settled, setSettled] = useState<{ key: string; failed: boolean } | null>(null);
+  const key = `${brandId}/${model}`;
+  const product = loadedModel(brandId, model);
   useEffect(() => {
     let live = true;
-    if (hasModelBrand(brandId) && !loadedBrandModels(brandId)) loadBrandModels(brandId!).then(() => live && setLoadedBrand(brandId!));
+    if (hasModelBrand(brandId) && loadedModel(brandId, model) === undefined)
+      loadModel(brandId!, model!).then(
+        () => live && setSettled({ key, failed: false }),
+        () => live && setSettled({ key, failed: true }),
+      );
     return () => {
       live = false;
     };
-  }, [brandId]);
-  if (!hasModelBrand(brandId)) return <Navigate to={`/brand/${brandId}`} replace />;
-  if (!all) return <div className="min-h-[60vh]" />;
-  const product = all.find((p) => p.slug === model);
-  if (!product) return <Navigate to={`/brand/${brandId}`} replace />;
+  }, [brandId, model, key]);
+  if (!hasModelBrand(brandId) || product === null) return <Navigate to={`/brand/${brandId}`} replace />;
+  if (!product)
+    return (
+      <div className="container mx-auto min-h-[60vh] px-4 py-16 text-center text-[15px] text-ink-body">
+        {settled?.key === key && settled.failed && (
+          <p>
+            This page could not be loaded. Refresh to try again, or{" "}
+            <Link to={quoteHref(brandId!, model)} className="font-medium text-link underline">
+              ask us for a quotation
+            </Link>
+            .
+          </p>
+        )}
+      </div>
+    );
   return (
     <>
       <Seo
@@ -640,7 +649,7 @@ export const ModelProductPage = () => {
         type="product"
         jsonLd={modelProductJsonLd(product)}
       />
-      <ModelProductBody product={product} all={all} />
+      <ModelProductBody product={product} />
     </>
   );
 };

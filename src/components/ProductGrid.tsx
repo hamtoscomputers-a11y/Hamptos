@@ -5,10 +5,13 @@ import { createSlug } from "@/lib/utils"
 import { quoteHref } from "@/lib/quote"
 
 interface Product {
+  /** ERP id, or the page path for a model on a static page. */
   id: string
   name: string
   image?: string
   brand?: string
+  /** Static page of a model that is not in the ERP. */
+  href?: string
 }
 
 interface ProductGridProps {
@@ -46,7 +49,7 @@ const ProductGrid = ({ products, viewMode = "grid", isLoading = false, insert, q
 
   const items = (products ?? [])
     .filter((p) => p?.id && p.name)
-    .map((p) => ({ id: p.id, name: p.name, image: p.image, brand: p.brand, href: `/product/${createSlug(p.name)}` }))
+    .map((p) => ({ id: p.href ? undefined : p.id, name: p.name, image: p.image, brand: p.brand, href: p.href ?? `/product/${createSlug(p.name)}` }))
 
   if (!items.length)
     return (
@@ -69,7 +72,7 @@ const ProductGrid = ({ products, viewMode = "grid", isLoading = false, insert, q
   return (
     <ul className={`mt-4 ${viewMode === "list" ? "space-y-3" : GRID}`}>
       {items.map((p, i) => (
-        <Fragment key={p.id}>
+        <Fragment key={p.id ?? p.href}>
           {insert && i === INSERT_AFTER && <li className="col-span-full">{insert}</li>}
           <li className={viewMode === "list" ? "" : "flex"}>{viewMode === "list" ? <ShopRow product={p} /> : <ShopCard product={p} priority={i < 4} />}</li>
         </Fragment>

@@ -11,6 +11,8 @@ import { quoteHref as buildQuoteHref } from "@/lib/quote"
 const PAGE_SIZE = 24
 /** The help card sits after this many products, once the first rows have been seen. */
 const HELP_AFTER = 8
+/** The prerendered page shows this many cards; a longer list goes on as plain links, or the HTML would pass 1.5 MB. */
+const MAX_PRERENDERED_CARDS = 96
 
 type FilterGroup = "type" | "brand" | "ports" | "power" | "speed" | "management"
 type Filters = Record<FilterGroup, string[]>
@@ -90,7 +92,7 @@ const FilterPanel = ({ items, filters, query, onToggle }: { items: ListItem[]; f
 )
 
 /**
- * Filters beside a product grid. `showAll` renders every product at once: the
+ * Filters beside a product grid. `showAll` lists every product at once: the
  * build-time prerender uses it, so the first HTML response links to each one.
  */
 export const Listing = ({ items, label, title, showAll }: { items: ListItem[]; label: string; title: string; showAll: boolean }) => {
@@ -106,7 +108,8 @@ export const Listing = ({ items, label, title, showAll }: { items: ListItem[]; l
   const [drawer, setDrawer] = useState(false)
 
   const result = useMemo(() => sortItems(items.filter((i) => matches(i, filters, query.trim())), sort), [items, filters, query, sort])
-  const visible = showAll ? result : result.slice(0, shown)
+  const visible = result.slice(0, showAll ? MAX_PRERENDERED_CARDS : shown)
+  const linksOnly = showAll ? result.slice(MAX_PRERENDERED_CARDS) : []
   const active = GROUPS.flatMap((g) => filters[g.key].map((value) => ({ group: g.key, value })))
   const withFilters = items.length > 6
 
@@ -239,7 +242,19 @@ export const Listing = ({ items, label, title, showAll }: { items: ListItem[]; l
             </div>
           )}
 
-          {visible.length < result.length && (
+          {linksOnly.length > 0 && (
+            <ul className="mt-6 grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2">
+              {linksOnly.map((p) => (
+                <li key={p.href}>
+                  <Link to={p.href} className="text-link hover:underline">
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {!showAll && visible.length < result.length && (
             <div className="mt-7 text-center">
               <p className="tabular text-[13.5px] text-ink-grey">
                 Showing {visible.length} of {result.length}

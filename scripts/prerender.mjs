@@ -121,6 +121,7 @@ const SITE_FOOTER_LINKS = [
   ["/category/wireless", "Wireless access points and controllers"],
   ["/category/ip-telephony", "IP telephony and VoIP"],
   ["/category/networking-accessories", "Networking accessories"],
+  ["/category/smart-home-security", "Security cameras and smart home"],
   ["/brand/tp-link", "TP-Link"],
   ["/brand/ubiquiti", "Ubiquiti"],
   ["/brand/mikrotik", "MikroTik"],
@@ -160,6 +161,7 @@ const QUOTE_INTRO =
     ["/category/wireless", "Wireless"],
     ["/category/ip-telephony", "IP telephony"],
     ["/category/networking-accessories", "Networking accessories"],
+    ["/category/smart-home-security", "Security cameras and smart home"],
   ].map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("") +
   `</ul>` +
   `<h2>What to put in your request</h2>` +

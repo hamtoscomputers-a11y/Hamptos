@@ -14,6 +14,7 @@ import ProductGrid from "@/components/ProductGrid"
 import { FileText, X } from "lucide-react"
 import { brandDisplayName } from "@/lib/brands"
 import { quoteHref } from "@/lib/quote"
+import { findModels } from "@/content/shopItems"
 
 /** Shown on the unfiltered page: the category pages, which carry their own filters and buying advice. */
 const CATEGORY_SHORTCUTS = [
@@ -22,6 +23,7 @@ const CATEGORY_SHORTCUTS = [
   { name: "Routers and firewalls", to: "/category/routers-firewalls", image: "/images/models/tp-link/er7206.webp" },
   { name: "Access points", to: "/category/wireless/access-points", image: "/images/models/tp-link/eap670.webp" },
   { name: "IP phones and PBX", to: "/category/ip-telephony", image: "/images/models/grandstream/grp2615.webp" },
+  { name: "Cameras and smart home", to: "/category/smart-home-security", image: "/images/models/tp-link/tapo-c200.webp" },
   { name: "Accessories", to: "/category/networking-accessories", image: "/images/models/d-link/dem-310gt.webp" },
 ]
 
@@ -170,6 +172,18 @@ const ProductsPage = () => {
 
   const navigationState = location.state as { products?: any[]; categoryId?: string; parentId?: string } | undefined
 
+  // Models on static pages (/brand/<brand>/<model>), which the ERP does not
+  // know. They follow the ERP products in the same list. The ERP's own
+  // category ids do not cover them, so a category filter leaves them out.
+  const brandLabel = brand ? brandDisplayName(brandData?.brand?.name) : ""
+  const models = useMemo(
+    () =>
+      navigationState?.products || category || subcategory || (brand && !brandLabel)
+        ? []
+        : findModels(search, brandLabel || undefined).map((m) => ({ id: m.href, name: m.name, image_url: m.image, brand: { name: m.brand }, href: m.href })),
+    [navigationState, category, subcategory, brand, brandLabel, search],
+  )
+
   // Decide which data to show and apply filters on frontend
   const products = useMemo(() => {
     console.log('🔄 Products memo recalculating:', { 
@@ -285,7 +299,7 @@ const ProductsPage = () => {
       
       // If search filter results in 0 products, show all brand products instead
       // This provides better UX - user can see products from the brand they selected
-      if (searchFiltered.length === 0 && beforeCount > 0) {
+      if (searchFiltered.length === 0 && beforeCount > 0 && !models.length) {
         console.log('🔍 Search filter returned 0 results, showing all brand products instead:', {
           search,
           searchLower,
@@ -431,7 +445,7 @@ const ProductsPage = () => {
     }
     
     return filteredProducts;
-  }, [navigationState, search, searchData, brand, brandData, category, categoryData, categoryLoading, categoryError, subcategory, allData, brands]);
+  }, [navigationState, search, searchData, brand, brandData, category, categoryData, categoryLoading, categoryError, subcategory, allData, brands, models]);
 
   // Determine loading and error states based on active filters
   // When both search and brand are active, we use brandData, so wait for brandLoading
@@ -526,16 +540,16 @@ const ProductsPage = () => {
   
   if (isFrontendFiltering) {
     // Frontend filtering: paginate filtered results
-    totalFilteredProducts = products.length
+    totalFilteredProducts = products.length + models.length
     totalPages = totalFilteredProducts > 0 ? Math.ceil(totalFilteredProducts / limit) : 1
   } else {
     // Server-side pagination: use API total
     if (search) {
       // Use total from API response, not the current page's product count
-      totalFilteredProducts = searchData?.total || 0
+      totalFilteredProducts = Number(searchData?.total || 0) + models.length
       totalPages = totalFilteredProducts > 0 ? Math.ceil(totalFilteredProducts / limit) : 1
     } else {
-      totalFilteredProducts = allData?.total || 0
+      totalFilteredProducts = Number(allData?.total || 0) + models.length
       totalPages = totalFilteredProducts > 0 ? Math.ceil(totalFilteredProducts / limit) : 1
     }
   }
@@ -573,7 +587,7 @@ const ProductsPage = () => {
   // Slice products for current page only when using frontend filtering
   // When no filters, products are already paginated by the API
   const sortedProducts = useMemo(() => {
-    const copy = [...products]
+    const copy = isFrontendFiltering ? [...products, ...models] : [...products]
     switch (sort) {
       case "name_asc":
         return copy.sort((a: any, b: any) => String(a.name || "").localeCompare(String(b.name || "")))
@@ -581,7 +595,7 @@ const ProductsPage = () => {
         // `views` is the ERP's own popularity counter.
         return copy.sort((a: any, b: any) => Number(b.views || 0) - Number(a.views || 0))
     }
-  }, [products, sort])
+  }, [products, models, sort, isFrontendFiltering])
 
   const paginatedProducts = useMemo(() => {
     if (isFrontendFiltering) {
@@ -590,10 +604,13 @@ const ProductsPage = () => {
       const endIndex = startIndex + limit
       return sortedProducts.slice(startIndex, endIndex)
     } else {
-      // Server-side pagination: use products directly (already paginated by API)
-      return sortedProducts
+      // Server-side pagination: use products directly (already paginated by API).
+      // The models take the places left after the last ERP product.
+      const erpTotal = totalFilteredProducts - models.length
+      const from = (page - 1) * limit
+      return [...sortedProducts, ...models.slice(Math.max(0, from - erpTotal), Math.max(0, from + limit - erpTotal))]
     }
-  }, [sortedProducts, page, limit, isFrontendFiltering])
+  }, [sortedProducts, models, page, limit, isFrontendFiltering, totalFilteredProducts])
 
   const handlePageChange = (newPage: number) => {
     // Prevent invalid page numbers
@@ -678,7 +695,7 @@ const ProductsPage = () => {
           </Link>
         </div>
         {!isFiltered && (
-          <ul className="scrollbar-hidden -mx-4 mt-6 flex gap-3 overflow-x-auto px-4 lg:grid lg:grid-cols-6">
+          <ul className="scrollbar-hidden -mx-4 mt-6 flex gap-3 overflow-x-auto px-4 lg:grid lg:grid-cols-7">
             {CATEGORY_SHORTCUTS.map((c) => (
               <li key={c.to} className="w-[150px] shrink-0 lg:w-auto">
                 <Link to={c.to} className="group block h-full overflow-hidden rounded-xl bg-white">
@@ -768,6 +785,7 @@ const ProductsPage = () => {
               products={paginatedProducts.map((item: any) => ({
                 id: item.id,
                 name: item.name,
+                href: item.href,
                 image: item.image_url || (item.image ? `${import.meta.env.VITE_REACT_APP_API_URI}/assets/uploads/${item.image}` : undefined),
                 // The list endpoints send the brand as an id; resolve it to a name
                 // from the brand list already loaded for the sidebar.

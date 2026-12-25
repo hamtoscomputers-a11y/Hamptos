@@ -18,6 +18,7 @@
 import { CATEGORY_HUBS, CATEGORY_PRODUCTS, subPath, type CategoryHub, type CategoryProduct, type SubCategory } from "@/content/categories"
 import type { PriceNote } from "@/content/priceNote"
 import { COUNTRY_INDEX } from "@/content/countryIndex"
+import { MODEL_LINKS } from "@/content/modelIndex"
 import { BRAND_SLUGS } from "@/lib/brands"
 
 export interface BrandPage {
@@ -53,12 +54,13 @@ const SEEDS: BrandSeed[] = [
   {
     brandId: 26,
     name: "TP-Link",
-    lines: "Omada, JetStream, Easy Smart",
-    noun: "Switches & Omada Networking",
-    range: "PoE, smart and Omada managed switches",
+    lines: "Omada, Archer, Deco, Festa, Tapo, VIGI",
+    noun: "Switches, Wi-Fi & Cameras",
+    range: "Omada switches, Archer routers, Tapo and VIGI cameras",
     intro: [
-      "TP-Link is one of the world's best-known networking brands, and its Omada range is built for business networks: managed and PoE switches, gateways and controllers that are set up and monitored from one Omada dashboard.",
-      "HamtoS lists TP-Link unmanaged desktop switches, Easy Smart and JetStream switches, Omada PoE+ switches for cameras and access points, the Omada OC400 hardware controller and PoE injectors.",
+      "TP-Link makes network gear for offices and homes. Omada is the business range, where switches, access points and gateways are run from one controller. Archer routers and Deco mesh kits cover the house, and Tapo and VIGI are the camera lines.",
+      "HamtoS lists the TP-Link range by type: unmanaged, Easy Smart and managed switches, PoE switches and injectors, Omada access points and controllers, 4G and 5G routers, fibre modules and media converters, plus Tapo smart home devices.",
+      "The model number on the box is the safest thing to send us. TP-Link sells close names for different hardware, such as the Archer AX55 and the AX55 Pro, and we quote the exact one you ask for.",
     ],
     priceNote: {
       title: "TP-Link switch prices",
@@ -274,20 +276,24 @@ export interface BrandCategory {
   sub: SubCategory
   href: string
   products: CategoryProduct[]
+  /** Listed products of the brand here, models on static pages included. */
+  count: number
 }
 
 /** The brand's categories, most products first, each with its products newest first. */
 export function brandCategories(brand: BrandPage): BrandCategory[] {
   const items = brandProducts(brand)
+  const models = MODEL_LINKS.filter((m) => m.brand === brand.slug)
   const out: BrandCategory[] = []
   for (const hub of CATEGORY_HUBS) {
     for (const sub of hub.subs) {
       const key = `${hub.slug}/${sub.slug}`
       const products = items.filter((p) => p.cats.includes(key))
-      if (products.length) out.push({ hub, sub, href: subPath(hub, sub), products })
+      const count = products.length + models.filter((m) => (m.hub === hub.name || m.hub === hub.h1) && m.subs.includes(sub.slug)).length
+      if (count) out.push({ hub, sub, href: subPath(hub, sub), products, count })
     }
   }
-  return out.sort((a, b) => b.products.length - a.products.length)
+  return out.sort((a, b) => b.count - a.count)
 }
 
 /** "PoE Switches" -> "PoE switches": lowercase ordinary words, keep PoE, 10G, IP. */
