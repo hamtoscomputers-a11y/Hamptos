@@ -97,3 +97,32 @@ export function coverFor(href: string): string | undefined {
   if (!hub) return undefined
   return categoryItems(hub, hub.subs.find((x) => x.slug === subSlug) ?? null).find((p) => p.image)?.image
 }
+
+/** Every listed product of one "hub/sub" category. */
+export function itemsInCategory(cat: string): ListItem[] {
+  const [hubSlug, subSlug] = cat.split("/")
+  const hub = CATEGORY_HUBS.find((h) => h.slug === hubSlug)
+  const sub = hub?.subs.find((x) => x.slug === subSlug)
+  if (!hub || !sub) throw new Error(`Unknown category: ${cat}`)
+  return categoryItems(hub, sub)
+}
+
+const byHref = (items: ListItem[]) => [...new Map(items.map((i) => [i.href, i])).values()]
+
+/** Takes one from each group in turn, so a list never opens with twenty of the same kind. */
+const takeTurns = (groups: ListItem[][]) =>
+  Array.from({ length: Math.max(0, ...groups.map((g) => g.length)) }, (_, n) => groups.flatMap((g) => g.slice(n, n + 1))).flat()
+
+/** The products of several categories, brands taking turns in the order given. */
+export function mixedItems(cats: string[], brands: string[]): ListItem[] {
+  const items = byHref(cats.flatMap(itemsInCategory))
+  const rank = (b: string) => (brands.includes(b) ? brands.indexOf(b) : brands.length)
+  const names = [...new Set(items.map((i) => i.brand))].sort((a, b) => rank(a) - rank(b))
+  return takeTurns(names.map((n) => items.filter((i) => i.brand === n)))
+}
+
+/** One list out of several: the featured products first, then a turn for each group. */
+export const mergeItems = (featured: string[], groups: ListItem[][]) => {
+  const all = byHref(takeTurns(groups))
+  return byHref([...featured.flatMap((href) => all.filter((i) => i.href === href)), ...all])
+}

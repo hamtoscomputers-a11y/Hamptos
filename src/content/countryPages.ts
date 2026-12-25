@@ -47,6 +47,22 @@ export interface CountryFaq {
   a: string
 }
 
+/** One product type, shown as a full-width section with its own details. */
+export interface CountrySection {
+  title: string
+  /** Short label for the product filter. */
+  tab: string
+  /** "hub/sub" categories whose products belong here. */
+  cats: string[]
+  text: string[]
+  /** What to compare before asking for a price. */
+  checks: [string, string][]
+  /** Links to the category pages; the first is the button. */
+  links: [string, string][]
+  /** Paths of the three products pictured, the large one first. */
+  picks: [string, string, string]
+}
+
 export interface CountryPage {
   slug: string
   country: string
@@ -76,6 +92,8 @@ export interface CountryPage {
   priceNote: PriceNote
   /** Short Ruijie Reyee note for this market, linking the Ruijie Reyee page. */
   ruijie: { title: string; text: string }
+  /** Full-width product sections. With them the page uses CountryShopBody; without, the older layout. */
+  sections?: CountrySection[]
 }
 
 /** Ruijie Reyee brand page (static content, see src/content/ruijieReyee.ts). */
@@ -120,9 +138,8 @@ export const COUNTRY_PAGES: CountryPage[] = [
     ],
     demandTitle: "What Kenyan buyers ask us for",
     demand: [
-      "Ubiquiti UniFi is the platform Kenyan buyers ask about most, and UniFi access point prices are a regular question. Most UniFi projects start with a PoE switch that powers the access points and cameras, then a UniFi gateway to run the network. We list the UniFi Switch Lite, Standard and Pro ranges, the Dream Machine Pro Max and Gateway Pro, and quote UniFi access points on request.",
-      "PoE switches are the other big search in Kenya, together with PoE injectors for single cameras and radios. When you compare prices, compare the PoE budget too: an 8-port switch with a 52 W budget will not run eight Wi-Fi 6 access points. Send us the device list and we will size the switch for you.",
-      "For ISP and wireless backhaul work, MikroTik and Ubiquiti UISP and EdgeRouter models cover routing, PPPoE and passive PoE.",
+      "Ubiquiti UniFi is the platform Kenyan buyers ask about most, and UniFi access point prices are a regular question. Most UniFi projects start with a PoE switch that powers the access points and cameras, then a UniFi gateway to run the network. We list the UniFi Switch Lite, Standard and Pro ranges, the Dream Machine Pro Max and Gateway Pro, and Wi-Fi 6 and Wi-Fi 7 access points from the U6 and U7 series.",
+      "PoE switches are the other big search in Kenya, together with PoE injectors for single cameras and radios. When you compare prices, compare the power budget as well as the port count.",
     ],
     categories: [
       { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Desktop and rack PoE and PoE+ switches for access points, IP cameras and phones." },
@@ -157,7 +174,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     faq: [
       {
         q: "Do you supply Ubiquiti UniFi equipment to Kenya?",
-        a: "Yes. UniFi switches and gateways are listed on our site and UniFi access points are quoted on request. Delivery to Kenya takes 2–6 business days.",
+        a: "Yes. UniFi switches, gateways and access points are on our site, and all of them are priced by quotation. If the model you want is not listed, send it through the enquiry form on this page. Delivery to Kenya takes 2–6 business days.",
       },
       {
         q: "How do I compare PoE switch prices?",
@@ -170,6 +187,124 @@ export const COUNTRY_PAGES: CountryPage[] = [
       {
         q: "Which currency are quotations in?",
         a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say which currency you need the figure in.",
+      },
+    ],
+    sections: [
+      {
+        title: "PoE switches",
+        tab: "PoE switches",
+        cats: ["network-switches/poe-switches"],
+        text: [
+          "One cable to each camera, phone or access point carries both data and power, so there is no socket to find in the ceiling. Sizes run from 5-port desktop units to 48-port rack switches.",
+          "For a CCTV or Wi-Fi job, send the device list and we will size the switch for you.",
+        ],
+        checks: [
+          ["Power budget", "Add up the watts of every device. An 8-port switch with a 52 W budget will not run eight Wi-Fi 6 access points."],
+          ["PoE standard", "802.3af gives up to 15.4 W per port, 802.3at up to 30 W and 802.3bt 60 W or more."],
+          ["Uplink", "Copper is fine inside one building. Pick SFP ports if the link to the next block is fibre."],
+        ],
+        links: [["See all PoE switches", "/category/network-switches/poe-switches"]],
+        picks: [
+          "/product/ubiquiti-usw-24-poe-unifi-switch-24-poe",
+          "/product/ubiquiti-usw-lite-8-poe-unifi-switch-lite-8-poe",
+          "/product/grandstream-gwn7802p-16-port-gigabit-managed-poe-network-switch",
+        ],
+      },
+      {
+        title: "Managed switches",
+        tab: "Managed switches",
+        cats: ["network-switches/managed-switches"],
+        text: [
+          "A managed switch lets you split one physical network into several. In an apartment block that keeps each tenant apart; in an office it keeps guests and cameras off the staff network.",
+          "We supply Layer 2+ and Layer 3 models from UniFi, TP-Link Omada, Grandstream and Huawei.",
+        ],
+        checks: [
+          ["Layer 2 or Layer 3", "Layer 3 models route between VLANs themselves. Most small sites leave that to the router."],
+          ["Controller", "Stay with one family if you want switches, access points and gateway on the same dashboard."],
+        ],
+        links: [
+          ["See all managed switches", "/category/network-switches/managed-switches"],
+          ["Smart switches", "/category/network-switches/smart-switches"],
+          ["Unmanaged switches", "/category/network-switches/unmanaged-switches"],
+        ],
+        picks: [
+          "/product/ubiquiti-usw-pro-48-unifi-switch-pro-48",
+          "/product/grandstream-gwn7803-24-port-gigabit-managed-network-switch",
+          "/product/ubiquiti-usw-pro-24-unifi-switch-pro-24",
+        ],
+      },
+      {
+        title: "Routers and gateways",
+        tab: "Routers and gateways",
+        cats: ["routers-firewalls/routers", "routers-firewalls/gateways"],
+        text: [
+          "For ISP and wireless backhaul work, MikroTik and Ubiquiti EdgeRouter and UISP models handle routing and PPPoE. Offices usually want a gateway with a dashboard, such as a UniFi Dream Machine or an Omada VPN router.",
+        ],
+        checks: [
+          ["Internet lines", "Two providers need two WAN ports, with failover between them."],
+          ["Real throughput", "Firewall rules, VPN and traffic shaping slow a router down. Compare the speed with those switched on."],
+          ["Port type", "Check whether your provider hands over copper or fibre (SFP or SFP+)."],
+        ],
+        links: [
+          ["See all routers", "/category/routers-firewalls/routers"],
+          ["Gateways", "/category/routers-firewalls/gateways"],
+          ["Firewalls", "/category/routers-firewalls/firewalls"],
+        ],
+        picks: [
+          "/product/ubiquiti-udm-pro-max-cloud-gateway-dream-machine-pro-max-2-performance",
+          "/product/mikrotik-ccr2004-16g-2s-cloud-core-router",
+          "/product/ubiquiti-er-x-edgerouter-x",
+        ],
+      },
+      {
+        title: "Wi-Fi access points",
+        tab: "Access points",
+        cats: ["wireless/access-points"],
+        text: [
+          "Ceiling, wall and outdoor access points for offices, hotels, schools and estates. The range covers UniFi, TP-Link Omada, Grandstream, D-Link and Ruijie Reyee, from Wi-Fi 5 up to Wi-Fi 7.",
+          "Not sure how many you need? Send a floor plan with your request.",
+        ],
+        checks: [
+          ["Indoor or outdoor", "Outdoor units are weatherproof and use a different mounting kit."],
+          ["Power", "Most take PoE. Check the standard against your switch or add an injector."],
+          ["Number of users", "Busy rooms such as halls and restaurants may need more than one."],
+        ],
+        links: [
+          ["See all access points", "/category/wireless/access-points"],
+          ["Controllers", "/category/wireless/controllers"],
+        ],
+        picks: ["/brand/ubiquiti/u7-pro", "/brand/tp-link/eap670", "/brand/grandstream/gwn7660lr"],
+      },
+      {
+        title: "Fibre and SFP",
+        tab: "Fibre and SFP",
+        cats: ["network-switches/core-aggregation-switches", "networking-accessories/fiber-media-converters"],
+        text: [
+          "Copper Ethernet stops at 100 metres. Past that, between apartment blocks, warehouses or a gate house and the main office, you need fibre: a switch with SFP or SFP+ ports, and a matching module at each end.",
+        ],
+        checks: [
+          ["Single-mode or multi-mode", "The modules have to match the cable already in the ground, so check it first."],
+          ["Speed and distance", "Modules are sold by both. Tell us the length of the run and we will match them."],
+        ],
+        links: [
+          ["See core and 10G switches", "/category/network-switches/core-aggregation-switches"],
+          ["SFP modules and converters", "/category/networking-accessories/fiber-media-converters"],
+        ],
+        picks: ["/product/ubiquiti-usw-aggregation-unifi-switch-aggregation", "/brand/tp-link/sm311ls", "/brand/ubiquiti/uacc-dac-sfp10"],
+      },
+      {
+        title: "PoE injectors and power",
+        tab: "PoE injectors",
+        cats: ["networking-accessories/poe-injectors-power"],
+        text: [
+          "Adding a single camera, access point or radio? An injector powers it without replacing the switch. We have 802.3af, PoE+ and PoE++ models, plus 24 V passive units for radios that need them.",
+        ],
+        checks: [
+          ["Voltage", "Passive 24 V and standard PoE are not interchangeable. Check the label on the device before you order."],
+          ["Watts", "Match the injector to the highest draw on the device's datasheet."],
+        ],
+        links: [["See all injectors and power supplies", "/category/networking-accessories/poe-injectors-power"]],
+        picks: ["/product/tplink-tl-poe170s-poe-injector", "/brand/ubiquiti/u-poe-plus", "/brand/d-link/dpe-301gi"],
       },
     ],
     priceNote: {

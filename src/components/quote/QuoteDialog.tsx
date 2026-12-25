@@ -13,6 +13,8 @@ export interface QuoteRequest {
   productName?: string
   /** Quantity chosen on the product page, copied into the notes. */
   quantity?: string
+  /** Text the notes open with, when the visitor has already written what they need. */
+  notes?: string
   /** Where on the site the request started, sent along for the sales team. */
   source?: string
 }
@@ -42,6 +44,8 @@ const SOURCE_LABELS: Record<string, string> = {
   "brand-panel": "Form on a brand page",
   "country-panel": "Form on a country page",
   "partners-panel": "Form on the Partners page",
+  "custom-enquiry": "Enquiry for a product not on the site",
+  "country-no-match": "Search with no match (country page)",
   "category-help": "Asked for a recommendation (category page)",
   "listing-help": "Asked for a recommendation (product listing)",
   "category-no-match": "Search with no match (category page)",
@@ -90,7 +94,8 @@ const fullNumber = (iso: string, typed: string) => {
 }
 
 /** Notes the form opens with: one line per product when several were picked. */
-const startingNotes = ({ productName, quantity }: QuoteRequest) => {
+const startingNotes = ({ productName, quantity, notes }: QuoteRequest) => {
+  if (notes) return notes
   const names = productName?.split("\n").filter(Boolean) ?? []
   if (names.length > 1) return names.map((name) => `${name} - quantity: `).join("\n")
   return names.length ? `Product: ${names[0]}\nQuantity: ${quantity ?? ""}` : ""
@@ -136,7 +141,7 @@ export const QuoteForm = ({
       `Phone: ${fullNumber(phoneCountry, form.phone)}`,
       form.whatsapp.trim() && `WhatsApp: ${fullNumber(whatsappCountry, form.whatsapp)}`,
       country && `Country (from phone code): ${country.name}`,
-      request.productName && (request.productName.includes("\n") ? `Products:\n${request.productName}` : `Product page: ${request.productName}`),
+      request.productName && (request.productName.includes("\n") ? `Products:\n${request.productName}` : `${request.source === "custom-enquiry" ? "Product asked for" : "Product page"}: ${request.productName}`),
       request.source && `Sent from: ${SOURCE_LABELS[request.source] ?? request.source}`,
       `\nNotes:\n${form.notes.trim()}`,
     ].filter(Boolean)
