@@ -17,6 +17,7 @@ import { createSlug } from "@/lib/utils"
 import { getProductContent } from "@/content/productContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { COUNTRY_PAGES } from "@/content/countryPages"
+import { COUNTRY_INDEX } from "@/content/countryIndex"
 import { CountryLandingBody, countryJsonLd } from "@/pages/CountryLandingPage"
 import { CATEGORY_HUBS, categoryTrailFor, hubPath, productsInHub, productsInSub, subPath } from "@/content/categories"
 export { categoryTrailFor, relatedProductsFor } from "@/content/categories"
@@ -70,6 +71,10 @@ export function productBody(id: string | number, name: string): { h1: string; ht
 
 /** Country landing pages: route, head tags, full body and the product slugs they link to. */
 export function countryPages() {
+  // Footer, routes and brand notes use the light COUNTRY_INDEX list.
+  const key = (l: { slug: string; country: string }[]) => l.map((c) => `${c.slug}|${c.country}`).join("\n")
+  if (key(COUNTRY_INDEX) !== key(COUNTRY_PAGES))
+    throw new Error("src/content/countryIndex.ts is out of step with COUNTRY_PAGES in countryPages.ts")
   return COUNTRY_PAGES.map((page) => ({
     route: page.slug,
     productSlugs: page.products.map(([, slug]) => slug),

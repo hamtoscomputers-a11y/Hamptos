@@ -16,7 +16,7 @@
  * hubs). "Newest" = highest ERP id, i.e. most recently added to the catalogue.
  */
 import { CATEGORY_HUBS, CATEGORY_PRODUCTS, subPath, type CategoryHub, type CategoryProduct, type SubCategory } from "@/content/categories"
-import { COUNTRY_PAGES } from "@/content/countryPages"
+import { COUNTRY_INDEX } from "@/content/countryIndex"
 import { BRAND_SLUGS } from "@/lib/brands"
 
 export interface BrandPage {
@@ -220,7 +220,7 @@ export function brandCountryNotes(brand: BrandPage): BrandCountryNote[] {
     tanzania: `${n} ${b} and ${a} for Dar es Salaam, Arusha and Dodoma, with delivery to Tanzania in 2–6 business days.`,
     uganda: `Order ${n} in Uganda for Kampala and Entebbe projects: ${a}, ${b} and models on request, with bulk pricing for larger orders.`,
   }
-  return COUNTRY_PAGES.map((c) => ({
+  return COUNTRY_INDEX.map((c) => ({
     country: c.country,
     href: `/${c.slug}`,
     heading: `${n} in ${c.country}`,

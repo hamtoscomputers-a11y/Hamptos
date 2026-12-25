@@ -14,7 +14,7 @@ export interface ProductContent {
   /** Manufacturer model number as the manufacturer writes it today. */
   model: string
   /** Brand as the manufacturer writes it (the ERP has "Tplink", "UBIQUITI"…). */
-  brand: "TP-Link" | "Ubiquiti" | "D-Link" | "Grandstream" | "Ruijie"
+  brand: "TP-Link" | "Ubiquiti" | "D-Link" | "Grandstream" | "Ruijie" | "Hikvision"
   /** ERP brand id, for the brand-page link. */
   brandId: number
   /** <title>, 50–60 characters, brand + model + primary keyword. */

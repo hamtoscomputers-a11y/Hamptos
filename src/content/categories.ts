@@ -91,15 +91,16 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         slug: "poe-switches",
         name: "PoE Switches",
         h1: "PoE Switches",
-        metaTitle: "PoE Switches for Cameras, Phones & Wi-Fi | HamtoS",
+        metaTitle: "PoE Switches: Get a Quote or Bulk Pricing | HamtoS",
         metaDescription:
-          "PoE and PoE+ switches that power IP cameras, VoIP phones and access points over the network cable. Unmanaged, smart and managed models.",
+          "Get a PoE switch quote for cameras, phones or access points. TP-Link, Hikvision, D-Link, Ubiquiti and Huawei models, delivered to the UAE and Africa.",
         intro:
           "A PoE switch sends power and data over the same Ethernet cable, so IP cameras, VoIP phones and access points need no separate power supply. Check the PoE budget (total watts) and the number of PoE ports against the devices you plan to connect.",
         guide: [
           "PoE budget: add up the watts each device draws and compare the total with the switch's PoE budget. A PTZ camera or a Wi-Fi 7 access point can draw far more than a desk phone.",
           "Standard: 802.3af gives up to 15.4 W per port, 802.3at (PoE+) up to 30 W and 802.3bt (PoE++) 60 W or more. Some outdoor radios use passive 24 V PoE, which needs a matching switch or injector.",
           "Managed or unmanaged: a managed PoE switch can restart a frozen camera or access point remotely by turning its port off and on.",
+          "For a quote, send the number of cameras, phones and access points, the watts each one draws, the uplink you need (copper or fibre) and the delivery country. If you already have a model number, that and the quantity are enough.",
           "For CCTV, a switch with long-range (extend) mode can reach cameras up to about 250 m away at reduced speed. Check that the model you pick lists this.",
         ],
       },

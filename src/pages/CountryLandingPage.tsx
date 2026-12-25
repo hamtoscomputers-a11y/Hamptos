@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import Seo, { SITE_URL } from "@/components/Seo"
 import PdpSection from "@/components/products/PdpSection"
-import { COUNTRY_PAGES, RUIJIE_REYEE_PATH, deliveryFacts, quoteHref, type CountryPage } from "@/content/countryPages"
+import { COUNTRY_PAGES, RUIJIE_REYEE_PATH, deliveryFacts, getCountryPage, quoteHref, type CountryPage } from "@/content/countryPages"
 
 const PROSE = "max-w-[80ch] text-[15.5px] leading-[1.7] text-ink-body"
 const LIST = "mt-2 list-disc space-y-1 pl-5 marker:text-ink-grey"
@@ -208,11 +208,16 @@ export const CountryLandingBody = ({ page }: { page: CountryPage }) => {
   )
 }
 
-const CountryLandingPage = ({ page }: { page: CountryPage }) => (
-  <>
-    <Seo title={page.metaTitle} description={page.metaDescription} canonical={`${SITE_URL}/${page.slug}`} jsonLd={countryJsonLd(page)} />
-    <CountryLandingBody page={page} />
-  </>
-)
+/** Route component: the page is picked by its path, so App.tsx needs only the light COUNTRY_INDEX. */
+const CountryLandingPage = () => {
+  const page = getCountryPage(useLocation().pathname.split("/").filter(Boolean)[0] ?? "")
+  if (!page) return null
+  return (
+    <>
+      <Seo title={page.metaTitle} description={page.metaDescription} canonical={`${SITE_URL}/${page.slug}`} jsonLd={countryJsonLd(page)} />
+      <CountryLandingBody page={page} />
+    </>
+  )
+}
 
 export default CountryLandingPage

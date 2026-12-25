@@ -3,6 +3,7 @@ import { loadBrandModels } from "@/content/models/load"
 import { loadProductContent } from "@/content/useProductContent"
 import { productBySlugQuery } from "@/api/hooks/useProducts"
 import { queryClient } from "@/lib/queryClient"
+import { COUNTRY_INDEX } from "@/content/countryIndex"
 
 /**
  * Page chunks that are loaded on demand, and which URL needs which chunk.
@@ -20,6 +21,7 @@ const CHUNKS = {
   reyeeModel: () => import("@/pages/RuijieReyeePage").then((m) => m.ReyeeProductPage),
   model: () => import("@/pages/ModelProductPage").then((m) => m.default),
   brand: () => import("@/pages/BrandProductsPage").then((m) => m.default),
+  country: () => import("@/pages/CountryLandingPage").then((m) => m.default),
 } satisfies Record<string, () => Promise<ComponentType>>
 
 type ChunkName = keyof typeof CHUNKS
@@ -49,6 +51,7 @@ export function routeChunkFor(pathname: string): ChunkName | null {
   if (rest.length) return null
   if (first === "category" && second) return "category"
   if (first === "partners" && !second) return "partners"
+  if (!second && COUNTRY_INDEX.some((c) => c.slug === first)) return "country"
   if (first === "brand" && second) {
     if (second === "ruijie-reyee") return third ? "reyeeModel" : "ruijie"
     if (!third) return "brand"

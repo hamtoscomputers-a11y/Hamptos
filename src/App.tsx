@@ -11,14 +11,13 @@ import LegacyBrandRedirect from './pages/LegacyBrandRedirect';
 import TermsAndConditions from './pages/TermsAndConditions';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ReturnsAndRefundPolicy from './pages/ReturnsAndRefundPolicy';
-import CountryLandingPage from './pages/CountryLandingPage';
 import { QuoteProvider } from "@/components/quote/QuoteDialog";
 import { HelmetProvider } from 'react-helmet-async';
 import Seo from '@/components/Seo';
 import { lazy } from 'react';
 import { lazyPage } from '@/lib/routeChunks';
 import { queryClient } from '@/lib/queryClient';
-// Category and brand pages carry the static category product list (~120 KB), so
+// Country pages carry their own copy (~38 KB of source); category and brand pages carry the static category product list (~120 KB), so
 // they load as their own chunks instead of growing the main bundle. main.tsx
 // waits for the chunk on a direct visit, so prerendered text stays on screen.
 const CategoryPage = lazyPage('category');
@@ -27,12 +26,13 @@ const RuijieBrandPage = lazyPage('ruijie');
 const ModelProductPage = lazyPage('model');
 const BrandProductsPage = lazyPage('brand');
 const ReyeeProductPage = lazyPage('reyeeModel');
+const CountryLandingPage = lazyPage('country');
 // Core Web Vitals: routes that are not prerendered landing pages (the
 // API-driven /products listing and the 404 page) load as their own chunks, so homepage, product, country
 // and policy visitors download less JavaScript.
 const AllProductsPage = lazy(() => import('./pages/AllProductsPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-import { COUNTRY_PAGES } from '@/content/countryPages';
+import { COUNTRY_INDEX } from '@/content/countryIndex';
 
 const App = () => (
   <HelmetProvider>
@@ -80,8 +80,8 @@ const App = () => (
               <Route path="/category/:hubSlug" element={<CategoryPage />} />
               <Route path="/category/:hubSlug/:subSlug" element={<CategoryPage />} />
               <Route path="/partners" element={<PartnersPage />} />
-              {COUNTRY_PAGES.map((page) => (
-                <Route key={page.slug} path={`/${page.slug}`} element={<CountryLandingPage page={page} />} />
+              {COUNTRY_INDEX.map(({ slug }) => (
+                <Route key={slug} path={`/${slug}`} element={<CountryLandingPage />} />
               ))}
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
