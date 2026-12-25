@@ -29,12 +29,6 @@ import type { PriceNote } from "@/content/priceNote"
 import { brandPath } from "@/lib/brands"
 import { quoteHref as buildQuoteHref } from "@/lib/quote"
 
-export interface CountryLink {
-  label: string
-  href: string
-  text: string
-}
-
 export interface CountryBrand {
   name: string
   /** Brand listing on hamtos.com, or null when the brand has no listed products yet. */
@@ -52,7 +46,7 @@ export interface CountrySection {
   title: string
   /** Short label for the product filter. */
   tab: string
-  /** "hub/sub" categories whose products belong here. */
+  /** "hub/sub" categories (or a whole "hub") whose products belong here. */
   cats: string[]
   text: string[]
   /** What to compare before asking for a price. */
@@ -80,7 +74,6 @@ export interface CountryPage {
   /** What buyers in this country look for, and how HamtoS answers it. */
   demandTitle: string
   demand: string[]
-  categories: CountryLink[]
   brands: CountryBrand[]
   /** Listed HamtoS products: label, product slug. */
   products: [string, string][]
@@ -92,8 +85,8 @@ export interface CountryPage {
   priceNote: PriceNote
   /** Short Ruijie Reyee note for this market, linking the Ruijie Reyee page. */
   ruijie: { title: string; text: string }
-  /** Full-width product sections. With them the page uses CountryShopBody; without, the older layout. */
-  sections?: CountrySection[]
+  /** Full-width product sections, in the order buyers in this country ask for them. */
+  sections: CountrySection[]
 }
 
 /** Ruijie Reyee brand page (static content, see src/content/ruijieReyee.ts). */
@@ -140,12 +133,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
     demand: [
       "Ubiquiti UniFi is the platform Kenyan buyers ask about most, and UniFi access point prices are a regular question. Most UniFi projects start with a PoE switch that powers the access points and cameras, then a UniFi gateway to run the network. We list the UniFi Switch Lite, Standard and Pro ranges, the Dream Machine Pro Max and Gateway Pro, and Wi-Fi 6 and Wi-Fi 7 access points from the U6 and U7 series.",
       "PoE switches are the other big search in Kenya, together with PoE injectors for single cameras and radios. When you compare prices, compare the power budget as well as the port count.",
-    ],
-    categories: [
-      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Desktop and rack PoE and PoE+ switches for access points, IP cameras and phones." },
-      { label: "Managed switches", href: "/category/network-switches/managed-switches", text: "Smart and Layer 2+/Layer 3 managed switches with VLANs for multi-tenant buildings." },
-      { label: "Routers and gateways", href: "/category/routers-firewalls/routers", text: "MikroTik, EdgeRouter and UniFi gateways for offices and ISP edge sites." },
-      { label: "SFP and fibre", href: "/category/network-switches/core-aggregation-switches", text: "Switches with SFP and SFP+ uplinks for fibre runs between buildings." },
     ],
     brands: [
       { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi switches and cloud gateways, plus EdgeRouter and UISP for operators." },
@@ -347,12 +334,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Grandstream covers both halves. The GCC6010 and GCC6011 combine an IP PBX, router and firewall in one unit, and the GWN7800 series switches add PoE, voice VLANs and cloud management through GWN.Cloud. TP-Link Omada is the other platform Nigerian buyers ask about most.",
       "SFP modules and PoE injectors are frequent add-ons. Tell us the fibre type and distance and we will match the uplink to the switch.",
     ],
-    categories: [
-      { label: "Network switches", href: "/category/network-switches", text: "Unmanaged, smart and managed switches from 5 to 52 ports." },
-      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Power IP phones, access points and cameras from the switch." },
-      { label: "IP PBX and voice", href: "/category/ip-telephony", text: "Grandstream GCC convergence devices and D-Link IP PBX and VoIP gateways." },
-      { label: "SFP and fibre uplinks", href: "/category/network-switches/core-aggregation-switches", text: "Switches with SFP and SFP+ ports for links between floors and buildings." },
-    ],
     brands: [
       { name: "Grandstream", href: BRAND.grandstream, text: "GCC IP PBX devices, GWN managed PoE switches and Wi-Fi access points." },
       { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada smart and L2+ switches, PoE injectors and the OC400 controller." },
@@ -379,7 +360,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     faq: [
       {
         q: "Do you supply Grandstream products to Nigeria?",
-        a: "Yes. Grandstream GCC IP PBX devices and GWN switches are listed on our site, and other Grandstream models are supplied on quotation. Delivery to Nigeria takes 2–6 business days.",
+        a: "Yes. Grandstream IP phones, IP PBX units, GWN switches and access points are listed on our site. If you need a model that is not there, send it through the enquiry form on this page. Delivery to Nigeria takes 2–6 business days.",
       },
       {
         q: "Which switch should I use for IP phones?",
@@ -392,6 +373,141 @@ export const COUNTRY_PAGES: CountryPage[] = [
       {
         q: "Can I get network switch prices in naira?",
         a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say if you need the figure in naira.",
+      },
+    ],
+    sections: [
+      {
+        title: "IP phones and PBX",
+        tab: "IP phones and PBX",
+        cats: ["ip-telephony"],
+        text: [
+          "Desk phones, cordless DECT phones, IP PBX units and the gateways that connect them to older phone lines. Most of this range is Grandstream, with VoIP gateways from D-Link.",
+          "Tell us how many extensions you need and which lines come into the building. We will put the phones, the PBX and the switch on one quotation.",
+        ],
+        checks: [
+          ["Extensions", "Count today's phones, then leave room for the next hires. PBX models are sold by number of users."],
+          ["Phone lines", "Analogue lines need FXO ports or a gateway. SIP lines need only the internet connection."],
+          ["Power", "Phones can run from a PoE switch, so each desk needs one cable."],
+        ],
+        links: [
+          ["See IP phones and PBX", "/category/ip-telephony"],
+          ["PBX and VoIP gateways", "/category/ip-telephony/ip-pbx-voip-gateways"],
+        ],
+        picks: [
+          "/brand/grandstream/ucm6302a",
+          "/brand/grandstream/grp2615",
+          "/product/d-link-dvg-6008s-8-port-voip-trunk-gateway-high-performance-voice-connectivity",
+        ],
+      },
+      {
+        title: "PoE switches",
+        tab: "PoE switches",
+        cats: ["network-switches/poe-switches"],
+        text: [
+          "A PoE switch is what turns a phone project into a one-cable job. It powers the handsets, and the same unit can feed access points and cameras.",
+          "Connect it to a UPS and the phones and Wi-Fi stay up when the mains goes off, for as long as the batteries last.",
+        ],
+        checks: [
+          ["Ports with PoE", "On some models only half the ports carry power. Check the PoE port count, not just the total."],
+          ["Total watts", "Desk phones draw little. Access points and moving cameras draw most of the budget."],
+          ["Voice VLAN", "Smart and managed models can keep calls apart from office traffic."],
+        ],
+        links: [
+          ["See all PoE switches", "/category/network-switches/poe-switches"],
+        ],
+        picks: [
+          "/product/tplink-tl-sg3428mp-jetstream-28-port-gigabit-l2-managed-switch-with-24-port-poe",
+          "/product/d-link-dgs-1210-28p-28-port-gigabit-smart-managed-poe-switch",
+          "/product/grandstream-gwn7802p-16-port-gigabit-managed-poe-network-switch",
+        ],
+      },
+      {
+        title: "Network switches",
+        tab: "Network switches",
+        cats: ["network-switches/managed-switches", "network-switches/smart-switches", "network-switches/unmanaged-switches"],
+        text: [
+          "From a 5-port desktop switch behind a reception desk to 48-port managed units for a head office. TP-Link, D-Link and Grandstream cover most office jobs, and Huawei is there for larger networks.",
+        ],
+        checks: [
+          ["Unmanaged", "Plug in and go. Fine for one small office with nothing to separate."],
+          ["Smart", "Adds VLANs and basic priority for voice, set up from a web page."],
+          ["Managed", "Adds monitoring, link aggregation and, on Layer 3 models, routing. Suits banks and multi-floor offices."],
+        ],
+        links: [
+          ["See all network switches", "/category/network-switches"],
+          ["Managed switches", "/category/network-switches/managed-switches"],
+          ["Smart switches", "/category/network-switches/smart-switches"],
+        ],
+        picks: [
+          "/product/tplink-tl-sg3452x-jetstream-48-port-gigabit-l2-managed-switch",
+          "/product/grandstream-gwn7803-24-port-gigabit-managed-network-switch",
+          "/product/tplink-tl-sg1016de-16-port-gigabit-easy-smart-switch",
+        ],
+      },
+      {
+        title: "Routers and firewalls",
+        tab: "Routers and firewalls",
+        cats: ["routers-firewalls/routers", "routers-firewalls/gateways", "routers-firewalls/firewalls"],
+        text: [
+          "If your office has two internet providers, a multi-WAN router can switch over when one of them fails. We supply MikroTik, TP-Link Omada and Ubiquiti routers, plus Huawei USG6000E firewalls for sites that need traffic inspection.",
+          "The Grandstream GCC6010 and GCC6011 have an IP PBX built in, which saves a separate box in a small office.",
+        ],
+        checks: [
+          ["Number of internet lines", "Each provider takes one WAN port."],
+          ["Speed with security on", "Firewall figures drop once inspection runs. Ask for that number, not the headline one."],
+          ["Part number", "For Huawei firewalls, send the full part number from your bill of materials."],
+        ],
+        links: [
+          ["See all routers", "/category/routers-firewalls/routers"],
+          ["Firewalls", "/category/routers-firewalls/firewalls"],
+          ["Gateways", "/category/routers-firewalls/gateways"],
+        ],
+        picks: [
+          "/product/grandstream-gcc6010-built-in-ippbx",
+          "/brand/tp-link/er7206",
+          "/product/mikrotik-1u-rackmount-router-rb1100ahx4-rb1100x4",
+        ],
+      },
+      {
+        title: "Access points",
+        tab: "Access points",
+        cats: ["wireless/access-points"],
+        text: [
+          "Wi-Fi for offices, banking halls, classrooms and hotel floors. Pick from TP-Link Omada, Grandstream, UniFi, D-Link and Ruijie Reyee, with outdoor models for car parks and compounds.",
+        ],
+        checks: [
+          ["One family per site", "Access points from one brand can share a controller. Mixed brands cannot."],
+          ["Walls", "Concrete blocks signal. A long corridor of rooms needs more units than an open hall of the same size."],
+        ],
+        links: [
+          ["See all access points", "/category/wireless/access-points"],
+        ],
+        picks: [
+          "/brand/tp-link/eap670",
+          "/brand/grandstream/gwn7664",
+          "/brand/tp-link/eap650-outdoor",
+        ],
+      },
+      {
+        title: "SFP modules and fibre",
+        tab: "SFP and fibre",
+        cats: ["network-switches/core-aggregation-switches", "networking-accessories/fiber-media-converters"],
+        text: [
+          "SFP modules, media converters and switches with fibre ports, for links between floors, branches on one compound or a server room and its access switches.",
+        ],
+        checks: [
+          ["Module type", "Single-mode for long runs, multi-mode for short ones. It must match the cable."],
+          ["Slot", "An SFP+ slot is for 10G. Check the switch datasheet before you put a 1G module in one."],
+        ],
+        links: [
+          ["See SFP modules and converters", "/category/networking-accessories/fiber-media-converters"],
+          ["Core and 10G switches", "/category/network-switches/core-aggregation-switches"],
+        ],
+        picks: [
+          "/product/d-link-dgs-3130-30s-30-port-lite-layer-3-stackable-managed-switch",
+          "/brand/d-link/dem-310gt",
+          "/brand/tp-link/sm311lm",
+        ],
       },
     ],
     priceNote: {
@@ -434,12 +550,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Count the devices that need power and add 20 to 30 percent for growth. Add up their power draw: a Wi-Fi 6 access point can use 15–25 W, an IP camera 5–13 W and a desk phone 3–7 W. Check that the switch's PoE budget covers the total, and that its PoE standard (802.3af, at or bt) matches the most demanding device. Then decide whether you need management: unmanaged is fine for a single small network, but VLANs for CCTV, guests and staff need a smart or managed switch.",
       "Router prices are also a common question in Ghana. For a business, the router is usually a gateway such as a MikroTik RouterBOARD, an EdgeRouter or a UniFi gateway, not a home Wi-Fi router.",
     ],
-    categories: [
-      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "From 5-port desktop units to 48-port rack switches with large PoE budgets." },
-      { label: "Network switches", href: "/category/network-switches", text: "Unmanaged and managed Gigabit and multi-gigabit switches." },
-      { label: "Routers", href: "/category/routers-firewalls/routers", text: "MikroTik and Ubiquiti EdgeRouter models for business internet links." },
-      { label: "Gateways", href: "/category/routers-firewalls/gateways", text: "UniFi cloud gateways and security gateways." },
-    ],
     brands: [
       { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi PoE switches, gateways and EdgeRouter routers." },
       { name: "TP-Link Omada", href: BRAND.tplink, text: "Unmanaged, Easy Smart and Omada managed PoE switches." },
@@ -475,11 +585,140 @@ export const COUNTRY_PAGES: CountryPage[] = [
       },
       {
         q: "Do you sell UniFi and Ubiquiti products?",
-        a: "Yes. UniFi switches and gateways and Ubiquiti EdgeRouter models are listed on our site; UniFi access points are supplied on quotation.",
+        a: "Yes. UniFi switches, gateways and access points and Ubiquiti EdgeRouter models are listed on our site. Everything is priced by quotation.",
       },
       {
         q: "Can I order in bulk?",
         a: "Yes. Bulk and project orders are priced by quotation, with volume pricing for larger quantities.",
+      },
+    ],
+    sections: [
+      {
+        title: "PoE switches",
+        tab: "PoE switches",
+        cats: ["network-switches/poe-switches"],
+        text: [
+          "Start here if you are fitting cameras or ceiling access points. For a shop with four cameras a small desktop unit will do, while a hotel or office block usually needs 24 ports or more in a rack.",
+          "Give us the number of devices and we will do the sizing shown further down this page for you.",
+        ],
+        checks: [
+          ["Unmanaged or managed", "A managed PoE switch can restart a frozen camera by switching its port off and on."],
+          ["Budget for the biggest device", "A moving PTZ camera can take several times the power of a fixed one."],
+          ["Noise", "Large PoE switches have fans. Look for a fanless model if it sits in a shop or office."],
+        ],
+        links: [
+          ["See all PoE switches", "/category/network-switches/poe-switches"],
+        ],
+        picks: [
+          "/product/tplink-tl-sg2428p-jetstream-28-port-gigabit-smart-switch-with-24-port-poe",
+          "/product/grandstream-gwn7801p-8-port-gigabit-managed-poe-network-switch",
+          "/product/ubiquiti-usw-lite-16-poe-switch-lite-16-poe",
+        ],
+      },
+      {
+        title: "Access points",
+        tab: "Access points",
+        cats: ["wireless/access-points"],
+        text: [
+          "Access points are the item buyers in Ghana search for most. The range has ceiling units for offices, wall-plate units for guest rooms and weatherproof ones for yards and terraces.",
+          "Two or three well-placed access points beat one strong router in the corner.",
+        ],
+        checks: [
+          ["Wi-Fi 6 or Wi-Fi 7", "Wi-Fi 6 is plenty for most offices. Wi-Fi 7 helps when your devices support it too."],
+          ["Power", "Most need PoE+. The Grandstream GWN7604 also has PoE ports of its own for a phone or camera."],
+        ],
+        links: [
+          ["See all access points", "/category/wireless/access-points"],
+        ],
+        picks: [
+          "/product/grandstream-gwn7604-wi-fi-6-access-point-with-integrated-poe-switch",
+          "/brand/ubiquiti/u6-pro",
+          "/brand/tp-link/eap610",
+        ],
+      },
+      {
+        title: "Business routers",
+        tab: "Routers",
+        cats: ["routers-firewalls/routers"],
+        text: [
+          "Compact routers for a shop or branch, and rack models for a busy office. MikroTik gives you the most control, the Ubiquiti EdgeRouter X suits small sites, and the TP-Link Omada routers join the same dashboard as Omada switches.",
+        ],
+        checks: [
+          ["Internet speed", "Tell us the speed on your contract. It decides the size of router."],
+          ["Backup line", "Ask for a model with two WAN ports if you keep a second provider."],
+          ["VPN", "Say so if branches need to reach a server at head office."],
+        ],
+        links: [
+          ["See all routers", "/category/routers-firewalls/routers"],
+        ],
+        picks: [
+          "/product/mikrotik-rb2011uias-rm-routerboard",
+          "/product/ubiquiti-er-x-edgerouter-x",
+          "/brand/tp-link/er605",
+        ],
+      },
+      {
+        title: "Network switches",
+        tab: "Network switches",
+        cats: ["network-switches/unmanaged-switches", "network-switches/smart-switches", "network-switches/managed-switches"],
+        text: [
+          "When you run out of ports, or an old switch keeps freezing, this is the simplest fix on the network. TP-Link and D-Link desktop switches handle small jobs, and smart models add VLANs when you want tills, cameras and guests kept apart.",
+        ],
+        checks: [
+          ["Gigabit", "Older 10/100 models are still sold. Choose Gigabit unless the device list is very basic."],
+          ["Spare ports", "Buy a size up. Adding a second switch later costs more than eight extra ports now."],
+        ],
+        links: [
+          ["See all network switches", "/category/network-switches"],
+          ["Unmanaged switches", "/category/network-switches/unmanaged-switches"],
+          ["Managed switches", "/category/network-switches/managed-switches"],
+        ],
+        picks: [
+          "/product/tplink-tl-sg1016d-16-port-gigabit-desktoprackmount-switch",
+          "/product/tplink-ls1008g-8-port-gigabit-desktop-network-switch",
+          "/product/d-link-dgs-f1016-16-port-101001000-mbps-unmanaged-switch",
+        ],
+      },
+      {
+        title: "Gateways",
+        tab: "Gateways",
+        cats: ["routers-firewalls/gateways"],
+        text: [
+          "A UniFi gateway routes your internet, runs the firewall and manages UniFi switches and access points from the same screen. It is the tidy choice for a new office or guest house that will use UniFi throughout.",
+        ],
+        checks: [
+          ["Built-in controller", "Dream Machine and Cloud Gateway models include it. The UXG models need a separate controller."],
+          ["PoE ports", "The Dream Machine SE has some, which can save a small switch."],
+        ],
+        links: [
+          ["See all gateways", "/category/routers-firewalls/gateways"],
+          ["Firewalls", "/category/routers-firewalls/firewalls"],
+        ],
+        picks: [
+          "/brand/ubiquiti/udm-pro",
+          "/brand/ubiquiti/ucg-ultra",
+          "/brand/ubiquiti/udm-se",
+        ],
+      },
+      {
+        title: "PoE injectors",
+        tab: "PoE injectors",
+        cats: ["networking-accessories/poe-injectors-power"],
+        text: [
+          "For one camera at the gate or a single access point upstairs, an injector does the job of a PoE switch at a fraction of the size. It sits between the switch you have and the device you want to power.",
+        ],
+        checks: [
+          ["Standard", "PoE, PoE+ and PoE++ injectors look alike. Match the label on the device."],
+          ["Distance", "The 100-metre limit for copper cable still applies from the switch to the device."],
+        ],
+        links: [
+          ["See all injectors", "/category/networking-accessories/poe-injectors-power"],
+        ],
+        picks: [
+          "/brand/tp-link/poe160s",
+          "/product/ubiquiti-ins-3af-o-g-instant-8023af-poe-adapter-outdoor",
+          "/brand/ruijie-reyee/rg-poe-af15",
+        ],
       },
     ],
     priceNote: {
@@ -522,12 +761,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "We list around 100 TP-Link products, from 5-port desktop switches to Omada L3 stackable switches, and more than 60 D-Link models, including the DGS-1210 smart managed range and DGS-3130 stackable switches. Both brands have clear upgrade paths, so a site can start unmanaged and move to managed switching without changing vendor.",
       "SFP modules are a frequent question. Fibre is the standard choice for links between buildings and floors, so tell us whether the run is single-mode or multimode and how long it is, and we will match the uplink ports and modules.",
     ],
-    categories: [
-      { label: "Network switches", href: "/category/network-switches", text: "TP-Link and D-Link unmanaged, smart and managed switches." },
-      { label: "Managed switches", href: "/category/network-switches/managed-switches", text: "VLANs, QoS and monitoring for larger and multi-building networks." },
-      { label: "SFP and fibre", href: "/category/network-switches/core-aggregation-switches", text: "Switches with SFP and SFP+ slots, plus D-Link fibre media converters." },
-      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Power cameras, phones and access points from the switch." },
-    ],
     brands: [
       { name: "TP-Link and Omada", href: BRAND.tplink, text: "Around 100 listed products, from desktop switches to Omada L3 stackable models." },
       { name: "D-Link", href: BRAND.dlink, text: "DGS-1210 smart managed, DGS-3130 stackable and surveillance PoE switches." },
@@ -567,6 +800,136 @@ export const COUNTRY_PAGES: CountryPage[] = [
       {
         q: "How are prices shown?",
         a: "Every product on hamtos.com is priced by quotation, with discounted pricing for bulk and project orders.",
+      },
+    ],
+    sections: [
+      {
+        title: "Network switches",
+        tab: "Network switches",
+        cats: ["network-switches/unmanaged-switches", "network-switches/smart-switches"],
+        text: [
+          "TP-Link and D-Link make up most of this section, from 5-port desktop switches to 48-port rack models. Start with an unmanaged switch for a single office, or a smart one if you already know you will need VLANs.",
+        ],
+        checks: [
+          ["Port count", "Count the wall sockets, not the people. Printers, phones and cameras all take a port."],
+          ["Rack or desktop", "Rack models are 1U high and need a cabinet. Desktop ones can sit on a shelf or wall."],
+          ["Room to grow", "A smart switch lets you separate departments later without buying again."],
+        ],
+        links: [
+          ["See all network switches", "/category/network-switches"],
+          ["Smart switches", "/category/network-switches/smart-switches"],
+          ["Unmanaged switches", "/category/network-switches/unmanaged-switches"],
+        ],
+        picks: [
+          "/product/tplink-tl-sg1048-48-port-gigabit-rackmount-network-switch",
+          "/product/tplink-tl-sg1016de-16-port-gigabit-easy-smart-switch",
+          "/product/d-link-dgs-1005a-5-port-gigabit-unmanaged-desktop-switch",
+        ],
+      },
+      {
+        title: "Managed and stackable switches",
+        tab: "Managed switches",
+        cats: ["network-switches/managed-switches"],
+        text: [
+          "For universities, institutions and head offices with a cabinet on every floor. Stackable models such as the Omada SG6654X work as one switch, so you manage a cabinet and not each box in it.",
+        ],
+        checks: [
+          ["Layer 3", "Needed when the switch itself has to route between departments."],
+          ["Uplinks", "Look for SFP+ ports if several access switches feed one core."],
+          ["Documentation", "Tell us if your tender asks for datasheets, so the quotation can include the right ones."],
+        ],
+        links: [
+          ["See all managed switches", "/category/network-switches/managed-switches"],
+        ],
+        picks: [
+          "/product/tplink-sg6654x-omada-48-port-gigabit-stackable-l3-managed-switch-with-6-10g-slots",
+          "/product/tplink-tl-sg3452x-jetstream-48-port-gigabit-l2-managed-switch",
+          "/product/d-link-dgs-3000-28xs-28-port-layer-2-managed-gigabit-switch",
+        ],
+      },
+      {
+        title: "SFP modules and fibre",
+        tab: "SFP and fibre",
+        cats: ["networking-accessories/fiber-media-converters", "network-switches/core-aggregation-switches"],
+        text: [
+          "Everything for the link between two buildings: 1G and 10G modules, media converters for equipment that has no fibre port, and core switches with SFP and SFP+ slots.",
+          "Order the two ends of a link together so both modules match.",
+        ],
+        checks: [
+          ["Fibre type", "LX and LR modules are for single-mode fibre, SX for multi-mode."],
+          ["Distance", "The modules on our site run from 550 metres to 20 kilometres."],
+          ["Connector", "Check the plug on your existing patch cords before you order."],
+        ],
+        links: [
+          ["See SFP modules and converters", "/category/networking-accessories/fiber-media-converters"],
+          ["Core and 10G switches", "/category/network-switches/core-aggregation-switches"],
+        ],
+        picks: [
+          "/product/d-link-dgs-3630-28sc-28-port-layer-3-stackable-managed-gigabit-fiber-switch",
+          "/brand/tp-link/sm311ls",
+          "/product/d-link-dmc-820ssc-twisted-pair-to-single-mode-fiber-smart-media-converter",
+        ],
+      },
+      {
+        title: "PoE switches",
+        tab: "PoE switches",
+        cats: ["network-switches/poe-switches"],
+        text: [
+          "Phones, cameras and access points in a new building rarely have a power socket beside them. These switches send the power down the network cable, with models from D-Link, TP-Link, Hikvision and Huawei.",
+        ],
+        checks: [
+          ["Total power", "A switch with 24 PoE ports may not be able to run all 24 at full load. The watt figure tells you."],
+          ["Camera sites", "Several Hikvision models are made for CCTV and power cameras over longer cable runs at lower speed."],
+        ],
+        links: [
+          ["See all PoE switches", "/category/network-switches/poe-switches"],
+        ],
+        picks: [
+          "/product/d-link-dgs-1210-52mpp-52-port-gigabit-smart-managed-poe-switch",
+          "/product/tplink-tl-sg3428xmp-jetstream-24-port-gigabit-l2-poe-switch-with-4x-10ge-sfp",
+          "/product/d-link-dgs-1210-28mp-28-port-gigabit-smart-managed-poe-switch",
+        ],
+      },
+      {
+        title: "Routers and firewalls",
+        tab: "Routers and firewalls",
+        cats: ["routers-firewalls/routers", "routers-firewalls/gateways", "routers-firewalls/firewalls"],
+        text: [
+          "Routers for branch offices and firewalls for organisations that have to control what comes in. TP-Link Omada and D-Link cover the usual office, MikroTik suits teams who like to configure everything themselves, and Huawei USG6000E is the firewall range.",
+        ],
+        checks: [
+          ["Users", "The number of people online at once matters more than the number of staff."],
+          ["Subscriptions", "Firewall security updates are often licensed by the year. Ask for them on the same quote."],
+        ],
+        links: [
+          ["See all routers", "/category/routers-firewalls/routers"],
+          ["Firewalls", "/category/routers-firewalls/firewalls"],
+        ],
+        picks: [
+          "/brand/tp-link/er8411",
+          "/brand/d-link/dsr-250v2",
+          "/product/huawei-usg6000e-s03-ekitengine-firewall-switch-02355yxh",
+        ],
+      },
+      {
+        title: "Access points",
+        tab: "Access points",
+        cats: ["wireless/access-points"],
+        text: [
+          "Add Wi-Fi to the wired network you are building. TP-Link Omada and D-Link access points run from the PoE switches above, and Omada units can be managed together with Omada switches.",
+        ],
+        checks: [
+          ["Placement", "Lecture halls need units inside the room. Offices can often be covered from the corridor."],
+          ["Speed", "A 2.5G access point needs a 2.5G switch port to show its full speed."],
+        ],
+        links: [
+          ["See all access points", "/category/wireless/access-points"],
+        ],
+        picks: [
+          "/brand/tp-link/eap650",
+          "/brand/d-link/dap-x3060",
+          "/brand/d-link/dap-3666",
+        ],
       },
     ],
     priceNote: {
@@ -609,15 +972,9 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "TP-Link Omada runs its controller as free software, on the OC400 hardware controller or in the cloud, and its switches and access points are usually the lower-cost option per port. Ubiquiti UniFi puts the controller in a UniFi gateway such as the Dream Machine Pro Max, so routing, Wi-Fi and switching are managed together, and its Pro and Enterprise switches add Layer 3 features. Both support VLANs, guest portals and remote management. Don't mix platforms on one site: each controller only manages its own brand.",
       "Whichever you choose, the PoE switch is the part to size carefully, because it powers every access point. PoE injectors cover single devices such as an outdoor access point at a gate.",
     ],
-    categories: [
-      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Omada and UniFi PoE switches that power access points and cameras." },
-      { label: "Controllers and gateways", href: "/category/routers-firewalls/gateways", text: "UniFi cloud gateways; the Omada OC400 controller is listed under TP-Link." },
-      { label: "Managed switches", href: "/category/network-switches/managed-switches", text: "L2+ and L3 switches for larger sites and multi-VLAN designs." },
-      { label: "Network switches", href: "/category/network-switches", text: "All listed switches, from 5 ports upwards." },
-    ],
     brands: [
-      { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada switches, the OC400 controller and PoE injectors; Omada access points on quotation." },
-      { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi gateways and switches; UniFi access points on quotation." },
+      { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada switches, the OC400 controller and PoE injectors, with Omada access points for indoors and out." },
+      { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi gateways, switches and Wi-Fi 6 and Wi-Fi 7 access points." },
       { name: "Grandstream", href: BRAND.grandstream, text: "GWN switches and access points with GWN.Cloud management." },
       { name: "MikroTik", href: BRAND.mikrotik, text: "Routers and switches for ISP and advanced routing work." },
     ],
@@ -653,7 +1010,134 @@ export const COUNTRY_PAGES: CountryPage[] = [
       },
       {
         q: "Are access points available?",
-        a: "Yes. UniFi and Omada access points are supplied on quotation, and the Grandstream GWN7604 is listed on our site.",
+        a: "Yes. UniFi, Omada, Grandstream and Ruijie Reyee access points are on this page, indoor and outdoor. Ask for a quotation with the model or the number of rooms.",
+      },
+    ],
+    sections: [
+      {
+        title: "Access points",
+        tab: "Access points",
+        cats: ["wireless/access-points"],
+        text: [
+          "Omada and UniFi side by side, along with Grandstream and Ruijie Reyee. There are ceiling units for rooms and lobbies, and weatherproof ones for pools, gardens and beach bars.",
+          "Send us a floor plan or a room count and we will suggest how many you need.",
+        ],
+        checks: [
+          ["Salt and sun", "Outdoor units near the coast should be rated for it. Ask us for the IP rating before you order."],
+          ["Guest login", "Both Omada and UniFi can show a login page to guests."],
+          ["Mounting", "Check that the box includes the bracket for your ceiling type."],
+        ],
+        links: [
+          ["See all access points", "/category/wireless/access-points"],
+        ],
+        picks: [
+          "/brand/ubiquiti/u7-pro",
+          "/brand/tp-link/eap225-outdoor",
+          "/brand/ubiquiti/u6-mesh",
+        ],
+      },
+      {
+        title: "Controllers and gateways",
+        tab: "Controllers and gateways",
+        cats: ["wireless/controllers", "routers-firewalls/gateways"],
+        text: [
+          "This is the part that lets one person look after every access point. Omada uses a small controller such as the OC200, OC300 or OC400. UniFi builds it into the gateway.",
+        ],
+        checks: [
+          ["Number of devices", "The OC300 is listed for up to 700 devices. Count switches as well as access points."],
+          ["Remote sites", "One controller can look after several lodges or branches if each has internet."],
+        ],
+        links: [
+          ["See all controllers", "/category/wireless/controllers"],
+          ["Gateways", "/category/routers-firewalls/gateways"],
+        ],
+        picks: [
+          "/product/tplink-oc400-omada-hardware-controller",
+          "/brand/ubiquiti/udm-se",
+          "/brand/tp-link/oc200",
+        ],
+      },
+      {
+        title: "PoE switches",
+        tab: "PoE switches",
+        cats: ["network-switches/poe-switches"],
+        text: [
+          "One PoE port for each access point, plus a few for cameras. A lodge with separate buildings is better off with a small switch in each than one large switch and long cable runs.",
+        ],
+        checks: [
+          ["Same brand as the Wi-Fi", "Then the switch ports show up on the same dashboard."],
+          ["2.5G ports", "Worth having for newer Wi-Fi 6 and Wi-Fi 7 access points."],
+          ["Places without a socket", "The TP-Link SG2005P-PD takes its own power over the network cable and passes it on to four devices."],
+        ],
+        links: [
+          ["See all PoE switches", "/category/network-switches/poe-switches"],
+        ],
+        picks: [
+          "/product/ubiquiti-usw-48-poe-unifi-switch-48-poe",
+          "/product/tplink-sg2005p-pd-omada-5-port-gigabit-smart-switch-with-1-port-poe-in-and-4-port-poe-out",
+          "/product/ubiquiti-usw-pro-8-poe-port-managed-layer-3-gigabit-poe-switch",
+        ],
+      },
+      {
+        title: "Managed switches",
+        tab: "Managed switches",
+        cats: ["network-switches/managed-switches"],
+        text: [
+          "Keep guest Wi-Fi, staff computers, cameras and the booking system on separate networks that share the same cables. The switches here do that, and most can be checked from outside the building.",
+        ],
+        checks: [
+          ["VLAN plan", "List the groups you want kept apart. Three or four is normal for a hotel."],
+          ["Fibre ports", "You will want at least two if buildings are more than 100 metres apart."],
+        ],
+        links: [
+          ["See all managed switches", "/category/network-switches/managed-switches"],
+          ["Smart switches", "/category/network-switches/smart-switches"],
+        ],
+        picks: [
+          "/product/ubiquiti-switch-24-usw-24-standard-24",
+          "/product/tplink-tl-sg3452x-jetstream-48-port-gigabit-l2-managed-switch",
+          "/product/mikrotik-css326-24g-2srm-24-port-gigabit-ethernet-switch",
+        ],
+      },
+      {
+        title: "Routers",
+        tab: "Routers",
+        cats: ["routers-firewalls/routers"],
+        text: [
+          "MikroTik for internet providers and anyone who needs fine control, Omada VPN routers for offices that already use Omada, and Ruijie Reyee routers with PoE for small sites.",
+        ],
+        checks: [
+          ["Two providers", "Outside the main towns a second line is good insurance. Pick a router that fails over by itself."],
+          ["Head office link", "Tell us if the sites need a VPN between them."],
+        ],
+        links: [
+          ["See all routers", "/category/routers-firewalls/routers"],
+        ],
+        picks: [
+          "/product/mikrotik-ccr2004-16g-2s-cloud-core-router",
+          "/brand/tp-link/er605",
+          "/brand/ruijie-reyee/rg-eg210g-p-v3",
+        ],
+      },
+      {
+        title: "PoE injectors and power",
+        tab: "PoE injectors",
+        cats: ["networking-accessories/poe-injectors-power"],
+        text: [
+          "Useful for the one access point that is nowhere near the switch: the gate, the jetty, the staff quarters. Plug the injector in where there is a socket and run a single cable from there.",
+        ],
+        checks: [
+          ["Indoor or outdoor", "Most injectors belong indoors. The Ubiquiti INS-3AF-O-G is made for outdoor use."],
+          ["Match the device", "Older outdoor radios may need 24 V passive power, not standard PoE."],
+        ],
+        links: [
+          ["See all injectors and power supplies", "/category/networking-accessories/poe-injectors-power"],
+        ],
+        picks: [
+          "/product/tplink-tl-poe170s-poe-injector",
+          "/brand/ubiquiti/u-poe-plus",
+          "/product/ubiquiti-poe-24-12w-g-poe-injector-24vdc-12w-gigabit",
+        ],
       },
     ],
     priceNote: {
@@ -696,12 +1180,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "For a UniFi network, the Dream Machine Pro Max runs routing, firewall and the UniFi controller in one device, while the Gateway Pro handles routing and firewall alongside a separate UniFi controller. For ISPs and multi-site operators, MikroTik Cloud Core Routers and Ubiquiti EdgeRouter and UISP routers handle PPPoE, OSPF and BGP, and the UISP-R adds passive PoE for radios. For core switching, 10G aggregation switches such as the UniFi Switch Aggregation tie the access switches together.",
       "Below the gateway, the other common requests from Uganda are PoE switches, network switch prices and Omada. We list switches from 5 to 52 ports across UniFi, Omada and MikroTik.",
     ],
-    categories: [
-      { label: "Routers", href: "/category/routers-firewalls/routers", text: "MikroTik Cloud Core Routers, RouterBOARD and EdgeRouter models." },
-      { label: "Gateways", href: "/category/routers-firewalls/gateways", text: "UniFi cloud and next-generation gateways." },
-      { label: "PoE switches", href: "/category/network-switches/poe-switches", text: "Power access points, radios and cameras from the switch." },
-      { label: "10G and fibre", href: "/category/network-switches/core-aggregation-switches", text: "Aggregation and SFP+ switches for core and backhaul links." },
-    ],
     brands: [
       { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi gateways and switches, EdgeRouter and UISP routers." },
       { name: "MikroTik", href: BRAND.mikrotik, text: "Cloud Core Routers, Cloud Router Switches and RouterBOARD units." },
@@ -729,7 +1207,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     faq: [
       {
         q: "Do you supply UniFi equipment to Uganda?",
-        a: "Yes. UniFi gateways and switches are listed on our site and UniFi access points are supplied on quotation. Delivery to Uganda takes 2–6 business days.",
+        a: "Yes. UniFi gateways, switches and access points are listed on our site, and all of them are priced by quotation. Delivery to Uganda takes 2–6 business days.",
       },
       {
         q: "Which router should an ISP use?",
@@ -742,6 +1220,135 @@ export const COUNTRY_PAGES: CountryPage[] = [
       {
         q: "Which currency are quotations in?",
         a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say which currency you need the figure in.",
+      },
+    ],
+    sections: [
+      {
+        title: "Gateways",
+        tab: "Gateways",
+        cats: ["routers-firewalls/gateways"],
+        text: [
+          "For most UniFi projects this is the first box to choose. The Cloud Gateway Ultra suits a small office, the Dream Machine Pro and SE fit in a rack, and the Pro Max is for busier sites.",
+        ],
+        checks: [
+          ["What you own already", "If there is a UniFi controller running, a gateway without one may be enough."],
+          ["Internet speed", "Compare it with the gateway's figure with threat protection switched on."],
+          ["Cameras", "Some Dream Machine models take a hard disk and can record UniFi cameras."],
+        ],
+        links: [
+          ["See all gateways", "/category/routers-firewalls/gateways"],
+          ["Firewalls", "/category/routers-firewalls/firewalls"],
+        ],
+        picks: [
+          "/product/ubiquiti-udm-pro-max-cloud-gateway-dream-machine-pro-max-2-performance",
+          "/brand/ubiquiti/ucg-ultra",
+          "/product/ubiquiti-uxg-pro-next-generation-gateway-pro",
+        ],
+      },
+      {
+        title: "Routers",
+        tab: "Routers",
+        cats: ["routers-firewalls/routers"],
+        text: [
+          "Twelve MikroTik models sit alongside Ubiquiti EdgeRouter and UISP routers. Providers usually look at the Cloud Core range, while a branch office or school can run well on a small RouterBOARD.",
+        ],
+        checks: [
+          ["Subscribers or users", "Send the number and the uplink speed. Those two decide the model."],
+          ["Fibre handover", "Check for SFP or SFP+ ports if your upstream arrives on fibre."],
+          ["Configuration", "MikroTik gives you every setting, so plan for someone who knows RouterOS."],
+        ],
+        links: [
+          ["See all routers", "/category/routers-firewalls/routers"],
+        ],
+        picks: [
+          "/product/mikrotik-ccr1036-12g-4s-cloud-core-router",
+          "/product/ubiquiti-uisp-router-uisp-r",
+          "/product/mikrotik-rb750r2-5-port-router",
+        ],
+      },
+      {
+        title: "PoE switches",
+        tab: "PoE switches",
+        cats: ["network-switches/poe-switches"],
+        text: [
+          "Power for access points, cameras and radios from one place, which makes a mast, a field office or a school block much simpler to wire. We have UniFi, Omada, D-Link, Grandstream and Hikvision models.",
+        ],
+        checks: [
+          ["Radios", "Some wireless radios want 24 V passive PoE. A standard PoE switch will not run them."],
+          ["Backup power", "One UPS on the switch keeps every device on it running."],
+        ],
+        links: [
+          ["See all PoE switches", "/category/network-switches/poe-switches"],
+          ["PoE injectors", "/category/networking-accessories/poe-injectors-power"],
+        ],
+        picks: [
+          "/product/ubiquiti-usw-pro-48-poe-unifi-switch-pro-48-poe",
+          "/product/ubiquiti-usw-ultra-60w-poe-switch-60w",
+          "/product/tplink-tl-sg2210mp-jetstream-10-port-gigabit-smart-switch-with-8-port-poe",
+        ],
+      },
+      {
+        title: "Access points",
+        tab: "Access points",
+        cats: ["wireless/access-points"],
+        text: [
+          "UniFi U6 and U7 models for people who want one dashboard with their gateway, and Omada, Grandstream and Ruijie Reyee for those who don't.",
+        ],
+        checks: [
+          ["Adding to a UniFi site", "New UniFi access points join the controller you already have."],
+          ["Outdoor coverage", "School yards and hotel gardens need the outdoor versions, such as the U7-Outdoor."],
+        ],
+        links: [
+          ["See all access points", "/category/wireless/access-points"],
+        ],
+        picks: [
+          "/brand/ubiquiti/u7-pro-max",
+          "/brand/ubiquiti/u7-outdoor",
+          "/brand/ubiquiti/u6-plus",
+        ],
+      },
+      {
+        title: "Network switches",
+        tab: "Network switches",
+        cats: ["network-switches/managed-switches", "network-switches/cloud-router-switches"],
+        text: [
+          "MikroTik Cloud Router Switches run the same RouterOS as MikroTik routers, so an ISP team has one system to learn. For an office with a UniFi gateway, the UniFi Standard and Pro switches are the natural match.",
+        ],
+        checks: [
+          ["Copper or SFP", "Several MikroTik models are mostly SFP ports. Check the port list before you order."],
+          ["Role", "Access switches need many ports. The one in the middle needs fast ones."],
+        ],
+        links: [
+          ["See managed switches", "/category/network-switches/managed-switches"],
+          ["MikroTik Cloud Router Switches", "/category/network-switches/cloud-router-switches"],
+          ["All switches", "/category/network-switches"],
+        ],
+        picks: [
+          "/product/mikrotik-crs354-48g-4s2qrm-48-port-switch",
+          "/product/ubiquiti-usw-pro-24-unifi-switch-pro-24",
+          "/product/mikrotik-crs326-24g-2srm-cloud-router-switch",
+        ],
+      },
+      {
+        title: "10G and fibre",
+        tab: "10G and fibre",
+        cats: ["network-switches/core-aggregation-switches", "networking-accessories/fiber-media-converters"],
+        text: [
+          "The middle of the network, where the other switches meet. An aggregation switch with SFP+ ports, plus the modules and direct-attach cables that connect it.",
+        ],
+        checks: [
+          ["Same rack", "A direct-attach cable is the simple way to join two switches side by side."],
+          ["Between buildings", "Use fibre modules at both ends, matched to the cable and the distance."],
+        ],
+        links: [
+          ["See core and 10G switches", "/category/network-switches/core-aggregation-switches"],
+          ["SFP modules and cables", "/category/networking-accessories/fiber-media-converters"],
+        ],
+        picks: [
+          "/product/ubiquiti-usw-aggregation-unifi-switch-aggregation",
+          "/brand/ubiquiti/uacc-dac-sfp10",
+          "/brand/ubiquiti/uacc-om-mm-10g-d",
+        ],
       },
     ],
     priceNote: {

@@ -18,7 +18,8 @@ import { getProductContent } from "@/content/productContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { COUNTRY_PAGES } from "@/content/countryPages"
 import { COUNTRY_INDEX } from "@/content/countryIndex"
-import { CountryLandingBody, countryJsonLd } from "@/pages/CountryLandingPage"
+import { CountryShopBody } from "@/components/country/CountryShopBody"
+import { countryJsonLd } from "@/pages/CountryLandingPage"
 import { CATEGORY_HUBS, categoryTrailFor, hubPath, productsInHub, productsInSub, subPath } from "@/content/categories"
 export { categoryTrailFor, relatedProductsFor } from "@/content/categories"
 import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
@@ -87,7 +88,7 @@ export function countryPages() {
     }),
     body: renderToString(
       <StaticRouter location={`/${page.slug}`}>
-        <CountryLandingBody page={page} />
+        <CountryShopBody page={page} />
       </StaticRouter>,
     ),
   }))

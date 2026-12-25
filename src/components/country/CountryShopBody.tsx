@@ -98,7 +98,7 @@ const ProductType = ({ section, flip, country }: { section: CountrySection; flip
  * product list, an enquiry for anything not listed, then the buying notes.
  * First render uses no browser-only APIs, so the prerender gives the same HTML.
  */
-export const CountryShopBody = ({ page, sections }: { page: CountryPage; sections: CountrySection[] }) => (
+export const CountryShopBody = ({ page }: { page: CountryPage }) => (
   <div>
     <PageBanner
       crumbs={[{ name: "Home", to: "/" }, { name: page.country }]}
@@ -111,12 +111,12 @@ export const CountryShopBody = ({ page, sections }: { page: CountryPage; section
     </PageBanner>
     <Assurances />
 
-    {sections.map((s, i) => (
+    {page.sections.map((s, i) => (
       <ProductType key={s.title} section={s} flip={i % 2 === 1} country={page.country} />
     ))}
 
-    <div className={sections.length % 2 ? "" : "border-t border-line"}>
-      <CountryProducts page={page} sections={sections} />
+    <div className={page.sections.length % 2 ? "" : "border-t border-line"}>
+      <CountryProducts page={page} />
     </div>
 
     <CustomEnquiry place={page.country} delivery={`Delivery to ${page.country} in 2–6 business days`} />
