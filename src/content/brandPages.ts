@@ -17,6 +17,7 @@
  */
 import { CATEGORY_HUBS, CATEGORY_PRODUCTS, subPath, type CategoryHub, type CategoryProduct, type SubCategory } from "@/content/categories"
 import type { PriceNote } from "@/content/priceNote"
+import { COUNTRY_BRAND_NOTES, countryRangePath } from "@/content/countryBrandNotes"
 import { COUNTRY_INDEX } from "@/content/countryIndex"
 import { MODEL_LINKS } from "@/content/modelIndex"
 import { BRAND_SLUGS } from "@/lib/brands"
@@ -183,11 +184,27 @@ const SEEDS: BrandSeed[] = [
     brandId: 29,
     name: "Grandstream",
     lines: "GWN, GCC, UCM",
-    noun: "Switches & Networking",
-    range: "GWN switches, access points and GCC convergence devices",
+    noun: "IP Phones, IP PBX & Switches",
+    range: "GRP IP phones, UCM IP PBX, GWN switches and access points",
+    metaTitle: "Grandstream IP Phones, IP PBX & Switches | HamtoS",
+    metaDescription:
+      "Buy Grandstream by quotation: GRP IP phones, UCM IP PBX, GWN PoE switches and Wi-Fi 6 access points. Authorized partner, delivery to Africa.",
+    priceNote: {
+      title: "Grandstream IP phone and IP PBX prices",
+      text: [
+        "A phone system has three parts to price: the PBX, the phones, and the PoE switch that powers them. The PBX is chosen by users and by calls at the same moment. The UCM6302A takes up to 500 users and 75 calls, and the UCM6304A takes 1,000 users and 150 calls.",
+        "For phones, send us how many people need a basic two-line model and how many need a screen and speed-dial keys. A mixed order is normal and goes on one quotation.",
+      ],
+      links: [
+        ["UCM6302A IP PBX, 500 users", "/brand/grandstream/ucm6302a"],
+        ["GRP2602P, 2-line IP phone", "/brand/grandstream/grp2602p"],
+        ["GRP2615, 10-line IP phone", "/brand/grandstream/grp2615"],
+        ["GWN7803P, 24-port PoE switch", "/product/grandstream-gwn7803p-enterprise-layer-2-managed-network-switch"],
+      ],
+    },
     intro: [
       "Grandstream is a US company known for IP voice and video communications, and its GWN line of switches, Wi-Fi access points and routers managed from GWN.Cloud.",
-      "HamtoS lists Grandstream GWN managed and unmanaged switches, the GWN7604 Wi-Fi 6 access point and GCC convergence devices. IP phones and UCM IP PBXs are supplied on quotation.",
+      "HamtoS lists GRP desk phones, DP cordless phones, UCM IP PBX systems, GWN switches, indoor and outdoor Wi-Fi 6 access points, and the GCC units that combine a router, firewall and PBX. All of it is priced by quotation.",
     ],
   },
   {
@@ -308,9 +325,10 @@ export interface BrandCountryNote {
   href: string
   heading: string
   text: string
+  link: string
 }
 
-/** One buying note per country, phrased differently for each market. */
+/** One buying note per country. A brand promoted there links to its own section on the country page. */
 export function brandCountryNotes(brand: BrandPage): BrandCountryNote[] {
   const cats = brandCategories(brand).map((c) => lowerName(c.sub.name))
   const a = cats[0] ?? "networking products"
@@ -326,9 +344,10 @@ export function brandCountryNotes(brand: BrandPage): BrandCountryNote[] {
   }
   return COUNTRY_INDEX.map((c) => ({
     country: c.country,
-    href: `/${c.slug}`,
+    href: countryRangePath(brand.slug, c.slug) ?? `/${c.slug}`,
+    link: countryRangePath(brand.slug, c.slug) ? `${n} models for ${c.country}` : `Networking equipment in ${c.country}`,
     heading: `${n} in ${c.country}`,
-    text: text[c.slug] ?? `Buy ${n} ${a} in ${c.country}, delivered in 2–6 business days.`,
+    text: (COUNTRY_BRAND_NOTES as Record<string, Record<string, string>>)[brand.slug]?.[c.slug] ?? text[c.slug] ?? `Buy ${n} ${a} in ${c.country}, delivered in 2–6 business days.`,
   }))
 }
 

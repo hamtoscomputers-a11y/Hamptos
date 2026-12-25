@@ -138,6 +138,17 @@ export const mergeItems = (featured: string[], groups: ListItem[][]) => {
   return byHref([...featured.flatMap((href) => all.filter((i) => i.href === href)), ...all])
 }
 
+let hrefs: Map<string, ShopCardProduct> | undefined
+/** Any listed product or model by its path. */
+export const itemByHref = (href: string): ShopCardProduct | undefined =>
+  (hrefs ??= new Map(
+    [
+      ...CATEGORY_PRODUCTS.map(erpItem),
+      ...MODEL_LINKS.map((m) => modelItem(m, hubSlugOf(m.hub))),
+      ...REYEE_LINKS.map((m) => reyeeItem(m, hubSlugOf(m.hub))),
+    ].map((i) => [i.href, i]),
+  )).get(href)
+
 const hubSlugOf = (name: string) => CATEGORY_HUBS.find((h) => h.name === name || h.h1 === name)?.slug ?? ""
 
 /** Every model on a static page, with the text a search looks through. */

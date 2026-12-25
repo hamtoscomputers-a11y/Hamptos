@@ -31,8 +31,7 @@ import { quoteHref as buildQuoteHref } from "@/lib/quote"
 
 export interface CountryBrand {
   name: string
-  /** Brand listing on hamtos.com, or null when the brand has no listed products yet. */
-  href: string | null
+  href: string
   text: string
 }
 
@@ -74,7 +73,8 @@ export interface CountryPage {
   /** What buyers in this country look for, and how HamtoS answers it. */
   demandTitle: string
   demand: string[]
-  brands: CountryBrand[]
+  /** Brands beyond the four promoted ones in countryBrands.ts. */
+  otherBrands: CountryBrand[]
   /** Listed HamtoS products: label, product slug. */
   products: [string, string][]
   applications: { title: string; text: string }[]
@@ -83,8 +83,6 @@ export interface CountryPage {
   faq: CountryFaq[]
   /** Block for "router price in <country>" searches: what changes the price, no figures. */
   priceNote: PriceNote
-  /** Short Ruijie Reyee note for this market, linking the Ruijie Reyee page. */
-  ruijie: { title: string; text: string }
   /** Full-width product sections, in the order buyers in this country ask for them. */
   sections: CountrySection[]
 }
@@ -98,6 +96,8 @@ const BRAND = {
   ubiquiti: brandPath(27),
   mikrotik: brandPath(28),
   grandstream: brandPath(29),
+  hikvision: brandPath(31),
+  huawei: brandPath(33),
 }
 
 export const quoteHref = (country: string) =>
@@ -119,12 +119,12 @@ export const COUNTRY_PAGES: CountryPage[] = [
     code: "KE",
     metaTitle: "Network Equipment Supplier in Kenya | UniFi, PoE Switches",
     metaDescription:
-      "Router, access point and PoE switch prices in Kenya by quotation. UniFi, TP-Link Omada and MikroTik, delivered in 2–6 business days.",
+      "Buy UniFi, TP-Link Omada, Ruijie Reyee and Grandstream in Kenya. Access point, router and PoE switch prices by quotation, delivery in 2–6 business days.",
     h1: "Networking Equipment Supplier for Kenya",
     primaryKeyword: "networking equipment supplier kenya",
     secondaryKeywords: ["unifi kenya", "poe switch price in kenya", "access point price in kenya", "ubiquiti kenya", "mikrotik kenya"],
     lead:
-      "UniFi switches and gateways, TP-Link Omada, MikroTik routing and Grandstream switching for installers, ISPs and IT teams in Kenya, with delivery in 2–6 business days.",
+      "UniFi, TP-Link Omada, Ruijie Reyee and Grandstream for installers, ISPs and IT teams in Kenya: Wi-Fi, PoE switches, routers and IP phones, with delivery in 2–6 business days.",
     intro: [
       "HamtoS Computers supplies business networking hardware from Dubai to Kenya. We work with system integrators, wireless ISPs, CCTV installers and in-house IT teams who need the right switch, gateway or access point for a specific job rather than a box of consumer gear.",
       "We are an authorized partner for the brands we sell, and supply every unit with its original packaging and manufacturer documentation.",
@@ -134,12 +134,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Ubiquiti UniFi is the platform Kenyan buyers ask about most, and UniFi access point prices are a regular question. Most UniFi projects start with a PoE switch that powers the access points and cameras, then a UniFi gateway to run the network. We list the UniFi Switch Lite, Standard and Pro ranges, the Dream Machine Pro Max and Gateway Pro, and Wi-Fi 6 and Wi-Fi 7 access points from the U6 and U7 series.",
       "PoE switches are the other big search in Kenya, together with PoE injectors for single cameras and radios. When you compare prices, compare the power budget as well as the port count.",
     ],
-    brands: [
-      { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi switches and cloud gateways, plus EdgeRouter and UISP for operators." },
-      { name: "MikroTik", href: BRAND.mikrotik, text: "Cloud Core Routers, Cloud Router Switches and RouterBOARD units." },
-      { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada and JetStream switches and the OC400 hardware controller." },
-      { name: "Grandstream", href: BRAND.grandstream, text: "GWN managed PoE switches and GCC all-in-one IP PBX devices." },
-      { name: "Ruijie / Reyee", href: RUIJIE_REYEE_PATH, text: "Reyee access points, smart PoE switches and cloud routers, supplied on quotation." },
+    otherBrands: [
+      { name: "MikroTik", href: BRAND.mikrotik, text: "Cloud Core Routers, Cloud Router Switches and RouterBOARD units for ISPs and wireless operators." },
+      { name: "D-Link", href: BRAND.dlink, text: "Unmanaged and smart switches, PoE for cameras, and fibre modules." },
+      { name: "Huawei", href: BRAND.huawei, text: "CloudEngine switches and USG6000E firewalls for larger offices." },
     ],
     products: [
       ["Ubiquiti UniFi Switch Lite 8 PoE", "ubiquiti-usw-lite-8-poe-unifi-switch-lite-8-poe"],
@@ -159,6 +157,14 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Mixed orders are welcome: a UniFi gateway, PoE switches and MikroTik routers can go on one quotation.",
     ],
     faq: [
+      {
+        q: "Where can I buy TP-Link Omada or Ruijie Reyee in Kenya?",
+        a: "From HamtoS, by quotation. Add the models on this page to your quote list, or send your own list with quantities, and we reply with price, availability and lead time.",
+      },
+      {
+        q: "Can you quote Grandstream phones and the PoE switch together?",
+        a: "Yes. Tell us how many phones you need and whether you are keeping your existing analogue lines, and we will size the IP PBX and the switch with them.",
+      },
       {
         q: "Do you supply Ubiquiti UniFi equipment to Kenya?",
         a: "Yes. UniFi switches, gateways and access points are on our site, and all of them are priced by quotation. If the model you want is not listed, send it through the enquiry form on this page. Delivery to Kenya takes 2–6 business days.",
@@ -307,23 +313,19 @@ export const COUNTRY_PAGES: CountryPage[] = [
         ["Firewalls", "/category/routers-firewalls/firewalls"],
       ],
     },
-    ruijie: {
-      title: "Ruijie Reyee in Kenya",
-      text: "We supply the full Reyee range to installers and offices in Kenya, from the RG-ES209GC-P switch with 8 PoE+ ports for camera and AP installs to the RAP2260 series ceiling access points. Switches, APs and routers all sit in one free Ruijie Cloud account, so you can check a site without driving to it. Send us your list for a quotation.",
-    },
   },
   {
     slug: "nigeria",
     country: "Nigeria",
     code: "NG",
-    metaTitle: "Network Equipment Supplier in Nigeria | Grandstream, Omada",
+    metaTitle: "Network Equipment Supplier in Nigeria | Omada, Grandstream",
     metaDescription:
-      "Router, network switch and IP phone prices in Nigeria by quotation. Grandstream, TP-Link Omada, D-Link and UniFi, delivered in 2–6 business days.",
+      "Buy TP-Link Omada switches, Grandstream IP phones, D-Link and UniFi in Nigeria. Prices by quotation, delivery in 2–6 business days.",
     h1: "Network Equipment Supplier for Nigeria",
     primaryKeyword: "network equipment supplier nigeria",
     secondaryKeywords: ["network switch nigeria", "grandstream nigeria", "omada nigeria", "poe switch price in nigeria", "ip phone nigeria"],
     lead:
-      "Network switches, Grandstream voice and switching, TP-Link Omada and D-Link for Nigerian businesses, banks, schools and integrators. Delivery in 2–6 business days.",
+      "TP-Link Omada switches, Grandstream phones and IP PBX, D-Link fibre and PoE, and UniFi Wi-Fi for Nigerian businesses, banks, schools and integrators. Delivery in 2–6 business days.",
     intro: [
       "HamtoS Computers is a Dubai-based supplier of networking and communication hardware, delivering to Nigeria. Our customers are integrators and companies building or upgrading office networks, often with voice and data on the same cabling.",
       "As an authorized partner for the brands we carry, we supply genuine manufacturer stock with original documentation, and we price bulk and project orders by quotation.",
@@ -334,11 +336,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Grandstream covers both halves. The GCC6010 and GCC6011 combine an IP PBX, router and firewall in one unit, and the GWN7800 series switches add PoE, voice VLANs and cloud management through GWN.Cloud. TP-Link Omada is the other platform Nigerian buyers ask about most.",
       "SFP modules and PoE injectors are frequent add-ons. Tell us the fibre type and distance and we will match the uplink to the switch.",
     ],
-    brands: [
-      { name: "Grandstream", href: BRAND.grandstream, text: "GCC IP PBX devices, GWN managed PoE switches and Wi-Fi access points." },
-      { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada smart and L2+ switches, PoE injectors and the OC400 controller." },
-      { name: "D-Link", href: BRAND.dlink, text: "Smart managed PoE switches, VoIP gateways and fibre media converters." },
-      { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi switches and gateways for single-dashboard networks." },
+    otherBrands: [
+      { name: "Ruijie Reyee", href: RUIJIE_REYEE_PATH, text: "Smart PoE switches that flag a camera when it goes offline, with access points and routers in the same Ruijie Cloud account." },
+      { name: "MikroTik", href: BRAND.mikrotik, text: "Routers for ISPs and offices that want RouterOS." },
+      { name: "Huawei", href: BRAND.huawei, text: "Managed switches with 10G uplinks, and firewalls for branches." },
     ],
     products: [
       ["Grandstream GCC6010 IP PBX", "grandstream-gcc6010-built-in-ippbx"],
@@ -358,6 +359,14 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Voice projects can be quoted with the switches, phones-side PoE and SFP uplinks together.",
     ],
     faq: [
+      {
+        q: "How do I buy TP-Link Omada switches in Nigeria?",
+        a: "Pick the models on this page, add them to your quote list and send it with quantities and your delivery city. If you only know the number of cameras, phones and access points, send that instead.",
+      },
+      {
+        q: "Do you supply D-Link SFP modules for fibre links?",
+        a: "Yes. Tell us the fibre type (single-mode or multi-mode), the distance and the switch at each end, and we will quote matching modules.",
+      },
       {
         q: "Do you supply Grandstream products to Nigeria?",
         a: "Yes. Grandstream IP phones, IP PBX units, GWN switches and access points are listed on our site. If you need a model that is not there, send it through the enquiry form on this page. Delivery to Nigeria takes 2–6 business days.",
@@ -523,10 +532,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
         ["MikroTik", "/brand/mikrotik"],
       ],
     },
-    ruijie: {
-      title: "Ruijie Reyee for CCTV and office projects in Nigeria",
-      text: "Nigerian installers often pair cameras with a PoE switch that powers and watches them. Reyee's smart switches (RG-ES206GS-P up to RG-ES228GS-P) flag a camera that goes offline and reboot its port from the app. HamtoS is an authorized Ruijie partner and quotes Reyee switches, APs and routers for Nigerian projects.",
-    },
   },
   {
     slug: "ghana",
@@ -534,12 +539,12 @@ export const COUNTRY_PAGES: CountryPage[] = [
     code: "GH",
     metaTitle: "Network Equipment Supplier in Ghana | PoE Switches, UniFi",
     metaDescription:
-      "Router, PoE switch and access point prices in Ghana by quotation. UniFi, TP-Link, MikroTik and D-Link, delivered in 2–6 business days.",
+      "Buy TP-Link, UniFi, Grandstream and Ruijie Reyee in Ghana. PoE switch, router and access point prices by quotation, delivery in 2–6 business days.",
     h1: "Networking Equipment Supplier for Ghana",
     primaryKeyword: "networking equipment supplier ghana",
     secondaryKeywords: ["poe switch ghana", "network switch price in ghana", "unifi ghana", "ubiquiti ghana", "router price in ghana"],
     lead:
-      "PoE switches, network switches, routers and Wi-Fi infrastructure for offices, shops and installers in Ghana, from Ubiquiti, TP-Link, MikroTik and Grandstream.",
+      "PoE switches, network switches, routers and Wi-Fi infrastructure for offices, shops and installers in Ghana, from TP-Link Omada, UniFi, Grandstream and Ruijie Reyee.",
     intro: [
       "HamtoS Computers is a networking hardware supplier based in Dubai that delivers to Ghana in 2–6 business days. Most of our Ghanaian enquiries come from installers and small and mid-sized businesses fitting out a new site or replacing unmanaged switches.",
       "We are an authorized partner for the brands we sell and supply them with original packaging and manufacturer documentation.",
@@ -550,12 +555,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Count the devices that need power and add 20 to 30 percent for growth. Add up their power draw: a Wi-Fi 6 access point can use 15–25 W, an IP camera 5–13 W and a desk phone 3–7 W. Check that the switch's PoE budget covers the total, and that its PoE standard (802.3af, at or bt) matches the most demanding device. Then decide whether you need management: unmanaged is fine for a single small network, but VLANs for CCTV, guests and staff need a smart or managed switch.",
       "Router prices are also a common question in Ghana. For a business, the router is usually a gateway such as a MikroTik RouterBOARD, an EdgeRouter or a UniFi gateway, not a home Wi-Fi router.",
     ],
-    brands: [
-      { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi PoE switches, gateways and EdgeRouter routers." },
-      { name: "TP-Link Omada", href: BRAND.tplink, text: "Unmanaged, Easy Smart and Omada managed PoE switches." },
-      { name: "MikroTik", href: BRAND.mikrotik, text: "RouterBOARD and Cloud Core Routers and Cloud Router Switches." },
-      { name: "Grandstream", href: BRAND.grandstream, text: "GWN PoE switches and the GWN7604 Wi-Fi 6 access point." },
-      { name: "Ruijie / Reyee", href: RUIJIE_REYEE_PATH, text: "Reyee access points, smart PoE switches and cloud routers, supplied on quotation." },
+    otherBrands: [
+      { name: "MikroTik", href: BRAND.mikrotik, text: "RouterBOARD, Cloud Core Routers and Cloud Router Switches." },
+      { name: "D-Link", href: BRAND.dlink, text: "Desktop and rack switches, with and without PoE." },
+      { name: "Hikvision", href: BRAND.hikvision, text: "PoE switches sized for 4, 8, 16 or 24 cameras." },
     ],
     products: [
       ["TP-Link Omada SG2428P 24-Port PoE+ Switch", "tplink-tl-sg2428p-jetstream-28-port-gigabit-smart-switch-with-24-port-poe"],
@@ -575,6 +578,14 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Not sure which switch you need? Send the device list with your quotation request and we will size the PoE budget for you.",
     ],
     faq: [
+      {
+        q: "Where can I buy Ruijie Reyee access points in Ghana?",
+        a: "From HamtoS, by quotation. The models we suggest for Ghana are on this page, and the full Reyee range is on our Ruijie Reyee page.",
+      },
+      {
+        q: "Which TP-Link switch do I need for eight cameras?",
+        a: "Look at the Omada ES210GMP or SG2210MP. Both have eight PoE+ ports. The first has 123 W for the cameras and the second 150 W.",
+      },
       {
         q: "Do you deliver networking equipment to Ghana?",
         a: "Yes. HamtoS delivers to Ghana from our base in Dubai, and delivery takes 2–6 business days.",
@@ -734,10 +745,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
         ["Ubiquiti", "/brand/ubiquiti"],
       ],
     },
-    ruijie: {
-      title: "Ruijie Reyee access points for Ghana",
-      text: "Reyee's Wi-Fi 6 range runs from the RG-RAP2260(G) for offices to the IP68 RG-RAP6262(G) for outdoor areas, all managed from one Ruijie Cloud account. Ask us for a quotation on Reyee APs and the PoE switches to power them.",
-    },
   },
   {
     slug: "ethiopia",
@@ -761,11 +768,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "We list around 100 TP-Link products, from 5-port desktop switches to Omada L3 stackable switches, and more than 60 D-Link models, including the DGS-1210 smart managed range and DGS-3130 stackable switches. Both brands have clear upgrade paths, so a site can start unmanaged and move to managed switching without changing vendor.",
       "SFP modules are a frequent question. Fibre is the standard choice for links between buildings and floors, so tell us whether the run is single-mode or multimode and how long it is, and we will match the uplink ports and modules.",
     ],
-    brands: [
-      { name: "TP-Link and Omada", href: BRAND.tplink, text: "Around 100 listed products, from desktop switches to Omada L3 stackable models." },
-      { name: "D-Link", href: BRAND.dlink, text: "DGS-1210 smart managed, DGS-3130 stackable and surveillance PoE switches." },
-      { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi switches, gateways and EdgeRouter routers." },
-      { name: "Grandstream", href: BRAND.grandstream, text: "GWN managed switches and GCC IP PBX devices." },
+    otherBrands: [
+      { name: "Ruijie Reyee", href: RUIJIE_REYEE_PATH, text: "Access points and cloud routers you can watch from the Ruijie Cloud app when sites are spread across regions." },
+      { name: "Huawei", href: BRAND.huawei, text: "CloudEngine campus switches and USG6000E firewalls." },
+      { name: "MikroTik", href: BRAND.mikrotik, text: "Routers and switches that run RouterOS." },
     ],
     products: [
       ["D-Link DGS-1210-28MP PoE Switch", "d-link-dgs-1210-28mp-28-port-gigabit-smart-managed-poe-switch"],
@@ -785,6 +791,14 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "For multi-building projects, include the fibre type and link lengths in your quotation request.",
     ],
     faq: [
+      {
+        q: "Can I import IP phones and an IP PBX into Ethiopia?",
+        a: "INSA, the Information Network Security Administration, lists IP phones, VoIP and PBX as restricted technology, and restricted products need its security clearance permit. Check with INSA before you place an order.",
+      },
+      {
+        q: "Can you replace an older D-Link or TP-Link switch?",
+        a: "Yes. Send the model number on the label and how the switch is used, and we will quote the same model or the closest current one.",
+      },
       {
         q: "Do you supply TP-Link and D-Link equipment to Ethiopia?",
         a: "Yes. Both brands are listed on our site and delivery to Ethiopia takes 2–6 business days. Models we do not list can be supplied on quotation.",
@@ -945,10 +959,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
         ["TP-Link", "/brand/tp-link"],
       ],
     },
-    ruijie: {
-      title: "Ruijie Reyee Wi-Fi for Ethiopia",
-      text: "For offices, hotels and campuses in Ethiopia, Reyee APs and cloud routers can be set up and then monitored remotely from the Ruijie Cloud app, which helps when sites are spread across regions. HamtoS supplies Ruijie Reyee as an authorized partner.",
-    },
   },
   {
     slug: "tanzania",
@@ -972,11 +982,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "TP-Link Omada runs its controller as free software, on the OC400 hardware controller or in the cloud, and its switches and access points are usually the lower-cost option per port. Ubiquiti UniFi puts the controller in a UniFi gateway such as the Dream Machine Pro Max, so routing, Wi-Fi and switching are managed together, and its Pro and Enterprise switches add Layer 3 features. Both support VLANs, guest portals and remote management. Don't mix platforms on one site: each controller only manages its own brand.",
       "Whichever you choose, the PoE switch is the part to size carefully, because it powers every access point. PoE injectors cover single devices such as an outdoor access point at a gate.",
     ],
-    brands: [
-      { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada switches, the OC400 controller and PoE injectors, with Omada access points for indoors and out." },
-      { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi gateways, switches and Wi-Fi 6 and Wi-Fi 7 access points." },
-      { name: "Grandstream", href: BRAND.grandstream, text: "GWN switches and access points with GWN.Cloud management." },
+    otherBrands: [
       { name: "MikroTik", href: BRAND.mikrotik, text: "Routers and switches for ISP and advanced routing work." },
+      { name: "D-Link", href: BRAND.dlink, text: "Smart managed PoE switches, access points and media converters." },
+      { name: "Huawei", href: BRAND.huawei, text: "Gigabit PoE switches with 10G uplinks." },
     ],
     products: [
       ["TP-Link Omada OC400 Hardware Controller", "tplink-oc400-omada-hardware-controller"],
@@ -996,6 +1005,14 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Tell us which platform you have chosen, or ask us to quote both, and we will price the full stack on one quotation.",
     ],
     faq: [
+      {
+        q: "Which Omada controller do I need for a hotel?",
+        a: "The OC200 is recommended for about 25 devices, which suits most single properties. Larger sites and hotel groups should look at the OC300 or OC400.",
+      },
+      {
+        q: "Where can I buy Grandstream and Ruijie Reyee in Tanzania?",
+        a: "From HamtoS, by quotation. Both can go on one request with Omada or UniFi if you want to compare the cost of each.",
+      },
       {
         q: "Do you deliver Omada and UniFi equipment to Tanzania?",
         a: "Yes. Both are available, and delivery to Tanzania takes 2–6 business days.",
@@ -1153,10 +1170,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
         ["Business routers", "/category/routers-firewalls/routers"],
       ],
     },
-    ruijie: {
-      title: "Ruijie Reyee for hotels in Tanzania",
-      text: "Hotels and resorts often need Wi-Fi by the pool, on terraces and in gardens as well as in rooms. Reyee's outdoor APs (RG-RAP62-OD, RG-RAP6262(G)) cover the outside, and the RG-RAP1200(F) wall-plate AP covers each room. Send us your room count for a Reyee quotation.",
-    },
   },
   {
     slug: "uganda",
@@ -1164,12 +1177,12 @@ export const COUNTRY_PAGES: CountryPage[] = [
     code: "UG",
     metaTitle: "Networking Equipment Supplier in Uganda | UniFi, Routers",
     metaDescription:
-      "UniFi, router and network switch prices in Uganda by quotation. Ubiquiti, MikroTik and TP-Link Omada, delivered in 2–6 business days.",
+      "Buy UniFi, TP-Link Omada, Ruijie Reyee and Grandstream in Uganda. Router and network switch prices by quotation, delivery in 2–6 business days.",
     h1: "Networking Equipment Supplier for Uganda",
     primaryKeyword: "networking equipment supplier uganda",
     secondaryKeywords: ["unifi uganda", "router price in uganda", "network switch price in uganda", "mikrotik uganda", "poe switch uganda"],
     lead:
-      "UniFi gateways and switches, MikroTik and EdgeRouter routing, and Omada switching for businesses and internet providers in Uganda, delivered in 2–6 business days.",
+      "UniFi gateways and Wi-Fi, TP-Link Omada switches, Ruijie Reyee and Grandstream phones for businesses, schools and internet providers in Uganda, delivered in 2–6 business days.",
     intro: [
       "HamtoS Computers is a Dubai-based supplier of routing, switching and wireless equipment that delivers to Uganda. We work with ISPs, integrators and companies running their own networks across one or several sites.",
       "As an authorized partner for the brands we sell, we supply genuine manufacturer stock with original documentation.",
@@ -1180,12 +1193,10 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "For a UniFi network, the Dream Machine Pro Max runs routing, firewall and the UniFi controller in one device, while the Gateway Pro handles routing and firewall alongside a separate UniFi controller. For ISPs and multi-site operators, MikroTik Cloud Core Routers and Ubiquiti EdgeRouter and UISP routers handle PPPoE, OSPF and BGP, and the UISP-R adds passive PoE for radios. For core switching, 10G aggregation switches such as the UniFi Switch Aggregation tie the access switches together.",
       "Below the gateway, the other common requests from Uganda are PoE switches, network switch prices and Omada. We list switches from 5 to 52 ports across UniFi, Omada and MikroTik.",
     ],
-    brands: [
-      { name: "Ubiquiti UniFi", href: BRAND.ubiquiti, text: "UniFi gateways and switches, EdgeRouter and UISP routers." },
-      { name: "MikroTik", href: BRAND.mikrotik, text: "Cloud Core Routers, Cloud Router Switches and RouterBOARD units." },
-      { name: "TP-Link Omada", href: BRAND.tplink, text: "Omada switches, controller and PoE injectors." },
-      { name: "Grandstream", href: BRAND.grandstream, text: "GWN switches and GCC IP PBX devices." },
-      { name: "Ruijie / Reyee", href: RUIJIE_REYEE_PATH, text: "Reyee access points, smart PoE switches and cloud routers, supplied on quotation." },
+    otherBrands: [
+      { name: "MikroTik", href: BRAND.mikrotik, text: "Cloud Core Routers and RouterBOARD units for ISPs and multi-site routing." },
+      { name: "D-Link", href: BRAND.dlink, text: "Unmanaged, smart and stackable switches." },
+      { name: "Huawei", href: BRAND.huawei, text: "Switches and firewalls for head offices." },
     ],
     products: [
       ["Ubiquiti UniFi Gateway Pro (UXG-Pro)", "ubiquiti-uxg-pro-next-generation-gateway-pro"],
@@ -1205,6 +1216,14 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Routers and switches for several sites can go on one quotation, with volume pricing for larger quantities.",
     ],
     faq: [
+      {
+        q: "How do I get a UniFi price in Uganda?",
+        a: "Choose the gateway, switch and access points on this page, add them to your quote list and send it. Include the number of sites and we will price them together.",
+      },
+      {
+        q: "Do you supply Ruijie Reyee and Grandstream in Uganda?",
+        a: "Yes. Models from both brands are on this page with their specifications, and anything else in either range can be quoted on request.",
+      },
       {
         q: "Do you supply UniFi equipment to Uganda?",
         a: "Yes. UniFi gateways, switches and access points are listed on our site, and all of them are priced by quotation. Delivery to Uganda takes 2–6 business days.",
@@ -1363,10 +1382,6 @@ export const COUNTRY_PAGES: CountryPage[] = [
         ["Network switches", "/category/network-switches"],
         ["Access points", "/category/wireless/access-points"],
       ],
-    },
-    ruijie: {
-      title: "Ruijie Reyee in Uganda",
-      text: "If you are comparing cloud-managed Wi-Fi brands for a Ugandan office or school, Reyee is worth adding to the list: APs, PoE switches and routers in one free Ruijie Cloud account. HamtoS is an authorized Ruijie partner and quotes Reyee equipment for projects in Uganda.",
     },
   },
 ]
