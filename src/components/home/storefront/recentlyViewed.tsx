@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { REMOVED_PRODUCT_IDS } from "@/lib/removedProducts"
 import type { CardProduct } from "../productCard"
 
 const STORAGE_KEY = "hamtos_recently_viewed"
@@ -13,7 +14,7 @@ const EVENT = "hamtos:recently-viewed"
 export const readRecentlyViewed = (): CardProduct[] => {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "[]")
-    return Array.isArray(parsed) ? (parsed as CardProduct[]).filter((item) => item?.id && item?.name) : []
+    return Array.isArray(parsed) ? (parsed as CardProduct[]).filter((item) => item?.id && item?.name && !REMOVED_PRODUCT_IDS.has(String(item.id))) : []
   } catch {
     return []
   }

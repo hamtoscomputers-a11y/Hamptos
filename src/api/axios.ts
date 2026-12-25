@@ -1,4 +1,5 @@
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig, AxiosResponse } from 'axios';
+import { withoutRemovedProducts } from '@/lib/removedProducts';
 
 /**
  * Where the API lives.
@@ -272,6 +273,12 @@ api.interceptors.response.use(undefined, async (error: AxiosError) => {
   await new Promise((resolve) => setTimeout(resolve, delay));
 
   return api(config);
+});
+
+// Products taken off the storefront that the ERP still returns.
+api.interceptors.response.use((response: AxiosResponse) => {
+  response.data = withoutRemovedProducts(response.data);
+  return response;
 });
 
 // Response interceptor
