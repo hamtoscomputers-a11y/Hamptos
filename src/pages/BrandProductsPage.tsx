@@ -45,35 +45,13 @@ const ApiBrandPage = () => {
   // Map API products to ProductGrid format
   const products = useMemo(() => {
     if (!actualProducts || actualProducts.length === 0) return []
-    return actualProducts.map((item: any) => {
-      // Handle pricing - if promo_price exists, use it as main price
-      const originalPrice = Number(item.price)
-      const currentPrice = (item as any)?.promo_price ? Number((item as any).promo_price) : Number(item.price)
-      const showOriginalPrice = (item as any)?.promo_price && Number((item as any).promo_price) < Number(item.price)
-
-      return {
-        id: item.id,
-        name: item.name,
-        price: currentPrice,
-        originalPrice: showOriginalPrice ? originalPrice : undefined,
-        netPrice: Number(item.net_price) || Number(item.unit_price) || undefined,
-        promoPrice: Number((item as any)?.promo_price) || undefined,
-        image: item.image_url || item.image_url || 
-               (item.image ? `${import.meta.env.VITE_REACT_APP_API_URI}/assets/uploads/${item.image}` : "/placeholder.svg"),
-        photos: item.photos,
-        brand:
-          typeof item.brand === "object" && item.brand !== null
-            ? (item.brand as { name: string }).name
-            : item.brand || "Hamtos",
-        inStock: Number(item.quantity) > 0,
-        isOnSale: !!showOriginalPrice,
-        rating: 4,
-        reviews: 0,
-        BXGY: (item as any)?.BXGY || null,
-        quantity: (item as any)?.quantity || 0,
-      }
-    })
-  }, [actualProducts])
+    return actualProducts.map((item: any) => ({
+      id: item.id,
+      name: item.name,
+      image: item.image_url || (item.image ? `${import.meta.env.VITE_REACT_APP_API_URI}/assets/uploads/${item.image}` : undefined),
+      brand: brandName,
+    }))
+  }, [actualProducts, brandName])
 
   // One URL per brand: send /brand/26 (or any other spelling) to /brand/tp-link.
   if (brand && brandId !== brandSlug(brand.id, brand.name)) {

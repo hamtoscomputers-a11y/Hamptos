@@ -24,7 +24,7 @@ const PdpSection = ({ id, title, description, action, children, flush = false }:
       <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-line">
         <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line px-5 py-4 md:px-7 md:py-5">
           <div className="min-w-0">
-            <h2 id={headingId} className="text-[18px] font-semibold leading-snug text-ink md:text-[20px]">
+            <h2 id={headingId} className="scroll-mt-44 text-[18px] font-semibold leading-snug text-ink md:text-[20px]">
               {title}
             </h2>
             {description && <p className="mt-1 text-[14px] text-ink-body">{description}</p>}

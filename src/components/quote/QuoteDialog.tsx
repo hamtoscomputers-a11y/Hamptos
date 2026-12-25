@@ -6,10 +6,13 @@ import { CONTACT } from "@/components/header/navigation"
 import { DIAL_COUNTRIES, PRIORITY_COUNT, findDialCountry } from "./countryCodes"
 import { useVisitorCountry } from "./useVisitorCountry"
 import { readQuoteParams } from "@/lib/quote"
+import { clearQuoteList } from "@/lib/quoteList"
 
 export interface QuoteRequest {
   /** The product the quote is for, when opened from a product. */
   productName?: string
+  /** Quantity chosen on the product page, copied into the notes. */
+  quantity?: string
   /** Where on the site the request started, sent along for the sales team. */
   source?: string
 }
@@ -32,6 +35,10 @@ const SOURCE_LABELS: Record<string, string> = {
   "shipping-estimate": "Shipping estimate",
   "talk-to-experts": "Talk to our experts",
   "live-chat": "Live chat link",
+  "quote-list": "Quote list (several products)",
+  "product-panel": "Form on the product page",
+  "category-panel": "Form on a category page",
+  "listing-panel": "Form on the product listing",
 }
 
 const emptyForm = { full_name: "", phone: "", email: "", whatsapp: "", notes: "" }
@@ -74,11 +81,27 @@ const fullNumber = (iso: string, typed: string) => {
   return `+${country?.dial ?? ""} ${raw.replace(/^0+/, "")}`
 }
 
-export const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone?: () => void }) => {
+/** Notes the form opens with: one line per product when several were picked. */
+const startingNotes = ({ productName, quantity }: QuoteRequest) => {
+  const names = productName?.split("\n").filter(Boolean) ?? []
+  if (names.length > 1) return names.map((name) => `${name} - quantity: `).join("\n")
+  return names.length ? `Product: ${names[0]}\nQuantity: ${quantity ?? ""}` : ""
+}
+
+export const QuoteForm = ({
+  request,
+  onDone,
+  idPrefix = "quote",
+}: {
+  request: QuoteRequest
+  onDone?: () => void
+  /** Field id prefix, so the form in the page and the popup never share an id. */
+  idPrefix?: string
+}) => {
   const visitorIso = useVisitorCountry()
   const [form, setForm] = useState(() => ({
     ...emptyForm,
-    notes: request.productName ? `Product: ${request.productName}\nQuantity: ` : "",
+    notes: startingNotes(request),
   }))
   // Follow the IP country until the visitor picks one themselves.
   const [phoneIso, setPhoneIso] = useState<string | null>(null)
@@ -105,7 +128,7 @@ export const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone?:
       `Phone: ${fullNumber(phoneCountry, form.phone)}`,
       form.whatsapp.trim() && `WhatsApp: ${fullNumber(whatsappCountry, form.whatsapp)}`,
       country && `Country (from phone code): ${country.name}`,
-      request.productName && `Product page: ${request.productName}`,
+      request.productName && (request.productName.includes("\n") ? `Products:\n${request.productName}` : `Product page: ${request.productName}`),
       request.source && `Sent from: ${SOURCE_LABELS[request.source] ?? request.source}`,
       `\nNotes:\n${form.notes.trim()}`,
     ].filter(Boolean)
@@ -119,6 +142,7 @@ export const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone?:
         description: lines.join("\n"),
       })
       setStatus("sent")
+      if (request.source === "quote-list") clearQuoteList()
     } catch {
       setStatus("error")
     }
@@ -149,26 +173,30 @@ export const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone?:
     <form onSubmit={submit} className="space-y-4">
       {request.productName && (
         <div className="rounded-lg bg-raised px-3.5 py-3">
-          <p className="text-[12px] text-ink-grey">Product</p>
-          <p className="mt-0.5 text-[14px] font-medium leading-snug text-ink">{request.productName}</p>
+          <p className="text-[12.5px] text-ink-grey">{request.productName.includes("\n") ? "Products" : "Product"}</p>
+          {request.productName.split("\n").map((name) => (
+            <p key={name} className="mt-0.5 text-[14px] font-medium leading-snug text-ink">
+              {name}
+            </p>
+          ))}
         </div>
       )}
 
       <div>
-        <label htmlFor="quote-name" className={label}>
+        <label htmlFor={`${idPrefix}-name`} className={label}>
           Full name
         </label>
-        <input id="quote-name" required autoComplete="name" value={form.full_name} onChange={set("full_name")} className={field} />
+        <input id={`${idPrefix}-name`} required autoComplete="name" value={form.full_name} onChange={set("full_name")} className={field} />
       </div>
 
       <div>
-        <label htmlFor="quote-phone" className={label}>
+        <label htmlFor={`${idPrefix}-phone`} className={label}>
           Phone number
         </label>
         <div className="flex gap-2">
-          <DialSelect id="quote-phone-code" labelText="Phone country code" value={phoneCountry} onChange={setPhoneIso} />
+          <DialSelect id={`${idPrefix}-phone-code`} labelText="Phone country code" value={phoneCountry} onChange={setPhoneIso} />
           <input
-            id="quote-phone"
+            id={`${idPrefix}-phone`}
             type="tel"
             required
             autoComplete="tel-national"
@@ -183,20 +211,20 @@ export const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone?:
       </div>
 
       <div>
-        <label htmlFor="quote-email" className={label}>
+        <label htmlFor={`${idPrefix}-email`} className={label}>
           Email
         </label>
-        <input id="quote-email" type="email" required autoComplete="email" value={form.email} onChange={set("email")} className={field} />
+        <input id={`${idPrefix}-email`} type="email" required autoComplete="email" value={form.email} onChange={set("email")} className={field} />
       </div>
 
       <div>
-        <label htmlFor="quote-whatsapp" className={label}>
+        <label htmlFor={`${idPrefix}-whatsapp`} className={label}>
           WhatsApp number <span className="text-ink-grey">(optional)</span>
         </label>
         <div className="flex gap-2">
-          <DialSelect id="quote-whatsapp-code" labelText="WhatsApp country code" value={whatsappCountry} onChange={setWhatsappIso} />
+          <DialSelect id={`${idPrefix}-whatsapp-code`} labelText="WhatsApp country code" value={whatsappCountry} onChange={setWhatsappIso} />
           <input
-            id="quote-whatsapp"
+            id={`${idPrefix}-whatsapp`}
             type="tel"
             inputMode="tel"
             pattern="[0-9+()\-\s]{6,20}"
@@ -209,11 +237,11 @@ export const QuoteForm = ({ request, onDone }: { request: QuoteRequest; onDone?:
       </div>
 
       <div>
-        <label htmlFor="quote-notes" className={label}>
+        <label htmlFor={`${idPrefix}-notes`} className={label}>
           Notes: which product do you need?
         </label>
         <textarea
-          id="quote-notes"
+          id={`${idPrefix}-notes`}
           rows={4}
           required
           value={form.notes}

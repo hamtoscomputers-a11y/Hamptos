@@ -4,9 +4,13 @@ import {
   Award,
   BadgePlus,
   Clock,
+  Check,
   FileText,
   Headphones,
   MapPin,
+  Minus,
+  PhoneCall,
+  Plus,
   RefreshCw,
   ShieldCheck,
   ThumbsUp,
@@ -19,6 +23,11 @@ import { readBrands } from "@/components/home/storefront/types"
 import type { ProductOptionGroup } from "@/api/types"
 import { brandDisplayName, brandPath } from "@/lib/brands"
 import { quoteHref as buildQuoteHref } from "@/lib/quote"
+import { CONTACT } from "@/components/header/navigation"
+import { QuoteListButton } from "@/components/ShopCard"
+import { productFacets } from "@/lib/productFacets"
+
+const displayPhone = CONTACT.phone.replace(/^\+971(\d)(\d{3})(\d{4})$/, "+971 $1 $2 $3")
 
 interface ProductPurchaseProps {
   /** Main photo, shown in the sticky bar once the buy box scrolls away. */
@@ -32,6 +41,29 @@ interface ProductPurchaseProps {
   model: string
   categoryName?: string
   keyInformation?: string
+  /** Official specifications, label then value (src/content/productContent.ts). */
+  specs?: [string, string][]
+  keyFeatures?: string[]
+}
+
+/** Spec rows that rarely decide a purchase; the full table further down has them. */
+const MINOR_SPEC = /weight|dimension|temperature|humidity|certification|buffer|mac|part number|console|surge/i
+const MAX_FACTS = 6
+
+/** Facts for the panel beside the photo: the datasheet's, else what the product name states. */
+const quickFacts = (name: string, specs?: [string, string][]): [string, string][] => {
+  const official = (specs ?? []).filter(([label, value]) => !MINOR_SPEC.test(label) && value.length <= 60).slice(0, MAX_FACTS)
+  if (official.length) return official
+  const f = productFacets(name)
+  return (
+    [
+      ["Ports", f.ports ? String(f.ports) : ""],
+      ["Port speed", f.speed ?? ""],
+      ["PoE", f.poe ? "Yes" : ""],
+      ["Uplinks", f.tenGig && f.speed !== "10G" ? "10G or SFP+" : ""],
+      ["Management", f.management ?? ""],
+    ] as [string, string][]
+  ).filter(([, value]) => value)
 }
 
 const BADGE_ICONS: Record<string, LucideIcon> = {
@@ -48,8 +80,7 @@ const BADGE_ICONS: Record<string, LucideIcon> = {
 /** Shown only when the ERP has no trust badges set for this product or site-wide. */
 const FALLBACK_BADGES = [
   { id: -1, icon: "shield-check", title: "100% Genuine", subtitle: "Original, Factory-Verified" },
-  { id: -2, icon: "badge-plus", title: "3 Years Warranty", subtitle: "Extended, Enterprise Grade" },
-  { id: -3, icon: "award", title: "10 Years Expertise", subtitle: "Proven, Deployment-Focused" },
+  { id: -2, icon: "award", title: "Authorized partner", subtitle: "For the brands we sell" },
 ]
 
 const scrollToSection = (id: string) => (event: React.MouseEvent) => {
@@ -97,6 +128,8 @@ const ProductPurchase = ({
   brandId,
   model,
   keyInformation,
+  specs,
+  keyFeatures = [],
 }: ProductPurchaseProps) => {
   // The bar along the bottom appears once the quote box has scrolled out of
   // view, so the quote button is always one click away.
@@ -131,9 +164,12 @@ const ProductPurchase = ({
       return option ? `${group.name}: ${option.name}` : null
     })
     .filter((line): line is string => Boolean(line))
-    .join(" · ")
+    .join(", ")
   const quoteProduct = optionSummary ? `${name} (${optionSummary})` : name
-  const quoteHref = buildQuoteHref("ask-for-product", quoteProduct)
+  const [quantity, setQuantity] = useState("1")
+  const step = (by: number) => setQuantity((q) => String(Math.min(99999, Math.max(1, (Number(q) || 1) + by))))
+  const quoteHref = buildQuoteHref("ask-for-product", quoteProduct, Number(quantity) > 1 ? quantity : undefined)
+  const facts = quickFacts(name, specs)
   const title = heading || name
   return (
     <>
@@ -141,7 +177,7 @@ const ProductPurchase = ({
       <div className="min-w-0">
         {/* The product's own name, or its Phase 2 H1 (src/content/productContent.ts).
             No market name is appended: the brief keeps countries out of product names. */}
-        <h1 className="text-[20px] font-semibold leading-snug text-ink md:text-[22px]">{title}</h1>
+        <h1 className="text-[23px] font-bold leading-[1.25] text-ink md:text-[27px]">{title}</h1>
 
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-ink-body">
           {model && (
@@ -163,21 +199,50 @@ const ProductPurchase = ({
           )}
         </p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
-          <a href="#reviews" onClick={scrollToSection("reviews")} className="flex items-center gap-1.5 hover:underline">
-            <RatingStars rating={averageRating} size={16} className="gap-0.5" fillClass="text-flash" emptyClass="text-line" />
-            <span className="text-ink-body">
-              {reviewCount > 0 ? `${reviewCount} customer ${reviewCount === 1 ? "rating" : "ratings"}` : "No reviews yet"}
-            </span>
-          </a>
-          {questionCount > 0 && (
-            <a href="#questions" onClick={scrollToSection("questions")} className="text-link hover:underline">
-              {questionCount} answered {questionCount === 1 ? "question" : "questions"}
-            </a>
-          )}
-        </div>
+        {(reviewCount > 0 || questionCount > 0) && (
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
+            {reviewCount > 0 && (
+              <a href="#reviews" onClick={scrollToSection("reviews")} className="flex items-center gap-1.5 hover:underline">
+                <RatingStars rating={averageRating} size={16} className="gap-0.5" fillClass="text-flash" emptyClass="text-line" />
+                <span className="text-ink-body">
+                  {reviewCount} customer {reviewCount === 1 ? "rating" : "ratings"}
+                </span>
+              </a>
+            )}
+            {questionCount > 0 && (
+              <a href="#questions" onClick={scrollToSection("questions")} className="text-link hover:underline">
+                {questionCount} answered {questionCount === 1 ? "question" : "questions"}
+              </a>
+            )}
+          </div>
+        )}
 
-        <hr className="my-4 border-line" />
+        {facts.length > 0 && (
+          <dl className="mt-5 grid grid-cols-2 overflow-hidden rounded-xl bg-surface-accent/60 ring-1 ring-line dark:bg-fg/[0.04]">
+            {facts.map(([label, value], i) => (
+              <div key={label} className={`border-line px-4 py-3 ${i > 1 ? "border-t" : ""} ${i % 2 ? "border-l" : ""} ${i === facts.length - 1 && i % 2 === 0 ? "col-span-2" : ""}`}>
+                <dt className="text-[13px] text-ink-grey">{label}</dt>
+                <dd className="mt-0.5 break-words text-[15px] font-semibold leading-snug text-ink">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {specs && specs.length > facts.length && (
+          <a href="#product-specs" onClick={scrollToSection("product-specs-heading")} className="mt-2.5 inline-block text-[14px] font-medium text-link hover:underline">
+            See all {specs.length} specifications
+          </a>
+        )}
+
+        {keyFeatures.length > 0 && (
+          <ul className="mt-5 space-y-2 text-[14.5px] leading-[1.55] text-ink-body">
+            {keyFeatures.slice(0, 5).map((f) => (
+              <li key={f} className="flex gap-2.5">
+                <Check size={17} className="mt-[3px] shrink-0 text-link" aria-hidden />
+                {f}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {groups.map((group) => (
           <OptionGroup
@@ -190,7 +255,7 @@ const ProductPurchase = ({
 
         {/* Trust badges from the ERP (site-wide unless this product overrides them):
             warranty and the like, listed as Microless lists its warranty line. */}
-        <ul className="mt-5 space-y-2.5">
+        <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
           {badges.slice(0, 3).map((badge) => {
             const Icon = BADGE_ICONS[badge.icon] ?? ShieldCheck
             return (
@@ -198,7 +263,7 @@ const ProductPurchase = ({
                 <Icon size={19} strokeWidth={1.75} className="mt-0.5 shrink-0 text-link" aria-hidden />
                 <span>
                   <span className="font-semibold text-ink">{badge.title}</span>
-                  {badge.subtitle && <span className="text-ink-body"> · {badge.subtitle}</span>}
+                  {badge.subtitle && <span className="block text-[13.5px] text-ink-body">{badge.subtitle}</span>}
                 </span>
               </li>
             )
@@ -227,24 +292,57 @@ const ProductPurchase = ({
 
       {/* Quote box */}
       <aside aria-label="Ask for quotation" className="lg:sticky lg:top-[124px] lg:self-start">
-        <div ref={buyBoxRef} className="rounded-xl bg-card p-5 ring-1 ring-line">
+        <div ref={buyBoxRef} className="rounded-xl bg-card p-5 shadow-[0_14px_36px_-22px_rgb(0_40_70/0.5)] ring-1 ring-line">
           <p className="text-[20px] font-semibold leading-snug text-ink">Price on quotation</p>
-          <p className="mt-2 text-[14px] leading-relaxed text-ink-body">
-            Send us your quantity and delivery country. The sales team replies with price, availability and lead time.
-            Bulk orders get discounted pricing.
-          </p>
+          <p className="mt-1 text-[14px] leading-relaxed text-ink-body">Larger quantities get a lower unit price.</p>
 
-          <p className="mt-4 text-[14px] text-ink-body">
-            Sold by: <span className="font-semibold text-ink">Hamtos Computers</span>
-          </p>
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <label htmlFor="quote-quantity" className="text-[14.5px] font-medium text-ink">
+              Quantity
+            </label>
+            <div className="flex h-11 items-center rounded-lg ring-1 ring-line focus-within:ring-2 focus-within:ring-brand-300">
+              <button type="button" onClick={() => step(-1)} disabled={Number(quantity) <= 1} aria-label="One fewer" className="flex h-11 w-11 items-center justify-center text-ink disabled:text-ink-grey disabled:opacity-50">
+                <Minus size={16} aria-hidden />
+              </button>
+              <input
+                id="quote-quantity"
+                inputMode="numeric"
+                value={quantity}
+                onChange={(e) => setQuantity(e.target.value.replace(/\D/g, "").slice(0, 5))}
+                onBlur={() => setQuantity((q) => String(Math.max(1, Number(q) || 1)))}
+                className="tabular h-full w-12 !bg-transparent text-center text-[15px] font-semibold text-ink outline-none"
+              />
+              <button type="button" onClick={() => step(1)} aria-label="One more" className="flex h-11 w-11 items-center justify-center text-ink">
+                <Plus size={16} aria-hidden />
+              </button>
+            </div>
+          </div>
 
           <Link
             to={quoteHref}
-            className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-700 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
+            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-700 text-[15.5px] font-semibold text-white transition-colors hover:bg-brand-600"
           >
             <FileText size={17} aria-hidden />
-            Ask for Quotation
+            Ask for quotation
           </Link>
+          <QuoteListButton
+            long
+            product={{ name, image, href: "" }}
+            className="mt-2 h-11 w-full rounded-lg text-[14.5px] ring-1 ring-inset ring-line"
+          />
+          <a href={CONTACT.phoneHref} className="mt-3 flex items-center justify-center gap-2 text-[14px] font-medium text-link hover:underline">
+            <PhoneCall size={15} aria-hidden />
+            Or call {displayPhone}
+          </a>
+
+          <div className="mt-5 border-t border-line pt-4">
+            <p className="text-[14px] font-semibold text-ink">What happens next</p>
+            <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-ink-body marker:font-semibold marker:text-ink">
+              <li>You send the quantity and delivery country.</li>
+              <li>Our sales team replies with price, availability and lead time.</li>
+              <li>You confirm and we ship the order.</li>
+            </ol>
+          </div>
         </div>
 
         {/* Delivery panel, as Microless's "Deliver to" box under the buy box. */}
@@ -284,7 +382,7 @@ const ProductPurchase = ({
             className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
           >
             <FileText size={17} aria-hidden />
-            Ask for Quotation
+            Ask for quotation
           </Link>
         </div>
       </div>
@@ -295,8 +393,8 @@ const ProductPurchase = ({
           <p className="truncate text-[15px] font-semibold text-ink">Price on quotation</p>
           <p className="text-[12px] text-ink-grey">Bulk pricing available</p>
         </div>
-        <Link to={quoteHref} className="flex h-11 shrink-0 items-center rounded-full bg-brand-700 px-6 text-[15px] font-semibold text-white">
-          Ask for Quotation
+        <Link to={quoteHref} className="flex h-11 shrink-0 items-center rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white">
+          Ask for quotation
         </Link>
       </div>
     </>

@@ -5,12 +5,25 @@ import Seo from "@/components/Seo"
 import ProductFilters from "@/components/products/ProductFilters"
 import ListingToolbar, { type FilterChip, type ViewMode, SORT_OPTIONS, type SortValue } from "@/components/products/ListingToolbar"
 import Pagination from "@/components/products/Pagination"
-import RelatedProducts from "@/components/products/RelatedProducts"
-import { useLocation, useNavigate } from "react-router-dom"
+import { HelpCard } from "@/components/quote/HelpCard"
+import { QuotePanel } from "@/components/quote/QuotePanel"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import { useProductSearch, useProducts, useProductsByBrand, useBrands } from "@/api/hooks/useProducts"
 import { CATEGORY_TREE_PARAMS, useProductsByCategory, useCategories } from "@/api/hooks/useCategories"
-import ProductGrid from "@/components/ProductGrid" // Assuming ProductGrid is already responsive
-import { Filter, X } from "lucide-react" // Import icons for mobile filter
+import ProductGrid from "@/components/ProductGrid"
+import { FileText, X } from "lucide-react"
+import { brandDisplayName } from "@/lib/brands"
+import { quoteHref } from "@/lib/quote"
+
+/** Shown on the unfiltered page: the category pages, which carry their own filters and buying advice. */
+const CATEGORY_SHORTCUTS = [
+  { name: "Network switches", to: "/category/network-switches", image: "/images/models/ubiquiti/usw-enterprise-24-poe.webp" },
+  { name: "PoE switches", to: "/category/network-switches/poe-switches", image: "/images/models/d-link/dgs-1100-08pv2.webp" },
+  { name: "Routers and firewalls", to: "/category/routers-firewalls", image: "/images/models/tp-link/er7206.webp" },
+  { name: "Access points", to: "/category/wireless/access-points", image: "/images/models/tp-link/eap670.webp" },
+  { name: "IP phones and PBX", to: "/category/ip-telephony", image: "/images/models/grandstream/grp2615.webp" },
+  { name: "Accessories", to: "/category/networking-accessories", image: "/images/models/d-link/dem-310gt.webp" },
+]
 
 const ProductsPage = () => {
   const location = useLocation()
@@ -26,16 +39,11 @@ const ProductsPage = () => {
   // Always use high limit when category or brand is selected to ensure we get all products for frontend filtering
   // This is necessary because we filter by brand/subcategory on the frontend
   const effectiveLimit = (category || brand) ? 1000 : limit
-  // Filtering client-side needs the whole set, not one API page. The ERP has no
-  // price parameter, so a price range is filtered here too and needs the same
-  // full fetch — otherwise the range only ever applies to the 20 rows on screen.
-  const hasPriceFilter = !!(params.get("price_min") || params.get("price_max"))
   // The ERP ignores `order_by` (verified against the live API), so ordering is
   // done here. Sorting one server page would only order the 20 rows already on
-  // screen — "price, low to high" has to see the catalogue to mean anything.
+  // screen.
   const hasExplicitSort = (params.get("sort") || "popularity") !== "popularity"
-  const allProductsLimit =
-    params.get("in_stock") === "1" || hasPriceFilter || hasExplicitSort ? 1000 : limit
+  const allProductsLimit = hasExplicitSort ? 1000 : limit
 
   const resultsRef = useRef<HTMLDivElement>(null)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false) // State for mobile sidebar
@@ -55,11 +63,6 @@ const ProductsPage = () => {
       // Storage blocked: the choice just lasts for this visit.
     }
   }
-  const [priceMin, setPriceMin] = useState(params.get("price_min") || "")
-  const [priceMax, setPriceMax] = useState(params.get("price_max") || "")
-  // Out-of-stock products show by default (the ERP carries little stock);
-  // `in_stock=1` is the opt-in to hide them.
-  const includeOutOfStock = params.get("in_stock") !== "1"
   const sortParam = params.get("sort") || "popularity"
   const sort: SortValue = (SORT_OPTIONS.some((o) => o.value === sortParam) ? sortParam : "popularity") as SortValue
 
@@ -162,15 +165,6 @@ const ProductsPage = () => {
     // Sending 20 here re-served row 20, which put the previous page's last
     // product at the top of the next one. Matches the search query above.
     start: allProductsLimit === limit ? (page - 1) * limit + 1 : 1,
-    include: "brand,category,photos",
-  });
-
-  // Pool for the Related Product rail only. The listing query above is paged, so
-  // on an unfiltered page everything it returns is already on screen and nothing
-  // is left over to recommend. This one ignores paging.
-  const { data: relatedPoolData } = useProducts({
-    limit: 40,
-    start: 0,
     include: "brand,category,photos",
   });
 
@@ -436,25 +430,8 @@ const ProductsPage = () => {
       console.log('After subcategory filter:', { beforeCount, afterCount: filteredProducts.length, subcategory, subcategoryIdNum });
     }
     
-    // Apply price filter on frontend, plus stock unless out-of-stock is opted in.
-    const finalProducts = filteredProducts.filter((item: any) => {
-      const price = Number(item.price);
-      if (priceMin && price < Number(priceMin)) return false;
-      if (priceMax && price > Number(priceMax)) return false;
-      if (!includeOutOfStock && Number(item.quantity) <= 0) return false;
-      return true;
-    });
-    
-    console.log('✅ Final products count:', finalProducts.length, { 
-      search, 
-      brand, 
-      category,
-      filteredCount: filteredProducts.length,
-      finalCount: finalProducts.length
-    })
-    
-    return finalProducts;
-  }, [navigationState, search, searchData, brand, brandData, category, categoryData, categoryLoading, categoryError, subcategory, allData, priceMin, priceMax, brands, includeOutOfStock]);
+    return filteredProducts;
+  }, [navigationState, search, searchData, brand, brandData, category, categoryData, categoryLoading, categoryError, subcategory, allData, brands]);
 
   // Determine loading and error states based on active filters
   // When both search and brand are active, we use brandData, so wait for brandLoading
@@ -481,7 +458,7 @@ const ProductsPage = () => {
   const categoryName = category ? categoryData?.category?.name || "Category" : ""
 
   // Get brand name from API if brand is selected
-  const brandName = brand ? brandData?.brand?.name || "Brand" : ""
+  const brandName = brand ? brandDisplayName(brandData?.brand?.name) || "Brand" : ""
 
   // Handle category change
   const handleCategoryChange = (catId: string) => {
@@ -526,18 +503,6 @@ const ProductsPage = () => {
     setIsSidebarOpen(false)
   }
 
-  // Unchecking "Include Out of Stock" narrows to in-stock only via `in_stock=1`.
-  const handleIncludeOutOfStockChange = (next: boolean) => {
-    const searchParams = new URLSearchParams(location.search)
-    if (next) {
-      searchParams.delete("in_stock")
-    } else {
-      searchParams.set("in_stock", "1")
-    }
-    searchParams.delete("page")
-    navigate({ search: searchParams.toString() })
-  }
-
   const handleSortChange = (value: SortValue) => {
     const searchParams = new URLSearchParams(location.search)
     if (value === "popularity") {
@@ -549,34 +514,9 @@ const ProductsPage = () => {
     navigate({ search: searchParams.toString() })
   }
 
-  // Handle price filter change
-  const handlePriceFilterChange = () => {
-    const searchParams = new URLSearchParams(location.search)
-    if (priceMin) {
-      searchParams.set("price_min", priceMin)
-    } else {
-      searchParams.delete("price_min")
-    }
-    if (priceMax) {
-      searchParams.set("price_max", priceMax)
-    } else {
-      searchParams.delete("price_max")
-    }
-    searchParams.delete("page") // Reset page when price filter changes
-    navigate({ search: searchParams.toString() })
-    // Don't close sidebar - allow multiple selections
-  }
-
   // Determine if we're using frontend filtering (category/brand/subcategory selected)
   // Note: When search + brand is used, we filter search results on frontend
-  // A price range narrows the list here rather than at the ERP, so it has to
-  // count as frontend filtering: leaving it out left the toolbar reporting the
-  // server's full total beside a handful of rows, and paging past page 1 fell
-  // back to unfiltered catalogue pages.
-  const isFrontendFiltering = !!(
-    category || brand || subcategory || (search && brand) || !includeOutOfStock || priceMin || priceMax ||
-    hasExplicitSort
-  )
+  const isFrontendFiltering = !!(category || brand || subcategory || hasExplicitSort)
   
   // Calculate pagination
   // When filters are applied, we filter on frontend, so use filtered products length
@@ -686,21 +626,10 @@ const ProductsPage = () => {
     next.delete("page")
     navigate({ search: next.toString() })
   }
-  const appliedMin = params.get("price_min")
-  const appliedMax = params.get("price_max")
   const filterChips: FilterChip[] = [
     search && { label: `“${search}”`, onRemove: () => clearParams("search") },
     category && categoryName && { label: categoryName, onRemove: () => clearParams("category", "subcategory", "parent_id") },
     brand && brandName && { label: brandName, onRemove: () => clearParams("brand") },
-    (appliedMin || appliedMax) && {
-      label: `AED ${appliedMin || "0"} – ${appliedMax || "any"}`,
-      onRemove: () => {
-        setPriceMin("")
-        setPriceMax("")
-        clearParams("price_min", "price_max")
-      },
-    },
-    !includeOutOfStock && { label: "In stock only", onRemove: () => clearParams("in_stock") },
   ].filter(Boolean) as FilterChip[]
 
   const listingHeading = (() => {
@@ -712,6 +641,7 @@ const ProductsPage = () => {
     if (category) return categoryName
     return "All Products"
   })()
+  const isFiltered = !!(search || category || brand || subcategory || page > 1)
   const listingSubject = brand || category ? listingHeading : "IT & Networking Products"
 
   return (
@@ -724,6 +654,45 @@ const ProductsPage = () => {
       // ?category/?brand/?search variants as soft 404s and duplicates.
       noindex
     />
+    <section className="brand-surface">
+      <div className="container mx-auto px-4 py-6 md:py-8">
+        <nav aria-label="Breadcrumb" className="text-[13px] text-white/75">
+          <Link to="/" className="hover:text-white hover:underline">
+            Home
+          </Link>{" "}
+          &rsaquo; <span className="text-white">Products</span>
+        </nav>
+        <div className="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div className="min-w-0">
+            <h1 className="text-[28px] font-bold leading-[1.15] text-white md:text-[36px]">{listingHeading}</h1>
+            <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.6] text-white/85">
+              Every product is priced on quotation. Add what you need to your quote list and send it as one request.
+            </p>
+          </div>
+          <Link
+            to={quoteHref("listing-page", search || undefined)}
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-white px-5 text-[15px] font-semibold text-[#004672] transition-colors hover:bg-white/90"
+          >
+            <FileText size={17} aria-hidden />
+            Ask for quotation
+          </Link>
+        </div>
+        {!isFiltered && (
+          <ul className="scrollbar-hidden -mx-4 mt-6 flex gap-3 overflow-x-auto px-4 lg:grid lg:grid-cols-6">
+            {CATEGORY_SHORTCUTS.map((c) => (
+              <li key={c.to} className="w-[150px] shrink-0 lg:w-auto">
+                <Link to={c.to} className="group block h-full overflow-hidden rounded-xl bg-white">
+                  <span className="flex h-[104px] items-center justify-center p-2">
+                    <img src={c.image} alt="" width={130} height={76} className="h-full w-full object-contain" />
+                  </span>
+                  <span className="block border-t border-black/10 px-3 py-2.5 text-[14px] font-semibold leading-snug text-[#0f2433] group-hover:text-[#0b6fb3]">{c.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
     <div className="container mx-auto flex flex-col gap-6 px-4 py-6 lg:flex-row lg:gap-8">
       {/* Mobile Filter Button */}
       <div
@@ -743,20 +712,13 @@ const ProductsPage = () => {
           <ProductFilters
             categories={categories.filter((c: any) => c.product_count === undefined || Number(c.product_count) > 0).map((c: any) => ({ id: String(c.id), name: c.name, count: Number(c.product_count) || undefined }))}
             subcategories={subcategories.map((c: any) => ({ id: String(c.id), name: c.name }))}
-            brands={brands.map((b: any) => ({ id: String(b.id), name: b.name, code: b.code, count: Number(b.product_count) || undefined }))}
+            brands={brands.map((b: any) => ({ id: String(b.id), name: brandDisplayName(b.name), code: b.code, count: Number(b.product_count) || undefined }))}
             category={category}
             subcategory={subcategory}
             brand={brand}
-            priceMin={priceMin}
-            priceMax={priceMax}
-            includeOutOfStock={includeOutOfStock}
             onCategoryChange={handleCategoryChange}
             onSubcategoryChange={handleSubcategoryChange}
             onBrandChange={handleBrandChange}
-            onPriceMinChange={setPriceMin}
-            onPriceMaxChange={setPriceMax}
-            onPriceCommit={handlePriceFilterChange}
-            onIncludeOutOfStockChange={handleIncludeOutOfStockChange}
           />
         </div>
       </div>
@@ -774,7 +736,6 @@ const ProductsPage = () => {
 
       {/* Main Content */}
       <div ref={resultsRef} className="min-w-0 flex-1 scroll-mt-32">
-        <h1 className="mb-3 text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[28px]">{listingHeading}</h1>
 
         <ListingToolbar
           rangeStart={totalFilteredProducts === 0 ? 0 : (page - 1) * limit + 1}
@@ -782,8 +743,6 @@ const ProductsPage = () => {
           total={totalFilteredProducts}
           chips={filterChips}
           onClearAll={() => {
-            setPriceMin("")
-            setPriceMax("")
             navigate({ pathname: "/products", search: "" })
           }}
           sort={sort}
@@ -793,33 +752,33 @@ const ProductsPage = () => {
           onOpenFilters={() => setIsSidebarOpen(true)}
         />
 
-        {isLoading && <div className="py-8 text-center text-ink-body">Loading products…</div>}
-        {error && <div className="py-8 text-center text-red-600 dark:text-red-400">Products could not be loaded. Refresh the page to try again.</div>}
+        {isLoading && <ProductGrid products={[]} isLoading />}
+        {error && !isLoading && (
+          <div className="mt-4 rounded-xl bg-card px-6 py-10 text-center text-[15px] text-ink-body ring-1 ring-line">
+            Products could not be loaded. Refresh the page to try again, or{" "}
+            <a href="#quote-form" className="font-medium text-link underline">
+              send us your list
+            </a>
+            .
+          </div>
+        )}
         {!isLoading && !error && (
-          <div className="animate-in fade-in-0 duration-300 motion-reduce:animate-none">
+          <>
             <ProductGrid
               products={paginatedProducts.map((item: any) => ({
                 id: item.id,
                 name: item.name,
-                price: Number(item.price),
-                originalPrice: Number(item?.unit_price) || undefined,
-                image: item.image_url || `${import.meta.env.VITE_REACT_APP_API_URI}/assets/uploads/${item.image}`,
+                image: item.image_url || (item.image ? `${import.meta.env.VITE_REACT_APP_API_URI}/assets/uploads/${item.image}` : undefined),
                 // The list endpoints send the brand as an id; resolve it to a name
                 // from the brand list already loaded for the sidebar.
                 brand:
                   typeof item.brand === "object" && item.brand
                     ? (item.brand as any).name
                     : brands.find((b: any) => String(b.id) === String(item.brand))?.name || "",
-                inStock: Number(item?.quantity) > 0,
-                isOnSale: false,
-                rating: item.rating || 0,
-                reviews: item.reviews || 0,
-                netPrice: Number(item?.unit_price) || undefined,
-                promoPrice: Number(item?.promo_price) || undefined,
-                quantity: item.quantity || 0,
               }))}
-              title=""
               viewMode={view}
+              query={search || undefined}
+              insert={<HelpCard source="listing-help" subject={search || undefined} />}
             />
 
             {/* An empty result has no page 1 to offer, so the control stays
@@ -827,17 +786,19 @@ const ProductsPage = () => {
             {totalFilteredProducts > 0 && (
               <Pagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
             )}
-          </div>
+          </>
         )}
       </div>
     </div>
 
-    <RelatedProducts
-      products={sortedProducts}
-      fallbackProducts={relatedPoolData?.data || []}
-      shownIds={paginatedProducts.map((item: any) => String(item?.id))}
-      isLoading={isLoading}
-    />
+    <div className="pb-14">
+      <QuotePanel
+        source="listing-panel"
+        title="Send us your list"
+        text="Buying for a project or a shop? One request can cover every item, with bulk pricing on larger quantities."
+        points={["Model numbers and quantities, if you have them", "What you need to connect, if you do not", "The country and city we should deliver to"]}
+      />
+    </div>
     </>
   )
 }

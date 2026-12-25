@@ -15,21 +15,14 @@ interface ProductFiltersProps {
   category: string
   subcategory: string
   brand: string
-  priceMin: string
-  priceMax: string
-  includeOutOfStock: boolean
   onCategoryChange: (id: string) => void
   onSubcategoryChange: (id: string) => void
   onBrandChange: (code: string) => void
-  onPriceMinChange: (value: string) => void
-  onPriceMaxChange: (value: string) => void
-  onPriceCommit: () => void
-  onIncludeOutOfStockChange: (next: boolean) => void
 }
 
 /**
  * A sidebar section. `collapsible` is omitted for the sections the Figma shows
- * without a collapse chip (Price, Out of Stock), which then always render open.
+ * without a collapse chip, which then always render open.
  */
 const Section = ({
   title,
@@ -75,12 +68,12 @@ const CheckOption = ({
   checked: boolean
   onChange: (next: boolean) => void
 }) => (
-  <label className="flex cursor-pointer items-center gap-2 text-[13.5px] text-ink-body">
+  <label className="flex min-h-[34px] cursor-pointer items-center gap-2.5 text-[14px] text-ink-body">
     <input
       type="checkbox"
       checked={checked}
       onChange={(event) => onChange(event.target.checked)}
-      className="h-4 w-4 cursor-pointer rounded-[2px] border-ink-grey/60 text-link focus:ring-1 focus:ring-brand-700"
+      className="h-[18px] w-[18px] shrink-0 cursor-pointer accent-[#0b6fb3]"
     />
     {label}
   </label>
@@ -94,20 +87,13 @@ const ProductFilters = ({
   category,
   subcategory,
   brand,
-  priceMin,
-  priceMax,
-  includeOutOfStock,
   onCategoryChange,
   onSubcategoryChange,
   onBrandChange,
-  onPriceMinChange,
-  onPriceMaxChange,
-  onPriceCommit,
-  onIncludeOutOfStockChange,
 }: ProductFiltersProps) => (
   <div className="flex flex-col gap-4">
     <Section title="Category" collapsible>
-      <ul className="space-y-2">
+      <ul>
         {categories.map((item) => {
           const isActive = category === item.id
 
@@ -117,7 +103,7 @@ const ProductFilters = ({
                 type="button"
                 onClick={() => onCategoryChange(isActive ? "" : item.id)}
                 aria-pressed={isActive}
-                className={`flex w-full items-center justify-between gap-2 text-left text-[13.5px] transition-colors hover:text-link ${
+                className={`flex min-h-[34px] w-full items-center justify-between gap-2 text-left text-[14px] transition-colors hover:text-link ${
                   isActive ? "font-semibold text-link" : "text-ink-body"
                 }`}
               >
@@ -132,14 +118,14 @@ const ProductFilters = ({
 
               {/* The Figma nests children under the open category. */}
               {isActive && subcategories.length > 0 && (
-                <ul className="mt-1.5 space-y-1.5 pl-3">
+                <ul className="mb-1 pl-3">
                   {subcategories.map((sub) => (
                     <li key={sub.id}>
                       <button
                         type="button"
                         onClick={() => onSubcategoryChange(subcategory === sub.id ? "" : sub.id)}
                         aria-pressed={subcategory === sub.id}
-                        className={`text-left text-[13.5px] transition-colors hover:text-link ${
+                        className={`min-h-[30px] text-left text-[14px] transition-colors hover:text-link ${
                           subcategory === sub.id ? "font-semibold text-link" : "text-ink-grey"
                         }`}
                       >
@@ -156,7 +142,7 @@ const ProductFilters = ({
     </Section>
 
     <Section title="Brands" collapsible>
-      <div className="space-y-1.5">
+      <div>
         {brands.map((item) => (
           <CheckOption
             key={item.id}
@@ -168,15 +154,8 @@ const ProductFilters = ({
       </div>
     </Section>
 
-    {/* No price filter: HamtoS is quotation-only (14 Dec 2026). */}
+    {/* No price or stock filter: HamtoS is quotation-only (14 Dec 2026). */}
 
-    <Section title="Out of Stock">
-      <CheckOption
-        label="Include Out of Stock"
-        checked={includeOutOfStock}
-        onChange={onIncludeOutOfStockChange}
-      />
-    </Section>
   </div>
 )
 

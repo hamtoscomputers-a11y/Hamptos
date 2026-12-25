@@ -28,9 +28,11 @@ import RelatedCategories from "@/components/products/RelatedCategories"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
 import Seo from "@/components/Seo"
 import { buildProductSeo, displayProductName, productH1, TEST_PRODUCT_IDS } from "@/lib/productSeo"
+import { quoteHref } from "@/lib/quote"
 import { PRODUCT_INCLUDE } from "@/lib/routeChunks"
 import { useProductContent } from "@/content/useProductContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
+import { QuotePanel } from "@/components/quote/QuotePanel"
 import { BadgeCheck, Headphones, Layers } from "lucide-react"
 
 /** The sticky section nav's targets, in page order. */
@@ -99,13 +101,36 @@ const ProductDetail = () => {
 
   // Show loading only if we're fetching and don't have passed data
   if ((isLoading && !passedProductData) || (data && !contentReady))
-    return <div className="container mx-auto min-h-screen px-4 py-8 text-center text-gray-600">Loading product details...</div>
+    return (
+      <div role="status" aria-label="Loading product details" className="min-h-screen bg-card">
+        <div className="container mx-auto grid animate-pulse gap-6 px-4 py-12 motion-reduce:animate-none md:grid-cols-2 lg:grid-cols-[minmax(0,4.6fr)_minmax(0,4.6fr)_280px] lg:gap-8">
+          <div className="aspect-square rounded-xl bg-fg/[0.05]" />
+          <div className="space-y-4">
+            <div className="h-7 rounded bg-fg/[0.07]" />
+            <div className="h-7 w-2/3 rounded bg-fg/[0.07]" />
+            <div className="h-40 rounded-xl bg-fg/[0.05]" />
+          </div>
+          <div className="hidden h-80 rounded-xl bg-fg/[0.05] lg:block" />
+        </div>
+      </div>
+    )
   if ((error || !data) && !passedProductData) {
     console.error('Product detail error:', { error, responseData, data, productId, slug })
     return (
-      <div className="container mx-auto px-4 py-8 text-center text-red-500">
+      <div className="container mx-auto px-4 py-16 text-center">
         <Seo title="Product not found | Hamtos Computers" noindex />
-        Failed to load product details.
+        <p className="text-[20px] font-semibold text-ink">This product could not be loaded</p>
+        <p className="mx-auto mt-2 max-w-[54ch] text-[15px] text-ink-body">
+          Refresh the page to try again, or tell us the model and quantity and we will quote it.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link to={quoteHref("product-not-found", slug?.replace(/-/g, " "))} className="inline-flex h-11 items-center rounded-lg bg-brand-700 px-5 text-[14.5px] font-semibold text-white hover:bg-brand-600">
+            Ask for quotation
+          </Link>
+          <Link to="/products" className="inline-flex h-11 items-center rounded-lg px-5 text-[14.5px] font-semibold text-ink ring-1 ring-line hover:ring-brand-300">
+            See all products
+          </Link>
+        </div>
       </div>
     )
   }
@@ -245,7 +270,7 @@ const ProductDetail = () => {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[minmax(0,4.6fr)_minmax(0,4.6fr)_280px] lg:gap-8">
               <ProductGallery image={product.image} photos={photos} name={product.name} onSale={product.isOnSale} />
               <ProductPurchase
-              image={product.image}
+                image={product.image}
                 name={product.name}
                 heading={productH1(product.name, content?.h1)}
                 brand={content?.brand ?? product.brand}
@@ -254,6 +279,8 @@ const ProductDetail = () => {
                 model={content?.model ?? product.code}
                 categoryName={categoryName}
                 keyInformation={content ? "" : product.key_information}
+                specs={content?.specs}
+                keyFeatures={content?.keyFeatures}
               />
             </div>
           </div>
@@ -267,7 +294,7 @@ const ProductDetail = () => {
           <ul className="container mx-auto flex gap-1 px-4">
             {PAGE_SECTIONS.map(({ id, label }) => (
               <li key={id}>
-                <a href={`#${id}`} className="flex h-11 items-center px-3 text-[14px] font-medium text-ink-body hover:text-ink">
+                <a href={id === "specifications" && content ? "#product-specs-heading" : `#${id}`} className="flex h-11 items-center px-3 text-[14px] font-medium text-ink-body hover:text-ink">
                   {label}
                 </a>
               </li>
@@ -308,16 +335,18 @@ const ProductDetail = () => {
 
         <div id="specifications" className="scroll-mt-40">
           {/* With Phase 2 copy the official spec table above replaces the ERP's
-              key-information datasheet, which was wrong for some products. */}
-          <ProductSpecTable
-            brand={content?.brand ?? product.brand}
-            code={content?.model ?? product.code}
-            name={product.name}
-            sku={String(product.id)}
-            category={categoryName}
-            inStock={product.inStock}
-            keyInformation={content ? "" : product.key_information}
-          />
+              key-information datasheet, which was wrong for some products, and
+              brand, model and SKU are already beside the photo. */}
+          {!content && (
+            <ProductSpecTable
+              brand={product.brand}
+              code={product.code}
+              name={product.name}
+              sku={String(product.id)}
+              category={categoryName}
+              keyInformation={product.key_information}
+            />
+          )}
           <CompareSimilarItems
             currentId={String(product.id)}
             code={product.code}
@@ -340,9 +369,15 @@ const ProductDetail = () => {
           </>
         )}
 
-        {/* Marketing artwork from the ERP's Promo Banners, after the facts. */}
-        <PromoMosaic />
-        <PromoStrip />
+        {content && <ProductFaqSection content={content} />}
+
+        <QuotePanel
+          source="product-panel"
+          productName={product.name}
+          title={`Get a price for the ${content?.model ?? displayProductName(product.name)}`}
+          text="The product is already filled in. Add your quantity and where it should go."
+          points={["How many you need", "The country and city for delivery", "Anything else you want on the same quotation"]}
+        />
 
         {sections.support?.length ? (
           <ProductContentSection title="Installation & Support" blocks={sections.support} layout="cards" fallbackIcon={Headphones} />
@@ -352,9 +387,7 @@ const ProductDetail = () => {
           <CustomerReviews productId={String(product.id)} productName={product.name} />
         </div>
 
-        {content && <ProductFaqSection content={content} />}
-
-        <div id="questions" className="scroll-mt-40">
+                <div id="questions" className="scroll-mt-40">
           <QuestionsAnswers productId={String(product.id)} name={product.name} code={product.code} />
         </div>
 
@@ -377,6 +410,10 @@ const ProductDetail = () => {
         <RecentlyViewedRail excludeId={String(product.id)} />
 
         <RelatedCategories categoryId={relatedCategoryId} categoryName={categoryName} />
+
+        {/* Marketing artwork from the ERP's Promo Banners, after the facts. */}
+        <PromoMosaic />
+        <PromoStrip />
 
         <IndustryNews />
 
