@@ -98,13 +98,13 @@ export function coverFor(href: string): string | undefined {
   return categoryItems(hub, hub.subs.find((x) => x.slug === subSlug) ?? null).find((p) => p.image)?.image
 }
 
-/** Every listed product of one "hub/sub" category. */
+/** Every listed product of one "hub/sub" category, or of a whole "hub". */
 export function itemsInCategory(cat: string): ListItem[] {
   const [hubSlug, subSlug] = cat.split("/")
   const hub = CATEGORY_HUBS.find((h) => h.slug === hubSlug)
   const sub = hub?.subs.find((x) => x.slug === subSlug)
-  if (!hub || !sub) throw new Error(`Unknown category: ${cat}`)
-  return categoryItems(hub, sub)
+  if (!hub || (subSlug && !sub)) throw new Error(`Unknown category: ${cat}`)
+  return categoryItems(hub, sub ?? null)
 }
 
 const byHref = (items: ListItem[]) => [...new Map(items.map((i) => [i.href, i])).values()]

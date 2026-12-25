@@ -2,7 +2,7 @@ import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { Search } from "lucide-react"
 import { ShopCard } from "@/components/ShopCard"
-import type { CountryPage, CountrySection } from "@/content/countryPages"
+import type { CountryPage } from "@/content/countryPages"
 import { mergeItems, mixedItems } from "@/content/shopItems"
 import { quoteHref } from "@/lib/quote"
 
@@ -10,15 +10,24 @@ const STEP = 20
 const ALL = "All"
 
 /** The order brands take turns in; any other brand follows. */
-const BRAND_ORDER = ["Ubiquiti", "TP-Link", "MikroTik", "Grandstream", "Ruijie Reyee", "D-Link"]
+const BRANDS = ["Ubiquiti", "TP-Link", "MikroTik", "Grandstream", "Ruijie Reyee", "D-Link"]
+/** The country's own favourite brands lead the list, in the order its page names them. */
+const brandOrder = (page: CountryPage) => {
+  const rank = (brand: string) => {
+    const i = page.brands.findIndex((b) => b.name.includes(brand.split(" ").pop()!))
+    return i < 0 ? page.brands.length : i
+  }
+  return [...BRANDS].sort((a, b) => rank(a) - rank(b))
+}
 
 /** Products for one country: a type filter, a search box and twenty at a time. */
-export const CountryProducts = ({ page, sections }: { page: CountryPage; sections: CountrySection[] }) => {
+export const CountryProducts = ({ page }: { page: CountryPage }) => {
   const groups = useMemo(() => {
-    const own = sections.map((s) => ({ tab: s.tab, items: mixedItems(s.cats, BRAND_ORDER) }))
+    const order = brandOrder(page)
+    const own = page.sections.map((s) => ({ tab: s.tab, items: mixedItems(s.cats, order) }))
     const featured = page.products.map(([, slug]) => `/product/${slug}`)
     return [{ tab: ALL, items: mergeItems(featured, own.map((g) => g.items)) }, ...own]
-  }, [page, sections])
+  }, [page])
   const [tab, setTab] = useState(ALL)
   const [query, setQuery] = useState("")
   const [shown, setShown] = useState(STEP)
