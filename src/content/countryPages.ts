@@ -25,6 +25,7 @@
  * paragraph is shared with another country except the delivery facts.
  */
 
+import type { PriceNote } from "@/content/priceNote"
 import { brandPath } from "@/lib/brands"
 import { quoteHref as buildQuoteHref } from "@/lib/quote"
 
@@ -71,6 +72,8 @@ export interface CountryPage {
   /** Supply notes beyond the shared delivery facts. */
   supply: string[]
   faq: CountryFaq[]
+  /** Block for "router price in <country>" searches: what changes the price, no figures. */
+  priceNote: PriceNote
   /** Short Ruijie Reyee note for this market, linking the Ruijie Reyee page. */
   ruijie: { title: string; text: string }
 }
@@ -105,7 +108,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     code: "KE",
     metaTitle: "Network Equipment Supplier in Kenya | UniFi, PoE Switches",
     metaDescription:
-      "Ubiquiti UniFi, TP-Link Omada, MikroTik and Grandstream networking equipment for Kenya. PoE switches, gateways and access points. Request a quote.",
+      "Router, access point and PoE switch prices in Kenya by quotation. UniFi, TP-Link Omada and MikroTik, delivered in 2–6 business days.",
     h1: "Networking Equipment Supplier for Kenya",
     primaryKeyword: "networking equipment supplier kenya",
     secondaryKeywords: ["unifi kenya", "poe switch price in kenya", "access point price in kenya", "ubiquiti kenya", "mikrotik kenya"],
@@ -169,6 +172,19 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say which currency you need the figure in.",
       },
     ],
+    priceNote: {
+      title: "Router and access point prices in Kenya",
+      text: [
+        "A business router is not priced like a home Wi-Fi box. The figure depends on how much traffic it passes with a firewall running, how many internet lines it takes, and whether it has SFP ports for fibre.",
+        "Access point prices follow the Wi-Fi generation and whether the unit goes indoors or outside. Budget for the PoE switch as well, because the access points draw their power from it. We price orders for Kenya by quotation, and the router, switch and access points can all go on the same one.",
+      ],
+      links: [
+        ["Business routers", "/category/routers-firewalls/routers"],
+        ["Access points", "/category/wireless/access-points"],
+        ["PoE switches", "/category/network-switches/poe-switches"],
+        ["Firewalls", "/category/routers-firewalls/firewalls"],
+      ],
+    },
     ruijie: {
       title: "Ruijie Reyee in Kenya",
       text: "We supply the full Reyee range to installers and offices in Kenya, from the RG-ES209GC-P switch with 8 PoE+ ports for camera and AP installs to the RAP2260 series ceiling access points. Switches, APs and routers all sit in one free Ruijie Cloud account, so you can check a site without driving to it. Send us your list for a quotation.",
@@ -180,7 +196,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     code: "NG",
     metaTitle: "Network Equipment Supplier in Nigeria | Grandstream, Omada",
     metaDescription:
-      "Network switches, Grandstream IP PBX and PoE switches, TP-Link Omada and D-Link for businesses in Nigeria. Delivery in 2–6 business days. Get a quote.",
+      "Router, network switch and IP phone prices in Nigeria by quotation. Grandstream, TP-Link Omada, D-Link and UniFi, delivered in 2–6 business days.",
     h1: "Network Equipment Supplier for Nigeria",
     primaryKeyword: "network equipment supplier nigeria",
     secondaryKeywords: ["network switch nigeria", "grandstream nigeria", "omada nigeria", "poe switch price in nigeria", "ip phone nigeria"],
@@ -243,6 +259,19 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say if you need the figure in naira.",
       },
     ],
+    priceNote: {
+      title: "Asking for router and switch prices in Nigeria",
+      text: [
+        "A useful price request names three things: the model, the quantity and the delivery city. With those we can quote routers, network switches, access points and IP phones for Nigeria in one go.",
+        "Comparing router prices from several suppliers? Check that each one quoted the same part number and included the power supply. A cheaper line is sometimes a different version of the same router.",
+      ],
+      links: [
+        ["Business routers", "/category/routers-firewalls/routers"],
+        ["Access points", "/category/wireless/access-points"],
+        ["IP phones and PBX", "/category/ip-telephony"],
+        ["MikroTik", "/brand/mikrotik"],
+      ],
+    },
     ruijie: {
       title: "Ruijie Reyee for CCTV and office projects in Nigeria",
       text: "Nigerian installers often pair cameras with a PoE switch that powers and watches them. Reyee's smart switches (RG-ES206GS-P up to RG-ES228GS-P) flag a camera that goes offline and reboot its port from the app. HamtoS is an authorized Ruijie partner and quotes Reyee switches, APs and routers for Nigerian projects.",
@@ -254,7 +283,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     code: "GH",
     metaTitle: "Network Equipment Supplier in Ghana | PoE Switches, UniFi",
     metaDescription:
-      "PoE switches, network switches, routers and UniFi gear for businesses in Ghana from Ubiquiti, TP-Link, MikroTik and Grandstream. Request a quotation.",
+      "Router, PoE switch and access point prices in Ghana by quotation. UniFi, TP-Link, MikroTik and D-Link, delivered in 2–6 business days.",
     h1: "Networking Equipment Supplier for Ghana",
     primaryKeyword: "networking equipment supplier ghana",
     secondaryKeywords: ["poe switch ghana", "network switch price in ghana", "unifi ghana", "ubiquiti ghana", "router price in ghana"],
@@ -318,6 +347,19 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Yes. Bulk and project orders are priced by quotation, with volume pricing for larger quantities.",
       },
     ],
+    priceNote: {
+      title: "What a router or switch costs in Ghana",
+      text: [
+        "We price by quotation, so there is no list to download. What you can do is cut the cost before you ask. Buy PoE ports only for devices that need power, and use 10G uplinks only where several switches meet.",
+        "For routers, tell us your internet speed. A router sized for a 100 Mbps office line costs a good deal less than one built for an ISP.",
+      ],
+      links: [
+        ["Business routers", "/category/routers-firewalls/routers"],
+        ["Network switches", "/category/network-switches"],
+        ["Access points", "/category/wireless/access-points"],
+        ["Ubiquiti", "/brand/ubiquiti"],
+      ],
+    },
     ruijie: {
       title: "Ruijie Reyee access points for Ghana",
       text: "Reyee's Wi-Fi 6 range runs from the RG-RAP2260(G) for offices to the IP68 RG-RAP6262(G) for outdoor areas, all managed from one Ruijie Cloud account. Ask us for a quotation on Reyee APs and the PoE switches to power them.",
@@ -392,6 +434,19 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Every product on hamtos.com is priced by quotation, with discounted pricing for bulk and project orders.",
       },
     ],
+    priceNote: {
+      title: "Switch, router and SFP module prices in Ethiopia",
+      text: [
+        "An SFP module costs little next to a switch, but the wrong type will not link. When you ask for an SFP price, give the switch model, single-mode or multimode fibre, and the distance.",
+        "Switch and router prices for Ethiopia are quoted per order. If your organisation needs a pro forma for approval, say so in the request.",
+      ],
+      links: [
+        ["Fibre and media converters", "/category/networking-accessories/fiber-media-converters"],
+        ["Network switches", "/category/network-switches"],
+        ["Business routers", "/category/routers-firewalls/routers"],
+        ["TP-Link", "/brand/tp-link"],
+      ],
+    },
     ruijie: {
       title: "Ruijie Reyee Wi-Fi for Ethiopia",
       text: "For offices, hotels and campuses in Ethiopia, Reyee APs and cloud routers can be set up and then monitored remotely from the Ruijie Cloud app, which helps when sites are spread across regions. HamtoS supplies Ruijie Reyee as an authorized partner.",
@@ -466,6 +521,19 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Yes. UniFi and Omada access points are supplied on quotation, and the Grandstream GWN7604 is listed on our site.",
       },
     ],
+    priceNote: {
+      title: "Getting network equipment prices in Tanzania",
+      text: [
+        "Start with a rough count: rooms or desks, cameras, and buildings to link. From that we can price a router, the switches and the access points for a site in Tanzania without you choosing a single model first.",
+        "Already have a design? Send the bill of materials and we will quote it line by line. MikroTik, Omada and UniFi can all go on the same request.",
+      ],
+      links: [
+        ["Access points", "/category/wireless/access-points"],
+        ["PoE switches", "/category/network-switches/poe-switches"],
+        ["MikroTik", "/brand/mikrotik"],
+        ["Business routers", "/category/routers-firewalls/routers"],
+      ],
+    },
     ruijie: {
       title: "Ruijie Reyee for hotels in Tanzania",
       text: "Hotels and resorts often need Wi-Fi by the pool, on terraces and in gardens as well as in rooms. Reyee's outdoor APs (RG-RAP62-OD, RG-RAP6262(G)) cover the outside, and the RG-RAP1200(F) wall-plate AP covers each room. Send us your room count for a Reyee quotation.",
@@ -477,7 +545,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     code: "UG",
     metaTitle: "Networking Equipment Supplier in Uganda | UniFi, Routers",
     metaDescription:
-      "Ubiquiti UniFi, MikroTik and TP-Link Omada routers, gateways, PoE and network switches for businesses and ISPs in Uganda. Request a quotation.",
+      "UniFi, router and network switch prices in Uganda by quotation. Ubiquiti, MikroTik and TP-Link Omada, delivered in 2–6 business days.",
     h1: "Networking Equipment Supplier for Uganda",
     primaryKeyword: "networking equipment supplier uganda",
     secondaryKeywords: ["unifi uganda", "router price in uganda", "network switch price in uganda", "mikrotik uganda", "poe switch uganda"],
@@ -541,6 +609,19 @@ export const COUNTRY_PAGES: CountryPage[] = [
         a: "Every product on hamtos.com is priced by quotation. Ask for a quotation and say which currency you need the figure in.",
       },
     ],
+    priceNote: {
+      title: "UniFi, router and switch prices in Uganda",
+      text: [
+        "A UniFi price in Uganda depends on which parts you already own. A first site needs a gateway, a PoE switch and access points. A site that already has a UniFi gateway may only need the last two, so tell us what is installed.",
+        "Router prices range from small MikroTik units for one office to rackmount models for providers. Give us the number of users and we will quote the size that fits, not the largest in the range.",
+      ],
+      links: [
+        ["Ubiquiti UniFi", "/brand/ubiquiti"],
+        ["Business routers", "/category/routers-firewalls/routers"],
+        ["Network switches", "/category/network-switches"],
+        ["Access points", "/category/wireless/access-points"],
+      ],
+    },
     ruijie: {
       title: "Ruijie Reyee in Uganda",
       text: "If you are comparing cloud-managed Wi-Fi brands for a Ugandan office or school, Reyee is worth adding to the list: APs, PoE switches and routers in one free Ruijie Cloud account. HamtoS is an authorized Ruijie partner and quotes Reyee equipment for projects in Uganda.",

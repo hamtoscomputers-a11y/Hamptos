@@ -8,9 +8,9 @@ import { CATEGORY_PRODUCTS, CATEGORY_HUBS, hubPath, subPath } from "@/content/ca
 import { REYEE_PRODUCTS, RUIJIE_PATH } from "@/content/ruijieReyee"
 
 export const PARTNERS_META = {
-  title: "Our Brand Partners | HamtoS Computers",
+  title: "Networking Distributor in Dubai for UAE & Africa | HamtoS",
   description:
-    "HamtoS Computers is an authorized partner of TP-Link, Omada, Ubiquiti UniFi, MikroTik, Huawei, D-Link, Grandstream, Ruijie, Hikvision and Dahua.",
+    "Networking equipment in Dubai, wholesale and by project: TP-Link, Ubiquiti, MikroTik, Huawei, D-Link, Grandstream, Ruijie, Hikvision and Dahua.",
 }
 
 interface Partner {
@@ -146,7 +146,7 @@ export const PartnersBody = ({ logos = {} }: { logos?: Record<string, string> })
         </Link>{" "}
         &rsaquo; <span className="text-ink-body">Partners</span>
       </nav>
-      <h1 className="mt-3 text-[26px] font-bold leading-tight text-ink md:text-[32px]">Our Brand Partners</h1>
+      <h1 className="mt-3 text-[26px] font-bold leading-tight text-ink md:text-[32px]">Networking distributor for the UAE and Africa</h1>
       <div className="mt-2 max-w-[80ch] text-[15px] leading-[1.7] text-ink-body">
         <p>
           HamtoS Computers is an authorized partner of the networking brands below. We supply their switches, routers, firewalls,
@@ -155,6 +155,18 @@ export const PartnersBody = ({ logos = {} }: { logos?: Record<string, string> })
         <p className="mt-2">
           Open a brand to see every listed product, or request a quotation for models that are not listed yet. Bulk and project
           orders receive volume pricing.
+        </p>
+        <p className="mt-2">
+          Resellers, installers and IT buyers can order in wholesale quantities. Put routers, switches and
+          access points from several brands on one list and we will price them together.
+        </p>
+        <p className="mt-4">
+          <Link
+            to={quoteHref("partners", "Networking equipment")}
+            className="inline-flex h-10 items-center rounded-full bg-brand-700 px-5 text-[14px] font-semibold text-white hover:bg-brand-600"
+          >
+            Get a quote
+          </Link>
         </p>
       </div>
     </section>

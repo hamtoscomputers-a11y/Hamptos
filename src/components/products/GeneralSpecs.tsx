@@ -16,7 +16,7 @@ const GeneralSpecs = ({ brand, model, sku, category, inStock }: GeneralSpecsProp
     ["Model", model],
     ["Hamtos SKU", sku],
     ["Category", category],
-    ["Availability", inStock ? "In stock" : "Out of stock"],
+    ["Availability", inStock ? "In stock" : "Confirmed on your quote"],
   ].filter(([, value]) => Boolean(value)) as [string, string][]
 
   return (

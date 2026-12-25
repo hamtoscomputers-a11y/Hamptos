@@ -36,7 +36,7 @@ const ProductSpecTable = ({ brand, code, name, sku, category, inStock, keyInform
         { label: "Model", value: code },
         { label: "Hamtos SKU", value: sku ?? "" },
         { label: "Category", value: category ?? "" },
-        { label: "Availability", value: inStock === undefined ? "" : inStock ? "In stock" : "Out of stock" },
+        { label: "Availability", value: inStock === undefined ? "" : inStock ? "In stock" : "Confirmed on your quote" },
       ].filter((row) => row.value),
     }
     const sheet = keyInformation ? parseSpecGroups(keyInformation).filter((group) => group.rows.length) : []
