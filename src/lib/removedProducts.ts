@@ -3,9 +3,10 @@
  * by ERP id. The axios layer drops them from every response, so they cannot
  * appear in a listing, a rail, search or on their own page.
  *
- * 494 = "asfdafsdf", a test record. Remove an id once the ERP record is deleted.
+ * All three are test records: 70 = "TEST", 71 = "Test Products new testing",
+ * 494 = "asfdafsdf". Remove an id once its ERP record is deleted.
  */
-export const REMOVED_PRODUCT_IDS = new Set(["494"])
+export const REMOVED_PRODUCT_IDS = new Set(["70", "71", "494"])
 
 /** Only product rows carry a `code` next to a name; brands and categories can share an id with a product. */
 const isRemovedProduct = (value: unknown): boolean => {
