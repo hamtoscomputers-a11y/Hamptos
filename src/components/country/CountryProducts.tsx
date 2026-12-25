@@ -2,6 +2,7 @@ import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { Search } from "lucide-react"
 import { ShopCard } from "@/components/ShopCard"
+import { RANGE_BRAND_NAMES, countryRanges } from "@/content/countryBrands"
 import type { CountryPage } from "@/content/countryPages"
 import { mergeItems, mixedItems } from "@/content/shopItems"
 import { quoteHref } from "@/lib/quote"
@@ -9,16 +10,8 @@ import { quoteHref } from "@/lib/quote"
 const STEP = 20
 const ALL = "All"
 
-/** The order brands take turns in; any other brand follows. */
-const BRANDS = ["Ubiquiti", "TP-Link", "MikroTik", "Grandstream", "Ruijie Reyee", "D-Link"]
-/** The country's own favourite brands lead the list, in the order its page names them. */
-const brandOrder = (page: CountryPage) => {
-  const rank = (brand: string) => {
-    const i = page.brands.findIndex((b) => b.name.includes(brand.split(" ").pop()!))
-    return i < 0 ? page.brands.length : i
-  }
-  return [...BRANDS].sort((a, b) => rank(a) - rank(b))
-}
+/** The country's promoted brands take turns first, in their order; any other brand follows. */
+const brandOrder = (page: CountryPage) => countryRanges(page.slug).map((r) => RANGE_BRAND_NAMES[r.brand])
 
 /** Products for one country: a type filter, a search box and twenty at a time. */
 export const CountryProducts = ({ page }: { page: CountryPage }) => {

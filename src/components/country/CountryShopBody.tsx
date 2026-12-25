@@ -4,11 +4,12 @@ import { CustomEnquiry } from "@/components/quote/CustomEnquiry"
 import { QuotePanel } from "@/components/quote/QuotePanel"
 import { DeliveryMap } from "@/components/shop/DeliveryMap"
 import { Assurances, FaqList, PageBanner } from "@/components/shop/PageParts"
-import { COUNTRY_PAGES, RUIJIE_REYEE_PATH, deliveryFacts, quoteHref, type CountryPage, type CountrySection } from "@/content/countryPages"
+import { COUNTRY_PAGES, deliveryFacts, quoteHref, type CountryPage, type CountrySection } from "@/content/countryPages"
 import { itemsInCategory } from "@/content/shopItems"
 import { displayProductName } from "@/lib/brands"
 import { quoteHref as productQuoteHref } from "@/lib/quote"
 import { CountryProducts } from "./CountryProducts"
+import { CountryRanges } from "./CountryRanges"
 
 const H2 = "text-[24px] font-semibold leading-tight text-ink md:text-[30px]"
 const TEXT = "text-[15.5px] leading-[1.7] text-ink-body"
@@ -94,8 +95,8 @@ const ProductType = ({ section, flip, country }: { section: CountrySection; flip
 }
 
 /**
- * Country page as a shop: banner, one full-width section per product type, the
- * product list, an enquiry for anything not listed, then the buying notes.
+ * Country page as a shop: banner, the four promoted brands, one full-width
+ * section per product type, the product list, an enquiry for anything not listed, then the buying notes.
  * First render uses no browser-only APIs, so the prerender gives the same HTML.
  */
 export const CountryShopBody = ({ page }: { page: CountryPage }) => (
@@ -110,6 +111,7 @@ export const CountryShopBody = ({ page }: { page: CountryPage }) => (
       <p>{page.lead}</p>
     </PageBanner>
     <Assurances />
+    <CountryRanges page={page} />
 
     {page.sections.map((s, i) => (
       <ProductType key={s.title} section={s} flip={i % 2 === 1} country={page.country} />
@@ -155,33 +157,20 @@ export const CountryShopBody = ({ page }: { page: CountryPage }) => (
 
     <section aria-labelledby="brands-heading" className="container mx-auto px-4 py-10 md:py-16">
       <h2 id="brands-heading" className={H2}>
-        Brands we supply to {page.country}
+        Other brands we supply to {page.country}
       </h2>
-      <ul className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
-        {page.brands.map((b) => (
+      <ul className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+        {page.otherBrands.map((b) => (
           <li key={b.name}>
             <h3 className="text-[16.5px] font-semibold text-ink">
-              {b.href ? (
-                <Link to={b.href} className="text-link hover:underline">
+              <Link to={b.href} className="text-link hover:underline">
                   {b.name}
                 </Link>
-              ) : (
-                b.name
-              )}
             </h3>
             <p className="mt-2 text-[15px] leading-[1.65] text-ink-body">{b.text}</p>
           </li>
         ))}
       </ul>
-      <div className="mt-9 border-t border-line pt-7">
-        <h3 className="text-[16.5px] font-semibold text-ink">{page.ruijie.title}</h3>
-        <p className={`mt-2 max-w-[90ch] ${TEXT}`}>
-          {page.ruijie.text}{" "}
-          <Link to={RUIJIE_REYEE_PATH} className="font-medium text-link hover:underline">
-            See the Ruijie Reyee range
-          </Link>
-        </p>
-      </div>
     </section>
 
     <section aria-label={`Delivery to ${page.country}`} className="bg-card">

@@ -19,6 +19,8 @@ import { getProductContent } from "@/content/productContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { COUNTRY_PAGES } from "@/content/countryPages"
 import { COUNTRY_INDEX } from "@/content/countryIndex"
+import { RANGE_BRAND_NAMES, countryRanges } from "@/content/countryBrands"
+import { countryRangePath } from "@/content/countryBrandNotes"
 import { CountryShopBody } from "@/components/country/CountryShopBody"
 import { countryJsonLd } from "@/pages/CountryLandingPage"
 import { CATEGORY_HUBS, categoryTrailFor, hubPath, productsInHub, productsInSub, subPath } from "@/content/categories"
@@ -78,6 +80,13 @@ export function countryPages() {
   const key = (l: { slug: string; country: string }[]) => l.map((c) => `${c.slug}|${c.country}`).join("\n")
   if (key(COUNTRY_INDEX) !== key(COUNTRY_PAGES))
     throw new Error("src/content/countryIndex.ts is out of step with COUNTRY_PAGES in countryPages.ts")
+  // The brand pages link to the country sections from the light notes file.
+  for (const { slug } of COUNTRY_INDEX)
+    for (const brand of Object.keys(RANGE_BRAND_NAMES)) {
+      const promoted = countryRanges(slug).some((r) => r.brand === brand)
+      if (promoted !== Boolean(countryRangePath(brand, slug)))
+        throw new Error(`countryBrandNotes.ts and countryBrands.ts disagree on ${brand} for ${slug}`)
+    }
   return COUNTRY_PAGES.map((page) => ({
     route: page.slug,
     productSlugs: page.products.map(([, slug]) => slug),

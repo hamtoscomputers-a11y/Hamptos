@@ -135,7 +135,7 @@ export const BrandBody = ({ brand, logo, showAll = false }: { brand: BrandPage; 
                 <h3 className="text-[16px] font-semibold text-ink">{n.heading}</h3>
                 <p className="mt-1 text-[14.5px] leading-[1.6] text-ink-body">{n.text}</p>
                 <Link to={n.href} className="mt-auto pt-2.5 text-[14px] font-medium text-link hover:underline">
-                  Networking equipment in {n.country}
+                  {n.link}
                 </Link>
               </li>
             ))}

@@ -4,7 +4,7 @@
   "lastmod": "2026-12-20"
  },
  "https://hamtos.com/brand/d-link": {
-  "hash": "cbd207e340519584f447d7f966308faadbd15cc003e70c0e0b8feaa39622cc0d",
+  "hash": "1e4b6e15970f7cf4389ea5e113fae60154dd1c497efcd0a2e5e0e234c917fd4b",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/d-link/dap-2680": {
@@ -56,11 +56,11 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/dahua": {
-  "hash": "6a11b90f8862091acdef8f7e2ef8e559c340afe1447dcd7172a38160bcac3cfa",
+  "hash": "069c9eece1f1f2eac194e3e754747ed3aa138be7f77d9d07b6056e068037f787",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/grandstream": {
-  "hash": "3fcd67edea9e7929ee2c0acefc52a007e209413e1ed6384b74c1d1619a9d6158",
+  "hash": "5504602face88e718088c578dcd9f31b8266a8c4ba0eb0ed5910c11e8ef0474e",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/grandstream/dp720": {
@@ -148,20 +148,20 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/hikvision": {
-  "hash": "0e8b70acd8105d07a88bd18ce367c9f05bb6a27dfa8d9423522aea1b62a90f35",
+  "hash": "2222dea8d108cdc00f32169cd95d272706c684f3f777c0205f26f27f982b942a",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/huawei": {
-  "hash": "fc9a6cd103be7a329c191bc49a9ab124c3a01bb4dff00bb21dd9e94590016d4e",
+  "hash": "eadae6f99e8e976b43d0270c67fb91a13572f1f2272393cd946a191106f7d8eb",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/mikrotik": {
-  "hash": "a9ff2e7063775b4660cba92b1582d8b4ec661a6839dd15cec6e9130748e61244",
+  "hash": "bda75e979f31b61de3b3feab34c9200f261d2106e9758450b802b48aacd6324c",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/ruijie-reyee": {
-  "hash": "cbea8e5519e5c2684deaeb01503cf9710a182e65e7d254b4d6097df81a8caf0d",
-  "lastmod": "2026-12-15"
+  "hash": "126e80adf5fe8344ddecd5aba0bea7935171a0f61df6cab2398d545575087467",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/ruijie-reyee/rg-airmetro460g": {
   "hash": "228d100bd88e1446b0e1c0c6fa81f4bf25ecea28d050fc12644d25ee67757c90",
@@ -284,7 +284,7 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/tp-link": {
-  "hash": "815725ebc2a92d6648fa36ebc4d4f6fc76dbffc936e1445a02cdeaf721d9ed01",
+  "hash": "1518b427ed05f80cf37d910bbc63ff50a7843b5b81d07a47b8b5c2ffa6d440c3",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/ap7650": {
@@ -292,7 +292,7 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/ap8635-e": {
-  "hash": "4652373ec79f6c5f6d284232407591fef73e2d239776702da53d191e92980371",
+  "hash": "57e7ce466171c18080a85e6636bce0ff2ee86f39205772bd7017974e5e9b3db7",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/ap9665": {
@@ -748,7 +748,7 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap110-outdoor": {
-  "hash": "e42e104f26e277cd075f9ccca09dfe40bd131f01f28bfdc7d8f4814d3ae00677",
+  "hash": "c6222c239ab5859f16f27cfbd51b562cf2181f3b3def84db3ff5c9b74a421d81",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap115": {
@@ -776,7 +776,7 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap225-outdoor": {
-  "hash": "c2f909d49242853013a696c4c625e5867de9c54cd4d8cd6a523debd0b612e15c",
+  "hash": "f6e057bd13a3d0cf76efe53ff7c2f94013b9f376a8628cd9d2ad394ad5601b1a",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap235-wall": {
@@ -784,7 +784,7 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap603-outdoor": {
-  "hash": "218467017b4f912c04b665c28811180948163fb45cf4e47f897f72993eb47875",
+  "hash": "2e9964de99644f7b3241cd0821c1a0e2da53607ad1ef79dc8f82b779611b4e85",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap603gp-desktop": {
@@ -796,7 +796,7 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap610-outdoor": {
-  "hash": "dc98ac8aeae71ff59e1eacf5cdee54047f2a5e46d76049a52db96de93aeabf02",
+  "hash": "4eb598e1da760e79371d04ad6a7e12a08c12dd5e06524ebce2b4fd2d12a76d3a",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap613": {
@@ -844,7 +844,7 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap650-outdoor": {
-  "hash": "2590542fb8d4908341867f189da875f0e5f6d81e302b498bf011de16b4f2e044",
+  "hash": "e292d8e929eca201d2656c1d4a391e2cd2a8bfa1e223545890a6e747f0d969d3",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap650-wall": {
@@ -920,7 +920,7 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap772-outdoor": {
-  "hash": "124dd111b729c2f07376ad35670c58bf0bbb332f957757a9eb6a028d2a4667b7",
+  "hash": "0713c0ce6627f524519889e8fc891502c4e05d0fe5db61ce3e52ce615f7e506b",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap773": {
@@ -3072,7 +3072,7 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/ubiquiti": {
-  "hash": "018409bd1046d6d3b02beba15ddaad8eda99ca113697828cc2bb8c3737a08bf9",
+  "hash": "c746b0534435505f0715a6a4060e4f70aac21ebaf6956567d111373111cfde4b",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/ubiquiti/lbe-5ac-gen2": {
@@ -3288,7 +3288,7 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/ethiopia": {
-  "hash": "d5cb875a5c59c53a7e845d54ffd8e2411a8b3346260d352dbbad1abb1274d4cb",
+  "hash": "af66cbd4d39fb1aa676972707c3faea36fe9eac8d6e56abe2ff4183f37e4c7ef",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/get-quote": {
@@ -3296,15 +3296,15 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/ghana": {
-  "hash": "9ae82ec8e6610c682d5027cc5b423cbbdd7a53037b830b0bc356155c3923ba23",
+  "hash": "f2b80dc514010773d23fd2b638e1c3457776aa6964f6770e784f381600f6ebf2",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/kenya": {
-  "hash": "11773fcd6466e9f8dff00b4245f7842ccfc8e0de1e80b2227a15bb405ec21ab9",
+  "hash": "77aee6e5cf525fd0bb26c25b0757305d7bf4fac61cedbcb962d5af578ba54f7c",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/nigeria": {
-  "hash": "9acbc764432af7ca9349535245fab6c08adb4cb6cc4aa207c033e0210fdf3826",
+  "hash": "2fceb7527a590c3155e71fa24f71954f4a5ae32a02a49f74269ac09be91e6260",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/partners": {
@@ -5016,7 +5016,7 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/tanzania": {
-  "hash": "4d122e2dfdf5c39f61e8fa994034b9c55bcf11dfdb7f9efe3a777317d15be859",
+  "hash": "73be79736cbc0ccaca351a338e0d6d50ebfb487ee8b60f3ae7615692d560410c",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/terms-and-conditions": {
@@ -5024,7 +5024,7 @@
   "lastmod": "2026-12-14"
  },
  "https://hamtos.com/uganda": {
-  "hash": "9b2d345721c2b2179f7ebab16266d19508e973bef04bd9cb75073db03644f75e",
+  "hash": "946970d8cdcb80a20525200dc2ecc782376e29f52645305961ad6b5b4c9c1617",
   "lastmod": "2026-12-25"
  }
 }

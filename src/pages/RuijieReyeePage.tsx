@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Seo, { SITE_URL } from "@/components/Seo";
 import PdpSection from "@/components/products/PdpSection";
+import { countryRangePath } from "@/content/countryBrandNotes";
 import { COUNTRY_INDEX } from "@/content/countryIndex";
 import {
   REYEE_BUYING,
@@ -264,8 +265,13 @@ export const RuijieBrandBody = () => {
         <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
           {COUNTRY_INDEX.map((c) => (
             <li key={c.slug}>
-              <Link to={`/${c.slug}`} className="text-link hover:underline">
-                Networking equipment for {c.country}
+              <Link
+                to={countryRangePath("ruijie-reyee", c.slug) ?? `/${c.slug}`}
+                className="text-link hover:underline"
+              >
+                {countryRangePath("ruijie-reyee", c.slug)
+                  ? `Reyee models for ${c.country}`
+                  : `Networking equipment for ${c.country}`}
               </Link>
             </li>
           ))}
