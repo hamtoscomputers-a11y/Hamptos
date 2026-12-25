@@ -9,7 +9,6 @@ interface ProductSpecTableProps {
   name: string
   sku?: string
   category?: string
-  inStock?: boolean
   keyInformation?: string
 }
 
@@ -25,7 +24,7 @@ const PREVIEW_ROWS = 12
  * replaces made long datasheets hard to scan. Long sheets open on the first
  * twelve rows with a "Show all" toggle.
  */
-const ProductSpecTable = ({ brand, code, name, sku, category, inStock, keyInformation }: ProductSpecTableProps) => {
+const ProductSpecTable = ({ brand, code, name, sku, category, keyInformation }: ProductSpecTableProps) => {
   const [expanded, setExpanded] = useState(false)
 
   const groups = useMemo<SpecGroup[]>(() => {
@@ -36,12 +35,11 @@ const ProductSpecTable = ({ brand, code, name, sku, category, inStock, keyInform
         { label: "Model", value: code },
         { label: "Hamtos SKU", value: sku ?? "" },
         { label: "Category", value: category ?? "" },
-        { label: "Availability", value: inStock === undefined ? "" : inStock ? "In stock" : "Confirmed on your quote" },
       ].filter((row) => row.value),
     }
     const sheet = keyInformation ? parseSpecGroups(keyInformation).filter((group) => group.rows.length) : []
     return [general, ...sheet.map((group) => ({ ...group, title: group.title || "Technical details" }))]
-  }, [brand, code, sku, category, inStock, keyInformation])
+  }, [brand, code, sku, category, keyInformation])
 
   const total = groups.reduce((sum, group) => sum + group.rows.length, 0)
   const collapsible = total > PREVIEW_ROWS + 3

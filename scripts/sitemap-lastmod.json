@@ -4,7 +4,7 @@
   "lastmod": "2026-12-20"
  },
  "https://hamtos.com/brand/d-link": {
-  "hash": "cfc00f9c32e6eb7773da205af3ffd4a24b1db80b2ad9cb4e8d758bfea4fdf14f",
+  "hash": "0687887ffd89c67566fc5e5cdf1b343ccffddfc772a4a56784664135c5598fab",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/d-link/dap-2680": {
@@ -56,11 +56,11 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/dahua": {
-  "hash": "b42e42a3fe4b54e56b1e75387c87c7d1679b57896f0eb6684afc1a0ed40f3c88",
+  "hash": "a1866253142777a7aa22368de27e8c8b7c4dc01f2ba20611804c440fbdb3931b",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/grandstream": {
-  "hash": "c2636c0db697559655ccefac8c378935d12d2b43f3d8f0ee4e10fc296f929a29",
+  "hash": "d4269600335e6dc74f446e07762899d4f4ed78ef3a27c11265e6d8031d93b32e",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/grandstream/dp720": {
@@ -148,15 +148,15 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/hikvision": {
-  "hash": "de511fdf8a5b1761628bf9ede56a9946254ced936950a763bf760cb16f845c6a",
+  "hash": "87fe4a412bbc5b36e092449040010b23f789c2845b72e9d36d06ccb7a9e6e69a",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/huawei": {
-  "hash": "6ae68ee05be423979709c8b39d8565d40d0c90ef79253ab0678108e6fb00b435",
+  "hash": "5ff0c85c5747c2bd502f076533b58f3f06898e07ad0f6e1a70efd07993885462",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/mikrotik": {
-  "hash": "51b0eadd5c610d8a61d9daea8df2a0c1205d96e049578faa25a991ebb7e9a173",
+  "hash": "9bb5f3c511e0e278d64f3f0a40709b7abf21150af751f1744e4b6ab74383d880",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/ruijie-reyee": {
@@ -284,7 +284,7 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/tp-link": {
-  "hash": "63d6fd34a231ab40c4ef9675bf62b8ffa079b0c8b44be7d8d48bf54ea1811208",
+  "hash": "36db59ca935277f96b6d142d5ea1e98809a3c7dfb805370606f1bd93fe72ef43",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/tp-link/eap211-bridge-kit": {
@@ -360,7 +360,7 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/brand/ubiquiti": {
-  "hash": "38e93b0507f198ea1aed067b3049b14b4942268f098fc1b5e53fa34ee54198e8",
+  "hash": "2933ea7b39d5c41310b570d35994046a63c075048355dc1b133e2ba75a6804b1",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/ubiquiti/lbe-5ac-gen2": {
@@ -444,87 +444,87 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/category/ip-telephony": {
-  "hash": "a72539dbd52029c9c9fd093c8b32f3abd540591998b11a58fd09f60df4b5a77c",
+  "hash": "ced5454f3a50d6fa26f4ac10afe27848fd2b0c151d2bbf93f8cc1850c775bd54",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/ip-telephony/ip-pbx-voip-gateways": {
-  "hash": "8818d7d08882d9a0fe46eb5bc400e313d91064e0c988895a9f3d531b8b23f596",
+  "hash": "dfe1b16fb4c5c7a44bc3bc5fef8977cb5155ec4949d736b18687a29beb7b221b",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches": {
-  "hash": "b25fb02fc990540e0560bf489b38459dd5a5775530cb5bf9ade7983ab56dced9",
+  "hash": "6f3f2bbffd86756a774157d0ccb78508e4b3e7bf65566bfb7ed2b64da7567155",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/cloud-router-switches": {
-  "hash": "d6435ea30746dfa2d9b8200b99833c022dc4477000976007069cf24f1ed81be8",
+  "hash": "bca4ca96fb99cef32bcc49250faec5025efac9aac42ac0dc0d9d41aefc888acf",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/core-aggregation-switches": {
-  "hash": "28f232a91b41fd095f1d447cd78c8fbef6f752f49e5d63ce7af69d2325a84470",
+  "hash": "7a2c413379e0ef6513f80e4a8778da9f14b888b25d7b2ee801748db697f3af32",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/managed-switches": {
-  "hash": "feb280c4408c806e162fb42bcf7b6a40410bc225a6c21a379ef8bcc3b8176f33",
+  "hash": "1cbdf58bf9e98a39ee12de3933f1a98907d815d90d1bbc4a0d6d46d66dcde5bb",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/poe-switches": {
-  "hash": "e48ef95ddde236e255f95d3cc49d624ab7f6f84d7080f455282156fe62cad3c8",
+  "hash": "1269b94cf629ebcb3b281987e9f7ce3496762d72a54a5b202d75cc511c93faa2",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/smart-switches": {
-  "hash": "99180ebc7b9ba78b5ba6a9d0c3404c981ba82a9560d2eea78d53fccf85517a29",
+  "hash": "b4cb8ff3a9ccd9a4e1457f602b7af47cba554d28870f4805da08266e01dfea87",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/network-switches/unmanaged-switches": {
-  "hash": "913c83d4ade676e9d78a8bf2737b32d2e9ae55f27e07f5dd2ed7bb633da35ff7",
+  "hash": "af29932c9fede484298940ea6a4de5b859a2cf0007607c278dbd9cd1cb91cf3d",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/networking-accessories": {
-  "hash": "58128cc5dd900bef6a68ac9ee15ae7bb5b288891080af37c4d13ff0d49e178c8",
+  "hash": "61ce192c64a66f2c6afdd9ebf8f8ba44ac4abd3e6acb3ae84504aa45e518a8f4",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/networking-accessories/fiber-media-converters": {
-  "hash": "e755c5cf849c6944077991e0b5d6be082c78e98bc3e84289b722f0d4b8014848",
+  "hash": "a8f9217bc8b4a890aa289dadf79be366a9a780b31d3d0e520e912f9df3a1c071",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/networking-accessories/other-accessories": {
-  "hash": "aaf5502d6550801e3bcbe639f9391dc77b31d4b6abbe13f9a6f587ae03789f2a",
+  "hash": "0fdb69446967b56d0eec3f2f3f4dae28ed7ff73b7a92aac470658a701b087f40",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/networking-accessories/poe-injectors-power": {
-  "hash": "2986b5d7d47b9037d5f90aef3d1630f48a4941f88cee3a1524442ff9501ecc74",
+  "hash": "4b85f37254d8b4b3e7bb590757af12bb956d302107b09c13e33095527efc0705",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/routers-firewalls": {
-  "hash": "433f76243bcf340f781c4dadd197e94b5d71ad195da4fd5cefe2810c8d69daeb",
+  "hash": "e61b3b894996ae75170fb7800e76e90871bc64e255f285e13d9df95a0b737a0e",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/routers-firewalls/firewalls": {
-  "hash": "2bc4b80f707f68645fc60814d767e55b65e6a54389910da3037c0adcab4c24d6",
+  "hash": "74a99dfdc8a327ccdb9cb16963cb4bf2ed24719fd83a7e8c3e7e9d0d687a3484",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/routers-firewalls/gateways": {
-  "hash": "e9706df4d4d571a93c3a2a9987398fe61c98826dfcbf98dceaf7b9f6930d1ffd",
+  "hash": "590da66f1a27d515fc7c1cd0fdfe0b64c4810703f85235182d89d635ff8e109a",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/routers-firewalls/routers": {
-  "hash": "aa8a47f089544f846259d69bf70ce1b216085bcb0e41c496ae791a68a6c30682",
+  "hash": "42012e532e9692e9882f2157201bcab6500063db4970c9a09c024912f1db51e1",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/wireless": {
-  "hash": "d1c469bba7a93c72e64101514d0b46c81fd88d1a754464c9998e993cfb1dde52",
+  "hash": "d746357d974946e3a4f711552be4986e4b4bb3fcbe7795e85d6be967c17a0bf9",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/wireless/access-points": {
-  "hash": "84f8767054c9dd338c31db1c8e4654fb978945a1a4ab43ff2e65d84de9883f75",
+  "hash": "f9a54d19e738867ea1aa1f57aeb8ca4928ee92bd971e5143490b8ebf5bb2cae6",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/wireless/controllers": {
-  "hash": "3f4a5bbb9a67ec10f351c529b9c01d98b5ee8abfdf680df57e5727fa6e08cd15",
+  "hash": "2637eaaf59ea70694ef77e1b8674db2084641e37d8e9deca8b896fe6d63b16ec",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/ethiopia": {
-  "hash": "35f007d8eabffcc25bfaebaa22d9e47c0dcd843f7c0f93ff28fa15144160b52b",
+  "hash": "5a36390c2385148024480a589f3fa50856f154981d9a360677a053bba1547c86",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/get-quote": {
@@ -532,19 +532,19 @@
   "lastmod": "2026-12-15"
  },
  "https://hamtos.com/ghana": {
-  "hash": "358032c23a30f3aff7bfa1d74c17ab39f303d110b90bee20809e7073c358a77f",
+  "hash": "2d66dad3d5d0c4a228f3d1749cd2ef12af30a12526bb9da173933ab99eafa67d",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/kenya": {
-  "hash": "784ba824762d6f97502e8f5ce3cade19ecd7d8479765b9c9e8e13b57927c3540",
+  "hash": "9b2ba57229a73642af299ef5505570484a37d6e5124baa290a7c8f4b0b2ca618",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/nigeria": {
-  "hash": "8a07e5adc65aee73b872bc2264e97a1cf4ea51a3452fcfe5c25254292326f1b4",
+  "hash": "08b33a3919c19811e880fd45d11c1103b76e71457020e21d9a6c23b5f6f6e5f5",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/partners": {
-  "hash": "dec8b0bb4a5a8f52bb087f1644aa23b8345b0cfc5734194310d0b562a05f9991",
+  "hash": "44ec352d19eae6c5e827ff153342cd0a97658096539340ac267118b016439724",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/privacy-policy": {
@@ -680,12 +680,12 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/d-link-dgs-1210-28mp-28-port-gigabit-smart-managed-poe-switch": {
-  "hash": "102ba171f42b2c1c8f58c897a4c773dfa1e3117554197c7e984662595a12bb21",
-  "lastmod": "2026-12-16"
+  "hash": "0b3b1a1b84cda9b3858e24564512a8f12f6075c66b296d119fd553b024c39d25",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/d-link-dgs-1210-28p-28-port-gigabit-smart-managed-poe-switch": {
-  "hash": "1b672a11a34d90fc88ff58b57e6d30b0b5314b7b4f1f7561403643269608f9ad",
-  "lastmod": "2026-12-16"
+  "hash": "0b4e549943635c84c5d6ca57d0b01d90a495e472f5ff1f722cb6d11f79394bd3",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/d-link-dgs-1210-52-48-port-gigabit-switch": {
   "hash": "d5d25cc3c862cfde5a659dd0dc25da21b6978e30dcee496b327986e3c357a1a6",
@@ -848,16 +848,16 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/grandstream-gcc6010-built-in-ippbx": {
-  "hash": "10eb2460b8a4c325db40af523c65c39c3550da592b3aeee74f8e41836bd3ea87",
-  "lastmod": "2026-12-16"
+  "hash": "6843a033135f87270cce1c0a550272f82d40c0f73ab37bdf115422ff599c88ac",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/grandstream-gcc6011-built-in-ippbx": {
-  "hash": "38a8c15e96934c3e4eebdd5139581f3a494e163cb85c4ed9a440bcfcbd9e754e",
+  "hash": "45984a65c388739de6bcd2f2d2049038309bc3a1eda954ea8b3da90c004ae51b",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/grandstream-gwn7604-wi-fi-6-access-point-with-integrated-poe-switch": {
-  "hash": "3993d576132d572613ef0ee036fc95f8da151567d7159c75081e4b86007eb5e6",
-  "lastmod": "2026-12-16"
+  "hash": "31f46a3cb6819bcb28aa19457e0920404a89ee7955b1381836bab7cf2d137b27",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/grandstream-gwn7700-unmanaged-network-switches": {
   "hash": "bc11658bd95d3a28fb692f093dd7dd3e88f8af071a49e5e31708469e4c861035",
@@ -900,24 +900,24 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/grandstream-gwn7801p-8-port-gigabit-managed-poe-network-switch": {
-  "hash": "52edf6632d8ecf0ca4a3a291e5260f93fe4dbd36c6fd9398c8749342aed13467",
-  "lastmod": "2026-12-16"
+  "hash": "013a11e3a1cf2abeb98b8c9806417695b9dd55b54de1501f2c099bbe2cb4337b",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/grandstream-gwn7802-16-port-gigabit-managed-network-switch": {
   "hash": "05228f75c5fa91818c60bcc3dc67821cc31cc5335f01046b6a7979c7cd8b7b87",
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/grandstream-gwn7802p-16-port-gigabit-managed-poe-network-switch": {
-  "hash": "f94d2dde1a0e52f077190098d0e1b6ae66f6688b179b0fe69482249b4d84bb33",
-  "lastmod": "2026-12-16"
+  "hash": "32f82b0558c26dfa8c24a58f6d4584a223ad8c84539b104465c551318d7edfc6",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/grandstream-gwn7803-24-port-gigabit-managed-network-switch": {
   "hash": "6d2c95e52cfd3c83dffcca8b91d6ac919d43100fedd006f65c6e85b14be652bd",
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/grandstream-gwn7803p-enterprise-layer-2-managed-network-switch": {
-  "hash": "70fd30c55446bd7f74bc6f4a7433dc31bd0e99fcca81c86a903cd1fda5743c88",
-  "lastmod": "2026-12-16"
+  "hash": "8ebc71fcd646b0cbc5b4570d8b74da31725b648af32b0330f96fe99a80ab0fa5",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/grandstream-gwn7806p-enterprise-grade-layer-2-managed-network-switch": {
   "hash": "3d7bc49554f7d624b786fb54756fddbb675ae23d975d4ecaa4856e3115151339",
@@ -996,7 +996,7 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/hikvision-ds-3e0505hp-e-4-port-gigabit-unmanaged-poe-switch": {
-  "hash": "e0b2bf0822e2fb55065a40d1953c67547140589e71f2f2b4130760e80a074ee0",
+  "hash": "dd68c2bc189f4ade19f0b9716f4ef508680b96f64d778a7441feb8bf9473cb9c",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/hikvision-ds-3e0505p-e-4-port-gigabit-unmanaged-poe-switch": {
@@ -1068,7 +1068,7 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/hikvision-ds-3e1326p-eim-24-port-fast-ethernet-smart-poe-switch": {
-  "hash": "dfab53eb83b7e698d5755bf286df6429c6aa6263585c0803f1bb6382aa3fdea9",
+  "hash": "df1a5908d74862f716d2b60b07951786094eec20da2c14373e937a926940fce4",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/hikvision-ds-3e1505p-ei-4-port-gigabit-smart-poe-switch": {
@@ -1116,7 +1116,7 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/hikvision-ds-3e3728f-h-28-port-fiber-core-switch": {
-  "hash": "469d4297c1a304f1f48c3fb21175f9c336ee97f0378c3e276287b4362ac31571",
+  "hash": "fb10a9a30b3fe4c781afbac68e39550e4a7ec3b01f8a7a90000c12633e53b3f9",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/hikvision-ds-3e3754tf-54-port-10g-layer-3-managed-switch": {
@@ -1132,7 +1132,7 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/product/huawei-ac650-128ap-wireless-access-controller-02355ncg": {
-  "hash": "2e7632a3a6afdc28acfa64850f8539ac784da23616243e1d6325ed456ed06e48",
+  "hash": "143cbbf42d07bead72aa47c6093fcdad080091ab6e51d34b3699c6cecf17165e",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/huawei-cloudengine-s5735-s48p4xe-v2-48-port-gigabit-poe-switch": {
@@ -1208,7 +1208,7 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/huawei-s220s-24p4jx-24-port-gigabit-poe-switch-with-10ge-and-25ge-uplinks": {
-  "hash": "962400092d2aac6425755f72e012ab6a682afb54e9288480a360d72cc7c65873",
+  "hash": "15d8f2d35fd4c366734e181e28f33645366806ba3923aca6195422c606ffe0be",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/huawei-s220s-24t4j-24-port-gigabit-switch-with-25ge-sfp-uplinks": {
@@ -1244,7 +1244,7 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/huawei-s310-24p4x-cloudengine-series-24-port-poe-gigabit-switch-98012382": {
-  "hash": "1cd8eee0a683fe50daf0f191871bc94e7125b831797a7512776ba581e6cc2bb6",
+  "hash": "470b1841b6d8c6381a20cbde4051edeb55859be7cc71ab4e006a2cfc8b7f828a",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/huawei-s310-24pn4x-24x10100100025gbase-t-ports-switch-98012534": {
@@ -1332,7 +1332,7 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/huawei-usg6000e-s03-ekitengine-firewall-switch-02355yxh": {
-  "hash": "9519700bd78e14be4e07caf3373cf47304afbbb9460e779b2b2e6eb9a3113aa1",
+  "hash": "72142337547c37863fffd050440f57f53f5602bda0d09e1b95376d5ed1a72ea0",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/huawei-usg6000e-s03-ekitengine-firewall-switch-88039dus": {
@@ -1628,8 +1628,8 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/tplink-es205g-omada-5-port-gigabit-easy-managed-switch": {
-  "hash": "3925c66ae8264b6771827f58351a5d17fbac314171356eb61a143f1dd207a215",
-  "lastmod": "2026-12-16"
+  "hash": "def3b01105c06d9dcf759c31e073e1e299612809c191528dd67fdd0e51c8d356",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-jetstream-10-port-gigabit-smart-switch-with-8-port-poe-t1500g-10ps": {
   "hash": "b2e210501c514648bee0e801415c2a382992922a1120d8351bb2ea3f4004cfea",
@@ -1692,8 +1692,8 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/tplink-oc400-omada-hardware-controller": {
-  "hash": "29d513ad5f8317fae2c31bea77a3f4aa40a17cd12b79caf595f11da82862583a",
-  "lastmod": "2026-12-16"
+  "hash": "c722bbac5a40eeefcf43eaac66f666ad3dfac66e2fc6b4b683dd8d999c57f104",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-sf1005d-5-port-10100mbps-desktop-switch": {
   "hash": "ed54591e46f716071575c4bfc86ca6ec1631a3b1d5be8c659e9ed721d038d4fa",
@@ -1740,32 +1740,32 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/tplink-sg2005p-pd-omada-5-port-gigabit-smart-switch-with-1-port-poe-in-and-4-port-poe-out": {
-  "hash": "951fbc6a2337cbe1083197b65b568deb020c85e7661841532e6d3336ef755f3b",
-  "lastmod": "2026-12-16"
+  "hash": "832255c1ccc515e89cef834e0d3cfc359981d30d3a03fc3078e8c19aa8467740",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-sg2210xmpm2-omada-8port-25gbaset-210ge-sfp-smart-switch-with-8port-poe": {
-  "hash": "a235cd07ccd7384a4e8f9c3db1b6d85c71c51c7746f604b2b64fa6dd9d2d8458",
-  "lastmod": "2026-12-16"
+  "hash": "76e9c8da5dbb15e4f4ef936a3f49cd1eec0f7ece71260789d92b35ca12fa6e6e",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-sg2452lp-omada-52port-gigabit-smart-switch-with-32port-poe": {
-  "hash": "9d75e66906a19a4872582396a8dd1cd92c121a11d4cbf69fd71c5e0a1b579379",
-  "lastmod": "2026-12-16"
+  "hash": "f1a638eb5e042011e12b9e56dfeae2e5a118f8b3dffeacba7d55120ab1a55d32",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-sg3210x-m2-omada-8-port-25g-l2-managed-switch": {
-  "hash": "58fcd8412620cb2d3c30c1e16451b4cd49ebc7d49bcc78b9a2820a6bf2daf1ab",
-  "lastmod": "2026-12-16"
+  "hash": "9bfa4edb4ae1a58f58efdf3404dd3f481f4c577387feaaf1a271db1b145bfa0b",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-sg3218xpm2-omada-16port-25g-210ge-sfp-l2-managed-switch-with-8port-poe": {
-  "hash": "1d5f5a3c78703a57ea20db86a97c79906ccd3efc3fb2ef6b7e0aaa77373b77d9",
-  "lastmod": "2026-12-16"
+  "hash": "aa09e0e67d2133bbd597ba60c3c80b5133fac5f8ea469f3422432b6e9485fbbe",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-sg3428x-m2-jetstream-24-port-25g-l2-managed-switch-with-4-10ge-sfp-slots": {
-  "hash": "f9d721e37d57299be53992a11318caebb48335334c45859888fd4d35e1dfb1b8",
-  "lastmod": "2026-12-16"
+  "hash": "f84e37f200a0c9f2e7ac24177778b826a64d2dc995636c2665f05abb4e104412",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-sg6654x-omada-48-port-gigabit-stackable-l3-managed-switch-with-6-10g-slots": {
-  "hash": "186c7fdd9f83f7e7034318d531d9bccf9bf6da60e3a3be82995413c46168c635",
-  "lastmod": "2026-12-16"
+  "hash": "6a4384440da724c691bbde3d710d89a3f03d94e844043dfb38694b5a9dad7c9c",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-sl1226p-24-port-10100-mbps-2-port-gigabit-rackmount-switch-with-24-port-poe": {
   "hash": "c22b8c2a08cedea199c97dd4c7031eb6ff4ea48ececff8a626cb3eebfc92c2b4",
@@ -1792,8 +1792,8 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/tplink-t2500g-10ts-tl-sg3210-jetstream-8-port-gigabit-l2-managed-switch": {
-  "hash": "20254eee750411aa50818a01b9fc1473d529e4250aa5655fdb0aa925858454f9",
-  "lastmod": "2026-12-16"
+  "hash": "4f08b1f9d6721318074aa445f9d896ebde6407b3b706a3f287abe597299dfabf",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-t2600g-28mps-jetstream-24-port-gigabit-managed-poe-switch": {
   "hash": "39e0a02de1712ca7ed0c544cb4812533e81ac30581cdddfa06d38d9eecf0cbde",
@@ -1804,16 +1804,16 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/tplink-tl-poe170s-poe-injector": {
-  "hash": "36d8b6ef08779391dea11cce5f156d07938b93b2ffbd9b4cc63f0da523f285d4",
-  "lastmod": "2026-12-16"
+  "hash": "787d52424c4c435be4ed1b1a148ab87cb4c43b92cf589b185ac1142581a66e84",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-poe4824g-gigabit-48vdc-passive-poe-adapter": {
-  "hash": "d4e0afe983724adc0526188382f797bb2770bb4278cf4b16fe89733da9cc55f9",
-  "lastmod": "2026-12-16"
+  "hash": "de4ca0f799940e523ae7647a4ff04d55ad3f9bc7791124e7094e479a18030ced",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-rp108ge-8-port-gigabit-managed-reverse-poe-switch": {
-  "hash": "cc55fadea4f8a2d08041c813c9577ed7e4582e4309c3e0d5a7d61294882ca71e",
-  "lastmod": "2026-12-16"
+  "hash": "44bc138638a3c6e5073da1586f97a140c72b97e8694824a3e6f9730ad641619e",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sf1005lp-5-port-10100mbps-desktop-poe-switch-with-4-port-poe": {
   "hash": "64c6a252c889609f3705de682eceea09362334ef9789d1ecf23bc305226e3876",
@@ -1940,64 +1940,64 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/tplink-tl-sg2008-jetstream-8-port-gigabit-smart-switch": {
-  "hash": "acbfd718df5cef02f4611df7d5456b0ef70c5f4358450adf22989cdadbe6730d",
-  "lastmod": "2026-12-16"
+  "hash": "200d22efbd90c83793819246d5e6311e928528e542d14e3514a698eb58173db6",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg2008p-jetstream-8-port-gigabit-smart-switch-with-4-port-poe": {
-  "hash": "3aec871fa5427c231abf46c78dfb0a4f0289a424527cd06fa0b5e0213ab4803e",
-  "lastmod": "2026-12-16"
+  "hash": "ed10508dfd15658ca9dd3b40bf1bd92cc305a8be2002ed5e4c2ea14993f6f9e5",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg2210mp-jetstream-10-port-gigabit-smart-switch-with-8-port-poe": {
-  "hash": "329ad5d61337b695a80961709160928ba85b02a4e49a791ef6f10e75fc080083",
-  "lastmod": "2026-12-16"
+  "hash": "53f002080bdaa9672b6357170a68b256515da3c887b600956677524f115d4677",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg2210p-jetstream-10-port-gigabit-smart-switch-with-8-port-poe": {
-  "hash": "f5861917dcd0f6e0334cfe544b4d9ee28a93b3d3767c225edfd5a1faf416335b",
-  "lastmod": "2026-12-16"
+  "hash": "d0a549ede1b7af93fa92bdd33748bd76781e1bbced5dbae5951ebcf56990b9a9",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg2218p-16-port-gigabit-smart-switch-with-2-sfp-slots": {
-  "hash": "7a52209584354891f358ee51ccc78ff425b20b79625b054acc4623d1d858fd61",
-  "lastmod": "2026-12-16"
+  "hash": "2ecd18ad8ce77fdc5e27cc11061a417b57299d3069b594386e67a79be7a403fc",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg2428p-jetstream-28-port-gigabit-smart-switch-with-24-port-poe": {
-  "hash": "16507226ed4f589a6ae67df07c19d1ec96a25cba90c83ddd0ef2029f51a79586",
-  "lastmod": "2026-12-16"
+  "hash": "1c5df3c5a284ff5c154eebe537e64bebac6db48f5736d1cbcd8f174888e11ad8",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg2452-jetstream-52-port-gigabit-smart-switch": {
   "hash": "780d2144c02ac0e7bc5a567114132bd94cbd8f0e44b596743fc252460a901d60",
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/tplink-tl-sg3210xhp-m2-jetstream-8-port-25gbase-t-2-port-10ge-sfp-l2-managed-switch-with-8-port-poe": {
-  "hash": "6d0603eebb3e3225a0531f71fd1f18f65ef8b1de132c0da6bb18ffd8501f1e02",
-  "lastmod": "2026-12-16"
+  "hash": "6c9029a699aa1ee8d784363e23bb6e336dd746516cb8014c0183174794de8840",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg3428-jetstream-24-port-gigabit-l2-managed-switch-with-4-sfp-slots": {
-  "hash": "3789b053778dcf626318bb476ed67f00b8cad0a66bc5f96d73c7dfbd1bcfea3a",
-  "lastmod": "2026-12-16"
+  "hash": "fa38dc874ef157ab7b03a8097b58993a7b4d2f5e76bdeb56b410138d6747ca2c",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg3428mp-jetstream-28-port-gigabit-l2-managed-switch-with-24-port-poe": {
-  "hash": "894a65efc043966ba909b4948c817649a04f431d3204b4bf420481506b031b0d",
-  "lastmod": "2026-12-16"
+  "hash": "e47f97f0c7cc8cabf092f822d91848e380f82bc0fa07a8753e12ed21c135719c",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg3428xmp-jetstream-24-port-gigabit-l2-poe-switch-with-4x-10ge-sfp": {
-  "hash": "5ed1828b3c09cfae4db05dad3044d00d179a72083b82f2e82f8ea847f9c7882e",
-  "lastmod": "2026-12-16"
+  "hash": "89e407480c90f064a465f431ec6ff215b227887ffe2cb528b9046e5f2ead1ad9",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg3452-jetstream-48-port-gigabit-l2-managed-switch-with-4-sfp-slots": {
-  "hash": "962ea31a0e4ea6596587af1d58306c0eb30d6437df05f16f79f41a76ef3fb736",
-  "lastmod": "2026-12-16"
+  "hash": "7d30b4e3d86829f96a7fca1ccbbfdb911c89a33a669a7057b82440e6e40f3898",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg3452p-jetstream-52-port-gigabit-l2-managed-switch-with-48-port-poe": {
-  "hash": "0e99ddda1dd142c64cf4ff8f1f05c850a34162eda4556c2f8e1fe02b4932ea9e",
-  "lastmod": "2026-12-16"
+  "hash": "62ee40d8dca2370f816d45bb6db7e9a379345c24d04255a5b8f64262ed31bea5",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg3452x-jetstream-48-port-gigabit-l2-managed-switch": {
-  "hash": "4fb3ba98f965b37e191588c7d77e9b03c7d8292d9b871701fe92bbef68b6fb81",
-  "lastmod": "2026-12-16"
+  "hash": "294e5ba7efbae1ef279fe498ff59589f1efa3d98c04e22016647e401af50a5ca",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sg3452xp-48-port-poe-managed-switch": {
-  "hash": "da618c1280f01c4d03281eca0ebf5db597194ee8501cbec317bf169bc47fd6b0",
-  "lastmod": "2026-12-16"
+  "hash": "aa0aeb2277e4f295add6e585506393758e93d0736aeeb21a91c1024970396e60",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sl1218mp-16-port-10100-mbps-poe-switch-with-2-gigabit-ports": {
   "hash": "38f3b4cfde05fcb4dc6b33b1673663b64dec7c37e16195fdde97f6f900055573",
@@ -2024,16 +2024,16 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/tplink-tl-sx3008f-jetstream-8-port-10ge-sfp-l2-managed-switch": {
-  "hash": "a9bcfeb7517a028e121f2913ac2c4b300f9575735e4528cf76f4c3077815858f",
-  "lastmod": "2026-12-16"
+  "hash": "aaa832f115e5cd9c3201ff7030440ce3f80a2402b01f165ade9f6caa557ba5a0",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sx3016f-jetstream-16-port-10ge-sfp-l2-managed-switch": {
-  "hash": "a65f4ce90c20662d212fb4aa1342810b87c291dc67446031040bb304b8429bc4",
-  "lastmod": "2026-12-16"
+  "hash": "ce28cf07b019b24315a46348ed9d0dadf74fe41ef5c3c5e01f198e6a685ddbf7",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tl-sx3206hpp-jetstream-6-port-10ge-l2-managed-switch": {
-  "hash": "a567c2bec559b4ca671d7ab36436723c70125d40c0c8916db5124e2860e42b48",
-  "lastmod": "2026-12-16"
+  "hash": "3b15aadbb0bc0f486c8074141bb96bf254ac527f98b86b093fb7d9b7841b92f9",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/tplink-tlsg1008mp-8-port-gigabit-desktoprackmount-switch-with-8-port-poe": {
   "hash": "51df5b07fe9c2f91ada7c9a5b4e2a91c76a609753d358db4d5451c8bf8fdb5b8",
@@ -2048,24 +2048,24 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/ubiquiti-efg-unifi-enterprise-fortress-gateway": {
-  "hash": "a203e2ae0887daca0b8b2bb53fe9591362437c30ef00e7e02cd5f6dc4c9463b7",
-  "lastmod": "2026-12-16"
+  "hash": "38ba9973376498ea66ea10b2b8beee855a5efffa85bd8b8644d034f1f3acf30f",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-ep-24v-72w-edgepower-supply-24v-72w": {
   "hash": "b9a3180cb231f15f58cb77793df80b4cadc54307c762a80a10fddcc5d5e47788",
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/ubiquiti-er-12-edgerouter-12-switch": {
-  "hash": "1f5e3212856535fc3678cf4c36e479ba41d26673efa5ca044d4f40fd3757fa21",
-  "lastmod": "2026-12-16"
+  "hash": "b362c77a341985457d5a85506009549e2dd1db92ca89bab500ccbffd15073894",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-er-x-edgerouter-x": {
-  "hash": "3bf04d60054ce19976e6ad71a02a17382313d0950a2e62087352e3c4f5a21a0f",
-  "lastmod": "2026-12-16"
+  "hash": "3118211604f18ed5fbb34cd50fca890884ad2737efc923b8de61b206167e0b70",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-er-x-sfp-edgerouter-x-sfp": {
-  "hash": "53585b48ca0e3e2f7285d47a4047269842722a241b99a6b191630aad394b687b",
-  "lastmod": "2026-12-16"
+  "hash": "86eb30928ffdb44e76bda30e76e3c063ffbf5e65054f14b7b0945e9301043f36",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-es-10xp-edgeswitch-10xp": {
   "hash": "03d75b4114f95fee7718828ee5d46e4d483b7ccbda89c9d5e599018a3588f423",
@@ -2104,16 +2104,16 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/ubiquiti-udm-pro-max-cloud-gateway-dream-machine-pro-max-2-performance": {
-  "hash": "de774e5dd8a2188bcabff30c06ce3fe5f7e2033db60547e616563eaa244e9499",
-  "lastmod": "2026-12-16"
+  "hash": "1149e696b101142d0d157c4c4eb4e3f99d22a2f5938170f673ce76f3fcb0bc76",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-uf-wifi-uisp-fiber-wifi": {
   "hash": "2f513be98c33f0f023f86d4739b970cee8dd702f1d6a41f08721c379b2dc83a5",
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/ubiquiti-uisp-router-uisp-r": {
-  "hash": "80d872dd7e7f5c104700748dfc37a4fdfb263a2fa861e99722ff92c4be1154e7",
-  "lastmod": "2026-12-16"
+  "hash": "ec33dccf9dd44d4fb22689b0b2d77f4aca1f728da02a972f97567550a88b3d2a",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-us-24-250w-networks-poe-switch": {
   "hash": "44621ede6f315206721dd87afc7628c8f1e49d4393bb24b7f2ea5045d270a649",
@@ -2144,24 +2144,24 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/ubiquiti-usw-24-poe-unifi-switch-24-poe": {
-  "hash": "32d13e02f49c4c0597b2c0cc661fec688a0a4cd4366f20a24672916d4c6e0b27",
-  "lastmod": "2026-12-16"
+  "hash": "7ea4fe79384fe0cbd29f1b49f93779167341d7b897f5e7647f7146aa07e0acb9",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-48-poe-unifi-switch-48-poe": {
-  "hash": "f43bb4ffaba24a19d02192f088869554dde4dc24fb6b7e99800335ff02ebbd16",
-  "lastmod": "2026-12-16"
+  "hash": "016241151633d5dfe529c3fc277a3e981f1370a0cb49f18c8591c20d7ad6cbae",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-48-unifi-standard-48-switch": {
   "hash": "173b9e8a8b823b069a662fc08dcda670b16c6eee09713f2eca6acab1aec4ee57",
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/ubiquiti-usw-aggregation-unifi-switch-aggregation": {
-  "hash": "902e84a114e9fea8915c9187aa150ac93064aba794f418ae6968c052987e1763",
-  "lastmod": "2026-12-16"
+  "hash": "49d8866cb0368fd42e9e1079f1a77be82ca921d4bef695da72b9b7822a2ad1c9",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-enterprise-8-poe-switch-enterprise": {
-  "hash": "4a4df4a2b866bae98d8e662a6be2dac72d6847a52855aa387bded0b8176ae995",
-  "lastmod": "2026-12-16"
+  "hash": "308619d58d9d1df9631a8a6fe9837b71561e9ef234dc270f89904602c2c7f9f4",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-enterprisexg-24-switch-24-port-layer-3-switch": {
   "hash": "f2422e7cd148a52ac9d00d59962b4830ab41d6a044ed5d8b63c97d20117cf9fc",
@@ -2188,48 +2188,48 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/product/ubiquiti-usw-lite-16-poe-switch-lite-16-poe": {
-  "hash": "531cb4aeb94765d77af072cbeb9990015042500dce7ef4f21e97e2ebea0d6544",
-  "lastmod": "2026-12-16"
+  "hash": "eae04dfbbdde84c735de76855ff122ea31e71e4a103d49b844afdf6c4e4dc969",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-lite-8-poe-unifi-switch-lite-8-poe": {
-  "hash": "bd4afb27a2ebdd00e642a5e528bcb4e5fc2ec333c0c86fec37c96fbe8d4251db",
-  "lastmod": "2026-12-16"
+  "hash": "21091f43052198871ca29e99f08a4f56b2993c2f32a54d3925f869f3ed24bd52",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-pro-24-poe-unifi-switch-pro-24-poe": {
-  "hash": "a838a85f70bad8cbf393c5a07f6fd52e71f65a30919f74a8bfff8cca51fc8f40",
-  "lastmod": "2026-12-16"
+  "hash": "9a88b26509afd745c421886bee38b41e959c82dd28ba3a37216ea74add895705",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-pro-24-unifi-switch-pro-24": {
   "hash": "9b7852abb359d5bec1399f43572043f69f3f5ab2e6e846ff9b2711950e78d568",
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/ubiquiti-usw-pro-48-poe-unifi-switch-pro-48-poe": {
-  "hash": "ae605f30a83be5233d8df6e384616177448d78428ae0bc3655666d5644c6f1e0",
-  "lastmod": "2026-12-16"
+  "hash": "5eeace44a776335f651370ea9662cf855e5390315de7d459e1420ff8e81cdeb3",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-pro-48-unifi-switch-pro-48": {
   "hash": "eb9ea4d7f3eb75fae281bac5f7e72165805ac941f4220d3d76f7ea390579b1fe",
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/ubiquiti-usw-pro-8-poe-port-managed-layer-3-gigabit-poe-switch": {
-  "hash": "51144b5386069b7f91e63172a642021ec2de9529f37d2fe6ac05fa44f85533fe",
-  "lastmod": "2026-12-16"
+  "hash": "199d957f3cfdfc5de3bec92010206b49fdfd26fc021f673e1736d4d44968cb61",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-pro-hd-24-poe-600w-pro-hd-24-poe-switch": {
-  "hash": "80ae5b47139bc725fcb5fc73636a7202dadd9ed216c6b9e5b562e511610df116",
-  "lastmod": "2026-12-16"
+  "hash": "ba7b13f472a839afbde41beeacf772d09f8e2fcff6d6d9ac7c23bd412005a7ae",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-pro-max-16-poe-180w-16-port-layer-3-switch": {
-  "hash": "52fa1f6f482f1510077dfb0b871bb0c3795b482b538e3494ae5fc2321923be3d",
-  "lastmod": "2026-12-16"
+  "hash": "006793005c02d10e18daef6c714ccfea9dae9b203f889c5ee737134fae4c6500",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-pro-max-24-poe-400w-24-port-layer-3-etherlighting-switch": {
-  "hash": "73363717e6e4fc0462b695da202fe0d70b750858cf8e380c73e25b1df3074526",
-  "lastmod": "2026-12-16"
+  "hash": "ac63804160e0b0e65bb4619107d41081e4b1248192d6977342ee011ef13b36c8",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-pro-max-48-poe-720w-switch-with-25-gbe-and-poe-output": {
-  "hash": "de619fb23d46ac3a1521520f56c20981ad76c124f027a45e33377fde82670dee",
-  "lastmod": "2026-12-16"
+  "hash": "235d2206a1883a5f81651d20e5ef9eb1615da124220449b13f0bed887d9a530f",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/product/ubiquiti-usw-ultra-210w-poe-switch-202w": {
   "hash": "58eb31ab4fc8d85ab0ca7083d44ce8ff4d0a8869e79560b2467d452c5bf38497",
@@ -2244,15 +2244,15 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/ubiquiti-uxg-pro-next-generation-gateway-pro": {
-  "hash": "111c2fd5fdc1cd81790a2eb38bd4a55e18becabcf5f9b7d6ba6680c3f2882c9f",
-  "lastmod": "2026-12-16"
+  "hash": "0d137fa8d33220c6129573ae234c617f934732d4fcc1a591d70e6f422cb80c3a",
+  "lastmod": "2026-12-25"
  },
  "https://hamtos.com/returns-and-refund-policy": {
   "hash": "d277615f9c4ff07fdde527166f292de5de338e5d3c3305e0a3a25664ed16a9cb",
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/tanzania": {
-  "hash": "61d0540f2da3a146162e18c454cb3c4dda54ea01e150896a30793353e1867e34",
+  "hash": "541c76777a4fbb51e32ea9e15e5a11558c6f301a877f32aa33b26aa5a207224f",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/terms-and-conditions": {
@@ -2260,7 +2260,7 @@
   "lastmod": "2026-12-14"
  },
  "https://hamtos.com/uganda": {
-  "hash": "7271adcf6bc8087bf71358b8260a8a3297f3c5fe1d5ef60cdc5bd165613eb4fa",
+  "hash": "d12aed647049b220bf1759bd771aae59c7a5309dff45b3abd06573e3c1e59e87",
   "lastmod": "2026-12-25"
  }
 }

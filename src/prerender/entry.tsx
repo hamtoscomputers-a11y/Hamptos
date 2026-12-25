@@ -133,7 +133,7 @@ export function brandPages() {
       }),
       body: renderToString(
         <StaticRouter location={path}>
-          <BrandBody brand={brand} />
+          <BrandBody brand={brand} showAll />
         </StaticRouter>,
       ),
     }
@@ -178,8 +178,8 @@ export function partnersPage() {
 /** Ruijie Reyee brand page and its model pages (static content, no ERP products). */
 export function ruijiePages() {
   // Category hubs link to the Ruijie pages through the light REYEE_LINKS list.
-  const key = (l: { slug: string; name: string; hub: string }[]) =>
-    l.map((p) => `${p.slug}|${p.name}|${p.hub}`).join("\n")
+  const key = (l: { slug: string; name: string; hub: string; image: string }[]) =>
+    l.map((p) => `${p.slug}|${p.name}|${p.hub}|${p.image}`).join("\n")
   if (key(REYEE_LINKS) !== key(REYEE_PRODUCTS))
     throw new Error("src/content/ruijieReyeeIndex.ts is out of step with REYEE_PRODUCTS in ruijieReyee.ts")
   // Subcategory pages list the models tagged with their slug; a typo would drop them silently.

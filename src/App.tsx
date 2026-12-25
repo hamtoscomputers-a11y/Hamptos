@@ -12,6 +12,7 @@ import TermsAndConditions from './pages/TermsAndConditions';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ReturnsAndRefundPolicy from './pages/ReturnsAndRefundPolicy';
 import { QuoteProvider } from "@/components/quote/QuoteDialog";
+import { QuoteListTray } from "@/components/quote/QuoteListTray";
 import { HelmetProvider } from 'react-helmet-async';
 import Seo from '@/components/Seo';
 import { lazy } from 'react';
@@ -30,7 +31,7 @@ const CountryLandingPage = lazyPage('country');
 // Core Web Vitals: routes that are not prerendered landing pages (the
 // API-driven /products listing and the 404 page) load as their own chunks, so homepage, product, country
 // and policy visitors download less JavaScript.
-const AllProductsPage = lazy(() => import('./pages/AllProductsPage'));
+const AllProductsPage = lazyPage("products");
 const NotFound = lazy(() => import('./pages/NotFound'));
 import { COUNTRY_INDEX } from '@/content/countryIndex';
 
@@ -87,6 +88,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
+          <QuoteListTray />
           </QuoteProvider>
         </BrowserRouter>
       </TooltipProvider>

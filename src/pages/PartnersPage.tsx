@@ -1,6 +1,12 @@
 import { quoteHref } from "@/lib/quote"
 import { Link } from "react-router-dom"
 import Seo, { SITE_URL } from "@/components/Seo"
+import { QuotePanel } from "@/components/quote/QuotePanel"
+import { DeliveryMap } from "@/components/shop/DeliveryMap"
+import { Assurances, PageBanner } from "@/components/shop/PageParts"
+import { REYEE_LINKS } from "@/content/ruijieReyeeIndex"
+import { BRAND_PAGES } from "@/content/brandPages"
+import { brandItems } from "@/content/shopItems"
 import { useWebsiteBrands } from "@/api/hooks/useProducts"
 import { readBrands } from "@/components/home/storefront/types"
 import { BRAND_SLUGS } from "@/lib/brands"
@@ -102,7 +108,11 @@ const categoryLink = (key: string) => {
   return sub ? { href: subPath(hub, sub), label: sub.name } : { href: hubPath(hub), label: hub.name }
 }
 
-const productCount = (brandId?: number) => (brandId == null ? 0 : CATEGORY_PRODUCTS.filter((p) => p.brandId === brandId).length)
+/** Same number as the brand page's own listing. */
+const productCount = (brandId?: number) => {
+  const brand = BRAND_PAGES.find((b) => b.brandId === brandId)
+  return brand ? brandItems(brand).length : 0
+}
 
 export function partnersJsonLd() {
   const url = `${SITE_URL}/partners`
@@ -136,101 +146,112 @@ export function partnersJsonLd() {
   ]
 }
 
+/** Up to three product photos for a partner card. */
+const partnerPhotos = (p: Partner) =>
+  (p.brandId == null ? REYEE_LINKS : CATEGORY_PRODUCTS.filter((x) => x.brandId === p.brandId))
+    .flatMap((x) => (x.image ? [x.image] : []))
+    .filter((src, i, all) => all.indexOf(src) === i)
+    .slice(0, 3)
+
 /** Page body. `logos` maps ERP brand id to logo URL; empty in the prerender. */
 export const PartnersBody = ({ logos = {} }: { logos?: Record<string, string> }) => (
-  <div className="pb-10">
-    <section className="container mx-auto px-4 pt-6 md:pt-8">
-      <nav aria-label="Breadcrumb" className="text-[13px] text-ink-grey">
-        <Link to="/" className="hover:text-ink">
-          Home
-        </Link>{" "}
-        &rsaquo; <span className="text-ink-body">Partners</span>
-      </nav>
-      <h1 className="mt-3 text-[26px] font-bold leading-tight text-ink md:text-[32px]">Networking distributor for the UAE and Africa</h1>
-      <div className="mt-2 max-w-[80ch] text-[15px] leading-[1.7] text-ink-body">
-        <p>
-          HamtoS Computers is an authorized partner of the networking brands below. We supply their switches, routers, firewalls,
-          wireless and telephony products from Dubai to customers in the UAE and Africa.
-        </p>
-        <p className="mt-2">
-          Open a brand to see every listed product, or request a quotation for models that are not listed yet. Bulk and project
-          orders receive volume pricing.
-        </p>
-        <p className="mt-2">
-          Resellers, installers and IT buyers can order in wholesale quantities. Put routers, switches and
-          access points from several brands on one list and we will price them together.
-        </p>
-        <p className="mt-4">
-          <Link
-            to={quoteHref("partners", "Networking equipment")}
-            className="inline-flex h-10 items-center rounded-full bg-brand-700 px-5 text-[14px] font-semibold text-white hover:bg-brand-600"
-          >
-            Get a quote
-          </Link>
-        </p>
-      </div>
-    </section>
+  <div className="pb-14">
+    <PageBanner
+      crumbs={[{ name: "Home", to: "/" }, { name: "Partners" }]}
+      title="Networking distributor for the UAE and Africa"
+      quote={quoteHref("partners", "Networking equipment")}
+      more={{ label: `See ${PARTNERS.length} brands`, href: "#brands" }}
+      aside={<DeliveryMap className="-my-4 w-[360px]" />}
+    >
+      <p>
+        HamtoS Computers is an authorized partner of the networking brands below. We supply their switches, routers, firewalls,
+        wireless and telephony products from Dubai to customers in the UAE and Africa.
+      </p>
+      <p>
+        Resellers, installers and IT buyers can order in wholesale quantities. Put routers, switches and access points from
+        several brands on one list and we will price them together.
+      </p>
+    </PageBanner>
+    <Assurances />
 
-    <section aria-label="Brand partners" className="container mx-auto px-4 pt-6">
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section id="brands" aria-labelledby="brands-heading" className="container mx-auto scroll-mt-32 px-4 pt-7">
+      <h2 id="brands-heading" className="text-[22px] font-semibold text-ink">
+        Brands we supply
+      </h2>
+      <p className="mt-1 max-w-[72ch] text-[15px] leading-relaxed text-ink-body">
+        Open a brand to see every listed product, or request a quotation for models that are not listed yet. Bulk and project
+        orders receive volume pricing.
+      </p>
+      <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {PARTNERS.map((p) => {
           const slug = p.brandId != null ? BRAND_SLUGS[String(p.brandId)] : undefined
           const href = p.page?.path ?? (slug ? `/brand/${slug}` : null)
           const count = p.page?.count ?? productCount(p.brandId)
           const logo = p.brandId != null ? logos[String(p.brandId)] : undefined
+          const quote = quoteHref("partners", `${p.name} products`)
           return (
-            <li key={p.name} className="flex flex-col rounded-2xl bg-card p-5 ring-1 ring-line">
-              <div className="flex items-center gap-4">
-                <span className="flex h-14 w-24 shrink-0 items-center justify-center rounded-lg bg-white px-2 ring-1 ring-line">
-                  {logo ? (
-                    <img src={logo} alt={`${p.name} logo`} width={88} height={40} loading="lazy" className="max-h-10 w-auto object-contain" />
-                  ) : (
-                    <span className="text-[13px] font-bold text-gray-800">{p.name}</span>
-                  )}
-                </span>
-                <div className="min-w-0">
-                  <h2 className="text-[18px] font-semibold text-ink">
-                    {href ? (
-                      <Link to={href} className="hover:underline">
-                        {p.name}
-                      </Link>
-                    ) : (
-                      p.name
-                    )}
-                  </h2>
-                  <p className="text-[12.5px] font-medium text-link">Authorized partner</p>
-                </div>
+            <li key={p.name} className="flex flex-col overflow-hidden rounded-xl bg-card ring-1 ring-line">
+              <div className="grid h-[132px] grid-cols-3 gap-2 bg-white p-4" aria-hidden>
+                {partnerPhotos(p).map((src) => (
+                  <img key={src} src={src} alt="" width={120} height={100} loading="lazy" className="h-[100px] w-full object-contain" />
+                ))}
               </div>
-              {p.lines && <p className="mt-3 text-[13px] text-ink-grey">{p.lines}</p>}
-              <p className="mt-1 text-[14.5px] leading-relaxed text-ink-body">{p.text}</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {p.links.map((key) => {
-                  const link = categoryLink(key)
-                  return link ? (
-                    <li key={key}>
-                      <Link to={link.href} className="inline-flex h-7 items-center rounded-full px-3 text-[12.5px] text-ink-body ring-1 ring-line hover:text-ink hover:ring-brand-300">
-                        {link.label}
-                      </Link>
-                    </li>
-                  ) : null
-                })}
-              </ul>
-              <div className="mt-auto pt-4 text-[14px] font-semibold">
-                {href ? (
-                  <Link to={href} className="text-link hover:underline">
-                    Shop {p.name} ({count} products)
+              <div className="flex flex-1 flex-col border-t border-line p-5">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <h3 className="text-[19px] font-semibold text-ink">
+                      {href ? (
+                        <Link to={href} className="hover:text-link">
+                          {p.name}
+                        </Link>
+                      ) : (
+                        p.name
+                      )}
+                    </h3>
+                    {p.lines && <p className="mt-0.5 text-[13.5px] text-ink-grey">{p.lines}</p>}
+                  </div>
+                  {logo && (
+                    <span className="flex h-11 w-20 shrink-0 items-center justify-center rounded-lg bg-white px-2 ring-1 ring-line">
+                      <img src={logo} alt={`${p.name} logo`} width={70} height={32} loading="lazy" className="max-h-8 w-auto object-contain" />
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-ink-body">{p.text}</p>
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+                  {p.links.map((key) => {
+                    const link = categoryLink(key)
+                    return link ? (
+                      <li key={key}>
+                        <Link to={link.href} state={{ brand: p.brandId != null ? p.name : "Ruijie Reyee" }} className="inline-flex min-h-[32px] items-center text-link hover:underline">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ) : null
+                  })}
+                </ul>
+                <div className="mt-auto flex flex-wrap gap-2 pt-4">
+                  {href && (
+                    <Link to={href} className="flex h-10 flex-1 items-center justify-center whitespace-nowrap rounded-lg bg-brand-700 px-3 text-[14px] font-semibold text-white transition-colors hover:bg-brand-600">
+                      See {count} products
+                    </Link>
+                  )}
+                  <Link to={quote} className="flex h-10 flex-1 items-center justify-center whitespace-nowrap rounded-lg px-3 text-[14px] font-semibold text-ink ring-1 ring-inset ring-line hover:ring-brand-300">
+                    Ask for quotation
                   </Link>
-                ) : (
-                  <Link to={quoteHref("partners", `${p.name} products`)} className="text-link hover:underline">
-                    Request a {p.name} quotation
-                  </Link>
-                )}
+                </div>
               </div>
             </li>
           )
         })}
       </ul>
     </section>
+
+    <QuotePanel
+      source="partners-panel"
+      title="Order several brands on one quotation"
+      text="Send your list and we will price it together, with volume pricing on larger quantities."
+      points={["Model numbers and quantities, if you have them", "What you need to connect, if you do not", "The country and city we should deliver to"]}
+    />
   </div>
 )
 

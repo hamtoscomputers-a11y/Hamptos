@@ -15,6 +15,7 @@ import { COUNTRY_INDEX } from "@/content/countryIndex"
  * paints that empty box, so lazyPage renders a loaded chunk directly.
  */
 const CHUNKS = {
+  products: () => import("@/pages/AllProductsPage").then((m) => m.default),
   category: () => import("@/pages/CategoryPage").then((m) => m.default),
   partners: () => import("@/pages/PartnersPage").then((m) => m.default),
   ruijie: () => import("@/pages/RuijieReyeePage").then((m) => m.default),
@@ -49,6 +50,7 @@ export function lazyPage(name: ChunkName): ComponentType {
 export function routeChunkFor(pathname: string): ChunkName | null {
   const [first, second, third, ...rest] = pathname.split("/").filter(Boolean)
   if (rest.length) return null
+  if (first === "products" && !second) return "products"
   if (first === "category" && second) return "category"
   if (first === "partners" && !second) return "partners"
   if (!second && COUNTRY_INDEX.some((c) => c.slug === first)) return "country"
