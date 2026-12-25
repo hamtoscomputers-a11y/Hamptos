@@ -30,6 +30,8 @@ const SNAPSHOT = path.join(ROOT, "scripts", "catalogue-snapshot.json")
 const API = process.env.SITEMAP_API_URL || "https://portal.hamtos.com/api/v1"
 const KEY = process.env.VITE_API_KEY || "s40cs8wg4cwwo8cgsko0o4g88www8g4co8w4k004"
 const SKIP_IDS = new Set(["70", "71", "494"])
+// Keep in step with REMOVED_PRODUCT_IDS in src/lib/removedProducts.ts.
+const REMOVED_IDS = new Set(["494"])
 
 const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -228,7 +230,10 @@ async function main() {
   for (const p of cat.products) {
     if (!p || !p.name || !SKIP_IDS.has(String(p.id))) continue
     const route = `product/${r.createSlug(p.name)}`
-    write(route, page(template, r.pages.noindex(`/${route}`, p.name), `<main style="${FALLBACK_STYLE}"><h1>${esc(p.name)}</h1></main>`))
+    // Products in REMOVED_IDS are gone from the storefront, so their old URL
+    // does not name them any more.
+    const label = REMOVED_IDS.has(String(p.id)) ? "Product not found" : p.name
+    write(route, page(template, r.pages.noindex(`/${route}`, label), `<main style="${FALLBACK_STYLE}"><h1>${esc(label)}</h1></main>`))
   }
 
   // Products. Where two records share a name slug the API answers the slug
