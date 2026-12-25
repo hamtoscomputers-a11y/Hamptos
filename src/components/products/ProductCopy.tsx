@@ -41,7 +41,7 @@ export const ProductCopy = ({ content, name }: { content: ProductContent; name: 
           <>
             From the manufacturer's official specifications (
             <a href={content.source} target="_blank" rel="noopener nofollow" className="text-link underline">
-              {content.brand} product page
+              {content.brand}{content.source.endsWith(".pdf") ? " datasheet" : " product page"}
             </a>
             ).
           </>

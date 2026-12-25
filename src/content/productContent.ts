@@ -3851,6 +3851,79 @@ export const PRODUCT_CONTENT: Record<number, ProductContent> = {
     source: "https://www.omadanetworks.com/en/business-networking/sg2210xmp-m2/",
     checked: "2026-12-09",
   },
+  407: {
+    model: "DS-3E3728F-H",
+    brand: "Hikvision",
+    brandId: 31,
+    metaTitle: "Hikvision DS-3E3728F-H 28-Port Fiber Core Switch",
+    metaDescription:
+      "Hikvision DS-3E3728F-H specifications: 24 SFP ports (8 combo), 4 x 10G SFP+ uplinks, Layer 3 routing, stacking up to 8 units. Get a quote from HamtoS.",
+    h1: "Hikvision DS-3E3728F-H 28-Port Fiber Core Switch",
+    primaryKeyword: "ds-3e3728f-h",
+    secondaryKeywords: ["hikvision ds-3e3728f-h", "hikvision core switch", "24 port sfp switch", "hikvision layer 3 switch"],
+    intro:
+      "The DS-3E3728F-H is a Layer 3 fibre switch in Hikvision's DS-3E3700-H series, with 24 SFP ports and four 10G SFP+ uplinks in a 1U-high chassis.",
+    overview: [
+      "It sits at the point where the fibre runs from other floors or buildings meet. Each access switch connects back over its own SFP link, and the four SFP+ ports carry the combined traffic on to servers, storage or another core switch at 10G.",
+      "Eight of the 24 SFP ports are combo interfaces. The switch routes between VLANs itself and supports OSPF and BGP, so a separate router is not needed for traffic that stays inside the site. Two power module slots let you fit a second supply for sites that cannot go down.",
+    ],
+    keyFeatures: [
+      "24 SFP ports, 8 of them combo interfaces",
+      "4 SFP+ ports that run at 10G or 1G",
+      "Static routing, RIP, OSPF and BGP for IPv4 and IPv6",
+      "Stacks up to 8 units over standard Ethernet interfaces",
+      "2 slots for hot-swappable AC or DC power modules, plus 2 fan tray slots",
+      "1 expansion slot",
+      "LACP, STP, RSTP and MSTP",
+    ],
+    specs: [
+      ["Service ports", "24 × SFP (including 8 × combo), 4 × 10G/1G BASE-X SFP+"],
+      ["Expansion slots", "1"],
+      ["Switching capacity", "598 Gbps whole device, 128 Gbps port performance"],
+      ["Packet forwarding rate", "444.91 Mpps whole device, 95.23 Mpps port performance"],
+      ["MAC address capacity", "32K"],
+      ["Memory", "512 MB flash, 2 GB DRAM"],
+      ["Routing", "Static, RIPv1/v2, RIPng, OSPFv1/v2/v3, BGP, BGP4+"],
+      ["VLAN", "Port, MAC and protocol-based VLAN, QinQ and selective QinQ"],
+      ["Stacking", "Up to 8 units"],
+      ["Management", "CLI, Telnet, SSH, web interface and console port"],
+      ["Power module slots", "2 (150 W AC or 150 W DC modules)"],
+      ["Input voltage", "AC 100–240 V, 50/60 Hz; DC -48 to -60 V"],
+      ["Power consumption (full configuration)", "112 W single AC, 116 W dual AC, 113 W single DC, 122 W dual DC"],
+      ["Dimensions (W × D × H)", "440 × 360 × 43.6 mm"],
+      ["Weight", "6.6 kg or less"],
+      ["Operating temperature", "0 to 45 °C"],
+      ["Operating humidity", "5% to 95% RH, non-condensing"],
+    ],
+    benefits: [
+      "One switch takes up to 24 fibre links from other floors or buildings",
+      "10G uplinks leave room for camera and backup traffic",
+      "A failed power module can be replaced without shutting the switch down when two are fitted",
+      "Stacked units are managed together and back each other up",
+    ],
+    useCases: [
+      "Core of a campus, hotel or office building with fibre to each floor",
+      "Collecting video traffic from many CCTV access switches",
+      "Linking separate buildings on one site over fibre",
+    ],
+    compatibility:
+      "SFP and SFP+ modules are chosen to match your fibre type and distance. Tell us the length of each run and whether it is single-mode or multimode, and we will quote the modules with the switch. Confirm with us which power modules you need, since the chassis takes AC or DC.",
+    whyChoose:
+      "Pick the DS-3E3728F-H when most of the links arriving at the core are fibre. If they are copper, Hikvision's DS-3E3728-H has 24 RJ45 ports in the same series.",
+    faq: [
+      { q: "How many fibre ports does the DS-3E3728F-H have?", a: "It has 28: 24 SFP ports and 4 SFP+ ports. Eight of the SFP ports are combo interfaces." },
+      { q: "Is the DS-3E3728F-H a Layer 3 switch?", a: "Yes. Hikvision lists static routing, RIP, OSPF and BGP for the DS-3E3700-H series." },
+      { q: "What is the difference between the DS-3E3728F-H and the DS-3E3728-H?", a: "The F model has 24 SFP fibre ports. The DS-3E3728-H has 24 copper 10/100/1000BASE-T ports instead." },
+      { q: "Can it be stacked?", a: "Yes, up to 8 units, using standard Ethernet interfaces." },
+      { q: "How do I get a price for the DS-3E3728F-H?", a: "Request a quote with the quantity, the SFP modules you need and the delivery country. HamtoS replies with price and availability." },
+    ],
+    related: [
+      ["Hikvision DS-3E3754TF", "hikvision-ds-3e3754tf-54-port-10g-layer-3-managed-switch"],
+      ["Hikvision DS-3E2528", "hikvision-ds-3e2528-28-port-gigabit-full-managed-switch"],
+    ],
+    source: "https://assets.hikvision.com/prd/normal/all/doc/m000067618/DS-3E3700-H-Datasheet_20260629.pdf",
+    checked: "2026-12-25",
+  },
 }
 
 export function getProductContent(id: string | number | undefined | null): ProductContent | undefined {

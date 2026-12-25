@@ -3,7 +3,7 @@ import logo from "@/assets/mainLogo-light.png"
 import { CONTACT } from "@/components/header/navigation"
 import { IT_SERVICES, SOCIAL_LINKS } from "@/components/footer/footerLinks"
 import { STORE_RANGES } from "@/components/home/storefront/ranges"
-import { COUNTRY_PAGES } from "@/content/countryPages"
+import { COUNTRY_INDEX } from "@/content/countryIndex"
 
 const displayPhone = CONTACT.phone.replace(/^\+971(\d)(\d{3})(\d{4})$/, "+971 $1 $2 $3")
 
@@ -101,7 +101,7 @@ const Footer = () => (
 
       <Column title="Countries we serve">
         <ul className="space-y-2.5">
-          {COUNTRY_PAGES.map((c) => (
+          {COUNTRY_INDEX.map((c) => (
             <li key={c.slug}>
               <Link to={`/${c.slug}`} className={linkClass}>
                 {c.country}

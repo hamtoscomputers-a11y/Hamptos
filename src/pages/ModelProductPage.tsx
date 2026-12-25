@@ -12,7 +12,7 @@ import {
   Tag,
 } from "lucide-react";
 import Seo, { SITE_URL } from "@/components/Seo";
-import { COUNTRY_PAGES } from "@/content/countryPages";
+import { COUNTRY_INDEX } from "@/content/countryIndex";
 import { quoteHref } from "@/lib/quote";
 import { MODEL_BRANDS, modelPath, type ModelBrand, type ModelProduct } from "@/content/models/types";
 import { hasModelBrand, loadBrandModels, loadedBrandModels } from "@/content/models/load";
@@ -28,7 +28,7 @@ import { hasModelBrand, loadBrandModels, loadedBrandModels } from "@/content/mod
 const PROSE = "max-w-[80ch] text-[15.5px] leading-[1.7] text-ink-body";
 const CTA =
   "inline-flex h-10 items-center rounded-full bg-brand-700 px-5 text-[14px] font-semibold text-white hover:bg-brand-600";
-const COUNTRIES = COUNTRY_PAGES.map((c) => c.country);
+const COUNTRIES = COUNTRY_INDEX.map((c) => c.country);
 const COUNTRY_LIST = `${COUNTRIES.slice(0, -1).join(", ")} and ${COUNTRIES.at(-1)}`;
 
 const brand = (p: Pick<ModelProduct, "brand">): ModelBrand => MODEL_BRANDS[p.brand];
