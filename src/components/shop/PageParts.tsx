@@ -67,10 +67,13 @@ export const PhotoTrio = ({ photos }: { photos: string[] }) =>
     </div>
   )
 
-/** One photo per brand, so the banner shows the range and not one maker. */
+/** One photo per brand, so the banner shows the range and not one maker. A page with fewer than three brands spreads its picks over the list. */
 export const photosByBrand = (items: { image?: string; brand?: string }[]) => {
   const seen = new Set<string>()
-  return items.filter((i) => i.image && !seen.has(i.brand ?? "") && seen.add(i.brand ?? "")).map((i) => i.image as string)
+  const photos = items.filter((i) => i.image && !seen.has(i.brand ?? "") && seen.add(i.brand ?? "")).map((i) => i.image as string)
+  if (photos.length >= 3) return photos
+  const all = items.flatMap((i) => (i.image ? [i.image] : []))
+  return [...new Set([0, 0.4, 0.8].flatMap((at) => all.slice(Math.floor(at * all.length)).slice(0, 1)))]
 }
 
 /** What a buyer wants settled before asking for a price. Confirmed facts only. */

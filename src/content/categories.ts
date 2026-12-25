@@ -224,7 +224,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     metaDescription:
       "Business routers, security gateways and next-generation firewalls from MikroTik, Ubiquiti, Huawei, D-Link and Grandstream.",
     intro: [
-      "Routers and gateways connect your network to the internet and to other sites; firewalls protect it. HamtoS lists MikroTik Cloud Core Routers and RouterBOARD units, Ubiquiti UniFi gateways and EdgeRouters, and Huawei USG6000E firewalls.",
+      "Routers and gateways connect your network to the internet and to other sites; firewalls protect it. HamtoS lists MikroTik Cloud Core Routers and RouterBOARD units, Ubiquiti UniFi gateways and EdgeRouters, and Huawei USG6000E firewalls. TP-Link covers the smaller end, with Archer Wi-Fi routers, 4G and 5G routers with a SIM slot, and Omada gateways.",
       "Pick a type below. If you need help sizing a gateway or firewall for your number of users, request a quotation and tell us about the site.",
     ],
     guide: [
@@ -305,6 +305,40 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           ],
         },
       },
+      {
+        slug: "wifi-routers",
+        name: "Wi-Fi Routers",
+        h1: "Wi-Fi Routers for Home and Small Office",
+        metaTitle: "TP-Link Archer Wi-Fi Routers: Price on Quote | HamtoS",
+        metaDescription:
+          "TP-Link Archer Wi-Fi 5, Wi-Fi 6 and Wi-Fi 7 routers, gaming, travel and VDSL models. Ask HamtoS for a price, with delivery to Africa.",
+        intro:
+          "One box that shares an internet line over Wi-Fi and cable. The list runs from basic Archer models for a flat to Wi-Fi 7 units with 10G ports, plus DSL modem routers for telephone lines.",
+        guide: [
+          "Your internet line: fibre and cable services arrive on an Ethernet port, so a plain router works. A telephone line needs a DSL modem router, and a SIM card needs a 4G or 5G model.",
+          "Speed on the label: AX3000 or BE9300 adds up every band. One phone uses one band, and it will see a good deal less than the headline figure.",
+          "Ports: a line faster than 1 Gbps needs a 2.5G or 10G WAN port on the router, or the extra speed is lost.",
+          "House size: a thick-walled or two-storey house often does better with a mesh system than with one powerful router.",
+          "Office use: if you need VLANs, several internet lines or central management, look at the gateways instead.",
+        ],
+      },
+      {
+        slug: "mobile-routers",
+        name: "4G & 5G Routers",
+        h1: "4G and 5G Routers with SIM Slot",
+        metaTitle: "4G & 5G Routers and Mobile Hotspots | HamtoS",
+        metaDescription:
+          "SIM-slot 4G and 5G routers, outdoor units and pocket hotspots from TP-Link. Send your country and network for a quotation and delivery time.",
+        intro:
+          "Internet from a SIM card, for places the fibre has not reached or as a backup when it goes down. Desktop routers, weatherproof outdoor units and battery hotspots are all here.",
+        guide: [
+          "Bands first: a 4G or 5G router only works on the frequency bands your operator uses. Tell us the country and the network, and we check the band list before quoting.",
+          "LTE category: Cat4 tops out at 150 Mbps download, Cat6 at 300 Mbps. The signal at your site usually matters more than the category.",
+          "Weak signal: a unit with external antenna connectors, or an outdoor model fixed to the wall or mast, picks up a distant tower better than one on a desk.",
+          "Backup line: several models also take a normal WAN cable, so the SIM can step in when the main line fails.",
+          "On the road: pocket hotspots run on a battery and serve a small team. They are not meant to carry an office.",
+        ],
+      },
     ],
   },
   {
@@ -313,10 +347,10 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     h1: "Wireless Access Points & Controllers",
     metaTitle: "Wireless Access Points & Controllers | HamtoS",
     metaDescription:
-      "Business Wi-Fi access points and wireless controllers. Wider ranges from Ubiquiti, TP-Link Omada, Grandstream and Ruijie on quotation.",
+      "Access points and controllers from TP-Link Omada, UniFi, Grandstream and Ruijie, plus Deco mesh Wi-Fi, extenders and wireless bridges. Quotes from HamtoS.",
     intro: [
-      "Business Wi-Fi needs access points placed for coverage and, on larger sites, a controller to manage them together. The models listed here are a small part of what HamtoS can supply.",
-      "Access points from Ubiquiti UniFi, TP-Link Omada, Grandstream and Ruijie Reyee that are not listed yet are available on quotation. Tell us the models or the site size.",
+      "Business Wi-Fi needs access points placed for coverage and, on larger sites, a controller to manage them together. For a house, look at mesh systems and range extenders; to link two buildings, look at wireless bridges.",
+      "The list covers TP-Link Omada, Ubiquiti UniFi, Grandstream, D-Link and Ruijie Reyee. If a model is missing, send us its number or the size of the site.",
     ],
     guide: [
       "Plan by area and users: each access point serves a limited number of devices well, so busy rooms may need more than one.",
@@ -356,6 +390,72 @@ export const CATEGORY_HUBS: CategoryHub[] = [
           "Hardware or software: a hardware controller runs on site without a PC or server; some families also offer software or cloud controllers.",
           "What happens if it goes offline: on many systems the access points keep passing traffic, but guest login pages and reports can stop. Ask about this if the site has no IT staff.",
           "Several branches: one controller can often look after more than one site. Tell us how many branches you run and how they connect, and we will quote for that layout.",
+        ],
+      },
+      {
+        slug: "mesh-wifi",
+        name: "Mesh Wi-Fi",
+        h1: "Mesh Wi-Fi Systems",
+        metaTitle: "TP-Link Deco Mesh Wi-Fi Systems | HamtoS",
+        metaDescription:
+          "TP-Link Deco mesh Wi-Fi in Wi-Fi 5, 6 and 7, with single units and multi-packs for large homes. Ask HamtoS for a price and delivery.",
+        intro:
+          "Two or three Deco units share one network name, so a phone stays connected from the gate to the back bedroom. Each page gives the coverage TP-Link states for every pack size.",
+        guide: [
+          "Count the walls: concrete and brick cut the signal hard. Plan one unit per floor, and more for a long house.",
+          "Tri-band or dual-band: tri-band units have more room for the traffic between units, which helps where no cable joins them.",
+          "Cable between units: if you can run Ethernet to each unit, do it. The Wi-Fi is then kept for your devices.",
+          "Pack size: some models come as one, two or three units. Say which pack you want in the request.",
+          "Hotels and offices: ceiling access points with a controller suit these better than a home mesh kit.",
+        ],
+      },
+      {
+        slug: "range-extenders",
+        name: "Range Extenders",
+        h1: "Wi-Fi Range Extenders & Powerline Kits",
+        metaTitle: "Wi-Fi Range Extenders & Powerline Kits | HamtoS",
+        metaDescription:
+          "TP-Link RE range extenders and powerline kits that carry your network to a dead corner of the house. Prices on quotation from HamtoS.",
+        intro:
+          "For the one room the router does not reach. An extender repeats the Wi-Fi from a wall socket, and a powerline kit carries the network over the electrical wiring.",
+        guide: [
+          "Where to plug it: halfway between the router and the weak room, where the signal is still good. In the dead spot itself there is nothing to repeat.",
+          "Match the router: a dual-band Wi-Fi 6 extender on an old single-band router gives you the old router's speed.",
+          "Powerline kits: both adapters need to be on the same electrical circuit, plugged into the wall and not into an extension lead or surge protector.",
+          "More than one weak room: a mesh system is usually simpler than two or three extenders.",
+        ],
+      },
+      {
+        slug: "wifi-adapters",
+        name: "Wi-Fi Adapters",
+        h1: "Wi-Fi & Bluetooth Adapters",
+        metaTitle: "USB Wi-Fi & Bluetooth Adapters | HamtoS",
+        metaDescription:
+          "USB Wi-Fi adapters and Bluetooth dongles from TP-Link for PCs and laptops, single or in bulk. Check the band and driver notes, then ask for a price.",
+        intro:
+          "Add Wi-Fi or Bluetooth to a computer that lacks it, or replace a slow built-in card. Nano sizes stay in the laptop; the models with an antenna reach further.",
+        guide: [
+          "USB port: the faster adapters want a USB 3.0 port. On USB 2.0 they work, only slower.",
+          "Operating system: check the systems listed on the product page. Mac and Linux support differs from model to model.",
+          "Band: a 2.4 GHz only adapter is cheap and reaches far, but cannot join a 5 GHz network.",
+          "Orders for a whole office: send the PC models and the quantity, and we quote one adapter that suits them all.",
+        ],
+      },
+      {
+        slug: "wireless-bridges",
+        name: "Wireless Bridges",
+        h1: "Wireless Bridges and Outdoor CPE",
+        metaTitle: "Point-to-Point Wireless Bridges & CPE | HamtoS",
+        metaDescription:
+          "Outdoor wireless bridges and CPE from TP-Link, Ubiquiti and D-Link to link buildings, farms and cameras without a trench. Price on quotation.",
+        intro:
+          "Link two buildings, a gatehouse or a far camera without digging a trench. Kits come as a ready pair, and single units suit one-to-many layouts.",
+        guide: [
+          "Line of sight: the two ends must see each other. Trees, tanks and new buildings in the path cut the link.",
+          "Distance: makers state the range for a clear path at a set speed. Leave a margin, above all at the far end of the rating.",
+          "Mounting height: over a few hundred metres the path needs clearance above the ground too, so plan for a mast or a roof.",
+          "Power: most units take PoE over the network cable. Check which kind, since passive PoE and 802.3af are not interchangeable.",
+          "Local rules: outdoor use of some 5 GHz channels is regulated, so set the correct country on both ends.",
         ],
       },
     ],
@@ -403,7 +503,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     metaDescription:
       "PoE injectors and adapters, power supplies, media converters and other networking accessories from TP-Link, Ubiquiti and D-Link.",
     intro: [
-      "The parts that complete an installation: PoE injectors and adapters for single devices, power supplies, fibre media converters and hubs.",
+      "The parts that complete an installation: PoE injectors and power supplies, fibre modules and media converters, USB hubs and network adapters, mounts and rack kits.",
     ],
     guide: [
       "Match PoE injectors to the PoE standard of the device they power.",
@@ -437,9 +537,9 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         slug: "fiber-media-converters",
         name: "Fibre & Media Converters",
         h1: "Fibre & Media Converters",
-        metaTitle: "Fibre Media Converters | HamtoS",
-        metaDescription: "Media converters and fibre devices to connect copper Ethernet to fibre links. Delivery to the UAE and Africa; bulk orders on quotation.",
-        intro: "Convert copper Ethernet to fibre for longer runs between buildings or floors.",
+        metaTitle: "Fibre Media Converters & SFP Modules | HamtoS",
+        metaDescription: "Media converters, SFP and SFP+ modules and direct attach cables for fibre links. Delivery to the UAE and Africa; bulk orders on quotation.",
+        intro: "Convert copper Ethernet to fibre for longer runs between buildings or floors, or add SFP and SFP+ modules to a switch that already has the slots.",
         guide: [
           "Fibre type: single-mode fibre covers long distances, multi-mode suits shorter runs inside a building; the converter or SFP module must match the cable.",
           "Distance and connector: check the rated distance and the connector type (for example LC or SC) against your link.",
@@ -447,19 +547,139 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         ],
       },
       {
+        slug: "usb-hubs-adapters",
+        name: "USB Hubs & Adapters",
+        h1: "USB Hubs and USB Network Adapters",
+        metaTitle: "USB Hubs & USB to Ethernet Adapters | HamtoS",
+        metaDescription:
+          "USB hubs, USB-C hubs and USB to Ethernet adapters from TP-Link and D-Link for laptops and desks. Single units or bulk, priced on quotation.",
+        intro:
+          "More ports for a laptop, or a wired network socket for one that has none. The list covers desktop USB hubs with their own power supply, USB-C multiport hubs and USB to Ethernet adapters.",
+        guide: [
+          "USB-C is a shape, not a promise: check that the laptop's port carries video and charging before you order a hub for a screen.",
+          "Shared speed: everything plugged into a hub uses the one cable back to the laptop, so run large copies from a direct port when you can.",
+          "Own power supply: external drives and several chargers need a powered hub. A small hub that runs off the laptop is fine for a mouse and a memory stick.",
+          "Network speed: adapters come in 100 Mbps, Gigabit and 2.5G versions. Gigabit suits most desks.",
+          "For an office order, send the laptop models with the quantity and we check the hub against them first.",
+        ],
+      },
+      {
         slug: "other-accessories",
         name: "Other Accessories",
         h1: "Other Networking Accessories",
         metaTitle: "Other Networking Accessories | HamtoS",
-        metaDescription: "Hubs and other accessories for workstations and network installations. Delivery to the UAE and Africa; bulk orders on quotation.",
-        intro: "USB-C hubs and the other small parts that finish an installation. The range here is short, so if the part you need is not listed, send the model number and we will quote it.",
+        metaDescription:
+          "Rack kits, access point mounts, antenna extensions and other small parts that finish a network installation. Priced on quotation by HamtoS.",
+        intro:
+          "Mounts, rack kits, antenna leads and the other small parts that finish an installation. The range here is short, so if the part you need is not listed, send the model number and we will quote it.",
         guide: [
-          "Check the port type and speed against the devices you will connect.",
-          "For a USB-C hub, check that the laptop's USB-C port carries video and power delivery if you want a screen or charging through the hub.",
+          "Mounts and rack kits are made for certain models. Send the model of the switch or access point and we check the fit.",
+          "Antenna leads: match the connector at both ends, and keep the lead short, since every metre costs signal.",
+          "Order the small parts with the main equipment. A missing bracket can hold up an installation for a week.",
           "If you cannot find a part for your installation, send the model or a description and we will quote it.",
-          "Ports share bandwidth: everything plugged into a USB-C hub uses the one cable back to the laptop, so run large file copies and backups from a direct port when you can.",
-          "For a desk that needs a wired connection, look for an Ethernet port on the hub and check whether it is Gigabit or 100 Mbps.",
-          "Ordering for a whole office? Send the laptop models along with the quantity, so the hub can be checked against them first.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "smart-home-security",
+    name: "Cameras & Smart Home",
+    h1: "Security Cameras & Smart Home",
+    metaTitle: "Security Cameras, NVRs & Smart Home | HamtoS",
+    metaDescription:
+      "TP-Link Tapo and VIGI cameras, NVRs, solar kits, smart plugs, lights and robot vacuums. Prices on quotation, with delivery to Africa.",
+    intro: [
+      "Cameras, recorders and smart devices from TP-Link: Tapo for homes and small shops, VIGI for sites that need a recorder and many cameras.",
+      "Planning a site? Send the number of cameras, how many days of footage you want to keep and whether there is mains power at each point. We quote cameras, recorder, switch and disks together.",
+    ],
+    guide: [
+      "Start with the job: watching a shop from your phone, or keeping evidence for a month. The first needs a Wi-Fi camera and a card, the second a recorder.",
+      "Power at the spot: mains, PoE over the network cable, battery or solar. This rules out more models than resolution does.",
+      "Internet use: a camera that uploads all day can fill a slow or metered line. Record on site and view when you need to.",
+      "Privacy: put up a sign and keep cameras off neighbouring property. Rules on recording people differ by country.",
+    ],
+    subs: [
+      {
+        slug: "security-cameras",
+        name: "Security Cameras",
+        h1: "Security Cameras and Video Doorbells",
+        metaTitle: "Security Cameras: Tapo & VIGI Prices | HamtoS",
+        metaDescription:
+          "TP-Link Tapo Wi-Fi cameras, solar kits, doorbells and VIGI PoE cameras for homes, shops and sites. Ask HamtoS for a price, single or bulk.",
+        intro:
+          "Two families from TP-Link. Tapo cameras join your Wi-Fi and record to a microSD card, with solar and battery models for places without a socket. VIGI cameras are wired for the most part and record to an NVR.",
+        guide: [
+          "Tapo or VIGI: Tapo suits a home or a small shop that watches from a phone. For more than a few cameras, or footage kept for weeks, plan on VIGI with a recorder.",
+          "Lens: a 2.8 mm lens sees a wide room, a 4 mm or 6 mm lens sees further and narrower. Use the wide one for a counter and the longer one for a gate.",
+          "Night: infrared gives black and white pictures. Models with a white light or a starlight sensor can keep colour after dark.",
+          "Outdoors: look for IP65 or higher, and check the temperature range against your site.",
+          "Power: a PoE camera needs one network cable for power and picture. Add up the watts and check them against the switch or recorder.",
+          "Storage: resolution, frame rate and days kept decide the disk size. Send us those three numbers and we will work it out.",
+        ],
+      },
+      {
+        slug: "video-recorders",
+        name: "Video Recorders",
+        h1: "Network Video Recorders (NVR)",
+        metaTitle: "VIGI Network Video Recorders (NVR) | HamtoS",
+        metaDescription:
+          "TP-Link VIGI recorders for 4 to 64 cameras, with or without PoE ports and disks, plus ready camera kits. Price and delivery on quotation.",
+        intro:
+          "The recorder keeps the footage and shows every camera on one screen. Models with PoE ports power the cameras directly, and some come with a disk fitted.",
+        guide: [
+          "Channels: buy for the cameras you will have in two years. A full 8-channel recorder has to be replaced to add camera nine.",
+          "PoE ports: a recorder with PoE saves a switch on a small site. Where cameras are spread over a building, use a PoE switch near them.",
+          "Incoming bandwidth: 4K cameras fill the recorder's limit faster than 2 MP ones. Compare the figure with your camera list.",
+          "Disks: check the number of bays and the largest disk each one takes, and whether the model you picked includes one.",
+          "Other makes: ONVIF lets many cameras from other brands record here, though some smart functions stay with VIGI cameras.",
+        ],
+      },
+      {
+        slug: "smart-home-devices",
+        name: "Smart Home",
+        h1: "Smart Home Devices: Plugs, Lights & Sensors",
+        metaTitle: "Tapo Smart Plugs, Lights & Sensors | HamtoS",
+        metaDescription:
+          "TP-Link Tapo smart plugs, bulbs, light strips, switches, sensors and hubs. Check the plug type for your country, then ask HamtoS for a quote.",
+        intro:
+          "Tapo plugs, bulbs, switches and sensors, all run from the same phone app as the Tapo cameras. Plugs and bulbs join the Wi-Fi themselves, while sensors and buttons need a Tapo hub.",
+        guide: [
+          "Plug type and voltage: the same model is sold with different plugs. Tell us the country so we quote the right version.",
+          "Bulb base: E27 is the large screw, E14 the small one, B22 the bayonet and GU10 the spotlight. Look at the old bulb before ordering.",
+          "Hub: sensors, buttons and radiator valves talk to a hub, so put one on the same order if you do not own one.",
+          "Load: a smart plug has a maximum current. Heaters, kettles and air conditioners can go past it.",
+          "Wi-Fi: these devices use the 2.4 GHz band, so keep it switched on in the router.",
+        ],
+      },
+      {
+        slug: "robot-vacuums",
+        name: "Robot Vacuums",
+        h1: "Robot Vacuums and Spare Parts",
+        metaTitle: "Tapo Robot Vacuums & Spare Parts | HamtoS",
+        metaDescription:
+          "TP-Link Tapo robot vacuum and mop models with the brushes, filters, bags and mop cloths that fit them. Prices on quotation from HamtoS.",
+        intro:
+          "Tapo robots that vacuum and mop from an app, and the brushes, filters, dust bags and mop cloths that keep them running.",
+        guide: [
+          "Dock: the Plus models empty themselves into a bag at the dock. The others have a dustbin to empty by hand.",
+          "Floors: a robot suits tile, wood and short carpet. Loose rugs, cables and thresholds are what stop it.",
+          "Parts: brushes and filters are made for certain robots. Each part page names the models it fits.",
+          "Stock for a year: filters and side brushes wear out first, so order a few with the robot.",
+        ],
+      },
+      {
+        slug: "camera-accessories",
+        name: "Camera Accessories",
+        h1: "Camera Mounts, Solar Panels & Power",
+        metaTitle: "Camera Mounts & Solar Panels for CCTV | HamtoS",
+        metaDescription:
+          "Junction boxes, brackets, solar panels and battery units for TP-Link Tapo and VIGI cameras. Send your camera model and we quote the parts to match.",
+        intro:
+          "The boxes, brackets and solar panels that put a camera where you need it, including battery and panel sets for sites with no mains supply.",
+        guide: [
+          "Fit: a junction box or bracket matches certain camera bodies. Send the camera model and we check it.",
+          "Solar sizing: the camera's power draw, the hours of sun and the cloudy days you want to cover decide the panel and the battery.",
+          "Placing the panel: full sun for most of the day matters more than an extra watt on the label.",
         ],
       },
     ],

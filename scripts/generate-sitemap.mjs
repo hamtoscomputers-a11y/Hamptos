@@ -44,10 +44,15 @@ const CATEGORY_URLS = [
   "network-switches/smart-switches", "network-switches/unmanaged-switches",
   "network-switches/core-aggregation-switches", "network-switches/cloud-router-switches",
   "routers-firewalls", "routers-firewalls/routers", "routers-firewalls/gateways", "routers-firewalls/firewalls",
+  "routers-firewalls/wifi-routers", "routers-firewalls/mobile-routers",
   "wireless", "wireless/access-points", "wireless/controllers",
+  "wireless/mesh-wifi", "wireless/range-extenders", "wireless/wifi-adapters", "wireless/wireless-bridges",
   "ip-telephony", "ip-telephony/ip-pbx-voip-gateways",
   "networking-accessories", "networking-accessories/poe-injectors-power",
   "networking-accessories/fiber-media-converters", "networking-accessories/other-accessories",
+  "networking-accessories/usb-hubs-adapters",
+  "smart-home-security", "smart-home-security/security-cameras", "smart-home-security/video-recorders",
+  "smart-home-security/smart-home-devices", "smart-home-security/robot-vacuums", "smart-home-security/camera-accessories",
 ].map((c) => `${SITE}/category/${c}`)
 // Ruijie Reyee brand page and model pages. Keep in step with REYEE_PRODUCTS
 // in src/content/ruijieReyee.ts (slug = model number).

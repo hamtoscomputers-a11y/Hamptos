@@ -3,7 +3,7 @@
 //
 // A URL's lastmod only moves when the page's own HTML changes. Every build
 // renames the hashed files under /assets/, so those names are blanked out
-// before hashing; a rebuild with no content change keeps the old date.
+// before hashing, and so is the shared footer; a rebuild with no content change keeps the old date.
 //
 // scripts/sitemap-lastmod.json keeps { url: { hash, lastmod } } and is
 // committed with dist/. It was first filled from git history (the date the
@@ -23,7 +23,10 @@ const SITEMAP = path.join(DIST, "sitemap.xml")
 const MANIFEST = path.join(ROOT, "scripts", "sitemap-lastmod.json")
 const SITE = "https://hamtos.com"
 
-export const normalize = (html) => html.replace(/\/assets\/[^"'\s)]+/g, "/assets/x")
+// The prerendered site footer is the same on every page, so a new footer link
+// is left out too: it would otherwise date the whole site as changed.
+export const normalize = (html) =>
+  html.replace(/\/assets\/[^"'\s)]+/g, "/assets/x").replace(/<footer [^>]*><nav aria-label="Site">[\s\S]*?<\/footer>/g, "")
 export const pageHash = (html) => createHash("sha256").update(normalize(html), "utf8").digest("hex")
 
 export function fileFor(url) {

@@ -29,6 +29,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
   { label: "PoE Switches", href: "/category/network-switches/poe-switches" },
   { label: "Routers & Firewalls", href: "/category/routers-firewalls" },
   { label: "Wireless", href: "/category/wireless" },
+  { label: "Cameras", href: "/category/smart-home-security" },
   { label: "IP Telephony", href: "/category/ip-telephony" },
   { label: "Accessories", href: "/category/networking-accessories" },
   { label: "Partners", href: "/partners" },

@@ -40,9 +40,9 @@ export const PARTNERS: Partner[] = [
   {
     name: "TP-Link",
     brandId: 26,
-    lines: "Omada, JetStream, Easy Smart",
-    text: "Unmanaged, smart and Omada managed switches, PoE switches, the Omada OC400 hardware controller and PoE injectors.",
-    links: ["network-switches/poe-switches", "network-switches/managed-switches", "wireless/controllers"],
+    lines: "Omada, Archer, Deco, Tapo, VIGI",
+    text: "Omada switches, access points and controllers, Archer and Deco home Wi-Fi, 4G and 5G routers, and Tapo and VIGI cameras.",
+    links: ["network-switches/poe-switches", "routers-firewalls/wifi-routers", "smart-home-security/security-cameras"],
   },
   {
     name: "Ubiquiti",

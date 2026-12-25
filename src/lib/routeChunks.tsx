@@ -1,5 +1,5 @@
 import { createElement, lazy, Suspense, useState, type ComponentType } from "react"
-import { loadBrandModels } from "@/content/models/load"
+import { loadModel } from "@/content/models/load"
 import { loadProductContent } from "@/content/useProductContent"
 import { productBySlugQuery } from "@/api/hooks/useProducts"
 import { queryClient } from "@/lib/queryClient"
@@ -99,9 +99,9 @@ export async function preloadRouteChunk(pathname: string): Promise<void> {
   if (!slug && !name) return
   try {
     if (slug) return await preloadProduct(slug)
-    // A model page also needs its brand's model data (src/content/models).
-    const brand = name === "model" ? pathname.split("/").filter(Boolean)[1] : null
-    await Promise.all([loadChunk(name), brand ? loadBrandModels(brand) : null])
+    // A model page also needs its model's data (src/content/models).
+    const [, brand, model] = pathname.split("/").filter(Boolean)
+    await Promise.all([loadChunk(name), name === "model" ? loadModel(brand, model) : null])
   } catch {
     // The lazy page asks for the chunk again and reports the error itself.
   }
