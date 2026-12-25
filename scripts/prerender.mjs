@@ -31,7 +31,7 @@ const API = process.env.SITEMAP_API_URL || "https://portal.hamtos.com/api/v1"
 const KEY = process.env.VITE_API_KEY || "s40cs8wg4cwwo8cgsko0o4g88www8g4co8w4k004"
 const SKIP_IDS = new Set(["70", "71", "494"])
 // Keep in step with REMOVED_PRODUCT_IDS in src/lib/removedProducts.ts.
-const REMOVED_IDS = new Set(["494"])
+const REMOVED_IDS = new Set(["70", "71", "494"])
 
 const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
