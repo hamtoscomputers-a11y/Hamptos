@@ -308,6 +308,15 @@ async function main() {
     nBrands++
   }
 
+  // Brand pages with no ERP brand behind them (Ruijie Reyee), and every
+  // brand's product list at /brand/<slug>/products.
+  const brandLists = r.brandShopPages()
+  for (const c of [...storePages.values()].filter((p) => p.brandId === null).concat(brandLists)) {
+    const missing = c.productSlugs.filter((s) => !bySlug.has(s))
+    if (missing.length) throw new Error(`/${c.route} links to unknown product slugs: ${missing.join(", ")}`)
+    write(c.route, page(template, c.head, `<main>${c.body}</main>`))
+  }
+
   // Country landing pages (src/content/countryPages.ts): full body, so the
   // first response carries all the copy. Fails the build if a page links to a
   // product slug that was not rendered, so a renamed product can't leave a
@@ -330,8 +339,7 @@ async function main() {
   const partners = r.partnersPage()
   write(partners.route, page(template, partners.head, `<main>${partners.body}</main>`))
 
-  // Ruijie Reyee brand page and model pages (src/content/ruijieReyee.ts).
-  // Written after the ERP brands so an ERP "Ruijie" brand can't overwrite it.
+  // Ruijie Reyee model pages (src/content/ruijieReyee.ts).
   const ruijie = r.ruijiePages()
   for (const c of ruijie) write(c.route, page(template, c.head, `<main>${c.body}</main>`))
 
@@ -344,7 +352,7 @@ async function main() {
   if (deadFooter.length) throw new Error(`site footer links to pages that were not rendered: ${deadFooter.join(", ")}`)
 
   console.log(
-    `prerender: ${nProducts} products, ${nBrands} brands, 4 pages, ${countries.length} country pages, ${categories.length} category pages, partners, ${ruijie.length} Ruijie Reyee pages, ${models.length} model pages (data: ${cat.source}, ${cat.taken})`,
+    `prerender: ${nProducts} products, ${nBrands} ERP brands, ${brandLists.length} brand product lists, 4 pages, ${countries.length} country pages, ${categories.length} category pages, partners, ${ruijie.length} Ruijie Reyee pages, ${models.length} model pages (data: ${cat.source}, ${cat.taken})`,
   )
 }
 

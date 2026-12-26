@@ -18,10 +18,10 @@ const CHUNKS = {
   products: () => import("@/pages/AllProductsPage").then((m) => m.default),
   category: () => import("@/pages/CategoryPage").then((m) => m.default),
   partners: () => import("@/pages/PartnersPage").then((m) => m.default),
-  ruijie: () => import("@/pages/RuijieReyeePage").then((m) => m.default),
   reyeeModel: () => import("@/pages/RuijieReyeePage").then((m) => m.ReyeeProductPage),
   model: () => import("@/pages/ModelProductPage").then((m) => m.default),
   brand: () => import("@/pages/BrandProductsPage").then((m) => m.default),
+  brandShop: () => import("@/pages/BrandShopPage").then((m) => m.default),
   country: () => import("@/pages/CountryLandingPage").then((m) => m.default),
 } satisfies Record<string, () => Promise<ComponentType>>
 
@@ -55,10 +55,9 @@ export function routeChunkFor(pathname: string): ChunkName | null {
   if (first === "partners" && !second) return "partners"
   if (!second && COUNTRY_INDEX.some((c) => c.slug === first)) return "country"
   if (first === "brand" && second) {
-    if (second === "ruijie-reyee") return third ? "reyeeModel" : "ruijie"
     if (!third) return "brand"
-    // /brand/<id>/products only redirects (LegacyBrandRedirect).
-    return third === "products" ? null : "model"
+    if (third === "products") return "brandShop"
+    return second === "ruijie-reyee" ? "reyeeModel" : "model"
   }
   return null
 }

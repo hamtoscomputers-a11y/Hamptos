@@ -8,7 +8,8 @@ import {
   type CategoryProduct,
   type SubCategory,
 } from "@/content/categories"
-import { brandCategories, brandProducts, type BrandPage } from "@/content/brandPages"
+import { brandProducts, type BrandPage } from "@/content/brandPages"
+import type { BrandSection } from "@/content/brandSections"
 import { REYEE_LINKS, reyeeLinksInHub, reyeeLinksInSub, type ReyeeLink } from "@/content/ruijieReyeeIndex"
 import { MODEL_LINKS } from "@/content/modelIndex"
 import { MODEL_BRANDS, modelPath } from "@/content/models/types"
@@ -19,6 +20,8 @@ import type { ShopCardProduct } from "@/components/ShopCard"
 export interface ListItem extends ShopCardProduct {
   brand: string
   facets: ProductFacets
+  /** "hub/sub" categories the product is filed under. */
+  cats?: string[]
   /** Product types, for listings that offer them as a filter (brand pages, category hubs). */
   types?: string[]
 }
@@ -37,7 +40,7 @@ const modelItem = (m: (typeof MODEL_LINKS)[number], hubSlug: string) => ({
   href: modelPath(m),
   image: `/images/models/${m.brand}/${m.slug}.webp`,
   brand: MODEL_BRANDS[m.brand].name,
-  cats: m.subs.map((x) => `${hubSlug}/${x}`),
+  cats: m.subs.length ? m.subs.map((x) => `${hubSlug}/${x}`) : [hubSlug],
 })
 
 const reyeeItem = (m: ReyeeLink, hubSlug: string) => ({
@@ -45,7 +48,7 @@ const reyeeItem = (m: ReyeeLink, hubSlug: string) => ({
   href: `/brand/ruijie-reyee/${m.slug}`,
   image: m.image,
   brand: "Ruijie Reyee",
-  cats: (m.subs ?? []).map((x) => `${hubSlug}/${x}`),
+  cats: m.subs?.length ? m.subs.map((x) => `${hubSlug}/${x}`) : [hubSlug],
 })
 
 const withFacets = <T extends { name: string; cats: string[] }>(i: T) => ({ ...i, facets: productFacets(i.name, i.cats) })
@@ -76,9 +79,10 @@ export function categoryItems(hub: CategoryHub, sub: SubCategory | null): ListIt
 
 /** A brand's ERP products (newest first), then its models on static pages, each with its product types. */
 export function brandItems(brand: BrandPage): ListItem[] {
-  const models = MODEL_LINKS.filter((m) => m.brand === brand.slug).map((m) =>
-    modelItem(m, CATEGORY_HUBS.find((h) => h.name === m.hub || h.h1 === m.hub)?.slug ?? ""),
-  )
+  const models = [
+    ...MODEL_LINKS.filter((m) => m.brand === brand.slug).map((m) => modelItem(m, hubSlugOf(m.hub))),
+    ...(brand.slug === "ruijie-reyee" ? REYEE_LINKS.map((m) => reyeeItem(m, hubSlugOf(m.hub))) : []),
+  ]
   return [...brandProducts(brand).map(erpItem), ...models].map((i) => ({
     ...withFacets(i),
     brand: brand.name,
@@ -86,15 +90,19 @@ export function brandItems(brand: BrandPage): ListItem[] {
   }))
 }
 
-/** The brand's product types with a cover photo, most products first. Counts match the page's listing. */
-export const brandTypes = (brand: BrandPage) => {
-  const items = brandItems(brand)
-  return brandCategories(brand)
-    .map((c) => {
-      const own = items.filter((i) => i.types?.includes(c.sub.name))
-      return { name: c.sub.name, href: c.href, count: own.length, image: own.find((i) => i.image)?.image }
-    })
+/** One category section of a brand page: its products and the category pages they are on. */
+export function brandSection(items: ListItem[], section: BrandSection) {
+  const under = (i: ListItem, list: string[] = []) => list.some((c) => i.cats?.some((own) => own === c || own.startsWith(`${c}/`)))
+  const own = items.filter((i) => under(i, section.cats) && !under(i, section.except))
+  const types = CATEGORY_HUBS.flatMap((h) =>
+    h.subs.map((x) => {
+      const cat = `${h.slug}/${x.slug}`
+      return { name: x.name, href: `/category/${cat}`, count: own.filter((i) => i.cats?.includes(cat)).length }
+    }),
+  )
+    .filter((t) => t.count)
     .sort((a, b) => b.count - a.count)
+  return { section, items: own, types }
 }
 
 /** Listed products by slug, in the order asked for; unknown slugs are left out. */

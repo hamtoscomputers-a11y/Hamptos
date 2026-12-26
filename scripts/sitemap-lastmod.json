@@ -4,8 +4,8 @@
   "lastmod": "2026-12-20"
  },
  "https://hamtos.com/brand/d-link": {
-  "hash": "1e4b6e15970f7cf4389ea5e113fae60154dd1c497efcd0a2e5e0e234c917fd4b",
-  "lastmod": "2026-12-25"
+  "hash": "5cca4a078431dc0d9d989d4d4af49c5413c08252dde42c8028074c6eea80c2c0",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/d-link/dap-2680": {
   "hash": "e1eb062535c1de8b717754009f267315af19836200791c769c1801f883038342",
@@ -55,13 +55,21 @@
   "hash": "7ff2e6d28c609bd3a692cb9b975d23b53dd343277886484de2574b867d5b4425",
   "lastmod": "2026-12-16"
  },
+ "https://hamtos.com/brand/d-link/products": {
+  "hash": "6b5f7c09ccac3c0f7bfd67c5fdb62978babfaeb14ef154390112a59a36b7f034",
+  "lastmod": "2026-12-26"
+ },
  "https://hamtos.com/brand/dahua": {
-  "hash": "069c9eece1f1f2eac194e3e754747ed3aa138be7f77d9d07b6056e068037f787",
-  "lastmod": "2026-12-25"
+  "hash": "8df30cde338af55950ed524a2a51a04b95c7bb606a08c98ba4ec5afe86684c75",
+  "lastmod": "2026-12-26"
+ },
+ "https://hamtos.com/brand/dahua/products": {
+  "hash": "e03bc65aea4ab28e0d1f334a2ef96a153f84e113a4f2d7c47f1d6a61d705f527",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/grandstream": {
-  "hash": "5504602face88e718088c578dcd9f31b8266a8c4ba0eb0ed5910c11e8ef0474e",
-  "lastmod": "2026-12-25"
+  "hash": "ed257ce2f51f255847e13bb3c08f249227e7e083b8a911aff2375fe6b0712801",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/grandstream/dp720": {
   "hash": "ccb60f3fd69a584422998ce707c0ae76f2b5983a27ee522614ea8279e1985909",
@@ -139,6 +147,10 @@
   "hash": "10917c584528110ad1c073e6794ccb9cdffd600d9900e655aba3cdfce8ad8026",
   "lastmod": "2026-12-16"
  },
+ "https://hamtos.com/brand/grandstream/products": {
+  "hash": "07ccdc7e74b91b57b3d7491f26a23dc75d629d2e2ded9dc8462bbb4ae9506af4",
+  "lastmod": "2026-12-26"
+ },
  "https://hamtos.com/brand/grandstream/ucm6302a": {
   "hash": "cf0eaf3fbe53b5ea3e540f8fa09c1f47f64e064958e33f55423924bac143d7c2",
   "lastmod": "2026-12-16"
@@ -148,20 +160,36 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/hikvision": {
-  "hash": "2222dea8d108cdc00f32169cd95d272706c684f3f777c0205f26f27f982b942a",
-  "lastmod": "2026-12-25"
+  "hash": "1b50909a65e2b404f6d772c8b4de8066fa4e61cf1240280e4def4af7ecc2b907",
+  "lastmod": "2026-12-26"
+ },
+ "https://hamtos.com/brand/hikvision/products": {
+  "hash": "0e88cf12be01cee01ba146c5d1cbfaf7d19f7e6d01672a7e7ae9338ea98a575b",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/huawei": {
-  "hash": "eadae6f99e8e976b43d0270c67fb91a13572f1f2272393cd946a191106f7d8eb",
-  "lastmod": "2026-12-25"
+  "hash": "7f76c287b3d9a79bbee2eaeb6507fafb44247fee826ead295fec6e2b0971ae1a",
+  "lastmod": "2026-12-26"
+ },
+ "https://hamtos.com/brand/huawei/products": {
+  "hash": "e0944f465e7a58dd40ff2b6d1c00cc51e81b5fa78aa16ded329d206d99db287e",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/mikrotik": {
-  "hash": "bda75e979f31b61de3b3feab34c9200f261d2106e9758450b802b48aacd6324c",
-  "lastmod": "2026-12-25"
+  "hash": "bce8e00d5fb74479ddd79e7f7afacf5d017101dbec9c2476e71fbc7c5ac8cf10",
+  "lastmod": "2026-12-26"
+ },
+ "https://hamtos.com/brand/mikrotik/products": {
+  "hash": "d590dde0d26744f727ce82b29e479affc6288c5415990c409ebbea042623cb12",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/ruijie-reyee": {
-  "hash": "126e80adf5fe8344ddecd5aba0bea7935171a0f61df6cab2398d545575087467",
-  "lastmod": "2026-12-25"
+  "hash": "59bed271365dfc6398ee5d178c880898db9337402dac8d34cf01e9f86a2e67e6",
+  "lastmod": "2026-12-26"
+ },
+ "https://hamtos.com/brand/ruijie-reyee/products": {
+  "hash": "3808c7bf68e9c5b32f1b3c3fa666d99ef02756c7d6b573f72f9324234374da18",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/ruijie-reyee/rg-airmetro460g": {
   "hash": "228d100bd88e1446b0e1c0c6fa81f4bf25ecea28d050fc12644d25ee67757c90",
@@ -284,8 +312,8 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/brand/tp-link": {
-  "hash": "1518b427ed05f80cf37d910bbc63ff50a7843b5b81d07a47b8b5c2ffa6d440c3",
-  "lastmod": "2026-12-25"
+  "hash": "95962d890b69531e95de62589d36c3da02ca3772b79134a4cc5c9e70be177acf",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/tp-link/ap7650": {
   "hash": "d62a83de178f8743477f74876c3ad3feb8e4d1c4a938d2d7c0436aa918e312eb",
@@ -1542,6 +1570,10 @@
  "https://hamtos.com/brand/tp-link/poe5460x": {
   "hash": "64902e8b7b399492ffa136ec6874ebc75c7c753d1e63eb0aa1d53ddfec7ee9fc",
   "lastmod": "2026-12-25"
+ },
+ "https://hamtos.com/brand/tp-link/products": {
+  "hash": "f2b4a3a3dc503a2a26082a1e204690b859c940274bfd036038f5ecdb516936b6",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/tp-link/psm500-ac": {
   "hash": "e5f8e8dec1c5e605f98ba9c6e357bf537db702225c700356a0cc0390f341765a",
@@ -3072,8 +3104,8 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/brand/ubiquiti": {
-  "hash": "c746b0534435505f0715a6a4060e4f70aac21ebaf6956567d111373111cfde4b",
-  "lastmod": "2026-12-25"
+  "hash": "7a8cb3813787e2cab4437264e0d96a3cfd654712a95b4a43bea5d19c7b16fd9b",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/ubiquiti/lbe-5ac-gen2": {
   "hash": "1dc0ed85f2862cdf294c881b71e09385a78c0ddab7fe6abf6db4c158b3bf8949",
@@ -3086,6 +3118,10 @@
  "https://hamtos.com/brand/ubiquiti/pbe-5ac-gen2": {
   "hash": "8fcbd15ed2a1d9bb0b25262a1de721958c2d7d8ed4ca3bd50746960a2786a52c",
   "lastmod": "2026-12-17"
+ },
+ "https://hamtos.com/brand/ubiquiti/products": {
+  "hash": "a6391545568edc4908012ca9fa382a8b5ae8100751e99ed8c4ce39a613c5787c",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/brand/ubiquiti/u-poe-plus": {
   "hash": "03df88762aadc19b9e895be3c81a598f07b1a181314d506bb3b70610a94a7c11",
@@ -3260,8 +3296,8 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/wireless": {
-  "hash": "57ac4a99d2afab78bc40c2635c6e1e00ebc4b04b9b241d1eae34c12a83f4466f",
-  "lastmod": "2026-12-25"
+  "hash": "491bd0ed2ca7c48727ca543222ea387c843c721f03fb918ebe835b6510d09ba2",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/category/wireless/access-points": {
   "hash": "7782011b70482326768e4bc5046efebc90bd933b483d6c4bd2db67093ca899c6",
@@ -3284,8 +3320,8 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/wireless/wireless-bridges": {
-  "hash": "ee0c0a290f043248249573ba86e2976e4129744f3ab41f374764851c62c4e41c",
-  "lastmod": "2026-12-25"
+  "hash": "558e206b958cf2ca5c8ae8d637267b7493300229402d033dc79844cd44b24eaa",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/ethiopia": {
   "hash": "af66cbd4d39fb1aa676972707c3faea36fe9eac8d6e56abe2ff4183f37e4c7ef",
