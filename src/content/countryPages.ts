@@ -318,7 +318,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     slug: "nigeria",
     country: "Nigeria",
     code: "NG",
-    metaTitle: "Network Equipment Supplier in Nigeria | Omada, Grandstream",
+    metaTitle: "Buy Network Equipment in Nigeria | Omada, Grandstream",
     metaDescription:
       "Buy TP-Link Omada switches, Grandstream IP phones, D-Link and UniFi in Nigeria. Prices by quotation, delivery in 2–6 business days.",
     h1: "Network Equipment Supplier for Nigeria",
