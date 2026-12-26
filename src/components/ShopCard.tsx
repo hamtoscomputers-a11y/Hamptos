@@ -101,7 +101,7 @@ export const ShopRow = ({ product }: { product: ShopCardProduct }) => {
   return (
     <article className="group relative flex gap-4 overflow-hidden rounded-xl bg-card p-3 ring-1 ring-line transition hover:ring-brand-300 sm:p-4">
       <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-white p-2 sm:h-32 sm:w-36">
-        <img src={product.image || "/placeholder.svg"} alt="" loading="lazy" width={144} height={128} className="max-h-full max-w-full object-contain" />
+        <img src={product.image || "/placeholder.svg"} alt={product.image ? name : ""} loading="lazy" width={144} height={128} className="max-h-full max-w-full object-contain" />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="min-w-0">

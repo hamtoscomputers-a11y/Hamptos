@@ -3288,23 +3288,23 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/ethiopia": {
-  "hash": "af66cbd4d39fb1aa676972707c3faea36fe9eac8d6e56abe2ff4183f37e4c7ef",
-  "lastmod": "2026-12-25"
+  "hash": "9120410fe72a024a5f10d246488fec4324bcc15aa29fa83cd45a02a4787f41a6",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/get-quote": {
   "hash": "f073fcf52f23e1b722b2f8797f51e4ed9d4daec4fd98b18481c431e1d7c038aa",
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/ghana": {
-  "hash": "f2b80dc514010773d23fd2b638e1c3457776aa6964f6770e784f381600f6ebf2",
-  "lastmod": "2026-12-25"
+  "hash": "3afe55cb06559f1d8e85bc035905c6eb1565225a5ec7e3e088970f19b6830829",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/kenya": {
-  "hash": "77aee6e5cf525fd0bb26c25b0757305d7bf4fac61cedbcb962d5af578ba54f7c",
-  "lastmod": "2026-12-25"
+  "hash": "7cafe623705367db5c3959d594acf32f4fd7b43d723b5105f572d4bf35ff44db",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/nigeria": {
-  "hash": "6a5c890c65e989ae97d7e31e9edc0a089669335ed9bf736050b8f69dde751aed",
+  "hash": "e98dfbe5c5e3928200a35b14f50d82d3c3981e535bcc0d129e1b34ff2c5904ba",
   "lastmod": "2026-12-26"
  },
  "https://hamtos.com/partners": {
@@ -3696,8 +3696,8 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/grandstream-gwn7813p-enterprise-layer-3-managed-network-switch": {
-  "hash": "c90410aa68339d628c8deaa56d228cfc1fc29a0a3ddb66ff94528fca5e312289",
-  "lastmod": "2026-12-17"
+  "hash": "9ded3e245beba5e76a782cc20d3fcafd5744c092676c80d64f32defb47836251",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/product/grandstream-gwn7816p-enterprise-grade-layer-3-managed-network-switch": {
   "hash": "8f22c1d4bb4218c7d5310838e99373a2e505b7c059672779e0c68caed21dd568",
@@ -4056,8 +4056,8 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/huawei-s310s-8p4jx-gigabit-poe-switch-2x-25g-sfp-2x-sfp-ports": {
-  "hash": "77a6f271dba61bbd82bb3a2a46c5892e77dbda3952865310a0cc0712aee10431",
-  "lastmod": "2026-12-24"
+  "hash": "461ed21ae5e4158a66e7eb3dedfdfbf83e4cd66ba53d6239a26fbb4c806220c8",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/product/huawei-s380-s8p2t-multi-service-gateway-98012180": {
   "hash": "b334849ef5c64e469bfc76d4b62b88487bf24d34e8b3e8c19e957bedc90caeb2",
@@ -4084,8 +4084,8 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/product/huawei-s620-24t16x8y2cz-ekitengine-10ge-hybrid-optical-electrical-core-switch-98012536": {
-  "hash": "d64306b9dedc65c9575962e5997d4d21d048c3b33cea3242c7f205cc2135c23f",
-  "lastmod": "2026-12-24"
+  "hash": "936f896fa299f2fd15a09e3992cec07fe32dab3398f1bb7c58cb9428b78ee023",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/product/huawei-usg6000e-s-ekitengine-switch-88039ebf": {
   "hash": "759d2add96ea469ffba35c5da970d7f447d914b1943436223fd66012ae1893ea",
@@ -4436,8 +4436,8 @@
   "lastmod": "2026-12-16"
  },
  "https://hamtos.com/product/tplink-ls106p-6-port-10100-mbps-desktop-switch-with-4-port-poe": {
-  "hash": "af60c1aeac8275a536ace6d276e37b951bbcdabe13272c87028f6f09715a8e86",
-  "lastmod": "2026-12-24"
+  "hash": "eebdaadc86a7222bb970615e81b8e31d0880154504a6aa9ad614c06175ad8890",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/product/tplink-ls108g-desktop-8-port-gigabit-unmanaged-switch": {
   "hash": "1b1243b5fbe24dfa172c63ed5f504c9477b2513c3f02f833d2f2bcd2733087e2",
@@ -4448,8 +4448,8 @@
   "lastmod": "2026-12-17"
  },
  "https://hamtos.com/product/tplink-ls110p-10-port-10100-mbps-desktop-switch-with-8-port-poe": {
-  "hash": "6bcc350f832342cbdd5bbabb1b5c905f6aeac6f2bd724c35f675b74ffd428900",
-  "lastmod": "2026-12-17"
+  "hash": "0ba94d8acf8d7132ca0734af8d3bec9eddd96d93f7f9e313fd0a84e03577e90e",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/product/tplink-ls1210p-8-port-10100mbps-2-port-gigabit-desktop-switch-with-8-port-poe": {
   "hash": "5b12c1e6952f8272f1943d9b54e6f99c2ee9917ae29b7cfdfe9c2a96e3ea3005",
@@ -5016,15 +5016,15 @@
   "lastmod": "2026-12-24"
  },
  "https://hamtos.com/tanzania": {
-  "hash": "73be79736cbc0ccaca351a338e0d6d50ebfb487ee8b60f3ae7615692d560410c",
-  "lastmod": "2026-12-25"
+  "hash": "7648aab465e36c9a1806ab857f610ca0946425a1b5f027bf0c55c514d1264d69",
+  "lastmod": "2026-12-26"
  },
  "https://hamtos.com/terms-and-conditions": {
   "hash": "e9f759490308caaa84d5616530412f0c4ecab814da7ae89427bcd3a6d6dc3d72",
   "lastmod": "2026-12-14"
  },
  "https://hamtos.com/uganda": {
-  "hash": "946970d8cdcb80a20525200dc2ecc782376e29f52645305961ad6b5b4c9c1617",
-  "lastmod": "2026-12-25"
+  "hash": "9eeeba3902150807bb67ef4fbf4a9e1c4065da76232d584e097476f453e561ca",
+  "lastmod": "2026-12-26"
  }
 }
