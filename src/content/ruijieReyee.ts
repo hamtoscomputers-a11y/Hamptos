@@ -1,8 +1,8 @@
 import { quoteHref } from "@/lib/quote"
 
 /**
- * Ruijie Reyee brand page (/brand/ruijie-reyee) and its 30 model pages
- * (/brand/ruijie-reyee/<model>). Ruijie has no products in the ERP, so this
+ * The 30 Ruijie Reyee model pages (/brand/ruijie-reyee/<model>). The brand
+ * page's copy is in brandPages.ts and brandSections.ts. Ruijie has no products in the ERP, so this
  * range is static content, supplied on quotation only.
  *
  * Source: the Ruijie Reyee product list Ikshama uploaded on 14 Dec 2026, with
@@ -61,98 +61,6 @@ export const reyeePath = (p: Pick<ReyeeProduct, "slug">) =>
   `${RUIJIE_PATH}/${p.slug}`;
 export const reyeeQuoteHref = (what: string) =>
   quoteHref("ruijie-reyee", what);
-
-export const RUIJIE_BRAND = {
-  metaTitle: "Ruijie Reyee Access Points, PoE Switches & Routers | HamtoS",
-  metaDescription:
-    "Ruijie Reyee Wi-Fi 6 and Wi-Fi 7 access points, cloud PoE switches, routers and wireless bridges. Ask HamtoS for a quotation for your project.",
-  h1: "Ruijie Reyee networking equipment",
-  lines:
-    "Reyee access points, PoE switches, cloud routers and wireless bridges",
-  intro: [
-    "Reyee is Ruijie Networks' range for small and mid-sized networks: ceiling and outdoor access points, PoE switches built for CCTV, cloud-managed routers and point-to-point wireless links. Everything in the range is set up and monitored from the Ruijie Cloud app, and Ruijie does not charge for that cloud management.",
-    "HamtoS is an authorized Ruijie partner. We supply Reyee equipment to installers, IT teams and resellers in Kenya, Nigeria, Ghana, Ethiopia, Tanzania and Uganda. Send us your list of models and quantities and we'll come back with a quotation. Bulk and project orders get project pricing.",
-  ],
-  sections: [
-    {
-      id: "access-points",
-      title: "Reyee access points",
-      groups: [
-        "Indoor access points",
-        "Wall plate access points",
-        "Outdoor access points",
-      ],
-      category: {
-        label: "All access points",
-        href: "/category/wireless/access-points",
-      },
-      text: [
-        "The RAP2200(E) and RAP2200(F) are dual-band Wi-Fi 5 ceiling units for offices and small hotels. For new installs, most people now pick Wi-Fi 6: the RAP2260(G) (AX1800) for classrooms and offices, the RAP2266 (AX3000) where you need up to 512 clients per AP, and the RAP2260(H) (AX6000, dual 2.5G ports) for halls and lecture theatres. The RAP72Pro brings Wi-Fi 7 (BE5000) to a ceiling AP. Hotel rooms and dorms suit the RAP1200(F), which mounts on a standard wall junction box.",
-        "Outdoors, the RAP62-OD (AX3000, IP65) and RAP72Pro-OD (Wi-Fi 7, IP65) mount on a wall or pole. The RAP6262(G) and RAP6260(H) are IP68 omni units for campuses, resorts and car parks.",
-      ],
-    },
-    {
-      id: "poe-switches",
-      title: "PoE switches for CCTV and Wi-Fi",
-      groups: ["PoE switches", "Unmanaged switches"],
-      category: {
-        label: "All PoE switches",
-        href: "/category/network-switches/poe-switches",
-      },
-      text: [
-        "Reyee's smart PoE switches (RG-ES205GC-P up to RG-ES228GS-P) spot IP cameras and NVRs on their ports, raise an alarm when a camera drops offline, and let you reboot a single port from your phone. Extend mode pushes data and power up to 250 m on a port, at 10 Mbps. The ES110GS-P-L and ES118GS-P-L are unmanaged options with 8 and 16 PoE+ ports. For a desk with no PoE, there's the ES05G-L 5-port Gigabit switch.",
-      ],
-    },
-    {
-      id: "routers",
-      title: "Cloud-managed routers",
-      groups: ["Cloud routers"],
-      category: {
-        label: "All routers",
-        href: "/category/routers-firewalls/routers",
-      },
-      text: [
-        "The EG105G-V3 is a 5-port Gigabit router for up to 100 users. Its PoE twin, the EG105G-P-V3, powers 4 devices. The EG210G-P-V3 has 10 ports, 8 with PoE, and is rated for 200 users. For bigger offices, the EG305GH-P-E handles 350 users and 64 VPN tunnels, and the EG406XS adds 2.5G ports, a 10G SFP+ port and 400 users.",
-      ],
-    },
-    {
-      id: "wireless-bridges",
-      title: "Wireless bridges and PoE injector",
-      groups: ["Wireless bridges", "PoE injectors"],
-      category: { label: "All wireless products", href: "/category/wireless" },
-      text: [
-        "The AirMetro460G is a 5 GHz CPE with a 23 dBi antenna, rated for point-to-point links up to 15 km. The AirMetro550G-B base station serves up to 32 CPEs. For a camera on a gate or lift shaft, the EST310 V2 kit comes as a pre-paired pair and covers about 1 km. The RG-POE-AF15 is a passive 52 V injector for powering a single Reyee device where the switch has no PoE.",
-      ],
-    },
-  ],
-  cta: "Need a Reyee bill of materials checked? Send the floor plan or the camera count and we'll suggest models and quote for the full list.",
-  faq: [
-    {
-      q: "Is Ruijie the same as Reyee?",
-      a: "Reyee is a product line made by Ruijie Networks, aimed at small and mid-sized networks. Model numbers for both start with RG-. Reyee gear is set up through the Ruijie Cloud app.",
-    },
-    {
-      q: "Does Ruijie Cloud cost anything?",
-      a: "Ruijie lists cloud management for Reyee products as free. You create an account in the Ruijie Cloud or Reyee app and add devices to it.",
-    },
-    {
-      q: "Can I mix Reyee access points with a switch from another brand?",
-      a: "Yes. Reyee APs run on any standard PoE/PoE+ switch or their own power adapter. The CCTV tools such as camera detection and port reboot only work on Reyee switches.",
-    },
-    {
-      q: "Which Reyee access point should I pick for an office?",
-      a: "For 20 to 60 users per room, the RG-RAP2260(G) covers most offices. Rooms that fill with more devices suit the RG-RAP2266, and halls or lecture theatres suit the RG-RAP2260(H). Send us the floor plan and user count and we will suggest models.",
-    },
-    {
-      q: "Do you sell in bulk?",
-      a: "Yes. HamtoS quotes per project, and larger quantities get project pricing. Send your model list with quantities through the quotation form.",
-    },
-    {
-      q: "What warranty comes with Reyee products?",
-      a: "Ruijie states a 3-year warranty on its Reyee switches and on the EG105G-V3, EG105G-P-V3 and EG210G-P-V3 routers. For other models, we confirm the warranty on your quotation.",
-    },
-  ],
-};
 
 /**
  * Buying sections shared by every model page. Quotation-only: no price is

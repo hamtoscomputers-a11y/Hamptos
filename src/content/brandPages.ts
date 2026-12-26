@@ -1,7 +1,8 @@
 /**
- * Brand store pages (/brand/<slug>): a short brand introduction, the
- * authorized-seller line, the brand's products grouped by category (newest
- * first), and one buying note per African market linking that country's page.
+ * Brand store pages (/brand/<slug>): the brand and its product lines, one
+ * section per product category (brandSections.ts), calls to action, and one
+ * buying note per African market linking that country's page. The product list
+ * itself is on /brand/<slug>/products.
  *
  * Facts used, and only these (confirmed by Ikshama, 8–9 Dec 2026):
  *  - HamtoS Computers is based in Dubai and is an authorized partner and
@@ -20,11 +21,14 @@ import type { PriceNote } from "@/content/priceNote"
 import { COUNTRY_BRAND_NOTES, countryRangePath } from "@/content/countryBrandNotes"
 import { COUNTRY_INDEX } from "@/content/countryIndex"
 import { MODEL_LINKS } from "@/content/modelIndex"
+import { BRAND_DETAILS, type BrandDetails } from "@/content/brandSections"
+import { REYEE_LINKS } from "@/content/ruijieReyeeIndex"
 import { BRAND_SLUGS } from "@/lib/brands"
 
 export interface BrandPage {
   slug: string
-  brandId: number
+  /** ERP brand id; null for a brand whose products are all on static pages. */
+  brandId: number | null
   name: string
   /** Product lines HamtoS lists, for the hero. */
   lines: string
@@ -35,6 +39,11 @@ export interface BrandPage {
   intro: string[]
   /** Optional block for price and supplier searches. */
   priceNote?: PriceNote
+  /** Logo under public/, cropped to the mark. */
+  logo?: { src: string; width: number; height: number }
+  /** Questions that replace the standard ones. */
+  faqs?: BrandFaq[]
+  details: BrandDetails
 }
 
 interface BrandSeed {
@@ -271,7 +280,19 @@ function brandMetaDescription(name: string, range: string): string {
   return `Authorized ${name} seller: ${range}. Delivery to the UAE and Africa.`
 }
 
-export const BRAND_PAGES: BrandPage[] = SEEDS.map((s) => ({
+/** Width and height of public/images/brands/<slug>.webp. */
+const LOGOS: Record<string, [number, number]> = {
+  "tp-link": [364, 138],
+  ubiquiti: [134, 165],
+  mikrotik: [290, 50],
+  huawei: [315, 320],
+  "d-link": [278, 85],
+  grandstream: [145, 66],
+  hikvision: [195, 25],
+  dahua: [480, 143],
+}
+
+const ERP_BRAND_PAGES: BrandPage[] = SEEDS.map((s) => ({
   slug: BRAND_SLUGS[String(s.brandId)],
   brandId: s.brandId,
   name: s.name,
@@ -281,12 +302,79 @@ export const BRAND_PAGES: BrandPage[] = SEEDS.map((s) => ({
   metaDescription: s.metaDescription ?? brandMetaDescription(s.name, s.range),
   intro: s.intro,
   priceNote: s.priceNote,
-}))
+  details: BRAND_DETAILS[BRAND_SLUGS[String(s.brandId)]],
+})).map((b) => {
+  const [width, height] = LOGOS[b.slug]
+  return { ...b, logo: { src: `/images/brands/${b.slug}.webp`, width, height } }
+})
+
+/** Ruijie has no products in the ERP; its model pages are static (ruijieReyee.ts). */
+const RUIJIE_PAGE: BrandPage = {
+  slug: "ruijie-reyee",
+  brandId: null,
+  name: "Ruijie Reyee",
+  lines: "Reyee access points, PoE switches, cloud routers and wireless bridges",
+  noun: "networking equipment",
+  metaTitle: "Ruijie Reyee Access Points, PoE Switches & Routers | HamtoS",
+  metaDescription:
+    "Ruijie Reyee Wi-Fi 6 and Wi-Fi 7 access points, cloud PoE switches, routers and wireless bridges. Ask HamtoS for a quotation for your project.",
+  intro: [
+    "Reyee is Ruijie Networks' range for small and mid-sized networks: ceiling and outdoor access points, PoE switches built for CCTV, cloud-managed routers and point-to-point wireless links. Everything in the range is set up and monitored from the Ruijie Cloud app, and Ruijie does not charge for that cloud management.",
+    "HamtoS is an authorized Ruijie partner. We supply Reyee equipment to installers, IT teams and resellers in Kenya, Nigeria, Ghana, Ethiopia, Tanzania and Uganda. Send us your list of models and quantities and we'll come back with a quotation. Bulk and project orders get project pricing.",
+  ],
+  faqs: [
+    {
+      q: "Is Ruijie the same as Reyee?",
+      a: "Reyee is a product line made by Ruijie Networks, aimed at small and mid-sized networks. Model numbers for both start with RG-. Reyee gear is set up through the Ruijie Cloud app.",
+    },
+    {
+      q: "Does Ruijie Cloud cost anything?",
+      a: "Ruijie lists cloud management for Reyee products as free. You create an account in the Ruijie Cloud or Reyee app and add devices to it.",
+    },
+    {
+      q: "Can I mix Reyee access points with a switch from another brand?",
+      a: "Yes. Reyee APs run on any standard PoE/PoE+ switch or their own power adapter. The CCTV tools such as camera detection and port reboot only work on Reyee switches.",
+    },
+    {
+      q: "Which Reyee access point should I pick for an office?",
+      a: "For 20 to 60 users per room, the RG-RAP2260(G) covers most offices. Rooms that fill with more devices suit the RG-RAP2266, and halls or lecture theatres suit the RG-RAP2260(H). Send us the floor plan and user count and we will suggest models.",
+    },
+    {
+      q: "Do you sell in bulk?",
+      a: "Yes. HamtoS quotes per project, and larger quantities get project pricing. Send your model list with quantities through the quotation form.",
+    },
+    {
+      q: "What warranty comes with Reyee products?",
+      a: "Ruijie states a 3-year warranty on its Reyee switches and on the EG105G-V3, EG105G-P-V3 and EG210G-P-V3 routers. For other models, we confirm the warranty on your quotation.",
+    },
+  ],
+  details: BRAND_DETAILS["ruijie-reyee"],
+}
+
+export const BRAND_PAGES: BrandPage[] = [...ERP_BRAND_PAGES, RUIJIE_PAGE]
+
+export const brandShopPath = (brand: Pick<BrandPage, "slug">) => `/brand/${brand.slug}/products`
+
+/** Title and description of /brand/<slug>/products, kept apart from the brand page's buying terms. */
+export function brandShopMeta(brand: BrandPage) {
+  const names = brand.details.sections.map((s) => s.short)
+  let list = names[0]
+  for (const n of names.slice(1)) {
+    const longer = `${list}, ${n}`
+    if (longer.length > 70) break
+    list = longer
+  }
+  return {
+    h1: `All ${brand.name} products`,
+    title: `All ${brand.name} Products and Models | HamtoS`,
+    description: `Every ${brand.name} model HamtoS lists: ${list}. Filter by type or ports and ask for a quotation.`,
+  }
+}
 
 export const findBrandPage = (slug: string | undefined) => BRAND_PAGES.find((b) => b.slug === slug)
 
 export const brandProducts = (brand: BrandPage): CategoryProduct[] =>
-  CATEGORY_PRODUCTS.filter((p) => p.brandId === brand.brandId).sort((a, b) => b.id - a.id)
+  brand.brandId === null ? [] : CATEGORY_PRODUCTS.filter((p) => p.brandId === brand.brandId).sort((a, b) => b.id - a.id)
 
 export interface BrandCategory {
   hub: CategoryHub
@@ -300,13 +388,13 @@ export interface BrandCategory {
 /** The brand's categories, most products first, each with its products newest first. */
 export function brandCategories(brand: BrandPage): BrandCategory[] {
   const items = brandProducts(brand)
-  const models = MODEL_LINKS.filter((m) => m.brand === brand.slug)
+  const models: { hub: string; subs?: string[] }[] = brand.slug === "ruijie-reyee" ? REYEE_LINKS : MODEL_LINKS.filter((m) => m.brand === brand.slug)
   const out: BrandCategory[] = []
   for (const hub of CATEGORY_HUBS) {
     for (const sub of hub.subs) {
       const key = `${hub.slug}/${sub.slug}`
       const products = items.filter((p) => p.cats.includes(key))
-      const count = products.length + models.filter((m) => (m.hub === hub.name || m.hub === hub.h1) && m.subs.includes(sub.slug)).length
+      const count = products.length + models.filter((m) => (m.hub === hub.name || m.hub === hub.h1) && m.subs?.includes(sub.slug)).length
       if (count) out.push({ hub, sub, href: subPath(hub, sub), products, count })
     }
   }
@@ -356,7 +444,7 @@ export interface BrandFaq {
   a: string
 }
 
-export const brandFaqs = (brand: BrandPage): BrandFaq[] => [
+export const brandFaqs = (brand: BrandPage): BrandFaq[] => brand.faqs ?? [
   {
     q: `Is HamtoS an authorized ${brand.name} seller?`,
     a: `Yes. HamtoS Computers is an authorized ${brand.name} partner and sells genuine ${brand.name} products from Dubai to customers in the UAE and Africa.`,

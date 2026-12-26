@@ -8,8 +8,6 @@ import ProductGrid from "@/components/ProductGrid"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft } from "lucide-react"
 import { useMemo } from "react"
-import { useWebsiteBrands } from "@/api/hooks/useProducts"
-import { readBrands } from "@/components/home/storefront/types"
 import { findBrandPage, type BrandPage } from "@/content/brandPages"
 import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
 
@@ -162,10 +160,7 @@ const ApiBrandPage = () => {
 }
 
 /** Brand store page for the brands in src/content/brandPages.ts. */
-const BrandStore = ({ page }: { page: BrandPage }) => {
-  const { data } = useWebsiteBrands()
-  const logo = readBrands(data).find((b) => String(b.id) === String(page.brandId))?.image
-  return (
+const BrandStore = ({ page }: { page: BrandPage }) => (
     <>
       <Seo
         title={page.metaTitle}
@@ -173,10 +168,9 @@ const BrandStore = ({ page }: { page: BrandPage }) => {
         canonical={`${SITE_URL}/brand/${page.slug}`}
         jsonLd={brandJsonLd(page)}
       />
-      <BrandBody brand={page} logo={logo} />
+      <BrandBody brand={page} />
     </>
-  )
-}
+)
 
 const BrandProductsPage = () => {
   const { brandId } = useParams<{ brandId: string }>()

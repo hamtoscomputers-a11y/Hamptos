@@ -7,7 +7,6 @@ import Index from "./pages/Index";
 import ProductDetail from "./pages/ProductDetail";
 import MainLayout from './layout/MainLayout';
 import QuoteRequest from "@/pages/QuoteRequest";
-import LegacyBrandRedirect from './pages/LegacyBrandRedirect';
 import TermsAndConditions from './pages/TermsAndConditions';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import ReturnsAndRefundPolicy from './pages/ReturnsAndRefundPolicy';
@@ -23,9 +22,9 @@ import { queryClient } from '@/lib/queryClient';
 // waits for the chunk on a direct visit, so prerendered text stays on screen.
 const CategoryPage = lazyPage('category');
 const PartnersPage = lazyPage('partners');
-const RuijieBrandPage = lazyPage('ruijie');
 const ModelProductPage = lazyPage('model');
 const BrandProductsPage = lazyPage('brand');
+const BrandShopPage = lazyPage('brandShop');
 const ReyeeProductPage = lazyPage('reyeeModel');
 const CountryLandingPage = lazyPage('country');
 // Core Web Vitals: routes that are not prerendered landing pages (the
@@ -69,11 +68,10 @@ const App = () => (
               <Route path="/order-confirmation" element={<Navigate to="/get-quote" replace />} />
               <Route path="/product/:slug" element={<ProductDetail />} />
               <Route path="products" element={<AllProductsPage />} />
-              <Route path="/brand/ruijie-reyee" element={<RuijieBrandPage />} />
+              <Route path="/brand/:brandId/products" element={<BrandShopPage />} />
               <Route path="/brand/ruijie-reyee/:model" element={<ReyeeProductPage />} />
               <Route path="/brand/:brandId" element={<BrandProductsPage />} />
               <Route path="/brand/:brandId/:model" element={<ModelProductPage />} />
-              <Route path="/brand/:brandId/products" element={<LegacyBrandRedirect />} />
               <Route path="/get-quote" element={<><Seo title="Request a Quote | Hamtos Computers" description="Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai. Bulk order pricing, with delivery to the UAE and Africa." /><QuoteRequest /></>} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />

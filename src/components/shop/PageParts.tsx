@@ -2,7 +2,20 @@ import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
 import { BadgeCheck, ChevronDown, FileText, Truck } from "lucide-react"
 
-const ACTION = "text-[15px] font-semibold transition-colors"
+const ACTION = "text-[15px] font-semibold transition-colors inline-flex h-11 items-center"
+const SOLID = `${ACTION} gap-2 rounded-lg bg-white px-4 text-[#004672] hover:bg-white/90 sm:px-5`
+const OUTLINE = `${ACTION} rounded-lg px-4 text-white ring-1 ring-inset ring-white/45 hover:bg-white/10 sm:px-5`
+
+const MoreButton = ({ label, href, look }: { label: string; href: string; look: string }) =>
+  href.startsWith("/") ? (
+    <Link to={href} className={look}>
+      {label}
+    </Link>
+  ) : (
+    <a href={href} className={look}>
+      {label}
+    </a>
+  )
 
 /** Navy page header: breadcrumb, H1, intro, a quote button and one more link. */
 export const PageBanner = ({
@@ -11,6 +24,7 @@ export const PageBanner = ({
   children,
   quote,
   more,
+  moreFirst = false,
   aside,
 }: {
   /** Trail before the current page, then the page itself without a link. */
@@ -18,7 +32,10 @@ export const PageBanner = ({
   title: string
   children: ReactNode
   quote: string
+  /** The other button: a jump down the page, or a path of its own. */
   more: { label: string; href: string }
+  /** Puts the other button first and in white. */
+  moreFirst?: boolean
   aside?: ReactNode
 }) => (
   <section className="brand-surface">
@@ -41,13 +58,12 @@ export const PageBanner = ({
         <h1 className="mt-3 text-[28px] font-bold leading-[1.15] text-white md:text-[38px]">{title}</h1>
         <div className="mt-3 max-w-[68ch] space-y-2 text-[15px] leading-[1.65] text-white/85">{children}</div>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link to={quote} className={`${ACTION} inline-flex h-11 items-center gap-2 rounded-lg bg-white px-4 text-[#004672] hover:bg-white/90 sm:px-5`}>
+          {moreFirst && <MoreButton {...more} look={SOLID} />}
+          <Link to={quote} className={moreFirst ? `${OUTLINE} gap-2` : SOLID}>
             <FileText size={17} aria-hidden />
             Ask for quotation
           </Link>
-          <a href={more.href} className={`${ACTION} inline-flex h-11 items-center rounded-lg px-4 text-white ring-1 ring-inset ring-white/45 hover:bg-white/10 sm:px-5`}>
-            {more.label}
-          </a>
+          {!moreFirst && <MoreButton {...more} look={OUTLINE} />}
         </div>
       </div>
       {aside && <div className="hidden shrink-0 lg:block">{aside}</div>}
@@ -105,6 +121,21 @@ export const FaqList = ({ items }: { items: { q: string; a: string }[] }) => (
       </details>
     ))}
   </div>
+)
+
+/** A photo tile that jumps to a category further down the page. */
+export const CategoryTile = ({ href, image, name, count }: { href: string; image?: string; name: string; count: number }) => (
+  <a href={href} className="group flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-line transition hover:ring-brand-300">
+    <span className="relative block h-[110px] bg-white sm:h-[140px]">
+      {image && <img src={image} alt="" width={160} height={120} loading="lazy" className="absolute inset-0 h-full w-full object-contain p-3" />}
+    </span>
+    <span className="flex-1 border-t border-line px-3 py-3">
+      <span className="block text-[14.5px] font-semibold leading-snug text-ink first-letter:uppercase group-hover:text-link">{name}</span>
+      <span className="tabular mt-0.5 block text-[13px] text-ink-grey">
+        {count} {count === 1 ? "product" : "products"}
+      </span>
+    </span>
+  </a>
 )
 
 /** A photo tile with a name and one line under it. */
