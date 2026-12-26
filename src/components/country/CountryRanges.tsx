@@ -18,7 +18,7 @@ const Model = ({ id, use }: { id: ModelKey; use: string }) => {
   return (
     <li className="group relative flex gap-3.5 rounded-xl bg-card p-3 ring-1 ring-line transition hover:ring-brand-300 sm:gap-4 sm:p-4">
       <span className="flex h-[84px] w-[84px] shrink-0 items-center justify-center rounded-lg bg-white p-1.5 sm:h-[104px] sm:w-[104px]">
-        <img src={item.image || "/placeholder.svg"} alt="" width={104} height={104} loading="lazy" className="h-full w-full object-contain" />
+        <img src={item.image || "/placeholder.svg"} alt={item.image ? name : ""} width={104} height={104} loading="lazy" className="h-full w-full object-contain" />
       </span>
       <div className="flex min-w-0 flex-1 flex-col">
         <h3 className="text-[15.5px] font-semibold leading-snug text-ink">

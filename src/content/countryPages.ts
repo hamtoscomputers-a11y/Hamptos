@@ -119,7 +119,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     code: "KE",
     metaTitle: "Network Equipment Supplier in Kenya | UniFi, PoE Switches",
     metaDescription:
-      "Buy UniFi, TP-Link Omada, Ruijie Reyee and Grandstream in Kenya. Access point, router and PoE switch prices by quotation, delivery in 2–6 business days.",
+      "Buy UniFi, TP-Link Omada, Ruijie Reyee and Grandstream in Kenya. Router and PoE switch prices by quotation, delivery in 2–6 business days.",
     h1: "Networking Equipment Supplier for Kenya",
     primaryKeyword: "networking equipment supplier kenya",
     secondaryKeywords: ["unifi kenya", "poe switch price in kenya", "access point price in kenya", "ubiquiti kenya", "mikrotik kenya"],
