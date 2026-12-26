@@ -43,9 +43,9 @@ export const REYEE_LINKS: ReyeeLink[] = [
   { slug: "rg-es228gs-lp", name: "Ruijie Reyee RG-ES228GS-LP 28-Port Gigabit Smart Cloud Managed PoE Switch", image: "https://eo-sgp-cos.ruijie.com/background/other/2025-05-15/Frame%201-20250515-092641.png", hub: "Network Switches", subs: ["poe-switches", "smart-switches"] },
   { slug: "rg-es228gs-p", name: "Ruijie Reyee RG-ES228GS-P 28-Port Gigabit Smart Cloud Managed PoE Switch", image: "https://eo-sgp-cos.ruijie.com/background/other/2024-01-05/738c0fbe9bfe4118b8fc9c2ee14764eb.png", hub: "Network Switches", subs: ["poe-switches", "smart-switches"] },
   { slug: "rg-es05g-l", name: "Ruijie Reyee RG-ES05G-L 5-Port Gigabit Unmanaged Desktop Switch", image: "https://eo-sgp-cos.ruijie.com/background/other/2024-02-08/fc29fc9e69414329afea9ebb1bb549e8.jpg", hub: "Network Switches", subs: ["unmanaged-switches"] },
-  { slug: "rg-airmetro460g", name: "Ruijie Reyee RG-AirMetro460G 5GHz Outdoor Wireless Bridge CPE", image: "https://eo-sgp-cos.ruijie.com/background/other/2024-06-07/daa9b026d4a7427eba36fb579950b6b4.png", hub: "Wireless" },
-  { slug: "rg-airmetro550g-b", name: "Ruijie Reyee RG-AirMetro550G-B 5GHz PTMP Base Station", image: "https://eo-sgp-cos.ruijie.com/background/other/2024-06-06/17573b1b7fe14053b5843172b0e985ac.png", hub: "Wireless" },
-  { slug: "rg-est310-v2", name: "Ruijie Reyee RG-EST310 V2 5GHz Wireless Bridge Kit for CCTV", image: "https://eo-sgp-cos.ruijie.com/background/other/2025-05-20/Frame%202-20250520-145953.png", hub: "Wireless" },
+  { slug: "rg-airmetro460g", name: "Ruijie Reyee RG-AirMetro460G 5GHz Outdoor Wireless Bridge CPE", image: "https://eo-sgp-cos.ruijie.com/background/other/2024-06-07/daa9b026d4a7427eba36fb579950b6b4.png", hub: "Wireless", subs: ["wireless-bridges"] },
+  { slug: "rg-airmetro550g-b", name: "Ruijie Reyee RG-AirMetro550G-B 5GHz PTMP Base Station", image: "https://eo-sgp-cos.ruijie.com/background/other/2024-06-06/17573b1b7fe14053b5843172b0e985ac.png", hub: "Wireless", subs: ["wireless-bridges"] },
+  { slug: "rg-est310-v2", name: "Ruijie Reyee RG-EST310 V2 5GHz Wireless Bridge Kit for CCTV", image: "https://eo-sgp-cos.ruijie.com/background/other/2025-05-20/Frame%202-20250520-145953.png", hub: "Wireless", subs: ["wireless-bridges"] },
   { slug: "rg-poe-af15", name: "Ruijie Reyee RG-POE-AF15 Gigabit PoE Injector, 52V 15.6W", image: "https://eo-sgp-cos.ruijie.com/background/other/2023-10-28/5199a9370eb749238400957046b55bf8.png", hub: "Networking Accessories", subs: ["poe-injectors-power"] },
 ];
 

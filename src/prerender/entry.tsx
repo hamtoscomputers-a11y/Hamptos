@@ -29,12 +29,13 @@ import { homeItems } from "@/content/shopItems"
 import { HOME_ROWS, type HomeRow } from "@/components/home/homeRows"
 import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
 import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
+import { BrandShopBody, brandShopJsonLd } from "@/pages/BrandShopPage"
 import { priceNoteProductSlugs } from "@/content/priceNote"
-import { BRAND_PAGES, brandProducts } from "@/content/brandPages"
+import { BRAND_PAGES, brandProducts, brandShopMeta, brandShopPath } from "@/content/brandPages"
 import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
-import { RUIJIE_BRAND, RUIJIE_PATH, REYEE_PRODUCTS, reyeePath } from "@/content/ruijieReyee"
+import { REYEE_PRODUCTS, reyeePath } from "@/content/ruijieReyee"
 import { REYEE_LINKS } from "@/content/ruijieReyeeIndex"
-import { ReyeeProductBody, RuijieBrandBody, reyeeProductJsonLd, ruijieBrandJsonLd } from "@/pages/RuijieReyeePage"
+import { ReyeeProductBody, reyeeProductJsonLd } from "@/pages/RuijieReyeePage"
 import { withRelated } from "@/content/models/load"
 import { UBIQUITI_MODELS } from "@/content/models/ubiquiti"
 import { DLINK_MODELS } from "@/content/models/dLink"
@@ -140,7 +141,7 @@ export function categoryPages() {
   )
 }
 
-/** Brand store pages: route, head, full body (every product row), product slugs, ERP brand id. */
+/** Brand store pages: route, head, full body, product slugs, ERP brand id (null for Ruijie Reyee). */
 export function brandPages() {
   return BRAND_PAGES.map((brand) => {
     const path = `/brand/${brand.slug}`
@@ -156,7 +157,25 @@ export function brandPages() {
       }),
       body: renderToString(
         <StaticRouter location={path}>
-          <BrandBody brand={brand} showAll />
+          <BrandBody brand={brand} />
+        </StaticRouter>,
+      ),
+    }
+  })
+}
+
+/** /brand/<slug>/products: every product of the brand linked. */
+export function brandShopPages() {
+  return BRAND_PAGES.map((brand) => {
+    const path = brandShopPath(brand)
+    const { title, description } = brandShopMeta(brand)
+    return {
+      route: path.slice(1),
+      productSlugs: brandProducts(brand).map((p) => p.slug),
+      head: head(path, { title, description, canonical: `${SITE_URL}${path}`, jsonLd: brandShopJsonLd(brand) }),
+      body: renderToString(
+        <StaticRouter location={path}>
+          <BrandShopBody brand={brand} showAll />
         </StaticRouter>,
       ),
     }
@@ -198,7 +217,7 @@ export function partnersPage() {
   }
 }
 
-/** Ruijie Reyee brand page and its model pages (static content, no ERP products). */
+/** Ruijie Reyee model pages (static content, no ERP products). */
 export function ruijiePages() {
   // Category hubs link to the Ruijie pages through the light REYEE_LINKS list.
   const key = (l: { slug: string; name: string; hub: string; image: string }[]) =>
@@ -210,21 +229,7 @@ export function ruijiePages() {
     for (const s of l.subs ?? [])
       if (!CATEGORY_HUBS.some((h) => (h.name === l.hub || h.h1 === l.hub) && h.subs.some((x) => x.slug === s)))
         throw new Error(`ruijieReyeeIndex.ts: ${l.slug} names subcategory "${s}", which is not in hub "${l.hub}"`)
-  const brand = {
-    route: RUIJIE_PATH.slice(1),
-    head: head(RUIJIE_PATH, {
-      title: RUIJIE_BRAND.metaTitle,
-      description: RUIJIE_BRAND.metaDescription,
-      canonical: `${SITE_URL}${RUIJIE_PATH}`,
-      jsonLd: ruijieBrandJsonLd(),
-    }),
-    body: renderToString(
-      <StaticRouter location={RUIJIE_PATH}>
-        <RuijieBrandBody />
-      </StaticRouter>,
-    ),
-  }
-  const models = REYEE_PRODUCTS.map((p) => {
+  return REYEE_PRODUCTS.map((p) => {
     const path = reyeePath(p)
     return {
       route: path.slice(1),
@@ -243,7 +248,6 @@ export function ruijiePages() {
       ),
     }
   })
-  return [brand, ...models]
 }
 
 /** One JSON file per model (public/data/models/<brand>), in the order of MODEL_LINKS. The build runs in the repo root. */

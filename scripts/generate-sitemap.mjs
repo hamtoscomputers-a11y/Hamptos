@@ -73,7 +73,11 @@ const MODEL_URLS = [
     /"brand": "([a-z0-9-]+)",\s*"slug": "([a-z0-9-]+)"/g,
   ),
 ].map((m) => `${SITE}/brand/${m[1]}/${m[2]}`)
-const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/partners`, ...RUIJIE_URLS, ...MODEL_URLS]
+// Every brand's product list. Keep in step with BRAND_PAGES in src/content/brandPages.ts.
+const BRAND_LIST_URLS = ["tp-link", "ubiquiti", "mikrotik", "huawei", "d-link", "grandstream", "hikvision", "dahua", "ruijie-reyee"].map(
+  (b) => `${SITE}/brand/${b}/products`,
+)
+const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/partners`, ...RUIJIE_URLS, ...BRAND_LIST_URLS, ...MODEL_URLS]
 
 const xmlEscape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")

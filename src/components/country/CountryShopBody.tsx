@@ -4,9 +4,9 @@ import { CustomEnquiry } from "@/components/quote/CustomEnquiry"
 import { QuotePanel } from "@/components/quote/QuotePanel"
 import { DeliveryMap } from "@/components/shop/DeliveryMap"
 import { Assurances, FaqList, PageBanner } from "@/components/shop/PageParts"
+import { TypeSection } from "@/components/shop/TypeSection"
 import { COUNTRY_PAGES, deliveryFacts, quoteHref, type CountryPage, type CountrySection } from "@/content/countryPages"
 import { itemsInCategory } from "@/content/shopItems"
-import { displayProductName } from "@/lib/brands"
 import { quoteHref as productQuoteHref } from "@/lib/quote"
 import { CountryProducts } from "./CountryProducts"
 import { CountryRanges } from "./CountryRanges"
@@ -24,73 +24,20 @@ const picksOf = (section: CountrySection) => {
   })
 }
 
-/** Three products on white: a row on phones, otherwise the first one large. Each opens its own page. */
-const Photos = ({ section }: { section: CountrySection }) => (
-  <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-2 sm:gap-3 md:gap-4">
-    {picksOf(section).map(
-      (p, i) =>
-        p && (
-          <li key={p.href} className={i === 0 ? "sm:col-span-2" : ""}>
-            <Link to={p.href} state={p.id != null ? { productId: p.id } : undefined} className="group flex h-full flex-col rounded-xl bg-white p-2.5 ring-1 ring-line transition hover:ring-brand-300 sm:rounded-2xl sm:p-4">
-              <span className={`relative block ${i === 0 ? "h-[72px] sm:h-[170px] md:h-[210px]" : "h-[72px] sm:h-[90px] md:h-[110px]"}`}>
-                <img src={p.image} alt="" width={420} height={210} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
-              </span>
-              <span className="mt-2 line-clamp-3 text-center text-[12px] sm:mt-3 sm:line-clamp-2 sm:text-[13.5px] leading-snug text-[#3d4a5a] group-hover:text-[#0b6fb3]">{displayProductName(p.name)}</span>
-            </Link>
-          </li>
-        ),
-    )}
-  </ul>
-)
-
-/** One product type across the full width; photos change sides from one section to the next. */
+/** One product type of the country page. */
 const ProductType = ({ section, flip, country }: { section: CountrySection; flip: boolean; country: string }) => {
-  const [[button, href], ...more] = section.links
+  const [[label, to], ...more] = section.links
   return (
-    <section aria-label={section.title} className={flip ? "" : "bg-card"}>
-      <div className="container mx-auto grid items-center gap-x-16 gap-y-8 px-4 py-10 md:py-16 lg:grid-cols-2">
-        <div className={flip ? "lg:order-last" : ""}>
-          <h2 className={H2}>{section.title}</h2>
-          <div className={`mt-3 max-w-[62ch] space-y-3 ${TEXT}`}>
-            {section.text.map((t) => (
-              <p key={t.slice(0, 24)}>{t}</p>
-            ))}
-          </div>
-          <dl className="mt-6 max-w-[62ch] space-y-3.5">
-            {section.checks.map(([name, text]) => (
-              <div key={name} className="flex gap-3">
-                <Check size={18} className="mt-[3px] shrink-0 text-link" aria-hidden />
-                <div className="text-[15px] leading-[1.6]">
-                  <dt className="font-semibold text-ink">{name}</dt>
-                  <dd className="text-ink-body">{text}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link to={href} className="inline-flex h-12 items-center rounded-lg bg-brand-700 px-4 sm:px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600">
-              {button}
-            </Link>
-            <Link
-              to={productQuoteHref("country-page", `${section.title} for ${country}`)}
-              className="inline-flex h-12 items-center rounded-lg px-4 sm:px-6 text-[15px] font-semibold text-ink ring-1 ring-inset ring-line transition hover:ring-brand-300"
-            >
-              Ask for quotation
-            </Link>
-          </div>
-          {more.length > 0 && (
-            <p className="mt-4 flex flex-wrap gap-x-6 text-[14.5px]">
-              {more.map(([label, to]) => (
-                <Link key={to} to={to} className="inline-flex min-h-[40px] items-center font-medium text-link hover:underline">
-                  {label}
-                </Link>
-              ))}
-            </p>
-          )}
-        </div>
-        <Photos section={section} />
-      </div>
-    </section>
+    <TypeSection
+      title={section.title}
+      text={section.text}
+      checks={section.checks}
+      photos={picksOf(section).flatMap((p) => (p ? [p] : []))}
+      flip={flip}
+      button={{ label, to }}
+      quote={productQuoteHref("country-page", `${section.title} for ${country}`)}
+      more={more.map(([label, to]) => ({ label, to }))}
+    />
   )
 }
 
