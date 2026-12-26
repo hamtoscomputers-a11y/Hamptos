@@ -132,6 +132,29 @@ export function mixedItems(cats: string[], brands: string[]): ListItem[] {
   return takeTurns(names.map((n) => items.filter((i) => i.brand === n)))
 }
 
+/** Order the brands take their turn in on the homepage; any other brand follows. */
+const HOME_BRANDS = ["Huawei", "TP-Link", "Ubiquiti", "Grandstream", "D-Link", "Ruijie Reyee", "MikroTik", "Hikvision", "Dahua"]
+
+/**
+ * A homepage row: neighbours differ in brand and, where a brand has several of
+ * the categories, in type too. Each brand starts at another category, so the
+ * row does not open with one PoE switch from every maker.
+ */
+export function homeItems(cats: string[]): ListItem[] {
+  const byCat = cats.map(itemsInCategory)
+  const rank = (b: string) => (HOME_BRANDS.includes(b) ? HOME_BRANDS.indexOf(b) : HOME_BRANDS.length)
+  const brands = [...new Set(byCat.flat().map((i) => i.brand))].sort((a, b) => rank(a) - rank(b))
+  return byHref(
+    takeTurns(
+      brands.map((brand, n) => {
+        const own = byCat.map((items) => items.filter((i) => i.brand === brand)).filter((g) => g.length)
+        const start = n % own.length
+        return byHref(takeTurns([...own.slice(start), ...own.slice(0, start)]))
+      }),
+    ),
+  )
+}
+
 /** One list out of several: the featured products first, then a turn for each group. */
 export const mergeItems = (featured: string[], groups: ListItem[][]) => {
   const all = byHref(takeTurns(groups))

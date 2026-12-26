@@ -25,6 +25,8 @@ import { CountryShopBody } from "@/components/country/CountryShopBody"
 import { countryJsonLd } from "@/pages/CountryLandingPage"
 import { CATEGORY_HUBS, categoryTrailFor, hubPath, productsInHub, productsInSub, subPath } from "@/content/categories"
 export { categoryTrailFor, relatedProductsFor } from "@/content/categories"
+import { homeItems } from "@/content/shopItems"
+import { HOME_ROWS, type HomeRow } from "@/components/home/homeRows"
 import { CategoryBody, categoryJsonLd } from "@/pages/CategoryPage"
 import { BrandBody, brandJsonLd } from "@/pages/BrandBody"
 import { priceNoteProductSlugs } from "@/content/priceNote"
@@ -104,8 +106,18 @@ export function countryPages() {
   }))
 }
 
+/** The homepage shows every category: a new one without a row, or a row that lost its products, stops the build. */
+function checkHomeRows() {
+  const views = Object.values(HOME_ROWS).flatMap((row: HomeRow) => [row.all, ...row.tabs])
+  for (const { cats, href } of views) if (!homeItems(cats).length) throw new Error(`homeRows.ts: no products for ${href}`)
+  const shown = new Set(views.flatMap((v) => v.cats))
+  for (const hub of CATEGORY_HUBS)
+    for (const sub of hub.subs) if (!shown.has(`${hub.slug}/${sub.slug}`)) throw new Error(`homeRows.ts: ${hub.slug}/${sub.slug} is not on the homepage`)
+}
+
 /** Category hubs and subcategory pages: route, head, full body (every product linked), product slugs. */
 export function categoryPages() {
+  checkHomeRows()
   return CATEGORY_HUBS.flatMap((hub) =>
     [null, ...hub.subs].map((sub) => {
       const path = sub ? subPath(hub, sub) : hubPath(hub)

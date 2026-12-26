@@ -1,8 +1,7 @@
-import { ArrowUp, FileText, LayoutGrid, Search } from "lucide-react"
+import { ArrowUp, Cable, Cctv, FileText, LayoutGrid, Network, Phone, Router, Search, ShieldCheck, Wifi, Zap, type LucideIcon } from "lucide-react"
 import { Link } from "react-router-dom"
 import { toSearchHref } from "@/components/header/navigation"
 import ProductCarouselSection from "../ProductCarouselSection"
-import { STORE_RANGES } from "./ranges"
 import { useRecentlyViewed } from "./recentlyViewed"
 import { quoteHref } from "@/lib/quote"
 
@@ -22,6 +21,18 @@ export const HomeIntro = () => (
   </section>
 )
 
+/** The site's categories, each with products behind it. */
+const CIRCLES: { label: string; icon: LucideIcon; href: string }[] = [
+  { label: "Switches", icon: Network, href: "/category/network-switches" },
+  { label: "PoE switches", icon: Zap, href: "/category/network-switches/poe-switches" },
+  { label: "Routers", icon: Router, href: "/category/routers-firewalls/routers" },
+  { label: "Firewalls", icon: ShieldCheck, href: "/category/routers-firewalls/firewalls" },
+  { label: "Wireless", icon: Wifi, href: "/category/wireless" },
+  { label: "Cameras", icon: Cctv, href: "/category/smart-home-security" },
+  { label: "IP Phones", icon: Phone, href: "/category/ip-telephony" },
+  { label: "Accessories", icon: Cable, href: "/category/networking-accessories" },
+]
+
 /**
  * Sharaf DG's row of round category buttons: every range one tap away,
  * scrolling sideways on a phone rather than wrapping into a block.
@@ -29,7 +40,7 @@ export const HomeIntro = () => (
 export const CategoryCircles = () => (
   <nav aria-label="Shop by range" className="container mx-auto px-4 py-5 md:py-6">
     <ul className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-1 scrollbar-hidden md:mx-0 md:grid md:grid-cols-10 md:gap-2 md:overflow-visible md:px-0">
-      {STORE_RANGES.map(({ label, icon: Icon, href }) => (
+      {CIRCLES.map(({ label, icon: Icon, href }) => (
         <li key={label} className="shrink-0">
           <Link to={href} className="group flex w-[76px] flex-col items-center gap-2 text-center md:w-auto">
             <span className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-card ring-1 ring-line transition group-hover:bg-raised group-hover:ring-brand-300 md:h-20 md:w-20">

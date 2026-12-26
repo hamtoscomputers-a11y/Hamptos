@@ -1,11 +1,7 @@
 "use client"
 
-import BestSellingSection from "@/components/home/BestSellingSection"
-import NewFirewallsSection from "@/components/home/NewFirewallsSection"
-import NewServersSection from "@/components/home/NewServersSection"
-import NewGatewaysSection from "@/components/home/NewGatewaysSection"
-import NewSwitchesSection from "@/components/home/NewSwitchesSection"
-import NewWirelessSection from "@/components/home/NewWirelessSection"
+import CategoryRow from "@/components/home/CategoryRow"
+import { HOME_ROWS } from "@/components/home/homeRows"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
 import PromoTileBand from "@/components/home/PromoTileBand"
 import AboutHamtos from "@/components/home/storefront/AboutHamtos"
@@ -13,7 +9,7 @@ import BrandStores from "@/components/home/storefront/BrandStores"
 import BusinessQuoteBand from "@/components/home/storefront/BusinessQuoteBand"
 import HomeHero from "@/components/home/storefront/HomeHero"
 import { CategoryCircles, HomeIntro, PopularSearches, PromoPair, RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
-import { ShopCardsMore, ShopCardsTop } from "@/components/home/storefront/ShopCards"
+import { ShopCardsTop } from "@/components/home/storefront/ShopCards"
 import { CustomEnquiry } from "@/components/quote/CustomEnquiry"
 import ServiceStrip from "@/components/home/storefront/ServiceStrip"
 
@@ -73,10 +69,10 @@ const Index = () => {
       <Seo canonical={`${SITE_URL}/`} jsonLd={homeJsonLd} />
 
       {/* Order, after Amazon and Sharaf DG: the promotions slider, the H1,
-          round range buttons, the ask-for-any-product band, Amazon's four-card row, reassurance, deals and
-          the visitor's own history, best sellers, banners, a second card row,
-          brands, then range rails broken up by the business prompt, and text
-          for search engines last. The slider shows slides 1–3 and the banner
+          round category buttons, the ask-for-any-product band, Amazon's
+          four-card row, reassurance, the visitor's own history, then one
+          product row per category broken up by banners and the business
+          prompt, brands, and text for search engines last. The slider shows slides 1–3 and the banner
           pair 4–5, so no artwork repeats. */}
       <HomeHero slides={slides} isLoading={slidesLoading} />
 
@@ -94,30 +90,30 @@ const Index = () => {
 
       <ServiceStrip />
 
-
       <RecentlyViewedRail />
 
-      <BestSellingSection />
+      {/* One row per category, brands mixed (Ikshama, 26 Dec 2026). */}
+      <CategoryRow row={HOME_ROWS.switches} />
+
+      <CategoryRow row={HOME_ROWS.firewalls} tone="blue" />
 
       <PromoPair left={slides?.[3]} right={clearanceSlide} />
 
-      <ShopCardsMore />
+      <CategoryRow row={HOME_ROWS.wireless} />
 
-      <BrandStores />
+      <PromoTileBand slides={slides} isLoading={slidesLoading}>
+        <CategoryRow row={HOME_ROWS.routers} tone="blue" />
+      </PromoTileBand>
 
-      <NewSwitchesSection />
-
-      <NewServersSection />
-
-      <NewFirewallsSection />
+      <CategoryRow row={HOME_ROWS.cameras} />
 
       <BusinessQuoteBand />
 
-      <PromoTileBand slides={slides} isLoading={slidesLoading} />
+      <CategoryRow row={HOME_ROWS.telephony} />
 
-      <NewWirelessSection />
+      <CategoryRow row={HOME_ROWS.accessories} tone="blue" />
 
-      <NewGatewaysSection />
+      <BrandStores />
 
       <PopularSearches />
 
