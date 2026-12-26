@@ -47,6 +47,14 @@ function main() {
   const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : {}
 
   let xml = readFileSync(SITEMAP, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/g, "")
+  // A brand whose only products are hidden test records (Fanvil) counts as
+  // having products in the ERP but gets no page, so it is not listed either.
+  let dropped = 0
+  xml = xml.replace(/ *<url><loc>([^<]+\/brand\/[a-z0-9-]+)<\/loc><\/url>\n/g, (whole, loc) => {
+    if (existsSync(fileFor(loc))) return whole
+    dropped++
+    return ""
+  })
   let changed = 0
   let dated = 0
   const seen = new Set()
@@ -70,7 +78,7 @@ function main() {
   writeFileSync(SITEMAP, xml)
   const sorted = Object.fromEntries(Object.keys(manifest).sort().map((k) => [k, manifest[k]]))
   writeFileSync(MANIFEST, JSON.stringify(sorted, null, 1) + "\n")
-  console.log(`sitemap-lastmod: ${dated} URLs dated, ${changed} changed (lastmod ${today}).`)
+  console.log(`sitemap-lastmod: ${dated} URLs dated, ${changed} changed (lastmod ${today})${dropped ? `, ${dropped} brand without a page left out` : ""}.`)
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()

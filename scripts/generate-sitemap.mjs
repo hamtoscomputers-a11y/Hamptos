@@ -15,14 +15,13 @@ import { writeFileSync, existsSync, readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
 import { brandSlug } from "./brands.mjs"
+import { erpGet } from "./erp-api.mjs"
 
 const SITE = "https://hamtos.com"
 // ERP test records (ticket P0-05): never listed. Same ids as SKIP_IDS in prerender.mjs.
 const TEST_IDS = new Set(["70", "71", "494"])
 const TEST_SLUGS = ["test", "test-products-new-testing", "asfdafsdf"]
-const API = process.env.SITEMAP_API_URL || "https://portal.hamtos.com/api/v1"
 // Same public storefront key the browser bundle sends (src/api/axios.ts).
-const KEY = process.env.VITE_API_KEY || "s40cs8wg4cwwo8cgsko0o4g88www8g4co8w4k004"
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist", "sitemap.xml")
 
 // Keep in step with createSlug in src/lib/utils.ts.
@@ -79,20 +78,12 @@ const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/partners`, ...R
 const xmlEscape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")
 
-async function get(endpoint, params = {}) {
-  const url = new URL(`${API}/${endpoint}`)
-  for (const [k, v] of Object.entries({ ...params, "api-key": KEY })) url.searchParams.set(k, String(v))
-  const res = await fetch(url, { headers: { Accept: "application/json" } })
-  if (!res.ok) throw new Error(`${endpoint}: HTTP ${res.status}`)
-  return res.json()
-}
-
 async function allProducts() {
   const limit = 200
   const out = []
   // `start` is a 1-based offset on this API.
   for (let start = 1; ; start += limit) {
-    const page = await get("products", { limit, start })
+    const page = await erpGet("products", { limit, start })
     const rows = page.data ?? []
     out.push(...rows)
     if (rows.length < limit || out.length >= Number(page.total ?? 0)) break
@@ -101,10 +92,8 @@ async function allProducts() {
 }
 
 async function main() {
-  const [products, brands] = await Promise.all([
-    allProducts(),
-    get("brands", { limit: 500 }).then((r) => r.data ?? []),
-  ])
+  const products = await allProducts()
+  const brands = (await erpGet("brands", { limit: 500 })).data
 
   const urls = new Set([
     `${SITE}/`,

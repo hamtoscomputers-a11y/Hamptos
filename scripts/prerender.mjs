@@ -4,8 +4,8 @@
 // src/prerender/entry.tsx (see package.json).
 //
 // Catalogue data: the live API when it is reachable, otherwise the committed
-// snapshot scripts/catalogue-snapshot.json (taken in a browser right before
-// the build, because the build workspace cannot reach portal.hamtos.com).
+// snapshot scripts/catalogue-snapshot.json. One product the API cannot give
+// after retries (scripts/erp-api.mjs) sends the whole build to the snapshot.
 //
 // The VPS serves dist/ with nginx. A prerendered route is written as
 // dist/<path>/index.html, which nginx serves for /<path> when its try_files
@@ -23,12 +23,14 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import path from "node:path"
 import { brandDisplayName, brandSlug } from "./brands.mjs"
+import { erpGet } from "./erp-api.mjs"
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 const DIST = path.join(ROOT, "dist")
 const SNAPSHOT = path.join(ROOT, "scripts", "catalogue-snapshot.json")
-const API = process.env.SITEMAP_API_URL || "https://portal.hamtos.com/api/v1"
-const KEY = process.env.VITE_API_KEY || "s40cs8wg4cwwo8cgsko0o4g88www8g4co8w4k004"
+// How much of an ERP description the pages are built from. The snapshot holds
+// the same cut, so a build gives the same pages from the API and from it.
+const DESC_CHARS = 159
 const SKIP_IDS = new Set(["70", "71", "494"])
 // Keep in step with REMOVED_PRODUCT_IDS in src/lib/removedProducts.ts.
 const REMOVED_IDS = new Set(["70", "71", "494"])
@@ -37,36 +39,32 @@ const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
 async function fromApi() {
-  const get = async (endpoint, params = {}) => {
-    const url = new URL(`${API}/${endpoint}`)
-    for (const [k, v] of Object.entries({ ...params, "api-key": KEY })) url.searchParams.set(k, String(v))
-    const res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(15000) })
-    if (!res.ok) throw new Error(`${endpoint}: HTTP ${res.status}`)
-    return res.json()
-  }
   const norm = (h) =>
     !h ? "" : String(h).replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
       .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim()
+  // The full text often names Dubai or the UAE further down, and productSeo.ts
+  // then swaps the whole description for its neutral one-line snippet.
+  const opening = (d) => (d.length <= DESC_CHARS ? d : `${d.slice(0, DESC_CHARS).replace(/\s+\S*$/, "")}…`)
   const list = []
   for (let start = 1; ; start += 200) {
-    const page = await get("products", { limit: 200, start })
+    const page = await erpGet("products", { limit: 200, start })
     list.push(...(page.data ?? []))
     if ((page.data ?? []).length < 200) break
   }
   const products = []
   for (const row of list) {
-    const j = await get(`products/slug/${row.id}`, { include: "brand,category,photos" })
-    const d = j.data ?? j
+    const j = await erpGet(`products/slug/${row.id}`, { include: "brand,category,photos" })
+    const d = j.data
     products.push({
-      id: d.id, name: d.name, code: d.code || "", price: d.unit_price || d.net_price || d.price,
+      id: d.id, name: String(d.name ?? "").trim(), code: d.code || "", price: d.unit_price || d.net_price || d.price,
       promo: d.promo_price || null, qty: d.quantity, img: d.image_url || "", imgf: d.image || "",
       photos: Array.isArray(d.photos) ? d.photos.map((p) => p.photo_url || p.photo).filter(Boolean) : [],
       brand: d.brand && typeof d.brand === "object" ? { id: d.brand.id, name: d.brand.name } : null,
       cat: d.category && typeof d.category === "object" ? { id: d.category.id, name: d.category.name } : null,
-      desc: [d.metadata, d.overview, d.details, d.product_details].map(norm).find(Boolean) || "",
+      desc: opening([d.metadata, d.overview, d.details, d.product_details].map(norm).find(Boolean) || ""),
     })
   }
-  const brands = (await get("brands", { limit: 500 })).data ?? []
+  const brands = (await erpGet("brands", { limit: 500 })).data ?? []
   return { taken: new Date().toISOString(), source: "api", products, brands }
 }
 
