@@ -1,8 +1,5 @@
+import type { ReactNode } from "react";
 import { usePromoBanners } from "@/api/hooks/useProducts";
-import NewCollectionRail from "./NewCollectionRail";
-import { isRouter } from "./productRanges";
-
-const TITLE = "New routers";
 
 /** 15px corners on every tile, over the `#D3D3D3` placeholder fill. */
 const TILE =
@@ -84,6 +81,8 @@ interface PromoTileBandProps {
   /** The `/website/slider` rows, five of them, one per tile. */
   slides: any[];
   isLoading: boolean;
+  /** The product row at the foot of the band. */
+  children: ReactNode;
 }
 
 /**
@@ -104,7 +103,7 @@ interface PromoTileBandProps {
  * on the white section above, the rest on the blue. Phones use a smaller lift
  * so the first card still sits on the seam without covering the rail above.
  */
-const PromoTileBand = ({ slides, isLoading }: PromoTileBandProps) => {
+const PromoTileBand = ({ slides, isLoading, children }: PromoTileBandProps) => {
   const { data, isLoading: bannersLoading } = usePromoBanners();
 
   // Mapped onto the slide shape the tiles already render, so one component
@@ -123,10 +122,14 @@ const PromoTileBand = ({ slides, isLoading }: PromoTileBandProps) => {
   // down the same page — with the block empty, the band is just the rail.
   void slides;
   void isLoading;
-  return <Band slides={tiles} isLoading={bannersLoading} />;
+  return (
+    <Band slides={tiles} isLoading={bannersLoading}>
+      {children}
+    </Band>
+  );
 };
 
-const Band = ({ slides, isLoading }: PromoTileBandProps) => (
+const Band = ({ slides, isLoading, children }: PromoTileBandProps) => (
   /* Not a landmark itself — the tile grid and the rail inside it are each
        labelled, and nesting a third region with the rail's own name makes the
        page announce it twice. */
@@ -179,21 +182,7 @@ const Band = ({ slides, isLoading }: PromoTileBandProps) => (
     </section>
     )}
 
-    {/* 130 between the tiles and the rail, 114 of blue below it — measured
-          off the Figma, where the band ends 114 under the cards and the banner
-          follows 79 later. */}
-    <div className="py-2">
-      <NewCollectionRail
-        title={TITLE}
-        match={isRouter}
-        // Routers are all older stock, so none fall inside the recent window
-        // the other rails read from — this one resolves through the search.
-        searchTerms={["router"]}
-        exploreHref="/products?search=router"
-        tone="blue"
-        frameClassName=""
-      />
-    </div>
+    {children}
   </div>
 );
 

@@ -15,8 +15,6 @@ import type { CardProduct } from "./productCard"
 export interface CarouselTab {
   /** Shown on the tab. */
   label: string
-  /** Catalogue term the tab resolves to, for both the rail and Explore All. */
-  term: string
 }
 
 interface ProductCarouselSectionProps {
@@ -125,7 +123,7 @@ const Tab = ({ label, isActive, onSelect }: { label: string; isActive: boolean; 
     role="tab"
     aria-selected={isActive}
     onClick={onSelect}
-    className={`inline-flex h-9 items-center rounded-full border px-4 text-[13.5px] font-medium transition-colors ${
+    className={`inline-flex h-9 shrink-0 items-center rounded-full border px-4 text-[13.5px] font-medium transition-colors ${
       isActive
         ? "border-brand-700 bg-brand-700 text-white"
         : "border-line bg-card text-ink-body hover:border-brand-300 hover:text-ink"
@@ -183,11 +181,11 @@ const ProductCarouselSection = ({
     <section ref={containerRef} aria-label={title} className={frameClassName ?? `py-7 md:py-10 ${styles.section}`}>
       <div className={`container mx-auto ${insetClassName}`}>
         <header
-          className={`flex flex-wrap gap-4 ${
-            align === "center" ? "justify-center text-center" : "items-start justify-between"
+          className={`flex gap-4 ${
+            align === "center" ? "flex-wrap justify-center text-center" : "items-start justify-between"
           }`}
         >
-          <div className="max-w-[640px]">
+          <div className="min-w-0 max-w-[640px]">
             <h2 className={`text-[22px] font-semibold leading-tight tracking-[-0.01em] md:text-[24px] ${styles.title}`}>{title}</h2>
             {subtitle && <p className={`mt-1 text-[14px] leading-[20px] ${styles.subtitle}`}>{subtitle}</p>}
           </div>
@@ -198,7 +196,7 @@ const ProductCarouselSection = ({
                solid block of colour in the heading. */
             <Link
               to={exploreHref}
-              className={`inline-flex h-9 items-center gap-1.5 text-[14px] font-semibold transition-colors ${styles.explore}`}
+              className={`inline-flex h-9 shrink-0 items-center gap-1.5 text-[14px] font-semibold transition-colors ${styles.explore}`}
             >
               See all
               <ArrowRight size={17} aria-hidden />
@@ -207,7 +205,7 @@ const ProductCarouselSection = ({
         </header>
 
         {tabs.length > 0 && (
-          <div role="tablist" aria-label={`${title} filters`} className="mt-4 flex flex-wrap gap-2">
+          <div role="tablist" aria-label={`${title} filters`} className="scrollbar-hidden -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 py-px sm:mx-0 sm:flex-wrap sm:px-0">
             {tabs.map((tab) => (
               <Tab
                 key={tab.label}
