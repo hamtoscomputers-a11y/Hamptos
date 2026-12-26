@@ -1,6 +1,7 @@
 "use client"
 
 import CategoryRow from "@/components/home/CategoryRow"
+import MoreProducts from "@/components/home/MoreProducts"
 import { HOME_ROWS } from "@/components/home/homeRows"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
 import PromoTileBand from "@/components/home/PromoTileBand"
@@ -72,7 +73,7 @@ const Index = () => {
           round category buttons, the ask-for-any-product band, Amazon's
           four-card row, reassurance, the visitor's own history, then one
           product row per category broken up by banners and the business
-          prompt, brands, and text for search engines last. The slider shows slides 1–3 and the banner
+          prompt, a long list from every category, brands, and text for search engines last. The slider shows slides 1–3 and the banner
           pair 4–5, so no artwork repeats. */}
       <HomeHero slides={slides} isLoading={slidesLoading} />
 
@@ -112,6 +113,8 @@ const Index = () => {
       <CategoryRow row={HOME_ROWS.telephony} />
 
       <CategoryRow row={HOME_ROWS.accessories} tone="blue" />
+
+      <MoreProducts />
 
       <BrandStores />
 

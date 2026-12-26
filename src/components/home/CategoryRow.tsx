@@ -4,7 +4,8 @@ import ProductCarouselSection from "./ProductCarouselSection"
 import type { HomeRow } from "./homeRows"
 import { useMixedProducts } from "./useMixedProducts"
 
-const LIMIT = 15
+/** Two lines of fifteen. */
+const LIMIT = 30
 const ALL = "All"
 
 /** "467 products from TP-Link, Ubiquiti and 7 more brands", counted from the list itself. */
@@ -37,6 +38,7 @@ const CategoryRow = ({ row, tone = "light" }: { row: HomeRow; tone?: "light" | "
       onTabChange={setActive}
       exploreHref={view.href}
       tone={tone}
+      lines={2}
       containerRef={ref}
     />
   )
