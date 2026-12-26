@@ -24,13 +24,13 @@
   <url><loc>https://hamtos.com/category/routers-firewalls/firewalls</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/routers-firewalls/wifi-routers</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/routers-firewalls/mobile-routers</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/category/wireless</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/wireless</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://hamtos.com/category/wireless/access-points</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/wireless/controllers</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/wireless/mesh-wifi</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/wireless/range-extenders</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/wireless/wifi-adapters</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/category/wireless/wireless-bridges</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/category/wireless/wireless-bridges</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://hamtos.com/category/ip-telephony</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/ip-telephony/ip-pbx-voip-gateways</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/networking-accessories</loc><lastmod>2026-12-25</lastmod></url>
@@ -45,7 +45,7 @@
   <url><loc>https://hamtos.com/category/smart-home-security/robot-vacuums</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/category/smart-home-security/camera-accessories</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/partners</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/brand/ruijie-reyee</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/brand/ruijie-reyee</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://hamtos.com/brand/ruijie-reyee/rg-rap2260g</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/brand/ruijie-reyee/rg-rap2266</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/brand/ruijie-reyee/rg-rap2260h</loc><lastmod>2026-12-16</lastmod></url>
@@ -76,6 +76,15 @@
   <url><loc>https://hamtos.com/brand/ruijie-reyee/rg-airmetro550g-b</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/brand/ruijie-reyee/rg-est310-v2</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/brand/ruijie-reyee/rg-poe-af15</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://hamtos.com/brand/tp-link/products</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/ubiquiti/products</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/mikrotik/products</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/huawei/products</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/d-link/products</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/grandstream/products</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/hikvision/products</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/dahua/products</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/ruijie-reyee/products</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://hamtos.com/brand/tp-link/archer-a6</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/brand/tp-link/archer-air-r5</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/brand/tp-link/archer-ax10</loc><lastmod>2026-12-25</lastmod></url>
@@ -825,14 +834,14 @@
   <url><loc>https://hamtos.com/brand/grandstream/guv3005</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/brand/grandstream/gsc3516</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://hamtos.com/brand/grandstream/gds3710</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://hamtos.com/brand/d-link</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/brand/dahua</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/brand/grandstream</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/brand/hikvision</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/brand/huawei</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/brand/mikrotik</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/brand/tp-link</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://hamtos.com/brand/ubiquiti</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://hamtos.com/brand/d-link</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/dahua</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/grandstream</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/hikvision</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/huawei</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/mikrotik</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/tp-link</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://hamtos.com/brand/ubiquiti</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://hamtos.com/product/mikrotik-crs326-4c20g2qrm-25-gigabit-port-switch</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-rp108ge-8-port-gigabit-managed-reverse-poe-switch</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://hamtos.com/product/tplink-tl-sf1016-16-port-10100mbps-rackmount-switch</loc><lastmod>2026-12-17</lastmod></url>

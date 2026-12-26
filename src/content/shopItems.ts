@@ -163,6 +163,22 @@ export function homeItems(cats: string[]): ListItem[] {
   )
 }
 
+/**
+ * The homepage's long list: a turn for each row, starting after the products
+ * its row already shows. Every row starts at another brand, so neighbours
+ * differ in both brand and type.
+ */
+export const homeMix = (rows: string[][], shown: number): ListItem[] =>
+  byHref(
+    takeTurns(
+      rows.map((cats, n) => {
+        const items = homeItems(cats)
+        const start = items.length > shown ? shown + n : n
+        return [...items.slice(start), ...items.slice(0, start)]
+      }),
+    ),
+  )
+
 /** One list out of several: the featured products first, then a turn for each group. */
 export const mergeItems = (featured: string[], groups: ListItem[][]) => {
   const all = byHref(takeTurns(groups))
