@@ -69,9 +69,13 @@ interface ProductCarouselSectionProps {
    * in the document can never be observed into view.
    */
   containerRef?: React.Ref<HTMLElement>
+  /** Two lines of cards that scroll together, once there are enough to fill the width. */
+  lines?: 1 | 2
 }
 
 const SKELETON_COUNT = 5
+/** Fewer cards than this would leave a half-empty second line on a desktop. */
+const MIN_FOR_TWO_LINES = 10
 
 const TONE = {
   // Dark-only storefront: every tone is a shade of the navy canvas. `blue`
@@ -158,6 +162,7 @@ const ProductCarouselSection = ({
   align = "split",
   showExplore = true,
   containerRef,
+  lines = 1,
 }: ProductCarouselSectionProps) => {
   const [api, setApi] = useState<CarouselApi>()
 
@@ -176,6 +181,10 @@ const ProductCarouselSection = ({
   if (error || (!isLoading && products.length === 0 && tabs.length === 0)) return null
 
   const styles = TONE[tone]
+  // Two lines: the second half of the list runs under the first.
+  const half = lines === 2 && products.length >= MIN_FOR_TWO_LINES ? Math.ceil(products.length / 2) : products.length
+  const columns = products.slice(0, half).map((product, i) => [product, ...products.slice(half + i, half + i + 1)])
+  const arrowTop = half < products.length ? "top-1/2" : "top-[30%]"
 
   return (
     <section ref={containerRef} aria-label={title} className={frameClassName ?? `py-7 md:py-10 ${styles.section}`}>
@@ -227,7 +236,7 @@ const ProductCarouselSection = ({
         >
           {isLoading && products.length === 0 ? (
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-              {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
+              {Array.from({ length: SKELETON_COUNT * lines }).map((_, index) => (
                 <div key={index} className="animate-pulse overflow-hidden rounded-xl bg-card">
                   <div className="m-2 aspect-[4/3] rounded-lg bg-surface-placeholder" />
                   <div className="space-y-2 p-5">
@@ -251,9 +260,13 @@ const ProductCarouselSection = ({
             // appear at widths where that margin actually exists.
             <Carousel setApi={setApi} opts={{ align: "start", loop: false }}>
               <CarouselContent className="-ml-3">
-                {products.map((product) => (
-                  <CarouselItem key={product.id} className="basis-[46%] pl-3 sm:basis-1/3 lg:basis-1/4 xl:basis-1/5">
-                    <ProductCarouselCard product={product} />
+                {columns.map((column) => (
+                  <CarouselItem key={column[0].id} className="flex basis-[46%] flex-col gap-3 pl-3 sm:basis-1/3 lg:basis-1/4 xl:basis-1/5">
+                    {column.map((product) => (
+                      <div key={product.id} className={half < products.length ? "" : "flex-1"}>
+                        <ProductCarouselCard product={product} />
+                      </div>
+                    ))}
                   </CarouselItem>
                 ))}
               </CarouselContent>
@@ -264,10 +277,10 @@ const ProductCarouselSection = ({
                   vertical middle (~30% down the card) rather than the card's
                   own middle, which falls on the product title. */}
               <CarouselPrevious
-                className={`left-1 top-[30%] hidden h-9 w-9 -translate-y-1/2 sm:flex 2xl:top-1/2 2xl:-left-[57px] ${styles.arrow}`}
+                className={`left-1 ${arrowTop} hidden h-9 w-9 -translate-y-1/2 sm:flex 2xl:top-1/2 2xl:-left-[57px] ${styles.arrow}`}
               />
               <CarouselNext
-                className={`right-1 top-[30%] hidden h-9 w-9 -translate-y-1/2 sm:flex 2xl:top-1/2 2xl:-right-[57px] ${styles.arrow}`}
+                className={`right-1 ${arrowTop} hidden h-9 w-9 -translate-y-1/2 sm:flex 2xl:top-1/2 2xl:-right-[57px] ${styles.arrow}`}
               />
             </Carousel>
           )}

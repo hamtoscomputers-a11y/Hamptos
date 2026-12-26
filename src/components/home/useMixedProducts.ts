@@ -6,11 +6,10 @@ type ShopItems = typeof import("@/content/shopItems")
 let loaded: ShopItems | undefined
 
 /**
- * Products of several categories with the brands taking turns, from the same
- * list the category pages use. That list is a chunk of its own, asked for once
- * `enabled` and shared by every row on the page.
+ * The product list the category pages use. It is a chunk of its own, asked for
+ * once `enabled` and shared by every product section on the page.
  */
-export const useMixedProducts = (cats: string[], limit: number, enabled: boolean) => {
+export const useShopItems = (enabled: boolean) => {
   const [shop, setShop] = useState(loaded)
   const [error, setError] = useState<unknown>()
 
@@ -27,6 +26,13 @@ export const useMixedProducts = (cats: string[], limit: number, enabled: boolean
       live = false
     }
   }, [enabled, shop])
+
+  return { shop, error }
+}
+
+/** Products of several categories with the brands taking turns. */
+export const useMixedProducts = (cats: string[], limit: number, enabled: boolean) => {
+  const { shop, error } = useShopItems(enabled)
 
   return useMemo(() => {
     const items = shop?.homeItems(cats) ?? []
