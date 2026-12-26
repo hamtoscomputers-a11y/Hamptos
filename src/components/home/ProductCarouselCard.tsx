@@ -25,7 +25,9 @@ interface ProductCarouselCardProps {
  */
 const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
   const { name, image } = product
-  const to = `/product/${createSlug(name)}`
+  const to = product.href ?? `/product/${createSlug(name)}`
+  // Models on static pages have no ERP id: their path stands in for it.
+  const state = product.id === product.href ? undefined : { productId: product.id }
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card ring-1 ring-fg/[0.04] transition hover:ring-brand-300/60">
@@ -34,7 +36,7 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
           no product is cropped whatever its proportions. */}
       <Link
         to={to}
-        state={{ productId: product.id }}
+        state={state}
         className={`relative m-2 block aspect-[4/3] shrink-0 overflow-hidden rounded-lg ${image ? "bg-well" : "bg-surface-placeholder"}`}
         tabIndex={-1}
         aria-hidden
@@ -55,9 +57,10 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
       </Link>
 
       <div className="flex flex-1 flex-col px-4 pb-4 pt-2">
+        {product.brand && <p className="mb-0.5 text-[12.5px] text-ink-grey">{product.brand}</p>}
         <Link
           to={to}
-          state={{ productId: product.id }}
+          state={state}
           className="line-clamp-2 min-h-[42px] text-[14.5px] leading-[21px] text-ink after:absolute after:inset-0 after:content-['']"
           title={displayProductName(name)}
         >

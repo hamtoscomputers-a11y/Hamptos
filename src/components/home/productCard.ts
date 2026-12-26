@@ -10,6 +10,10 @@ export interface CardProduct {
   name: string
   slug: string
   image: string
+  /** The product's page, where it is known; otherwise it is built from the name. */
+  href?: string
+  /** Shown above the name in rows that mix brands. */
+  brand?: string
   /** Price the customer pays: promo_price when present, else price. */
   price: number
   /** Struck-through original — only set when a real promo undercuts price. */
