@@ -152,7 +152,8 @@ export function buildProductSeo(p: ProductSeoInput): ProductSeo {
     description: seoDescription,
     excerpt: fittedErp && !needsNeutralDescription(erpDescription) ? fittedErp : "",
     canonical: canonicalUrl,
-    image: p.image.startsWith("http") ? p.image : undefined,
+    // The ERP's "no image" graphic makes a poor share preview; Seo falls back to the site image.
+    image: p.image.startsWith("http") && !/no_image/i.test(p.image) ? p.image : undefined,
     jsonLd,
   }
 }
