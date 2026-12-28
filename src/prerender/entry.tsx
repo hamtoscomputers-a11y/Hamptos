@@ -34,6 +34,9 @@ import { priceNoteProductSlugs } from "@/content/priceNote"
 import { BRAND_PAGES, brandProducts, brandShopMeta, brandShopPath } from "@/content/brandPages"
 import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
 import { CONTACT_META, ContactBody, contactJsonLd } from "@/pages/ContactPage"
+import { BLOG_META, BlogBody, blogJsonLd } from "@/pages/BlogPage"
+import { BlogPostBody, postSeo } from "@/pages/BlogPostPage"
+import { BLOG_POSTS, loadBody, postPath } from "@/content/blog/load"
 import { REYEE_PRODUCTS, reyeePath } from "@/content/ruijieReyee"
 import { REYEE_LINKS } from "@/content/ruijieReyeeIndex"
 import { ReyeeProductBody, reyeeProductJsonLd } from "@/pages/RuijieReyeePage"
@@ -216,6 +219,38 @@ export function contactPage() {
       </StaticRouter>,
     ),
   }
+}
+
+/** The blog list and every published article, with the site paths the article text links to. */
+export async function blogPages() {
+  const list = {
+    route: "blog",
+    links: [] as string[],
+    head: head("/blog", { ...BLOG_META, canonical: `${SITE_URL}/blog`, jsonLd: blogJsonLd() }),
+    body: renderToString(
+      <StaticRouter location="/blog">
+        <BlogBody />
+      </StaticRouter>,
+    ),
+  }
+  const posts = await Promise.all(
+    BLOG_POSTS.map(async (post) => {
+      const text = await loadBody(post.slug)
+      if (!text) throw new Error(`blog: no text for ${post.slug}`)
+      const path = postPath(post)
+      return {
+        route: path.slice(1),
+        links: [...text.html.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1]),
+        head: head(path, postSeo(post, text.words)),
+        body: renderToString(
+          <StaticRouter location={path}>
+            <BlogPostBody post={post} body={text} />
+          </StaticRouter>,
+        ),
+      }
+    }),
+  )
+  return [list, ...posts]
 }
 
 /** The Partners page. */

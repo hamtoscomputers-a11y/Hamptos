@@ -23,6 +23,8 @@ const BrandShopPage = lazyPage('brandShop');
 const ReyeeProductPage = lazyPage('reyeeModel');
 const CountryLandingPage = lazyPage('country');
 const ContactPage = lazyPage('contact');
+const BlogPage = lazyPage('blog');
+const BlogPostPage = lazyPage('blogPost');
 const TermsAndConditions = lazyPage('terms');
 const PrivacyPolicy = lazyPage('privacy');
 const ReturnsAndRefundPolicy = lazyPage('returns');
@@ -71,6 +73,8 @@ const App = () => (
             <Route path="/brand/:brandId/:model" element={<ModelProductPage />} />
             <Route path="/get-quote" element={<><Seo title="Request a Quote | Hamtos Computers" description="Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai. Bulk order pricing, with delivery to the UAE and Africa." /><QuoteRequest /></>} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/returns-and-refund-policy" element={<ReturnsAndRefundPolicy />} />

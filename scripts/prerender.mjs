@@ -137,6 +137,7 @@ const SITE_FOOTER_LINKS = [
   ["/get-quote", "Request a quote"],
   ["/contact", "Contact"],
   ["/partners", "Partners"],
+  ["/blog", "Blog"],
   ["/returns-and-refund-policy", "Returns and refunds"],
   ["/terms-and-conditions", "Terms and conditions"],
   ["/privacy-policy", "Privacy policy"],
@@ -351,11 +352,19 @@ async function main() {
   const models = r.modelPages()
   for (const c of models) write(c.route, page(template, c.head, `<main>${c.body}</main>`))
 
+  // Blog list and articles (content/blog, scripts/build-blog.mjs). An article
+  // that links to a page we do not have stops the build.
+  const blog = await r.blogPages()
+  for (const c of blog) write(c.route, page(template, c.head, `<main>${c.body}</main>`))
+  for (const c of blog)
+    for (const href of c.links)
+      if (!existsSync(path.join(DIST, href.slice(1), "index.html"))) throw new Error(`/${c.route} links to ${href}, which was not rendered`)
+
   const deadFooter = SITE_FOOTER_LINKS.map(([href]) => href).filter((href) => !existsSync(path.join(DIST, href.slice(1), "index.html")))
   if (deadFooter.length) throw new Error(`site footer links to pages that were not rendered: ${deadFooter.join(", ")}`)
 
   console.log(
-    `prerender: ${nProducts} products, ${nBrands} ERP brands, ${brandLists.length} brand product lists, 4 pages, ${countries.length} country pages, ${categories.length} category pages, contact, partners, ${ruijie.length} Ruijie Reyee pages, ${models.length} model pages (data: ${cat.source}, ${cat.taken})`,
+    `prerender: ${nProducts} products, ${nBrands} ERP brands, ${brandLists.length} brand product lists, 4 pages, ${countries.length} country pages, ${categories.length} category pages, contact, partners, ${blog.length - 1} blog articles, ${ruijie.length} Ruijie Reyee pages, ${models.length} model pages (data: ${cat.source}, ${cat.taken})`,
   )
 }
 

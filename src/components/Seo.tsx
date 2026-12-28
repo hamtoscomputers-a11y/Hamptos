@@ -48,7 +48,7 @@ interface SeoProps {
   /** Absolute canonical URL. Defaults to the current path with filter params stripped. */
   canonical?: string
   image?: string
-  type?: "website" | "product"
+  type?: "website" | "product" | "article"
   noindex?: boolean
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
 }
