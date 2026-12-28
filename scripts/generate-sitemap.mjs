@@ -77,7 +77,14 @@ const MODEL_URLS = [
 const BRAND_LIST_URLS = ["tp-link", "ubiquiti", "mikrotik", "huawei", "d-link", "grandstream", "hikvision", "dahua", "ruijie-reyee"].map(
   (b) => `${SITE}/brand/${b}/products`,
 )
-const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/contact`, `${SITE}/partners`, ...RUIJIE_URLS, ...BRAND_LIST_URLS, ...MODEL_URLS]
+// The blog list and every published article (scripts/build-blog.mjs).
+const BLOG_URLS = [
+  `${SITE}/blog`,
+  ...JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "content", "blog", "index.json"), "utf8")).map(
+    (p) => `${SITE}/blog/${p.slug}`,
+  ),
+]
+const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/contact`, `${SITE}/partners`, ...BLOG_URLS, ...RUIJIE_URLS, ...BRAND_LIST_URLS, ...MODEL_URLS]
 
 const xmlEscape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")

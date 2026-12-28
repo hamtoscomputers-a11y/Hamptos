@@ -384,3 +384,82 @@
   -webkit-mask-image: linear-gradient(110deg, transparent 30%, #000 80%);
   mask-image: linear-gradient(110deg, transparent 30%, #000 80%);
 }
+
+/* Blog article text (src/pages/BlogPostPage.tsx): HTML built from Markdown, so
+   it is styled by element. */
+.article {
+  color: rgb(var(--c-ink-body));
+  font-size: 17px;
+  line-height: 1.7;
+}
+.article > * + * {
+  margin-top: 1.1em;
+}
+.article h2,
+.article h3 {
+  color: rgb(var(--c-ink-DEFAULT));
+  font-weight: 600;
+  line-height: 1.3;
+  scroll-margin-top: 9rem;
+}
+.article h2 {
+  margin-top: 2.2em;
+  font-size: 25px;
+}
+.article h3 {
+  margin-top: 1.7em;
+  font-size: 19px;
+}
+.article h2 + *,
+.article h3 + * {
+  margin-top: 0.6em;
+}
+.article strong {
+  color: rgb(var(--c-ink-DEFAULT));
+  font-weight: 600;
+}
+.article a {
+  color: rgb(var(--c-accent));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article ul,
+.article ol {
+  padding-left: 1.4rem;
+}
+.article ul {
+  list-style: disc;
+}
+.article ol {
+  list-style: decimal;
+}
+.article li + li {
+  margin-top: 0.45em;
+}
+.article .table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 12px;
+}
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.article th,
+.article td {
+  min-width: 130px;
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+}
+.article th {
+  background: rgb(var(--c-surface-subtle));
+  color: rgb(var(--c-ink-DEFAULT));
+  font-weight: 600;
+}
+.article tr + tr td,
+.article tbody tr:first-child td {
+  border-top: 1px solid rgb(var(--c-line));
+}

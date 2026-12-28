@@ -1,5 +1,6 @@
 import { createElement, lazy, Suspense, useState, type ComponentType } from "react"
 import { loadModel } from "@/content/models/load"
+import { loadBody } from "@/content/blog/load"
 import { loadProductContent } from "@/content/useProductContent"
 import { productBySlugQuery } from "@/api/hooks/useProducts"
 import { queryClient } from "@/lib/queryClient"
@@ -24,6 +25,8 @@ const CHUNKS = {
   brandShop: () => import("@/pages/BrandShopPage").then((m) => m.default),
   country: () => import("@/pages/CountryLandingPage").then((m) => m.default),
   contact: () => import("@/pages/ContactPage").then((m) => m.default),
+  blog: () => import("@/pages/BlogPage").then((m) => m.default),
+  blogPost: () => import("@/pages/BlogPostPage").then((m) => m.default),
   terms: () => import("@/pages/TermsAndConditions").then((m) => m.default),
   privacy: () => import("@/pages/PrivacyPolicy").then((m) => m.default),
   returns: () => import("@/pages/ReturnsAndRefundPolicy").then((m) => m.default),
@@ -58,6 +61,7 @@ export function routeChunkFor(pathname: string): ChunkName | null {
   if (first === "category" && second) return "category"
   if (first === "partners" && !second) return "partners"
   if (first === "contact" && !second) return "contact"
+  if (first === "blog" && !third) return second ? "blogPost" : "blog"
   if (first === "terms-and-conditions" && !second) return "terms"
   if (first === "privacy-policy" && !second) return "privacy"
   if (first === "returns-and-refund-policy" && !second) return "returns"
@@ -108,7 +112,8 @@ export async function preloadRouteChunk(pathname: string): Promise<void> {
     if (slug) return await preloadProduct(slug)
     // A model page also needs its model's data (src/content/models).
     const [, brand, model] = pathname.split("/").filter(Boolean)
-    await Promise.all([loadChunk(name), name === "model" ? loadModel(brand, model) : null])
+    // An article also needs its text (src/content/blog/posts).
+    await Promise.all([loadChunk(name), name === "model" ? loadModel(brand, model) : name === "blogPost" ? loadBody(brand) : null])
   } catch {
     // The lazy page asks for the chunk again and reports the error itself.
   }

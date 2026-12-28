@@ -1,3 +1,5 @@
+import { PostCard } from "@/components/blog/PostCard"
+import { BLOG_POSTS } from "@/content/blog/load"
 import { quoteHref as buildQuoteHref } from "@/lib/quote"
 import { useMemo, type ReactNode } from "react"
 import { Link, Navigate, useParams } from "react-router-dom"
@@ -172,6 +174,24 @@ const OtherHubs = ({ current }: { current: string }) => (
 )
 
 /** Hub or subcategory body. Rendered as is by the prerender (with every product). */
+/** Blog articles about this category, if there are any. */
+const Guides = ({ hub }: { hub: string }) => {
+  const posts = BLOG_POSTS.filter((p) => p.hubs.includes(hub)).slice(0, 3)
+  if (!posts.length) return null
+  return (
+    <section aria-labelledby="guides-heading" className="container mx-auto px-4 pt-10">
+      <h2 id="guides-heading" className="text-[22px] font-semibold text-ink">
+        Buying guides
+      </h2>
+      <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p) => (
+          <PostCard key={p.slug} post={p} heading="h3" />
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; sub: SubCategory | null; showAll?: boolean }) => {
   const items = useMemo(() => categoryItems(hub, sub), [hub, sub])
   const title = sub ? sub.h1 : hub.h1
@@ -194,6 +214,7 @@ export const CategoryBody = ({ hub, sub, showAll = false }: { hub: CategoryHub; 
       <Listing key={sub?.slug ?? hub.slug} items={items} label={`All ${lowerName(name)}`} title={title} showAll={showAll} />
 
       <BuyingHelp hub={hub} sub={sub} title={title} />
+      {!sub && <Guides hub={hub.slug} />}
 
       <QuotePanel
         source="category-panel"

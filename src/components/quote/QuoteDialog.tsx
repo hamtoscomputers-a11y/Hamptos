@@ -44,6 +44,7 @@ const SOURCE_LABELS: Record<string, string> = {
   "brand-panel": "Form on a brand page",
   "country-panel": "Form on a country page",
   "partners-panel": "Form on the Partners page",
+  "blog-panel": "Form on a blog article",
   "contact-page": "Form on the Contact page",
   "custom-enquiry": "Enquiry for a product not on the site",
   "country-no-match": "Search with no match (country page)",
