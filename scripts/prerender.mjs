@@ -135,6 +135,7 @@ const SITE_FOOTER_LINKS = [
   ["/tanzania", "Tanzania"],
   ["/uganda", "Uganda"],
   ["/get-quote", "Request a quote"],
+  ["/contact", "Contact"],
   ["/partners", "Partners"],
   ["/returns-and-refund-policy", "Returns and refunds"],
   ["/terms-and-conditions", "Terms and conditions"],
@@ -336,6 +337,8 @@ async function main() {
     if (missing.length) throw new Error(`/${c.route} links to unknown product slugs: ${missing.join(", ")}`)
     write(c.route, page(template, c.head, `<main>${c.body}</main>`))
   }
+  const contact = r.contactPage()
+  write(contact.route, page(template, contact.head, `<main>${contact.body}</main>`))
   const partners = r.partnersPage()
   write(partners.route, page(template, partners.head, `<main>${partners.body}</main>`))
 
@@ -352,7 +355,7 @@ async function main() {
   if (deadFooter.length) throw new Error(`site footer links to pages that were not rendered: ${deadFooter.join(", ")}`)
 
   console.log(
-    `prerender: ${nProducts} products, ${nBrands} ERP brands, ${brandLists.length} brand product lists, 4 pages, ${countries.length} country pages, ${categories.length} category pages, partners, ${ruijie.length} Ruijie Reyee pages, ${models.length} model pages (data: ${cat.source}, ${cat.taken})`,
+    `prerender: ${nProducts} products, ${nBrands} ERP brands, ${brandLists.length} brand product lists, 4 pages, ${countries.length} country pages, ${categories.length} category pages, contact, partners, ${ruijie.length} Ruijie Reyee pages, ${models.length} model pages (data: ${cat.source}, ${cat.taken})`,
   )
 }
 
