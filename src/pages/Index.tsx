@@ -33,7 +33,14 @@ const homeJsonLd = [
       addressLocality: "Bur Dubai, Dubai",
       addressCountry: "AE",
     },
-    sameAs: ["https://www.facebook.com/hamtoscomputers/", "https://x.com/HamtosComputers"],
+    sameAs: [
+      "https://www.facebook.com/hamtoscomputers/",
+      "https://x.com/HamtosComputers",
+      "https://www.linkedin.com/company/hamtos-trading/",
+      "https://www.youtube.com/@HamtosComputers",
+      "https://www.instagram.com/hamtoscomputers/",
+      "https://www.pinterest.com/hamtoscomputers/",
+    ],
   },
   {
     "@context": "https://schema.org",

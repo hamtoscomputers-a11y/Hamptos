@@ -28,16 +28,14 @@ export interface SocialLink {
 }
 
 /**
- * Facebook and X carry the accounts already published on the site. WhatsApp is
- * derived from the storefront's own number. YouTube and LinkedIn follow the
- * handle pattern used by the other accounts and are UNVERIFIED — confirm them
- * before launch.
+ * The company's own accounts, checked 27 Dec 2026. WhatsApp is derived from the
+ * storefront's own number.
  */
 export const SOCIAL_LINKS: SocialLink[] = [
   { name: "Facebook", icon: fb, url: "https://www.facebook.com/hamtoscomputers/" },
   { name: "Twitter", icon: twitter, url: "https://x.com/HamtosComputers" },
   { name: "Youtube", icon: youtube, url: "https://www.youtube.com/@hamtoscomputers" },
-  { name: "Linkedin", icon: linkedin, url: "https://www.linkedin.com/company/hamtoscomputers" },
+  { name: "Linkedin", icon: linkedin, url: "https://www.linkedin.com/company/hamtos-trading/" },
   { name: "Whatsapp", icon: whatsapp, url: `https://wa.me/${CONTACT.phone.replace(/\D/g, "")}` },
 ]
 
