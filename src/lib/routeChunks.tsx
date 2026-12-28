@@ -23,6 +23,9 @@ const CHUNKS = {
   brand: () => import("@/pages/BrandProductsPage").then((m) => m.default),
   brandShop: () => import("@/pages/BrandShopPage").then((m) => m.default),
   country: () => import("@/pages/CountryLandingPage").then((m) => m.default),
+  terms: () => import("@/pages/TermsAndConditions").then((m) => m.default),
+  privacy: () => import("@/pages/PrivacyPolicy").then((m) => m.default),
+  returns: () => import("@/pages/ReturnsAndRefundPolicy").then((m) => m.default),
 } satisfies Record<string, () => Promise<ComponentType>>
 
 type ChunkName = keyof typeof CHUNKS
@@ -53,6 +56,9 @@ export function routeChunkFor(pathname: string): ChunkName | null {
   if (first === "products" && !second) return "products"
   if (first === "category" && second) return "category"
   if (first === "partners" && !second) return "partners"
+  if (first === "terms-and-conditions" && !second) return "terms"
+  if (first === "privacy-policy" && !second) return "privacy"
+  if (first === "returns-and-refund-policy" && !second) return "returns"
   if (!second && COUNTRY_INDEX.some((c) => c.slug === first)) return "country"
   if (first === "brand" && second) {
     if (!third) return "brand"

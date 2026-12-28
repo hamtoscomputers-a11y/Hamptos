@@ -7,9 +7,6 @@ import Index from "./pages/Index";
 import ProductDetail from "./pages/ProductDetail";
 import MainLayout from './layout/MainLayout';
 import QuoteRequest from "@/pages/QuoteRequest";
-import TermsAndConditions from './pages/TermsAndConditions';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import ReturnsAndRefundPolicy from './pages/ReturnsAndRefundPolicy';
 import { QuoteProvider } from "@/components/quote/QuoteDialog";
 import { QuoteListTray } from "@/components/quote/QuoteListTray";
 import { HelmetProvider } from 'react-helmet-async';
@@ -27,9 +24,12 @@ const BrandProductsPage = lazyPage('brand');
 const BrandShopPage = lazyPage('brandShop');
 const ReyeeProductPage = lazyPage('reyeeModel');
 const CountryLandingPage = lazyPage('country');
+const TermsAndConditions = lazyPage('terms');
+const PrivacyPolicy = lazyPage('privacy');
+const ReturnsAndRefundPolicy = lazyPage('returns');
 // Core Web Vitals: routes that are not prerendered landing pages (the
-// API-driven /products listing and the 404 page) load as their own chunks, so homepage, product, country
-// and policy visitors download less JavaScript.
+// API-driven /products listing and the 404 page) load as their own chunks, so homepage, product
+// and country visitors download less JavaScript.
 const AllProductsPage = lazyPage("products");
 const NotFound = lazy(() => import('./pages/NotFound'));
 import { COUNTRY_INDEX } from '@/content/countryIndex';
