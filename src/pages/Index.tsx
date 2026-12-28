@@ -1,20 +1,20 @@
 "use client"
 
+import { AdPair, AdWall } from "@/components/home/HamtosAds"
 import CategoryRow from "@/components/home/CategoryRow"
 import MoreProducts from "@/components/home/MoreProducts"
 import { HOME_ROWS } from "@/components/home/homeRows"
 import NewsletterPanel from "@/components/home/NewsletterPanel"
-import PromoTileBand from "@/components/home/PromoTileBand"
 import AboutHamtos from "@/components/home/storefront/AboutHamtos"
 import BrandStores from "@/components/home/storefront/BrandStores"
 import BusinessQuoteBand from "@/components/home/storefront/BusinessQuoteBand"
 import HomeHero from "@/components/home/storefront/HomeHero"
-import { CategoryCircles, HomeIntro, PopularSearches, PromoPair, RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
+import { CategoryCircles, HomeIntro, PopularSearches, RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
 import { ShopCardsTop } from "@/components/home/storefront/ShopCards"
 import { CustomEnquiry } from "@/components/quote/CustomEnquiry"
 import ServiceStrip from "@/components/home/storefront/ServiceStrip"
 
-import { usePromoBanners, useWebsiteSlider } from "@/api/hooks/useProducts"
+import { useWebsiteSlider } from "@/api/hooks/useProducts"
 import Seo, { SITE_NAME, SITE_URL } from "@/components/Seo"
 
 const homeJsonLd = [
@@ -59,19 +59,6 @@ const Index = () => {
   const { data: sliderData, isLoading: slidesLoading } = useWebsiteSlider()
   const slides = sliderData?.data ?? []
 
-  /**
-   * The clearance banner's own artwork, from the Promo Banners block.
-   *
-   * Falls back to the fifth slider row, which is where it used to come from —
-   * and which the tile band above also drew, so the same picture appeared
-   * twice on one screen. Filling in the block separates them.
-   */
-  const { data: promoBanners } = usePromoBanners()
-  const clearance = (promoBanners?.home_clearance_banner ?? []).find((banner) => banner.image)
-  const clearanceSlide = clearance
-    ? { image: clearance.image as string, link: clearance.link ?? "", caption: clearance.alt ?? "" }
-    : slides?.[4]
-
   return (
     <div className="min-h-screen bg-canvas">
       <Seo canonical={`${SITE_URL}/`} jsonLd={homeJsonLd} />
@@ -80,8 +67,8 @@ const Index = () => {
           round category buttons, the ask-for-any-product band, Amazon's
           four-card row, reassurance, the visitor's own history, then one
           product row per category broken up by banners and the business
-          prompt, a long list from every category, brands, and text for search engines last. The slider shows slides 1–3 and the banner
-          pair 4–5, so no artwork repeats. */}
+          prompt, a long list from every category, brands, and text for search engines last. The slider shows ERP slides 1–3; the ads
+          further down are our own (HamtosAds.tsx) and take nothing from the ERP. */}
       <HomeHero slides={slides} isLoading={slidesLoading} />
 
       <HomeIntro />
@@ -105,13 +92,13 @@ const Index = () => {
 
       <CategoryRow row={HOME_ROWS.firewalls} tone="blue" />
 
-      <PromoPair left={slides?.[3]} right={clearanceSlide} />
+      <AdPair />
 
       <CategoryRow row={HOME_ROWS.wireless} />
 
-      <PromoTileBand slides={slides} isLoading={slidesLoading}>
-        <CategoryRow row={HOME_ROWS.routers} tone="blue" />
-      </PromoTileBand>
+      <AdWall />
+
+      <CategoryRow row={HOME_ROWS.routers} tone="blue" />
 
       <CategoryRow row={HOME_ROWS.cameras} />
 

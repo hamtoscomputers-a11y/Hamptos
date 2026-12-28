@@ -46,9 +46,8 @@ const HEADER_GAP = "mt-2"
 /**
  * How many slides the hero takes off the top of `/website/slider`.
  *
- * The rest of the payload is not spare: the homepage hands slides 4 and 5 to
- * the two `PromoBanner` slots, so widening this range would republish those
- * banners here as well.
+ * Slides 4 and 5 in the ERP are the old LG and clearance artwork, taken off
+ * the site on 28 Dec 2026. Widening this range would publish them again.
  */
 const HERO_SLIDE_COUNT = 3
 
