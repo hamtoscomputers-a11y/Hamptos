@@ -23,6 +23,7 @@ const CHUNKS = {
   brand: () => import("@/pages/BrandProductsPage").then((m) => m.default),
   brandShop: () => import("@/pages/BrandShopPage").then((m) => m.default),
   country: () => import("@/pages/CountryLandingPage").then((m) => m.default),
+  contact: () => import("@/pages/ContactPage").then((m) => m.default),
   terms: () => import("@/pages/TermsAndConditions").then((m) => m.default),
   privacy: () => import("@/pages/PrivacyPolicy").then((m) => m.default),
   returns: () => import("@/pages/ReturnsAndRefundPolicy").then((m) => m.default),
@@ -56,6 +57,7 @@ export function routeChunkFor(pathname: string): ChunkName | null {
   if (first === "products" && !second) return "products"
   if (first === "category" && second) return "category"
   if (first === "partners" && !second) return "partners"
+  if (first === "contact" && !second) return "contact"
   if (first === "terms-and-conditions" && !second) return "terms"
   if (first === "privacy-policy" && !second) return "privacy"
   if (first === "returns-and-refund-policy" && !second) return "returns"

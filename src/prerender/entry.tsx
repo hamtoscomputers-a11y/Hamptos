@@ -33,6 +33,7 @@ import { BrandShopBody, brandShopJsonLd } from "@/pages/BrandShopPage"
 import { priceNoteProductSlugs } from "@/content/priceNote"
 import { BRAND_PAGES, brandProducts, brandShopMeta, brandShopPath } from "@/content/brandPages"
 import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
+import { CONTACT_META, ContactBody, contactJsonLd } from "@/pages/ContactPage"
 import { REYEE_PRODUCTS, reyeePath } from "@/content/ruijieReyee"
 import { REYEE_LINKS } from "@/content/ruijieReyeeIndex"
 import { ReyeeProductBody, reyeeProductJsonLd } from "@/pages/RuijieReyeePage"
@@ -197,6 +198,24 @@ export function policyBody(route: "terms-and-conditions" | "privacy-policy" | "r
       </StaticRouter>
     </HelmetProvider>,
   )
+}
+
+/** The Contact page. */
+export function contactPage() {
+  return {
+    route: "contact",
+    head: head("/contact", {
+      title: CONTACT_META.title,
+      description: CONTACT_META.description,
+      canonical: `${SITE_URL}/contact`,
+      jsonLd: contactJsonLd(),
+    }),
+    body: renderToString(
+      <StaticRouter location="/contact">
+        <ContactBody />
+      </StaticRouter>,
+    ),
+  }
 }
 
 /** The Partners page. */
