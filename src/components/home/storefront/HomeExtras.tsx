@@ -85,50 +85,6 @@ export const RecentlyViewedRail = ({ excludeId }: { excludeId?: string }) => {
   )
 }
 
-interface PromoSlide {
-  image?: string
-  link?: string
-  caption?: string
-  title?: string
-}
-
-const PromoTile = ({ slide }: { slide?: PromoSlide }) => {
-  if (!slide?.image) return null
-  const art = (
-    <img
-      src={slide.image}
-      alt={slide.caption || slide.title || ""}
-      loading="lazy"
-      width={900}
-      height={300}
-      className="h-full w-full object-cover object-left"
-    />
-  )
-  const frame = "block aspect-[3/1] overflow-hidden rounded-xl bg-surface-tile ring-1 ring-line"
-  // ERP links are bare hostnames; only a real destination makes the tile a link.
-  return slide.link ? (
-    <a href={`https://${String(slide.link).replace(/^https?:\/\//, "")}`} className={frame}>
-      {art}
-    </a>
-  ) : (
-    <div className={frame}>{art}</div>
-  )
-}
-
-/**
- * Two banners side by side, as Sharaf DG breaks up its rails. Fed with
- * slider artwork the hero does not show, so nothing repeats on the page.
- */
-export const PromoPair = ({ left, right }: { left?: PromoSlide; right?: PromoSlide }) => {
-  if (!left?.image && !right?.image) return null
-  return (
-    <section aria-label="Promotions" className="container mx-auto grid gap-4 px-4 py-6 md:grid-cols-2 md:py-8">
-      <PromoTile slide={left} />
-      <PromoTile slide={right} />
-    </section>
-  )
-}
-
 /**
  * Popular searches, as Sharaf DG lists its trending terms. Every term is one
  * the site already searches for from its menus, so each lands on results.
