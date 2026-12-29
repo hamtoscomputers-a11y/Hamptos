@@ -84,7 +84,7 @@ const BLOG_URLS = [
     (p) => `${SITE}/blog/${p.slug}`,
   ),
 ]
-const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/contact`, `${SITE}/partners`, ...BLOG_URLS, ...RUIJIE_URLS, ...BRAND_LIST_URLS, ...MODEL_URLS]
+const STATIC_URLS = [...COUNTRY_URLS, ...CATEGORY_URLS, `${SITE}/about`, `${SITE}/contact`, `${SITE}/partners`, ...BLOG_URLS, ...RUIJIE_URLS, ...BRAND_LIST_URLS, ...MODEL_URLS]
 
 const xmlEscape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")
