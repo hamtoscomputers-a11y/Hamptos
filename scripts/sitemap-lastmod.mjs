@@ -25,8 +25,10 @@ const SITE = "https://hamtos.com"
 
 // The prerendered site footer is the same on every page, so a new footer link
 // is left out too: it would otherwise date the whole site as changed.
+// The site-wide twitter:site handle is pinned to the value the stored hashes
+// were made with, for the same reason (corrected 28 Dec 2026).
 export const normalize = (html) =>
-  html.replace(/\/assets\/[^"'\s)]+/g, "/assets/x").replace(/<footer [^>]*><nav aria-label="Site">[\s\S]*?<\/footer>/g, "")
+  html.replace(/(<meta name="twitter:site" content=")[^"]*"/, '$1@hamtos"').replace(/\/assets\/[^"'\s)]+/g, "/assets/x").replace(/<footer [^>]*><nav aria-label="Site">[\s\S]*?<\/footer>/g, "")
 export const pageHash = (html) => createHash("sha256").update(normalize(html), "utf8").digest("hex")
 
 export function fileFor(url) {

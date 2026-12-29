@@ -213,7 +213,7 @@ async function main() {
     if (!ns) throw new Error("index.html has no noscript homepage intro")
     let home = template
       .replace(/\s*<!--[^>]*crawlers that do not run JavaScript[\s\S]*?<\/noscript>/, "")
-      .replace("</head>", `    <link rel="canonical" href="${r.SITE_URL}/" />\n  </head>`)
+      .replace("</head>", `    <link rel="canonical" href="${r.SITE_URL}/" data-rh="true" />\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root"><main style="${FALLBACK_STYLE}">${ns[1].trim()}</main>${SITE_FOOTER}</div>`)
     writeFileSync(path.join(DIST, "home.html"), home)
   }

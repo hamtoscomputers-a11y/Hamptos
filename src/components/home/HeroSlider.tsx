@@ -119,6 +119,7 @@ const HeroSlider = ({
                 // right, which has room to spare.
                 className={`w-full object-cover object-left ${aspectClassName}`}
                 loading={index === 0 ? "eager" : "lazy"}
+                {...(index === 0 ? { fetchpriority: "high" } : {})}
               />
             </CarouselItem>
           ))}

@@ -261,12 +261,12 @@ export const useSearchSuggestions = (
  * the slider twice on every load, and leaving the page and coming back fetched
  * it again. Cached, that is one request.
  */
-export const useWebsiteSlider = () => {
-  return useQuery({
-    queryKey: ['website-slider'],
-    queryFn: ProductService.getWebsiteSlider,
-  });
+export const websiteSliderQuery = {
+  queryKey: ['website-slider'],
+  queryFn: ProductService.getWebsiteSlider,
 };
+
+export const useWebsiteSlider = () => useQuery(websiteSliderQuery);
 
 /**
  * The product page's artwork blocks, keyed by placement.
