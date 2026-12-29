@@ -23,6 +23,7 @@ const BrandShopPage = lazyPage('brandShop');
 const ReyeeProductPage = lazyPage('reyeeModel');
 const CountryLandingPage = lazyPage('country');
 const ContactPage = lazyPage('contact');
+const AboutPage = lazyPage('about');
 const BlogPage = lazyPage('blog');
 const BlogPostPage = lazyPage('blogPost');
 const TermsAndConditions = lazyPage('terms');
@@ -73,6 +74,11 @@ const App = () => (
             <Route path="/brand/:brandId/:model" element={<ModelProductPage />} />
             <Route path="/get-quote" element={<><Seo title="Request a Quote | Hamtos Computers" description="Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai. Bulk order pricing, with delivery to the UAE and Africa." /><QuoteRequest /></>} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            {/* Other addresses people type for the same page. Keep in step with ABOUT_ALIASES in scripts/prerender.mjs. */}
+            {["/about-us", "/aboutus", "/about-hamtos"].map((path) => (
+              <Route key={path} path={path} element={<Navigate to="/about" replace />} />
+            ))}
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
