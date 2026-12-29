@@ -8,12 +8,16 @@
   "lastmod": "2026-12-29"
  },
  "https://hamtos.com/blog": {
-  "hash": "d6e91f213702f5cd848674e86d4c54fd190e8cb3ca88f9372978c5dd1d724034",
-  "lastmod": "2026-12-28"
+  "hash": "b1caa7fddf225d7ef3c9fe817049c9bb0b786bfc66109f10db832866ab277913",
+  "lastmod": "2026-12-29"
  },
  "https://hamtos.com/blog/best-access-point-for-small-office": {
-  "hash": "d1cc33e3f80922371359548e1896e5079fc977cf614af6d48a38f17963e50389",
-  "lastmod": "2026-12-28"
+  "hash": "9f49c07e5f338e2900f7f0f8d2611422a3a5649a3b927b9f745485ed47dabf89",
+  "lastmod": "2026-12-29"
+ },
+ "https://hamtos.com/blog/mikrotik-vs-ubiquiti-vs-omada": {
+  "hash": "45822784481c162824eaf2b9743ec7bfe6ba6e3a0aaccde7c768c7663abb1f71",
+  "lastmod": "2026-12-29"
  },
  "https://hamtos.com/brand/d-link": {
   "hash": "5cca4a078431dc0d9d989d4d4af49c5413c08252dde42c8028074c6eea80c2c0",
@@ -3260,8 +3264,8 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/routers-firewalls": {
-  "hash": "73a377fa3f52076211f75391f4ac24f881c2b84e1bc95a981050156176752224",
-  "lastmod": "2026-12-25"
+  "hash": "6ee067378745cd687336bafb7c1678093a494874d600066e634bd6e053f6e4ff",
+  "lastmod": "2026-12-29"
  },
  "https://hamtos.com/category/routers-firewalls/firewalls": {
   "hash": "d8aa24cd12f9b984a18a503e9a297df3dc89d174c7e7c9f2786cdaa1c577ccf3",
@@ -3308,8 +3312,8 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/wireless": {
-  "hash": "42621990d2aa92e2c112d2402f2a308d4b396b4c0ae3590b034fd4430034ff0f",
-  "lastmod": "2026-12-28"
+  "hash": "ae5b6508ae6891ac85ed20280dd0d051f713e21e1715878d5741eb2c5f24c7af",
+  "lastmod": "2026-12-29"
  },
  "https://hamtos.com/category/wireless/access-points": {
   "hash": "7782011b70482326768e4bc5046efebc90bd933b483d6c4bd2db67093ca899c6",
