@@ -8,6 +8,7 @@ import { COUNTRY_INDEX } from "@/content/countryIndex"
 const displayPhone = CONTACT.phone.replace(/^\+971(\d)(\d{3})(\d{4})$/, "+971 $1 $2 $3")
 
 const HELP_LINKS = [
+  { label: "About HamtoS", href: "/about" },
   { label: "Contact us", href: "/contact" },
   { label: "Blog and buying guides", href: "/blog" },
   { label: "Get a business quote", href: "/get-quote" },

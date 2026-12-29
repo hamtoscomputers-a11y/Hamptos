@@ -94,13 +94,13 @@ function page(template, headHtml, bodyHtml, { keepNoscript = false } = {}) {
 }
 
 /** Stand-in for a 301 on a static host: canonical + immediate refresh + JS replace. */
-function redirectPage(to, label) {
+function redirectPage(to, label, title = `${label} Products | Hamtos Computers`) {
   const u = esc(to)
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>${esc(label)} Products | Hamtos Computers</title>
+    <title>${esc(title)}</title>
     <link rel="canonical" href="${u}" />
     <meta http-equiv="refresh" content="0; url=${u}" />
     <script>location.replace(${JSON.stringify(to)})</script>
@@ -109,6 +109,9 @@ function redirectPage(to, label) {
 </html>
 `
 }
+
+// Other addresses for /about. Keep in step with the redirect routes in src/App.tsx.
+const ABOUT_ALIASES = ["about-us", "aboutus", "about-hamtos"]
 
 // Keep in step with CATEGORY_HUBS (src/content/categories.ts), BRAND_PAGES
 // (src/content/brandPages.ts) and COUNTRY_PAGES (src/content/countryPages.ts).
@@ -135,6 +138,7 @@ const SITE_FOOTER_LINKS = [
   ["/tanzania", "Tanzania"],
   ["/uganda", "Uganda"],
   ["/get-quote", "Request a quote"],
+  ["/about", "About"],
   ["/contact", "Contact"],
   ["/partners", "Partners"],
   ["/blog", "Blog"],
@@ -340,6 +344,9 @@ async function main() {
   }
   const contact = r.contactPage()
   write(contact.route, page(template, contact.head, `<main>${contact.body}</main>`))
+  const about = r.aboutPage()
+  write(about.route, page(template, about.head, `<main>${about.body}</main>`))
+  for (const alias of ABOUT_ALIASES) write(alias, redirectPage(`${r.SITE_URL}/about`, "About", "About HamtoS"))
   const partners = r.partnersPage()
   write(partners.route, page(template, partners.head, `<main>${partners.body}</main>`))
 
@@ -364,7 +371,7 @@ async function main() {
   if (deadFooter.length) throw new Error(`site footer links to pages that were not rendered: ${deadFooter.join(", ")}`)
 
   console.log(
-    `prerender: ${nProducts} products, ${nBrands} ERP brands, ${brandLists.length} brand product lists, 4 pages, ${countries.length} country pages, ${categories.length} category pages, contact, partners, ${blog.length - 1} blog articles, ${ruijie.length} Ruijie Reyee pages, ${models.length} model pages (data: ${cat.source}, ${cat.taken})`,
+    `prerender: ${nProducts} products, ${nBrands} ERP brands, ${brandLists.length} brand product lists, 4 pages, ${countries.length} country pages, ${categories.length} category pages, about, contact, partners, ${blog.length - 1} blog articles, ${ruijie.length} Ruijie Reyee pages, ${models.length} model pages (data: ${cat.source}, ${cat.taken})`,
   )
 }
 

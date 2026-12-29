@@ -34,6 +34,7 @@ import { priceNoteProductSlugs } from "@/content/priceNote"
 import { BRAND_PAGES, brandProducts, brandShopMeta, brandShopPath } from "@/content/brandPages"
 import { PARTNERS_META, PartnersBody, partnersJsonLd } from "@/pages/PartnersPage"
 import { CONTACT_META, ContactBody, contactJsonLd } from "@/pages/ContactPage"
+import { ABOUT_META, AboutBody, aboutJsonLd } from "@/pages/AboutPage"
 import { BLOG_META, BlogBody, blogJsonLd } from "@/pages/BlogPage"
 import { BlogPostBody, postSeo } from "@/pages/BlogPostPage"
 import { BLOG_POSTS, loadBody, postPath } from "@/content/blog/load"
@@ -216,6 +217,19 @@ export function contactPage() {
     body: renderToString(
       <StaticRouter location="/contact">
         <ContactBody />
+      </StaticRouter>,
+    ),
+  }
+}
+
+/** The About page. */
+export function aboutPage() {
+  return {
+    route: "about",
+    head: head("/about", { ...ABOUT_META, canonical: `${SITE_URL}/about`, jsonLd: aboutJsonLd() }),
+    body: renderToString(
+      <StaticRouter location="/about">
+        <AboutBody />
       </StaticRouter>,
     ),
   }
