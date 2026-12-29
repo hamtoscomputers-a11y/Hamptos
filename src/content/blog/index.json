@@ -1,5 +1,20 @@
 [
  {
+  "slug": "mikrotik-vs-ubiquiti-vs-omada",
+  "title": "MikroTik vs Ubiquiti vs TP-Link Omada: which one fits your project?",
+  "metaTitle": "MikroTik vs Ubiquiti vs Omada: Which to Choose?",
+  "description": "MikroTik, Ubiquiti UniFi or TP-Link Omada? Compare management, cost, licences and skills needed, with a pick for offices, shops, hotels and branches.",
+  "excerpt": "UniFi is the easiest to run, Omada stretches a budget and MikroTik gives the most control. How to pick between them for offices, shops and hotels.",
+  "topic": "Networking",
+  "hubs": [
+   "routers-firewalls",
+   "wireless"
+  ],
+  "date": "2026-12-29",
+  "updated": "2026-12-29",
+  "minutes": 5
+ },
+ {
   "slug": "best-access-point-for-small-office",
   "title": "Best access point for a small office: 2027 buying guide",
   "metaTitle": "Best Access Point for Small Office Wi-Fi (2027 Guide)",
