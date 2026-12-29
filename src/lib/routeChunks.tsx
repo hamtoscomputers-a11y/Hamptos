@@ -2,7 +2,7 @@ import { createElement, lazy, Suspense, useState, type ComponentType } from "rea
 import { loadModel } from "@/content/models/load"
 import { loadBody } from "@/content/blog/load"
 import { loadProductContent } from "@/content/useProductContent"
-import { productBySlugQuery } from "@/api/hooks/useProducts"
+import { productBySlugQuery, websiteSliderQuery } from "@/api/hooks/useProducts"
 import { queryClient } from "@/lib/queryClient"
 import { COUNTRY_INDEX } from "@/content/countryIndex"
 
@@ -105,6 +105,10 @@ async function preloadProduct(slug: string): Promise<void> {
 
 /** Resolves when the page's chunk is ready. Never rejects: on a failed download the app still mounts. */
 export async function preloadRouteChunk(pathname: string): Promise<void> {
+  // The homepage's largest image is the first slide. ERP calls queue behind a
+  // concurrency gate (src/api/axios.ts), so ask for the slides first, ahead of
+  // the header's requests. Not awaited: the page still mounts at once.
+  if (pathname === "/") void queryClient.prefetchQuery(websiteSliderQuery)
   const slug = productSlugFor(pathname)
   const name = routeChunkFor(pathname)
   if (!slug && !name) return
