@@ -8,16 +8,20 @@
   "lastmod": "2026-12-29"
  },
  "https://hamtos.com/blog": {
-  "hash": "b1caa7fddf225d7ef3c9fe817049c9bb0b786bfc66109f10db832866ab277913",
-  "lastmod": "2026-12-29"
+  "hash": "7691aaf684858668ef9bd8c914ef80df484406133f5cae204a58b0ca72101b22",
+  "lastmod": "2026-12-30"
  },
  "https://hamtos.com/blog/best-access-point-for-small-office": {
-  "hash": "9f49c07e5f338e2900f7f0f8d2611422a3a5649a3b927b9f745485ed47dabf89",
-  "lastmod": "2026-12-29"
+  "hash": "c8fa77ddf0cd0395a2bd01609ebd842935db4c61678ad3148d41099564705726",
+  "lastmod": "2026-12-30"
+ },
+ "https://hamtos.com/blog/hikvision-vs-dahua": {
+  "hash": "3c7dd507f94ca5134ffedd99ecb1568abe3d2bc5a447fc730b2de77ff211216e",
+  "lastmod": "2026-12-30"
  },
  "https://hamtos.com/blog/mikrotik-vs-ubiquiti-vs-omada": {
-  "hash": "45822784481c162824eaf2b9743ec7bfe6ba6e3a0aaccde7c768c7663abb1f71",
-  "lastmod": "2026-12-29"
+  "hash": "2471ce12bea48aed1e258407f89af7482390a6de73c4d30047a6b77e87b9cd97",
+  "lastmod": "2026-12-30"
  },
  "https://hamtos.com/brand/d-link": {
   "hash": "5cca4a078431dc0d9d989d4d4af49c5413c08252dde42c8028074c6eea80c2c0",
@@ -3288,8 +3292,8 @@
   "lastmod": "2026-12-25"
  },
  "https://hamtos.com/category/smart-home-security": {
-  "hash": "b1a963cf1e826b4c7c20c26df68dd7b86e4fbfde4ecfb204bc519a950eead3a5",
-  "lastmod": "2026-12-25"
+  "hash": "8622fc9fcd17253c38747837ff6b8290cad75e5f19a81ee95fe55462563f7807",
+  "lastmod": "2026-12-30"
  },
  "https://hamtos.com/category/smart-home-security/camera-accessories": {
   "hash": "e368c43e13fe8fa1d402a402ba034e1e9c6b7b9dc6ecd00909517a1a1ee137d7",
