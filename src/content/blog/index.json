@@ -1,5 +1,19 @@
 [
  {
+  "slug": "hikvision-vs-dahua",
+  "title": "Hikvision vs Dahua: how to choose your CCTV cameras",
+  "metaTitle": "Hikvision vs Dahua: Which CCTV Brand to Choose?",
+  "description": "Hikvision vs Dahua compared: AcuSense and WizSense, price, NVR compatibility, US restrictions, and how many CCTV cameras a shop needs.",
+  "excerpt": "Compare the same tier, keep cameras and recorder in one brand, and check the US rules if they apply to you. Plus a camera count for a small shop.",
+  "topic": "CCTV",
+  "hubs": [
+   "smart-home-security"
+  ],
+  "date": "2026-12-30",
+  "updated": "2026-12-30",
+  "minutes": 6
+ },
+ {
   "slug": "mikrotik-vs-ubiquiti-vs-omada",
   "title": "MikroTik vs Ubiquiti vs TP-Link Omada: which one fits your project?",
   "metaTitle": "MikroTik vs Ubiquiti vs Omada: Which to Choose?",
