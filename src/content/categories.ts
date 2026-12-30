@@ -242,7 +242,7 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         metaDescription:
           "Router distributor in Dubai for the UAE and Africa: MikroTik Cloud Core and RouterBOARD, Ubiquiti EdgeRouter and UISP, and D-Link. Get a quote.",
         intro:
-          "Wired routers for offices, branch sites and service providers, from compact five-port units to rackmount Cloud Core Routers with SFP+ ports.",
+          "Routers for offices, branch sites and service providers, from compact five-port units to rackmount Cloud Core Routers with SFP+ ports. A few small MikroTik models, such as the hAP lite and RB951, have Wi-Fi built in.",
         guide: [
           "Throughput with your real settings: firewall rules, NAT, VPN and traffic shaping all lower the speed a router can route, so compare the figures for the features you will switch on.",
           "WAN and uplink ports: the number of internet connections you need for load balancing or failover, and whether your link is copper or fibre (SFP/SFP+).",
@@ -621,11 +621,11 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         slug: "video-recorders",
         name: "Video Recorders",
         h1: "Network Video Recorders (NVR)",
-        metaTitle: "VIGI Network Video Recorders (NVR) | HamtoS",
+        metaTitle: "NVR Recorders: VIGI & Hikvision Prices | HamtoS",
         metaDescription:
-          "TP-Link VIGI recorders for 4 to 64 cameras, with or without PoE ports and disks, plus ready camera kits. Price and delivery on quotation.",
+          "Network video recorders for 4 to 64 cameras: TP-Link VIGI with or without PoE ports, camera kits and a 64-channel Hikvision NVR. Priced on quotation.",
         intro:
-          "The recorder keeps the footage and shows every camera on one screen. Models with PoE ports power the cameras directly, and some come with a disk fitted.",
+          "The recorder keeps the footage and shows every camera on one screen. Models with PoE ports power the cameras directly, and some come with a disk fitted. Most of the list is TP-Link VIGI; the Hikvision DS-9664NI-M8 is the one for large sites with RAID storage.",
         guide: [
           "Channels: buy for the cameras you will have in two years. A full 8-channel recorder has to be replaced to add camera nine.",
           "PoE ports: a recorder with PoE saves a switch on a small site. Where cameras are spread over a building, use a PoE switch near them.",

@@ -85,9 +85,9 @@ const ProductDetail = () => {
   const { data: sectionData } = useProductSections(String((data as any)?.id || ""))
   const sections = sectionData ?? {}
 
-  // Phase 2 copy is a separate chunk; it loads alongside the product request.
+  // The written copy is a separate chunk per brand; routeChunks loads it alongside the product request.
   // Wait for it before rendering so the title and H1 do not change mid-view.
-  const { ready: contentReady, content, trail } = useProductContent((data as any)?.id)
+  const { ready: contentReady, content, trail } = useProductContent((data as any)?.id, (data as any)?.brand?.id)
 
   // Scroll to top when component mounts and when tab changes
   useEffect(() => {

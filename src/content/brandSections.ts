@@ -296,7 +296,7 @@ export const BRAND_DETAILS: Record<string, BrandDetails> = {
         cats: ["routers-firewalls/routers"],
         text: [
           "Every MikroTik router runs RouterOS, so a configuration you know from a small RouterBOARD carries over to a Cloud Core Router. What changes is the hardware behind it.",
-          "The RB750r2 has five ports and suits a small branch. The RB1100AHx4 is a 1U rack router for a larger office. At an ISP edge, the CCR2004-1G-12S+2XS gives you twelve 10G SFP+ ports and two 25G SFP28 ports.",
+          "The RB750r2 has five ports and suits a small branch. The hAP lite and the RB951 models add Wi-Fi for a home or a one-room office. The RB1100AHx4 is a 1U rack router for a larger office. At an ISP edge, the CCR2004-1G-12S+2XS gives you twelve 10G SFP+ ports and two 25G SFP28 ports.",
         ],
         checks: [
           ["Port types", "In CCR2004-16G-2S+, 16G is sixteen Gigabit copper ports and 2S+ is two 10G SFP+ slots."],
@@ -330,12 +330,12 @@ export const BRAND_DETAILS: Record<string, BrandDetails> = {
       },
       {
         id: "smart-switches",
-        title: "Smart switches and small RouterBOARD units",
-        short: "smart switches and small units",
-        cats: ["network-switches/managed-switches", "network-switches/poe-switches"],
+        title: "Smart switches and outdoor Wi-Fi",
+        short: "smart switches and outdoor Wi-Fi",
+        cats: ["network-switches/managed-switches", "network-switches/poe-switches", "wireless/access-points", "networking-accessories/other-accessories"],
         text: [
           "CSS switches do VLANs and port control without the full RouterOS. The CSS326-24G-2S+ is the rack model with 24 Gigabit ports, and the CSS610-8P-2S+ powers eight devices from a small case.",
-          "This group also holds the compact RouterBOARD units with Wi-Fi, such as the hAP lite and the RB951 series, for a home or a one-room office.",
+          "The mANTBox 52 15s is here too. It is an outdoor base station with a 15 dBi sector antenna built in, for a yard, a campus or a small wireless ISP.",
         ],
         checks: [
           ["RouterOS needed?", "CSS switches run SwOS only. If you plan to script or route on the switch, choose a CRS."],
@@ -344,7 +344,7 @@ export const BRAND_DETAILS: Record<string, BrandDetails> = {
         picks: [
           "/product/mikrotik-css326-24g-2srm-24-port-gigabit-ethernet-switch",
           "/product/mikrotik-css610-8p-2sin-8x-gigabit-poe-out-ports-switch",
-          "/product/mikrotik-rb941-2nd-tc-hap-lite-tc-small-home-ap",
+          "/product/mikrotik-rbd22ugs-5hpacd2hnd-15s-base-station-mantbox-52-15s",
         ],
       },
     ],
@@ -690,13 +690,13 @@ export const BRAND_DETAILS: Record<string, BrandDetails> = {
       },
       {
         id: "switches",
-        title: "Desktop, managed and core switches",
-        short: "desktop, managed and core switches",
-        cats: ["network-switches"],
+        title: "Core switches, desktop models and the NVR",
+        short: "core switches, desktop models and the NVR",
+        cats: ["network-switches", "smart-home-security/video-recorders"],
         except: ["network-switches/poe-switches", "network-switches/smart-switches"],
         text: [
           "The control room needs switches too. Small desktop models connect monitors and workstations, and the DS-3E2528 is a managed 28-port Gigabit switch for the rack.",
-          "On large sites, fibre from each building meets at a core switch. The DS-3E3728F-H has 24 SFP ports and four 10G uplinks, and routes between VLANs itself. The DS-9664NI-M8, a 64-channel recorder, is listed here as well.",
+          "On large sites, fibre from each building meets at a core switch. The DS-3E3728F-H has 24 SFP ports and four 10G uplinks, and routes between VLANs itself. The DS-9664NI-M8 recorder takes up to 64 IP cameras and holds eight disks.",
         ],
         checks: [
           ["No PoE", "None of these power a camera. Pair them with a PoE switch at the edge."],

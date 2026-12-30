@@ -1,6 +1,6 @@
 /**
  * Types and small constants for the Phase 2 product copy. Kept apart from
- * src/content/productContent.ts (about 210 KB of copy for ~60 products) so the
+ * src/content/productCopy (about 300 KB of copy for ~80 products) so the
  * main bundle can use them without pulling that copy into every page; the
  * product page loads the copy as its own chunk (useProductContent).
  */
