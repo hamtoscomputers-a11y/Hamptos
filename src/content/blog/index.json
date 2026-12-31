@@ -1,5 +1,17 @@
 [
  {
+  "slug": "ups-for-servers",
+  "title": "UPS for servers: how to choose the right size and type",
+  "metaTitle": "UPS for Servers: Size, Runtime and Type Explained",
+  "description": "How to size a UPS for servers and network gear: VA vs watts, a 5-step calculation with an example, runtime, and online vs line-interactive.",
+  "excerpt": "Size by watts, not VA. A five-step calculation with a worked example, plus how to choose between an online and a line-interactive UPS.",
+  "topic": "Servers and power",
+  "hubs": [],
+  "date": "2026-12-31",
+  "updated": "2026-12-31",
+  "minutes": 5
+ },
+ {
   "slug": "hikvision-vs-dahua",
   "title": "Hikvision vs Dahua: how to choose your CCTV cameras",
   "metaTitle": "Hikvision vs Dahua: Which CCTV Brand to Choose?",
