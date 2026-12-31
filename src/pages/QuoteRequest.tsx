@@ -1,10 +1,14 @@
+import { useEffect } from "react"
 import { useLocation } from "react-router-dom"
 import { QuoteForm } from "@/components/quote/QuoteDialog"
+import { trackQuote } from "@/lib/analytics"
 import { readQuoteParams } from "@/lib/quote"
 
 /** Direct visits, shared links and new-tab clicks on /get-quote: same form as the popup. */
 const QuoteRequest = () => {
   const request = readQuoteParams(useLocation())
+  const { source } = request
+  useEffect(() => trackQuote("quote_open", source), [source])
 
   return (
     <div className="bg-canvas px-4 py-10 sm:py-14">

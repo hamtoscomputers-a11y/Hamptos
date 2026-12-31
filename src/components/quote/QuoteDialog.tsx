@@ -7,6 +7,7 @@ import { DIAL_COUNTRIES, PRIORITY_COUNT, findDialCountry } from "./countryCodes"
 import { useVisitorCountry } from "./useVisitorCountry"
 import { readQuoteParams } from "@/lib/quote"
 import { clearQuoteList } from "@/lib/quoteList"
+import { trackQuote } from "@/lib/analytics"
 
 export interface QuoteRequest {
   /** The product the quote is for, when opened from a product. */
@@ -43,6 +44,13 @@ const SOURCE_LABELS: Record<string, string> = {
   "listing-panel": "Form on the product listing",
   "brand-panel": "Form on a brand page",
   "country-panel": "Form on a country page",
+  "country-page": "Country page",
+  "country-range": "Product on a country page",
+  "country-brand": "Brand section on a country page",
+  partners: "Partners page",
+  "brand-page": "Brand page",
+  "category-page": "Category page",
+  about: "About page",
   "partners-panel": "Form on the Partners page",
   "blog-panel": "Form on a blog article",
   "contact-page": "Form on the Contact page",
@@ -54,6 +62,11 @@ const SOURCE_LABELS: Record<string, string> = {
   "listing-no-match": "Search with no match (product listing)",
   "product-not-found": "Product page that did not load",
 }
+
+/** Buttons that ask about a whole range ("TP-Link products"), not one model. */
+const RANGE_SOURCES = new Set(["partners", "country-page", "country-brand", "brand-page", "category-page", "about"])
+const isRange = ({ productName, source, notes }: QuoteRequest) =>
+  !notes && !!productName && !productName.includes("\n") && RANGE_SOURCES.has(source ?? "")
 
 const emptyForm = { full_name: "", phone: "", email: "", whatsapp: "", notes: "" }
 
@@ -95,9 +108,14 @@ const fullNumber = (iso: string, typed: string) => {
   return `+${country?.dial ?? ""} ${raw.replace(/^0+/, "")}`
 }
 
-/** Notes the form opens with: one line per product when several were picked. */
-const startingNotes = ({ productName, quantity, notes }: QuoteRequest) => {
+/**
+ * Notes the form opens with: one line per product when several were picked,
+ * and the questions sales would have to ask when only a range was.
+ */
+const startingNotes = (request: QuoteRequest) => {
+  const { productName, quantity, notes } = request
   if (notes) return notes
+  if (isRange(request)) return `${productName}\nModels or type of device: \nHow many of each: \nDelivery city: `
   const names = productName?.split("\n").filter(Boolean) ?? []
   if (names.length > 1) return names.map((name) => `${name} - quantity: `).join("\n")
   return names.length ? `Product: ${names[0]}\nQuantity: ${quantity ?? ""}` : ""
@@ -157,6 +175,7 @@ export const QuoteForm = ({
         description: lines.join("\n"),
       })
       setStatus("sent")
+      trackQuote("generate_lead", request.source)
       if (request.source === "quote-list") clearQuoteList()
     } catch {
       setStatus("error")
@@ -257,13 +276,19 @@ export const QuoteForm = ({
         </label>
         <textarea
           id={`${idPrefix}-notes`}
-          rows={4}
+          rows={isRange(request) ? 5 : 4}
           required
           value={form.notes}
           onChange={set("notes")}
           placeholder="Model numbers and quantities, delivery location, or describe the project"
+          aria-describedby={isRange(request) ? `${idPrefix}-notes-help` : undefined}
           className={`${field} h-auto py-3`}
         />
+        {isRange(request) && (
+          <p id={`${idPrefix}-notes-help`} className="mt-1.5 text-[13px] leading-snug text-ink-grey">
+            No model numbers? Write how many rooms, desks or cameras you have and we will suggest models.
+          </p>
+        )}
       </div>
 
       {status === "error" && (
@@ -306,6 +331,7 @@ export const QuoteProvider = ({ children }: { children: React.ReactNode }) => {
 
   const openQuote = useCallback((next: QuoteRequest = {}) => {
     setRequest(next)
+    trackQuote("quote_open", next.source)
     setFormKey((key) => key + 1)
   }, [])
 

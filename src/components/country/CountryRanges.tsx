@@ -94,7 +94,7 @@ const Range = ({ range, country, shade }: { range: CountryRange; country: string
 const RangeActions = ({ range, country }: { range: CountryRange; country: string }) => (
   <>
     <Link
-      to={quoteHref("country-range", `${range.short} equipment for ${country}`)}
+      to={quoteHref("country-brand", `${range.short} equipment for ${country}`)}
       className="inline-flex h-12 items-center rounded-lg bg-brand-700 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-600"
     >
       Get a {range.short} price

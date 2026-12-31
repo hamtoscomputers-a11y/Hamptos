@@ -966,14 +966,14 @@ export const COUNTRY_PAGES: CountryPage[] = [
     slug: "tanzania",
     country: "Tanzania",
     code: "TZ",
-    metaTitle: "Network Equipment Supplier in Tanzania | Omada and UniFi",
+    metaTitle: "Network Equipment Supplier in Tanzania | TP-Link, UniFi",
     metaDescription:
-      "TP-Link Omada and Ubiquiti UniFi switches, gateways, PoE switches and access points for businesses in Tanzania. Delivery in 2–6 business days.",
+      "TP-Link, UniFi, Grandstream and Ruijie Reyee for resellers, installers and offices in Tanzania. Send your list for a quote. Delivery in 2–6 business days.",
     h1: "Networking Equipment Supplier for Tanzania",
     primaryKeyword: "networking equipment supplier tanzania",
     secondaryKeywords: ["omada tanzania", "unifi tanzania", "access point tanzania", "poe switch tanzania", "tp link tanzania"],
     lead:
-      "TP-Link Omada and Ubiquiti UniFi networks for hotels, offices and installers in Tanzania: switches, gateways, controllers and access points, delivered in 2–6 business days.",
+      "TP-Link, UniFi, Grandstream and Ruijie Reyee for resellers, installers, hotels and offices in Tanzania. Send a model list, or just the number of rooms and desks, and we reply with a quotation. Delivery takes 2–6 business days.",
     intro: [
       "HamtoS Computers supplies business networking equipment from Dubai to Tanzania. We help installers and IT managers choose a platform, then supply the whole stack for it on one quotation.",
       "We are an authorized partner for the brands we sell, and supply them with original packaging and documentation.",
@@ -1007,6 +1007,18 @@ export const COUNTRY_PAGES: CountryPage[] = [
       "Tell us which platform you have chosen, or ask us to quote both, and we will price the full stack on one quotation.",
     ],
     faq: [
+      {
+        q: "I resell network equipment in Tanzania. Can I order in quantity?",
+        a: "Yes. Put every brand you need on one list with the quantity beside each model, and add the city it should go to. Larger quantities are priced lower per unit. If the quantity depends on the price, give us two numbers, such as 20 and 100, and we will quote both.",
+      },
+      {
+        q: "I am starting a hotspot or office Wi-Fi business. What should I ask for?",
+        a: "Tell us how many sites you plan, how many people will be online at each one at the busiest hour, and whether the internet line is already in. From that we quote a router, a PoE switch and access points as one set. If you also need a server, say what it will run.",
+      },
+      {
+        q: "Can you quote a tender list line by line?",
+        a: "Yes. Send the full list with quantities, and leave in the items you can't find on our site. We will tell you which lines we can supply. Mark any line that asks for installation, and list the documents the tender wants from the supplier.",
+      },
       {
         q: "Which Omada controller do I need for a hotel?",
         a: "The OC200 is recommended for about 25 devices, which suits most single properties. Larger sites and hotel groups should look at the OC300 or OC400.",
