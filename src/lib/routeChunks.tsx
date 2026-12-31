@@ -1,7 +1,7 @@
 import { createElement, lazy, Suspense, useState, type ComponentType } from "react"
 import { loadModel } from "@/content/models/load"
 import { loadBody } from "@/content/blog/load"
-import { loadProductContent } from "@/content/useProductContent"
+import { preloadProductContent } from "@/content/useProductContent"
 import { productBySlugQuery, websiteSliderQuery } from "@/api/hooks/useProducts"
 import { queryClient } from "@/lib/queryClient"
 import { COUNTRY_INDEX } from "@/content/countryIndex"
@@ -100,7 +100,7 @@ function productSlugFor(pathname: string): string | null {
  */
 async function preloadProduct(slug: string): Promise<void> {
   await Promise.race([
-    Promise.all([queryClient.prefetchQuery(productBySlugQuery(slug, PRODUCT_INCLUDE)), loadProductContent()]),
+    Promise.all([queryClient.prefetchQuery(productBySlugQuery(slug, PRODUCT_INCLUDE)), preloadProductContent(slug)]),
     new Promise((resolve) => setTimeout(resolve, PRODUCT_WAIT_MS)),
   ])
 }

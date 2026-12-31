@@ -20,7 +20,6 @@ import ProductSpecTable from "@/components/products/ProductSpecTable"
 import TechnicalSupportBanner from "@/components/products/TechnicalSupportBanner"
 import CustomerReviews from "@/components/products/CustomerReviews"
 import QuestionsAnswers from "@/components/products/QuestionsAnswers"
-import IndustryNews from "@/components/products/IndustryNews"
 import ResourcesDownloads from "@/components/products/ResourcesDownloads"
 import RelatedProducts from "@/components/products/RelatedProducts"
 import ProductContentSection from "@/components/products/ProductContentSection"
@@ -30,6 +29,8 @@ import Seo from "@/components/Seo"
 import { buildProductSeo, displayProductName, productH1, TEST_PRODUCT_IDS } from "@/lib/productSeo"
 import { quoteHref } from "@/lib/quote"
 import { PRODUCT_INCLUDE } from "@/lib/routeChunks"
+import { prerenderedFor, type PrerenderedPage } from "@/lib/prerendered"
+import { isProductNotFound } from "@/api/services/productService"
 import { useProductContent } from "@/content/useProductContent"
 import { ProductCopy, ProductFaqSection } from "@/components/products/ProductCopy"
 import { QuotePanel } from "@/components/quote/QuotePanel"
@@ -42,6 +43,17 @@ const PAGE_SECTIONS = [
   { id: "reviews", label: "Reviews" },
   { id: "questions", label: "Questions" },
 ]
+
+/** The text this page was served with, and its own head tags, while the ERP is slow or silent. */
+const PrerenderedProduct = ({ page }: { page: PrerenderedPage }) => (
+  <>
+    <Seo title={page.title} description={page.description} canonical={page.canonical} image={page.image || undefined} type="product" jsonLd={page.jsonLd} />
+    <div
+      className="bg-card text-ink [&_h1]:mb-4 [&_h1]:mt-3 [&_h1]:text-[26px] [&_h1]:font-semibold [&_h1]:leading-tight [&_h1+p>a]:mb-5 [&_h1+p>a]:inline-flex [&_h1+p>a]:h-11 [&_h1+p>a]:items-center [&_h1+p>a]:rounded-lg [&_h1+p>a]:bg-brand-700 [&_h1+p>a]:px-5 [&_h1+p>a]:font-semibold [&_h1+p>a]:text-white"
+      dangerouslySetInnerHTML={{ __html: page.html }}
+    />
+  </>
+)
 
 const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>()
@@ -85,9 +97,9 @@ const ProductDetail = () => {
   const { data: sectionData } = useProductSections(String((data as any)?.id || ""))
   const sections = sectionData ?? {}
 
-  // Phase 2 copy is a separate chunk; it loads alongside the product request.
+  // The written copy is a separate chunk per brand; routeChunks loads it alongside the product request.
   // Wait for it before rendering so the title and H1 do not change mid-view.
-  const { ready: contentReady, content, trail } = useProductContent((data as any)?.id)
+  const { ready: contentReady, content, trail } = useProductContent((data as any)?.id, (data as any)?.brand?.id)
 
   // Scroll to top when component mounts and when tab changes
   useEffect(() => {
@@ -100,7 +112,9 @@ const ProductDetail = () => {
   }, [])
 
   // Show loading only if we're fetching and don't have passed data
-  if ((isLoading && !passedProductData) || (data && !contentReady))
+  const prerendered = prerenderedFor(location.pathname)
+  if ((isLoading && !passedProductData) || (data && !contentReady)) {
+    if (prerendered) return <PrerenderedProduct page={prerendered} />
     return (
       <div role="status" aria-label="Loading product details" className="min-h-screen bg-card">
         <div className="container mx-auto grid animate-pulse gap-6 px-4 py-12 motion-reduce:animate-none md:grid-cols-2 lg:grid-cols-[minmax(0,4.6fr)_minmax(0,4.6fr)_280px] lg:gap-8">
@@ -114,11 +128,16 @@ const ProductDetail = () => {
         </div>
       </div>
     )
+  }
   if ((error || !data) && !passedProductData) {
     console.error('Product detail error:', { error, responseData, data, productId, slug })
+    // Only the ERP saying "no such product" takes a page out of search. When it
+    // did not answer, the served text stays, or the page is left indexable.
+    const missing = error ? isProductNotFound(error) : true
+    if (!missing && prerendered) return <PrerenderedProduct page={prerendered} />
     return (
       <div className="container mx-auto px-4 py-16 text-center">
-        <Seo title="Product not found | Hamtos Computers" noindex />
+        <Seo title={missing ? "Product not found | Hamtos Computers" : "Product details | Hamtos Computers"} noindex={missing} />
         <p className="text-[20px] font-semibold text-ink">This product could not be loaded</p>
         <p className="mx-auto mt-2 max-w-[54ch] text-[15px] text-ink-body">
           Refresh the page to try again, or tell us the model and quantity and we will quote it.
@@ -414,8 +433,6 @@ const ProductDetail = () => {
         {/* Marketing artwork from the ERP's Promo Banners, after the facts. */}
         <PromoMosaic />
         <PromoStrip />
-
-        <IndustryNews />
 
         <NewsletterPanel />
       </div>
