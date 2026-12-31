@@ -29,6 +29,7 @@ import Seo from "@/components/Seo"
 import { buildProductSeo, displayProductName, productH1, TEST_PRODUCT_IDS } from "@/lib/productSeo"
 import { quoteHref } from "@/lib/quote"
 import { PRODUCT_INCLUDE } from "@/lib/routeChunks"
+import { modelCode, specRowsFromHtml } from "@/lib/specRows"
 import { prerenderedFor, type PrerenderedPage } from "@/lib/prerendered"
 import { isProductNotFound } from "@/api/services/productService"
 import { useProductContent } from "@/content/useProductContent"
@@ -179,7 +180,8 @@ const ProductDetail = () => {
 
   const product = {
     id: data.id,
-    code: (data as any)?.code || "",
+    // Most ERP codes are stock numbers (80992829). Those are not model names.
+    code: modelCode((data as any)?.code),
     name: data.name,
     price: currentPrice,
     originalPrice: showOriginalPrice ? originalPrice : undefined,
@@ -198,6 +200,8 @@ const ProductDetail = () => {
     BXGY: (data as any)?.BXGY || null,
     key_information: (data as any)?.key_information || "",
   }
+
+  const specModel = content ? "" : specRowsFromHtml(product.key_information).find((r) => /^model$/i.test(r.label))?.value ?? ""
 
   const categoryName = typeof data.category === "object" && data.category ? (data.category as any).name : ""
 
@@ -295,7 +299,7 @@ const ProductDetail = () => {
                 brand={content?.brand ?? product.brand}
                 productId={String(product.id)}
                 brandId={brandId}
-                model={content?.model ?? product.code}
+                model={content?.model ?? (product.code || specModel)}
                 categoryName={categoryName}
                 keyInformation={content ? "" : product.key_information}
                 specs={content?.specs}
@@ -410,7 +414,7 @@ const ProductDetail = () => {
           <QuestionsAnswers productId={String(product.id)} name={product.name} code={product.code} />
         </div>
 
-        <TechnicalSupportBanner product={product.code && !/^\d+$/.test(product.code) ? product.code : product.name?.trim()} />
+        <TechnicalSupportBanner product={product.code || product.name?.trim()} />
 
         <ResourcesDownloads productId={String(product.id)} />
 

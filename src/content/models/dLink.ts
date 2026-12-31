@@ -1061,7 +1061,7 @@ export const DLINK_MODELS: ModelProduct[] = [
     "name": "D-Link DEM-311GT 1000BASE-SX Multi-Mode SFP Transceiver",
     "hub": "Networking Accessories",
     "subs": [
-      "fiber-media-converters"
+      "sfp-modules"
     ],
     "group": "SFP modules",
     "keyword": "D-Link DEM-311GT",
@@ -1165,7 +1165,7 @@ export const DLINK_MODELS: ModelProduct[] = [
     "name": "D-Link DEM-310GT 1000BASE-LX Single-Mode SFP Module, 10 km",
     "hub": "Networking Accessories",
     "subs": [
-      "fiber-media-converters"
+      "sfp-modules"
     ],
     "group": "SFP modules",
     "keyword": "D-Link DEM-310GT",
@@ -1273,7 +1273,7 @@ export const DLINK_MODELS: ModelProduct[] = [
     "name": "D-Link DEM-432XT 10GBASE-LR SFP+ Transceiver, 10 km",
     "hub": "Networking Accessories",
     "subs": [
-      "fiber-media-converters"
+      "sfp-modules"
     ],
     "group": "SFP modules",
     "keyword": "D-Link DEM-432XT",

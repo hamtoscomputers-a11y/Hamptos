@@ -2418,7 +2418,7 @@ export const UBIQUITI_MODELS: ModelProduct[] = [
     "name": "Ubiquiti UACC-DAC-SFP10 10G SFP+ Direct Attach Cable",
     "hub": "Networking Accessories",
     "subs": [
-      "fiber-media-converters"
+      "sfp-modules"
     ],
     "group": "SFP modules and cables",
     "keyword": "UACC-DAC-SFP10",
@@ -2522,7 +2522,7 @@ export const UBIQUITI_MODELS: ModelProduct[] = [
     "name": "Ubiquiti UACC-OM-MM-10G-D 10G Multi-Mode SFP+ Module",
     "hub": "Networking Accessories",
     "subs": [
-      "fiber-media-converters"
+      "sfp-modules"
     ],
     "group": "SFP modules and cables",
     "keyword": "UACC-OM-MM-10G-D",
@@ -2634,7 +2634,7 @@ export const UBIQUITI_MODELS: ModelProduct[] = [
     "name": "Ubiquiti UACC-CM-RJ45-MG 10G SFP+ to RJ45 Module",
     "hub": "Networking Accessories",
     "subs": [
-      "fiber-media-converters"
+      "sfp-modules"
     ],
     "group": "SFP modules and cables",
     "keyword": "UACC-CM-RJ45-MG",

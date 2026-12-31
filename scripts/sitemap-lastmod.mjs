@@ -1,4 +1,4 @@
-// Adds <lastmod> to dist/sitemap.xml. Runs after scripts/prerender.mjs, so it
+// Adds <lastmod> to the sitemap files. Runs after scripts/prerender.mjs, so it
 // can look at the HTML each URL will actually serve.
 //
 // A URL's lastmod only moves when the page's own HTML changes. Every build
@@ -16,10 +16,10 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs"
 import { createHash } from "node:crypto"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
+import { readSitemap, writeSitemap } from "./sitemap-files.mjs"
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 const DIST = path.join(ROOT, "dist")
-const SITEMAP = path.join(DIST, "sitemap.xml")
 const MANIFEST = path.join(ROOT, "scripts", "sitemap-lastmod.json")
 const SITE = "https://hamtos.com"
 
@@ -39,8 +39,9 @@ export function fileFor(url) {
 }
 
 function main() {
-  if (!existsSync(SITEMAP)) {
-    console.warn("sitemap-lastmod: dist/sitemap.xml missing, skipped (restore the backup, then rerun).")
+  const existing = readSitemap(DIST)
+  if (!existing) {
+    console.warn("sitemap-lastmod: dist/sitemap*.xml missing, skipped (restore the backups, then rerun).")
     return
   }
   const arg = process.argv[2]
@@ -48,7 +49,7 @@ function main() {
   const today = arg || new Date().toISOString().slice(0, 10)
   const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : {}
 
-  let xml = readFileSync(SITEMAP, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/g, "")
+  let xml = existing.replace(/<lastmod>[^<]*<\/lastmod>/g, "")
   // A brand whose only products are hidden test records (Fanvil) counts as
   // having products in the ERP but gets no page, so it is not listed either.
   let dropped = 0
@@ -77,7 +78,7 @@ function main() {
   // URLs that left the sitemap leave the manifest too.
   for (const k of Object.keys(manifest)) if (!seen.has(k)) delete manifest[k]
 
-  writeFileSync(SITEMAP, xml)
+  writeSitemap(DIST, xml)
   const sorted = Object.fromEntries(Object.keys(manifest).sort().map((k) => [k, manifest[k]]))
   writeFileSync(MANIFEST, JSON.stringify(sorted, null, 1) + "\n")
   console.log(`sitemap-lastmod: ${dated} URLs dated, ${changed} changed (lastmod ${today})${dropped ? `, ${dropped} brand without a page left out` : ""}.`)

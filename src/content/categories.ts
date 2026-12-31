@@ -477,6 +477,36 @@ export const CATEGORY_HUBS: CategoryHub[] = [
     ],
     subs: [
       {
+        slug: "ip-phones",
+        name: "IP Phones",
+        h1: "IP Phones: Desk and Cordless",
+        metaTitle: "IP Phones: Grandstream Desk & DECT Phones | HamtoS",
+        metaDescription:
+          "Grandstream IP phones from 2 to 12 lines, plus DECT cordless handsets and base stations. Price on quotation, delivery to the UAE and Africa.",
+        intro:
+          "Grandstream desk phones, from the two-line GRP2602P to the twelve-line GRP2670 with a 7-inch touchscreen, and the DP720 cordless handset with its DP750 base station.",
+        guide: [
+          "Lines, not people: a two-line phone is enough for most desks. Reception and dispatch, where several calls wait at once, need eight or more.",
+          "Power: every desk phone in this list can take PoE from the network switch, so one cable does both jobs. Without a PoE switch, ask us to add power supplies to the quote.",
+          "Wi-Fi: the GRP2615, GRP2624 and GRP2670 connect over Wi-Fi as well, which helps where there is no socket at the desk.",
+          "Walking around: a cordless phone needs a base station. One DP750 handles up to five DP720 handsets.",
+          "What they connect to: the phones register to an IP PBX or to your provider's SIP service. If you have neither yet, look at the PBX page or tell us the number of extensions.",
+          "Ordering for Ethiopia: INSA lists IP phones, VoIP and PBX as restricted technology that needs its clearance permit. Check with INSA before you order.",
+        ],
+        priceNote: {
+          title: "IP phone prices",
+          text: [
+            "The number of lines and the screen decide most of the price. A two-line phone with a plain display costs far less than a touchscreen model, so few offices need the same phone on every desk.",
+            "Send two numbers: how many ordinary desks, and how many people who handle calls all day. We will quote a model for each group, with the PBX and PoE switch on the same quotation if you need them.",
+          ],
+          links: [
+            ["IP PBX and VoIP gateways", "/category/ip-telephony/ip-pbx-voip-gateways"],
+            ["PoE switches", "/category/network-switches/poe-switches"],
+            ["Grandstream", "/brand/grandstream"],
+          ],
+        },
+      },
+      {
         slug: "ip-pbx-voip-gateways",
         name: "IP PBX & VoIP Gateways",
         h1: "IP PBX & VoIP Gateways",
@@ -534,12 +564,41 @@ export const CATEGORY_HUBS: CategoryHub[] = [
         },
       },
       {
+        slug: "sfp-modules",
+        name: "SFP Modules & Cables",
+        h1: "SFP Modules and Direct Attach Cables",
+        metaTitle: "SFP Modules: 1G SFP to 100G QSFP28 | HamtoS",
+        metaDescription:
+          "SFP, SFP+, SFP28 and QSFP28 modules and direct attach cables from TP-Link Omada, Ubiquiti and D-Link. Price on quotation, delivery to Africa.",
+        intro:
+          "The module that turns an empty slot on your switch into a fibre or copper port. The range runs from 1G SFP to 100G QSFP28, for single-mode and multi-mode fibre, with direct attach cables for switches in the same rack.",
+        guide: [
+          "Fibre in the ground first: LX and LR modules work on single-mode fibre, SX and SR on multi-mode. The wrong pair will not link.",
+          "Both ends: a fibre link needs a module on each side, at the same speed. Single-strand (WDM or BiDi) modules come as an A and a B, and you need one of each.",
+          "Slot speed: an SFP+ module needs an SFP+ slot. Many SFP+ slots also take 1G modules, but check the switch datasheet before you order.",
+          "Short hops: between two switches in one rack, a direct attach cable does the job of two modules and a patch cord.",
+          "Copper: RJ45 modules let you use existing Cat6 on a switch that has only SFP slots. At 10G the cable decides the distance: Cat6A gets the full 100 metres, older cable less.",
+          "Mixed brands: some switches accept only their own maker's modules. Send us the switch model with the order and we check the match.",
+        ],
+        priceNote: {
+          title: "SFP module prices",
+          text: [
+            "Speed and distance set the price. A 1G multi-mode module for a run inside one building is the cheapest kind, and 25G and 100G modules sit at the other end.",
+            "For a quote we need the switch model at each end, the fibre type and the length of the run. If you do not know the fibre type, send a photo of the printing on the cable.",
+          ],
+          links: [
+            ["Fibre and media converters", "/category/networking-accessories/fiber-media-converters"],
+            ["Core and 10G switches", "/category/network-switches/core-aggregation-switches"],
+          ],
+        },
+      },
+      {
         slug: "fiber-media-converters",
         name: "Fibre & Media Converters",
         h1: "Fibre & Media Converters",
-        metaTitle: "Fibre Media Converters & SFP Modules | HamtoS",
-        metaDescription: "Media converters, SFP and SFP+ modules and direct attach cables for fibre links. Delivery to the UAE and Africa; bulk orders on quotation.",
-        intro: "Convert copper Ethernet to fibre for longer runs between buildings or floors, or add SFP and SFP+ modules to a switch that already has the slots.",
+        metaTitle: "Fibre Media Converters & Chassis | HamtoS",
+        metaDescription: "Media converters from 10/100 Mbps to 10G, with rackmount chassis, to link copper Ethernet to fibre. Delivery to the UAE and Africa; bulk orders on quotation.",
+        intro: "Convert copper Ethernet to fibre for longer runs between buildings or floors. If your switch already has SFP slots, you need a module instead of a converter: see SFP modules.",
         guide: [
           "Fibre type: single-mode fibre covers long distances, multi-mode suits shorter runs inside a building; the converter or SFP module must match the cable.",
           "Distance and connector: check the rated distance and the connector type (for example LC or SC) against your link.",

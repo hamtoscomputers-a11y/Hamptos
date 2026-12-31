@@ -1,6 +1,7 @@
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 import { useEffect, useState } from "react"
 import type { CarouselApi } from "@/components/ui/carousel"
+import heroCopies from "@/content/heroSlides.json"
 import { useCarouselAutoplay } from "@/hooks/useCarouselAutoplay"
 
 export interface Slide {
@@ -9,6 +10,17 @@ export interface Slide {
   title?: string
   link?: string
 }
+
+/**
+ * Small WebP copies of the ERP slides, served from our own host, so the
+ * homepage's largest image does not wait for the ERP. Keyed by the ERP address:
+ * a slide changed in the ERP has no copy here and is shown from the ERP as
+ * before. The phone file is the left half, the part a phone shows anyway.
+ */
+const COPIES = new Map(heroCopies.map((c) => [c.image, c]))
+
+/** What the homepage opens with until the ERP has answered. */
+export const FIRST_SLIDES: Slide[] = heroCopies.map(({ image }) => ({ image }))
 
 interface HeroSliderProps {
   slides: Slide[]
@@ -86,7 +98,24 @@ const HeroSlider = ({
     }
   }, [api])
 
+  // The slides out of view wait until the page has finished loading.
+  const [showAll, setShowAll] = useState(false)
+  useEffect(() => {
+    const show = () => setShowAll(true)
+    if (document.readyState === "complete") {
+      const timer = window.setTimeout(show, 1000)
+      return () => window.clearTimeout(timer)
+    }
+    window.addEventListener("load", show, { once: true })
+    return () => window.removeEventListener("load", show)
+  }, [])
+
   const visibleSlides = slides.filter((slide) => !!slide.image).slice(0, HERO_SLIDE_COUNT)
+    // The ERP holds the same artwork twice under two file names; once is enough.
+    .filter((slide, i, all) => {
+      const file = COPIES.get(slide.image ?? "")?.wide ?? slide.image
+      return all.findIndex((s) => (COPIES.get(s.image ?? "")?.wide ?? s.image) === file) === i
+    })
 
   if (isLoading) {
     return <div className={`w-full animate-pulse bg-surface-accent ${className} ${aspectClassName}`} aria-hidden />
@@ -106,10 +135,17 @@ const HeroSlider = ({
         {...pauseProps}
       >
         <CarouselContent className="ml-0">
-          {visibleSlides.map((slide, index) => (
+          {visibleSlides.map((slide, index) => {
+            const copy = COPIES.get(slide.image ?? "")
+            return (
             <CarouselItem key={slide.id ?? `slide-${index}`} className="pl-0">
+              {index > 0 && !showAll ? (
+                <div className={`w-full bg-surface-accent ${aspectClassName}`} aria-hidden />
+              ) : (
+              <picture>
+              {copy && <source media="(max-width: 639px)" srcSet={copy.phone} type="image/webp" />}
               <img
-                src={slide.image}
+                src={copy?.wide ?? slide.image}
                 alt={slide.title || ""}
                 // The artwork's headline and CTA sit against the left edge; at
                 // sub-`lg` widths the box is proportionally taller than the
@@ -121,8 +157,11 @@ const HeroSlider = ({
                 loading={index === 0 ? "eager" : "lazy"}
                 {...(index === 0 ? { fetchpriority: "high" } : {})}
               />
+              </picture>
+              )}
             </CarouselItem>
-          ))}
+            )
+          })}
         </CarouselContent>
 
         {visibleSlides.length > 1 && (

@@ -1,3 +1,5 @@
+import { modelCode } from "@/lib/specRows"
+import { displayProductName } from "@/lib/brands"
 import { useMemo } from "react"
 import { Link } from "react-router-dom"
 import { createSlug } from "@/lib/utils"
@@ -54,7 +56,7 @@ const CompareSimilarItems = ({ currentId, code, name, keyInformation }: CompareS
 
     const others = comparators.map((product) => ({
       id: String(product.id),
-      code: product.code || "",
+      code: modelCode(product.code),
       name: product.name || "",
       slug: product.slug || createSlug(product.name || String(product.id)),
       specs: toSpecMap(product.key_information),
@@ -102,14 +104,14 @@ const CompareSimilarItems = ({ currentId, code, name, keyInformation }: CompareS
                 {columns.map((column) => (
                   <td key={column.id} className="border border-surface-grid px-3 py-[11px] align-top">
                     {column.isCurrent ? (
-                      column.code
+                      column.code || displayProductName(column.name)
                     ) : (
                       <Link
                         to={`/product/${column.slug}`}
                         state={{ productId: column.id }}
                         className="text-link hover:underline"
                       >
-                        {column.code}
+                        {column.code || displayProductName(column.name)}
                       </Link>
                     )}
                   </td>

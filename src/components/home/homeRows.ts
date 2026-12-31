@@ -69,8 +69,12 @@ export const HOME_ROWS = {
     ["robot-vacuums", "Robot vacuums"],
     ["camera-accessories", "Camera accessories"],
   ]),
-  telephony: hubRow("IP phones and telephony", "ip-telephony", [["ip-pbx-voip-gateways", "IP PBX and VoIP gateways"]]),
+  telephony: hubRow("IP phones and telephony", "ip-telephony", [
+    ["ip-phones", "IP phones"],
+    ["ip-pbx-voip-gateways", "IP PBX and VoIP gateways"],
+  ]),
   accessories: hubRow("Networking accessories", "networking-accessories", [
+    ["sfp-modules", "SFP modules and cables"],
     ["fiber-media-converters", "Fibre and media converters"],
     ["poe-injectors-power", "PoE injectors and power"],
     ["usb-hubs-adapters", "USB hubs and adapters"],

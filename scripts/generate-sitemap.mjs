@@ -1,4 +1,4 @@
-// Writes dist/sitemap.xml from the live catalogue. Runs after `vite build`
+// Writes the sitemap files (scripts/sitemap-files.mjs) from the live catalogue. Runs after `vite build`
 // (see package.json), so the committed dist/ the VPS serves carries a sitemap
 // that is as fresh as the last build.
 //
@@ -9,20 +9,21 @@
 //   categories /category/<hub>[/<sub>]   (prerendered hubs, CATEGORY_URLS)
 //
 // If the API cannot be reached the build still succeeds, but the existing
-// dist/sitemap.xml is kept rather than replaced with a partial one.
+// files are kept rather than replaced with a partial one.
 
-import { writeFileSync, existsSync, readFileSync } from "node:fs"
+import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
 import { brandSlug } from "./brands.mjs"
 import { erpGet } from "./erp-api.mjs"
+import { readSitemap, writeSitemap } from "./sitemap-files.mjs"
 
 const SITE = "https://hamtos.com"
 // ERP test records (ticket P0-05): never listed. Same ids as SKIP_IDS in prerender.mjs.
 const TEST_IDS = new Set(["70", "71", "494"])
 const TEST_SLUGS = ["test", "test-products-new-testing", "asfdafsdf"]
 // Same public storefront key the browser bundle sends (src/api/axios.ts).
-const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist", "sitemap.xml")
+const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist")
 
 // Keep in step with createSlug in src/lib/utils.ts.
 const createSlug = (name) =>
@@ -46,9 +47,9 @@ const CATEGORY_URLS = [
   "routers-firewalls/wifi-routers", "routers-firewalls/mobile-routers",
   "wireless", "wireless/access-points", "wireless/controllers",
   "wireless/mesh-wifi", "wireless/range-extenders", "wireless/wifi-adapters", "wireless/wireless-bridges",
-  "ip-telephony", "ip-telephony/ip-pbx-voip-gateways",
+  "ip-telephony", "ip-telephony/ip-phones", "ip-telephony/ip-pbx-voip-gateways",
   "networking-accessories", "networking-accessories/poe-injectors-power",
-  "networking-accessories/fiber-media-converters", "networking-accessories/other-accessories",
+  "networking-accessories/sfp-modules", "networking-accessories/fiber-media-converters", "networking-accessories/other-accessories",
   "networking-accessories/usb-hubs-adapters",
   "smart-home-security", "smart-home-security/security-cameras", "smart-home-security/video-recorders",
   "smart-home-security/smart-home-devices", "smart-home-security/robot-vacuums", "smart-home-security/camera-accessories",
@@ -131,33 +132,34 @@ async function main() {
 
   const body = [...urls].map((u) => `  <url><loc>${xmlEscape(u)}</loc></url>`).join("\n")
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`
-  writeFileSync(OUT, xml)
+  writeSitemap(DIST, xml)
   console.log(`sitemap: ${urls.size} URLs (${products.length} products, ${brands.length} brands) -> dist/sitemap.xml`)
 }
 
 // When the API is unreachable the existing sitemap is kept, but static pages
 // added since it was written (the country pages) are still added to it.
-function addStaticToExisting() {
+function addStaticToExisting(existing) {
   // <lastmod> is added again afterwards by scripts/sitemap-lastmod.mjs.
-  let xml = readFileSync(OUT, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/g, "")
+  let xml = existing.replace(/<lastmod>[^<]*<\/lastmod>/g, "")
   // Drop the ERP test products (noindex pages, see scripts/prerender.mjs).
   for (const slug of TEST_SLUGS) xml = xml.replace(`  <url><loc>${SITE}/product/${slug}</loc></url>\n`, "")
   // /products and /products?category=N answer with the homepage shell (homepage
   // title, no canonical), so they are not listed as indexable pages.
   xml = xml.replace(/  <url><loc>https:\/\/hamtos\.com\/products(\?[^<]*)?<\/loc><\/url>\n/g, "")
-  writeFileSync(OUT, xml)
+  writeSitemap(DIST, xml)
   const missing = STATIC_URLS.filter((u) => !xml.includes(`<loc>${xmlEscape(u)}</loc>`))
   if (!missing.length) return 0
   const add = missing.map((u) => `  <url><loc>${xmlEscape(u)}</loc></url>`).join("\n")
-  writeFileSync(OUT, xml.replace("</urlset>", `${add}\n</urlset>`))
+  writeSitemap(DIST, xml.replace("</urlset>", `${add}\n</urlset>`))
   return missing.length
 }
 
 main().catch((err) => {
-  if (!existsSync(OUT)) {
+  const existing = readSitemap(DIST)
+  if (!existing) {
     console.warn(`sitemap: skipped (${err.message}).`)
     return
   }
-  const added = addStaticToExisting()
-  console.warn(`sitemap: skipped (${err.message}). Kept the existing dist/sitemap.xml${added ? `, added ${added} new pages` : ""}.`)
+  const added = addStaticToExisting(existing)
+  console.warn(`sitemap: skipped (${err.message}). Kept the existing sitemap${added ? `, added ${added} new pages` : ""}.`)
 })
