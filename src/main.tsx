@@ -3,7 +3,10 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { ThemeProvider } from 'next-themes';
 import { preloadRouteChunk } from './lib/routeChunks';
+import { capturePrerendered } from './lib/prerendered';
 import './index.css';
+
+capturePrerendered();
 
 // Keep the prerendered page on screen until its own chunk is ready to replace it.
 preloadRouteChunk(window.location.pathname).then(() => ReactDOM.createRoot(document.getElementById('root')!).render(

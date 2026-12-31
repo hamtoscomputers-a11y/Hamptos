@@ -91,6 +91,18 @@ const FilterPanel = ({ items, filters, query, onToggle }: { items: ListItem[]; f
   </div>
 )
 
+const NameLinks = ({ items }: { items: ListItem[] }) => (
+  <ul className="mt-6 grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2">
+    {items.map((p) => (
+      <li key={p.href}>
+        <Link to={p.href} className="text-link hover:underline">
+          {p.name}
+        </Link>
+      </li>
+    ))}
+  </ul>
+)
+
 /**
  * Filters beside a product grid. `showAll` lists every product at once: the
  * build-time prerender uses it, so the first HTML response links to each one.
@@ -243,15 +255,7 @@ export const Listing = ({ items, label, title, showAll }: { items: ListItem[]; l
           )}
 
           {linksOnly.length > 0 && (
-            <ul className="mt-6 grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2">
-              {linksOnly.map((p) => (
-                <li key={p.href}>
-                  <Link to={p.href} className="text-link hover:underline">
-                    {p.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <NameLinks items={linksOnly} />
           )}
 
           {!showAll && visible.length < result.length && (
@@ -266,6 +270,14 @@ export const Listing = ({ items, label, title, showAll }: { items: ListItem[]; l
               >
                 Show {Math.min(PAGE_SIZE, result.length - visible.length)} more
               </button>
+              {/* The rest as plain links, so every product stays reachable from
+                  the page (for people and crawlers) without 400 cards in it. */}
+              <details className="mt-6 text-left">
+                <summary className="mx-auto w-fit cursor-pointer text-[14px] font-medium text-link hover:underline">
+                  List the other {result.length - visible.length} by name
+                </summary>
+                <NameLinks items={result.slice(visible.length)} />
+              </details>
             </div>
           )}
         </div>

@@ -1,3 +1,4 @@
+import { isAxiosError } from 'axios';
 import api from '../axios';
 import { API_ENDPOINTS, buildPaginatedUrl, buildUrl } from '../endpoints';
 import { getDeviceToken } from '../utils';
@@ -24,6 +25,22 @@ import type {
   TrustBadge,
   SearchSuggestionsResponse,
 } from '../types';
+
+/**
+ * The ERP answered and has no such product. Any other failure (timeout, 500,
+ * database refused) leaves the question open, and the product page must not
+ * call the product missing or ask search engines to drop it.
+ */
+export class ProductNotFoundError extends Error {
+  constructor(slug: string) {
+    super(`Product not found for slug ${slug}`);
+    this.name = 'ProductNotFoundError';
+  }
+}
+
+/** True only when the ERP itself said the product does not exist. */
+export const isProductNotFound = (error: unknown): boolean =>
+  error instanceof ProductNotFoundError || (isAxiosError(error) && error.response?.status === 404);
 
 export class ProductService {
   // Get all products
@@ -66,6 +83,8 @@ export class ProductService {
    * then view/{id} for the same payload a card click would have loaded.
    */
   static async getProductBySlug(slug: string, include?: string): Promise<Product> {
+    // Whether the ERP answered the question itself, with a product or a 404.
+    let answered = true;
     try {
       const url = buildUrl(API_ENDPOINTS.PRODUCTS.BY_SLUG(slug), {
         include,
@@ -75,8 +94,9 @@ export class ProductService {
       if (data && typeof data === 'object' && !Array.isArray(data) && data.id && data.name) {
         return data;
       }
-    } catch {
+    } catch (error) {
       // ERP without slug_get, or a 404 — resolve from the catalogue below.
+      answered = isAxiosError(error) && error.response?.status === 404;
     }
 
     const list = await ProductService.getProducts({ limit: 500, start: 1 });
@@ -87,7 +107,8 @@ export class ProductService {
     });
 
     if (!match?.id) {
-      throw new Error(`Product not found for slug ${slug}`);
+      if (!answered) throw new Error(`The ERP could not be asked for ${slug}`);
+      throw new ProductNotFoundError(slug);
     }
 
     return ProductService.getProductById(String(match.id), include);
