@@ -1,6 +1,7 @@
 import { Check } from "lucide-react"
 import { Link } from "react-router-dom"
 import { CustomEnquiry } from "@/components/quote/CustomEnquiry"
+import { MobileQuoteBar } from "@/components/quote/MobileQuoteBar"
 import { QuotePanel } from "@/components/quote/QuotePanel"
 import { DeliveryMap } from "@/components/shop/DeliveryMap"
 import { Assurances, FaqList, PageBanner } from "@/components/shop/PageParts"
@@ -166,5 +167,6 @@ export const CountryShopBody = ({ page }: { page: CountryPage }) => (
         </Link>
       ))}
     </nav>
+    <MobileQuoteBar href={quoteHref(page.country)} />
   </div>
 )

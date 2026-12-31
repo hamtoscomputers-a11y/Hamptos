@@ -1,5 +1,6 @@
 import { useLocation } from "react-router-dom"
 import { X } from "lucide-react"
+import { COUNTRY_INDEX } from "@/content/countryIndex"
 import { displayProductName } from "@/lib/brands"
 import { clearQuoteList, toggleQuoteItem, useQuoteList } from "@/lib/quoteList"
 import { useQuote } from "./QuoteDialog"
@@ -7,19 +8,22 @@ import { useQuote } from "./QuoteDialog"
 /**
  * Bar along the bottom that appears once a product is on the quote list, and
  * opens the normal quote form with every product filled in. Product pages
- * already have their own bottom bar, so there it sits just above it.
+ * already have their own bottom bar, so there it sits just above it. Country
+ * pages have that bar on phones only.
  */
 export const QuoteListTray = () => {
   const items = useQuoteList()
   const { openQuote } = useQuote()
-  const onProduct = useLocation().pathname.startsWith("/product/")
+  const { pathname } = useLocation()
+  const onProduct = pathname.startsWith("/product/")
+  const onCountry = COUNTRY_INDEX.some((c) => pathname.replace(/\/$/, "") === `/${c.slug}`)
   if (!items.length) return null
   const count = `${items.length} ${items.length === 1 ? "product" : "products"}`
 
   return (
     <section
       aria-label="Your quote list"
-      className={`fixed inset-x-0 z-[95] px-3 sm:px-4 ${onProduct ? "bottom-[76px]" : "bottom-3"}`}
+      className={`fixed inset-x-0 z-[95] px-3 sm:px-4 ${onProduct ? "bottom-[76px]" : onCountry ? "bottom-[76px] md:bottom-3" : "bottom-3"}`}
     >
       <div className="dark mx-auto flex max-w-[760px] items-center gap-3 rounded-xl bg-[#00304f] px-3 py-2.5 text-white shadow-[0_12px_32px_-8px_rgb(0_0_0/0.55)] ring-1 ring-white/15 sm:px-4">
         <ul className="hidden shrink-0 gap-1.5 sm:flex">
