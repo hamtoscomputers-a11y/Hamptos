@@ -61,6 +61,7 @@ async function fromApi() {
       photos: Array.isArray(d.photos) ? d.photos.map((p) => p.photo_url || p.photo).filter(Boolean) : [],
       brand: d.brand && typeof d.brand === "object" ? { id: d.brand.id, name: d.brand.name } : null,
       cat: d.category && typeof d.category === "object" ? { id: d.category.id, name: d.category.name } : null,
+      specs: d.key_information || "",
       desc: opening([d.metadata, d.overview, d.details, d.product_details].map(norm).find(Boolean) || ""),
     })
   }
@@ -149,7 +150,7 @@ const SITE_FOOTER_LINKS = [
 const SITE_FOOTER =
   `<footer style="max-width:72rem;margin:0 auto;padding:1rem;font-family:system-ui,sans-serif"><nav aria-label="Site"><ul>` +
   SITE_FOOTER_LINKS.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("") +
-  `</ul></nav></footer>`
+  `</ul></nav><p>Hamtos Computers Trading LLC, Dubai. <a href="tel:+97142528481">+971 4 252 8481</a>, <a href="mailto:info@hamtos.com">info@hamtos.com</a></p></footer>`
 
 const FALLBACK_STYLE = "max-width:72rem;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,sans-serif;line-height:1.5"
 
@@ -186,6 +187,27 @@ function relatedHtml(items, sub, heading) {
   )
 }
 
+/** Main photo of a product page. Lazy pages wait for JavaScript; crawlers and the first paint get this one. */
+function photoHtml(p, name) {
+  if (!/^https?:/.test(p.img || "") || /no_image/i.test(p.img)) return ""
+  return (
+    `<p><img src="${esc(p.img)}" alt="${esc(name)}" width="420" height="420" fetchpriority="high" ` +
+    `style="display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:12px" /></p>`
+  )
+}
+
+/** The ERP's specification rows, for products without datasheet copy (that copy has its own table). */
+function specsHtml(rows, name) {
+  if (rows.length < 2) return ""
+  return (
+    `<h2>${esc(name)} specifications</h2><table style="border-collapse:collapse;width:100%;max-width:44rem"><tbody>` +
+    rows
+      .map((r) => `<tr><th scope="row" style="text-align:left;vertical-align:top;padding:.4rem 1rem .4rem 0;width:38%">${esc(r.label)}</th><td style="padding:.4rem 0">${esc(r.value)}</td></tr>`)
+      .join("") +
+    `</tbody></table>`
+  )
+}
+
 function write(route, html) {
   const dir = path.join(DIST, route)
   mkdirSync(dir, { recursive: true })
@@ -211,10 +233,23 @@ async function main() {
   {
     const ns = template.match(/<noscript>([\s\S]*?)<\/noscript>/)
     if (!ns) throw new Error("index.html has no noscript homepage intro")
+    // The first slide (src/content/heroSlides.json) is the page's largest image,
+    // so it is in the HTML instead of waiting for the script and the ERP.
+    const [hero] = JSON.parse(readFileSync(path.join(ROOT, "src", "content", "heroSlides.json"), "utf8"))
+    for (const f of [hero.phone, hero.wide]) if (!existsSync(path.join(DIST, f))) throw new Error(`homepage slide ${f} is missing`)
+    const heroImg =
+      `<picture><source media="(max-width: 639px)" srcset="${hero.phone}" type="image/webp" />` +
+      `<img src="${hero.wide}" alt="" width="1600" height="425" fetchpriority="high" ` +
+      `style="display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:left;max-height:480px;border-radius:12px" /></picture>`
     let home = template
       .replace(/\s*<!--[^>]*crawlers that do not run JavaScript[\s\S]*?<\/noscript>/, "")
-      .replace("</head>", `    <link rel="canonical" href="${r.SITE_URL}/" data-rh="true" />\n  </head>`)
-      .replace('<div id="root"></div>', `<div id="root"><main style="${FALLBACK_STYLE}">${ns[1].trim()}</main>${SITE_FOOTER}</div>`)
+      .replace(
+        "</head>",
+        `    <link rel="canonical" href="${r.SITE_URL}/" data-rh="true" />\n` +
+          `    <link rel="preload" as="image" type="image/webp" href="${hero.phone}" media="(max-width: 639px)" fetchpriority="high" />\n` +
+          `    <link rel="preload" as="image" type="image/webp" href="${hero.wide}" media="(min-width: 640px)" fetchpriority="high" />\n  </head>`,
+      )
+      .replace('<div id="root"></div>', `<div id="root"><main style="${FALLBACK_STYLE}">${heroImg}${ns[1].trim()}</main>${SITE_FOOTER}</div>`)
     writeFileSync(path.join(DIST, "home.html"), home)
   }
 
@@ -268,16 +303,19 @@ async function main() {
     // Phase 2 copy (src/content/productContent.ts) is rendered in full so the
     // first response carries the same H1, specs and FAQ the page shows.
     const copy = r.productBody(p.id, p.name)
+    const h1 = r.productH1(p.name, copy?.h1)
     const body =
       `<main style="${FALLBACK_STYLE}">` +
       `<nav aria-label="Breadcrumb">${crumbs.join(" &rsaquo; ")}</nav>` +
-      `<h1>${esc(r.productH1(p.name, copy?.h1))}</h1>` +
+      photoHtml(p, h1) +
+      `<h1>${esc(h1)}</h1>` +
       `<p><a href="${esc(r.quoteHref("ask-for-product", p.name))}">Ask for Quotation</a></p>` +
       (copy
         ? copy.html
         : `<h2>About the ${esc(r.productH1(p.name))}</h2>` +
           // The ERP excerpt and the snippet are the same text when the excerpt fits.
-          [...new Set([out.seo.excerpt, out.seo.description])].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("")) +
+          [...new Set([out.seo.excerpt, out.seo.description])].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("") +
+          specsHtml(r.hardwareSpecs(p.specs), h1)) +
       (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(brandSlug(p.brand.id, p.brand.name))}">${esc(brandDisplayName(p.brand.name))}</a></p>` : "") +
       relatedHtml(r.relatedProductsFor(p.id).filter((q) => q.slug !== slug && renderedSlugs.has(q.slug)), r.categoryTrailFor(p.id).at(-1), `Similar to ${r.productH1(p.name, copy?.h1)}`) +
       `</main>`

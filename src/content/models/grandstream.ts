@@ -1005,7 +1005,9 @@ export const GRANDSTREAM_MODELS: ModelProduct[] = [
     "slug": "grp2602p",
     "name": "Grandstream GRP2602P 2-Line Essential IP Phone with PoE",
     "hub": "IP Telephony",
-    "subs": [],
+    "subs": [
+      "ip-phones"
+    ],
     "group": "IP phones",
     "keyword": "Grandstream GRP2602P",
     "metaTitle": "Grandstream GRP2602P 2-Line PoE IP Phone | HamtoS",
@@ -1113,7 +1115,9 @@ export const GRANDSTREAM_MODELS: ModelProduct[] = [
     "slug": "grp2612p",
     "name": "Grandstream GRP2612P 4-Line Professional IP Phone, Colour LCD",
     "hub": "IP Telephony",
-    "subs": [],
+    "subs": [
+      "ip-phones"
+    ],
     "group": "IP phones",
     "keyword": "Grandstream GRP2612P",
     "metaTitle": "Grandstream GRP2612P 4-Line Colour IP Phone | HamtoS",
@@ -1228,7 +1232,9 @@ export const GRANDSTREAM_MODELS: ModelProduct[] = [
     "slug": "grp2615",
     "name": "Grandstream GRP2615 10-Line IP Phone, Wi-Fi and Bluetooth",
     "hub": "IP Telephony",
-    "subs": [],
+    "subs": [
+      "ip-phones"
+    ],
     "group": "IP phones",
     "keyword": "Grandstream GRP2615",
     "metaTitle": "Grandstream GRP2615 10-Line Wi-Fi IP Phone | HamtoS",
@@ -1347,7 +1353,9 @@ export const GRANDSTREAM_MODELS: ModelProduct[] = [
     "slug": "grp2624",
     "name": "Grandstream GRP2624 8-Line IP Phone, Wi-Fi and Bluetooth",
     "hub": "IP Telephony",
-    "subs": [],
+    "subs": [
+      "ip-phones"
+    ],
     "group": "IP phones",
     "keyword": "Grandstream GRP2624",
     "metaTitle": "Grandstream GRP2624 8-Line Bluetooth IP Phone | HamtoS",
@@ -1466,7 +1474,9 @@ export const GRANDSTREAM_MODELS: ModelProduct[] = [
     "slug": "grp2670",
     "name": "Grandstream GRP2670 12-Line IP Phone, 7-Inch Touchscreen",
     "hub": "IP Telephony",
-    "subs": [],
+    "subs": [
+      "ip-phones"
+    ],
     "group": "IP phones",
     "keyword": "Grandstream GRP2670",
     "metaTitle": "Grandstream GRP2670 7-Inch Touch IP Phone | HamtoS",
@@ -1944,7 +1954,9 @@ export const GRANDSTREAM_MODELS: ModelProduct[] = [
     "slug": "dp750",
     "name": "Grandstream DP750 DECT VoIP Base Station, 5 Handsets",
     "hub": "IP Telephony",
-    "subs": [],
+    "subs": [
+      "ip-phones"
+    ],
     "group": "DECT phones",
     "keyword": "Grandstream DP750",
     "metaTitle": "Grandstream DP750 DECT Base, 10 SIP Accounts | HamtoS",
@@ -2059,7 +2071,9 @@ export const GRANDSTREAM_MODELS: ModelProduct[] = [
     "slug": "dp720",
     "name": "Grandstream DP720 DECT Cordless HD Handset",
     "hub": "IP Telephony",
-    "subs": [],
+    "subs": [
+      "ip-phones"
+    ],
     "group": "DECT phones",
     "keyword": "Grandstream DP720",
     "metaTitle": "Grandstream DP720 DECT Cordless IP Handset | HamtoS",

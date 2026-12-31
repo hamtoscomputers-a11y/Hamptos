@@ -18,6 +18,13 @@ export const HomeIntro = () => (
     <p className="mt-1.5 max-w-[70ch] text-[15px] leading-relaxed text-ink-body">
       Switches, routers, firewalls, Wi-Fi, servers and storage from the brands IT teams rely on.
     </p>
+    {/* Phones only: on wider screens the header and the slider's own row show it. */}
+    <Link
+      to={quoteHref("home-intro")}
+      className="mt-4 flex h-11 w-full items-center justify-center rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white hover:bg-brand-600 md:hidden"
+    >
+      Ask for quotation
+    </Link>
   </section>
 )
 

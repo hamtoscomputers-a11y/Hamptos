@@ -455,7 +455,7 @@ export const brandFaqs = (brand: BrandPage): BrandFaq[] => brand.faqs ?? [
   },
   {
     q: `Can I get bulk pricing on ${brand.name}?`,
-    a: `Yes. Send your list of ${brand.name} models and quantities and we will quote the whole order, with volume pricing for larger quantities. Payment terms and import paperwork are confirmed per order.`,
+    a: `Yes. Send your list of ${brand.name} models and quantities and we will quote the whole order, with volume pricing for larger quantities. Orders are paid in full before we process them, and import duty and taxes are paid by the buyer.`,
   },
   {
     q: `Can you supply ${brand.name} models that are not listed?`,

@@ -1,7 +1,6 @@
-export interface SpecRow {
-  label: string
-  value: string
-}
+import { cleanSpecRows, type SpecRow } from "@/lib/specRows"
+
+export type { SpecRow }
 
 export interface SpecGroup {
   /** Empty when the ERP listed rows without a heading above them. */
@@ -33,10 +32,12 @@ export const parseSpecGroups = (html: string): SpecGroup[] => {
 
     // Rows can precede any heading, so open an untitled group to hold them.
     if (!groups.length) groups.push({ title: "", rows: [] })
-    groups[groups.length - 1].rows.push({ label: cells[0], value: cells.slice(1).join(" ") })
+    groups[groups.length - 1].rows.push({ label: cells[0], value: cells.slice(1).join(" ").replace(/\\(["'])/g, "$1") })
   })
 
-  return groups.filter((group) => group.rows.length)
+  // Cleaned as one list, because the rule for "Unmanaged" looks at every row.
+  const keep = new Set(cleanSpecRows(groups.flatMap((group) => group.rows)))
+  return groups.map((group) => ({ ...group, rows: group.rows.filter((row) => keep.has(row)) })).filter((group) => group.rows.length)
 }
 
 /**

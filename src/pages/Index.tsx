@@ -8,6 +8,7 @@ import NewsletterPanel from "@/components/home/NewsletterPanel"
 import AboutHamtos from "@/components/home/storefront/AboutHamtos"
 import BrandStores from "@/components/home/storefront/BrandStores"
 import BusinessQuoteBand from "@/components/home/storefront/BusinessQuoteBand"
+import { FIRST_SLIDES } from "@/components/home/HeroSlider"
 import HomeHero from "@/components/home/storefront/HomeHero"
 import { CategoryCircles, HomeIntro, PopularSearches, RecentlyViewedRail } from "@/components/home/storefront/HomeExtras"
 import { ShopCardsTop } from "@/components/home/storefront/ShopCards"
@@ -56,8 +57,8 @@ const homeJsonLd = [
 ]
 
 const Index = () => {
-  const { data: sliderData, isLoading: slidesLoading } = useWebsiteSlider()
-  const slides = sliderData?.data ?? []
+  const { data: sliderData } = useWebsiteSlider()
+  const slides = sliderData?.data ?? FIRST_SLIDES
 
   return (
     <div className="min-h-screen bg-canvas">
@@ -69,7 +70,7 @@ const Index = () => {
           product row per category broken up by banners and the business
           prompt, a long list from every category, brands, and text for search engines last. The slider shows ERP slides 1–3; the ads
           further down are our own (HamtosAds.tsx) and take nothing from the ERP. */}
-      <HomeHero slides={slides} isLoading={slidesLoading} />
+      <HomeHero slides={slides} />
 
       <HomeIntro />
 

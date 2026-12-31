@@ -109,7 +109,8 @@ export const deliveryFacts = (country: string): string[] => [
   `Delivery to ${country} takes 2–6 business days.`,
   "Every product is supplied on quotation: ask for a quotation with the models and quantities, and we reply with price, availability and lead time.",
   "Bulk and project orders are priced by quotation, with volume pricing for larger quantities.",
-  "Ask about payment terms and import paperwork when you request your quotation; we confirm them per order.",
+  "We start on an order once it is paid in full.",
+  `Import duty, taxes and clearance fees in ${country} are paid by the buyer, so check the rate before you order. Tell us which documents your clearing agent needs and we will confirm them with the quotation.`,
 ]
 
 export const COUNTRY_PAGES: CountryPage[] = [
@@ -271,7 +272,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       {
         title: "Fibre and SFP",
         tab: "Fibre and SFP",
-        cats: ["network-switches/core-aggregation-switches", "networking-accessories/fiber-media-converters"],
+        cats: ["network-switches/core-aggregation-switches", "networking-accessories/sfp-modules"],
         text: [
           "Copper Ethernet stops at 100 metres. Past that, between apartment blocks, warehouses or a gate house and the main office, you need fibre: a switch with SFP or SFP+ ports, and a matching module at each end.",
         ],
@@ -281,7 +282,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
         ],
         links: [
           ["See core and 10G switches", "/category/network-switches/core-aggregation-switches"],
-          ["SFP modules and converters", "/category/networking-accessories/fiber-media-converters"],
+          ["SFP modules and cables", "/category/networking-accessories/sfp-modules"],
         ],
         picks: ["/product/ubiquiti-usw-aggregation-unifi-switch-aggregation", "/brand/tp-link/sm311ls", "/brand/ubiquiti/uacc-dac-sfp10"],
       },
@@ -399,7 +400,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
           ["Power", "Phones can run from a PoE switch, so each desk needs one cable."],
         ],
         links: [
-          ["See IP phones and PBX", "/category/ip-telephony"],
+          ["See IP phones", "/category/ip-telephony/ip-phones"],
           ["PBX and VoIP gateways", "/category/ip-telephony/ip-pbx-voip-gateways"],
         ],
         picks: [
@@ -500,7 +501,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       {
         title: "SFP modules and fibre",
         tab: "SFP and fibre",
-        cats: ["network-switches/core-aggregation-switches", "networking-accessories/fiber-media-converters"],
+        cats: ["network-switches/core-aggregation-switches", "networking-accessories/sfp-modules"],
         text: [
           "SFP modules, media converters and switches with fibre ports, for links between floors, branches on one compound or a server room and its access switches.",
         ],
@@ -509,7 +510,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
           ["Slot", "An SFP+ slot is for 10G. Check the switch datasheet before you put a 1G module in one."],
         ],
         links: [
-          ["See SFP modules and converters", "/category/networking-accessories/fiber-media-converters"],
+          ["See SFP modules and cables", "/category/networking-accessories/sfp-modules"],
           ["Core and 10G switches", "/category/network-switches/core-aggregation-switches"],
         ],
         picks: [
@@ -765,7 +766,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
     demandTitle: "TP-Link and D-Link, from desktop to core",
     demand: [
       "Buyers in Ethiopia tend to focus on the big established brands: TP-Link leads, D-Link is more popular here than in most of our markets, and switch prices, PoE switches and SFP modules follow. That suggests buyers who standardise on a known brand and build out from there.",
-      "We list around 100 TP-Link products, from 5-port desktop switches to Omada L3 stackable switches, and more than 60 D-Link models, including the DGS-1210 smart managed range and DGS-3130 stackable switches. Both brands have clear upgrade paths, so a site can start unmanaged and move to managed switching without changing vendor.",
+      "We list about 800 TP-Link products, from 5-port desktop switches to Omada L3 stackable switches, and more than 60 D-Link models, including the DGS-1210 smart managed range and DGS-3130 stackable switches. Both brands have clear upgrade paths, so a site can start unmanaged and move to managed switching without changing vendor.",
       "SFP modules are a frequent question. Fibre is the standard choice for links between buildings and floors, so tell us whether the run is single-mode or multimode and how long it is, and we will match the uplink ports and modules.",
     ],
     otherBrands: [
@@ -864,7 +865,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       {
         title: "SFP modules and fibre",
         tab: "SFP and fibre",
-        cats: ["networking-accessories/fiber-media-converters", "network-switches/core-aggregation-switches"],
+        cats: ["networking-accessories/sfp-modules", "networking-accessories/fiber-media-converters", "network-switches/core-aggregation-switches"],
         text: [
           "Everything for the link between two buildings: 1G and 10G modules, media converters for equipment that has no fibre port, and core switches with SFP and SFP+ slots.",
           "Order the two ends of a link together so both modules match.",
@@ -875,7 +876,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
           ["Connector", "Check the plug on your existing patch cords before you order."],
         ],
         links: [
-          ["See SFP modules and converters", "/category/networking-accessories/fiber-media-converters"],
+          ["See SFP modules and cables", "/category/networking-accessories/sfp-modules"],
           ["Core and 10G switches", "/category/network-switches/core-aggregation-switches"],
         ],
         picks: [
@@ -953,6 +954,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
         "Switch and router prices for Ethiopia are quoted per order. If your organisation needs a pro forma for approval, say so in the request.",
       ],
       links: [
+        ["SFP modules and cables", "/category/networking-accessories/sfp-modules"],
         ["Fibre and media converters", "/category/networking-accessories/fiber-media-converters"],
         ["Network switches", "/category/network-switches"],
         ["Business routers", "/category/routers-firewalls/routers"],
@@ -1351,7 +1353,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
       {
         title: "10G and fibre",
         tab: "10G and fibre",
-        cats: ["network-switches/core-aggregation-switches", "networking-accessories/fiber-media-converters"],
+        cats: ["network-switches/core-aggregation-switches", "networking-accessories/sfp-modules"],
         text: [
           "The middle of the network, where the other switches meet. An aggregation switch with SFP+ ports, plus the modules and direct-attach cables that connect it.",
         ],
@@ -1361,7 +1363,7 @@ export const COUNTRY_PAGES: CountryPage[] = [
         ],
         links: [
           ["See core and 10G switches", "/category/network-switches/core-aggregation-switches"],
-          ["SFP modules and cables", "/category/networking-accessories/fiber-media-converters"],
+          ["SFP modules and cables", "/category/networking-accessories/sfp-modules"],
         ],
         picks: [
           "/product/ubiquiti-usw-aggregation-unifi-switch-aggregation",

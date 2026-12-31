@@ -1,3 +1,4 @@
+import { modelCode } from "@/lib/specRows"
 import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { Search } from "lucide-react"
 import { useNavigate } from "react-router-dom"
@@ -159,7 +160,7 @@ const SearchBox = ({ value, onChange, onSubmit, className = "", idSuffix = "" }:
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="line-clamp-1 text-[14px] text-ink">{item.text}</span>
-                  {item.code && <span className="block text-[12px] text-ink-grey">Model {item.code}</span>}
+                  {modelCode(item.code) && <span className="block text-[12px] text-ink-grey">Model {item.code}</span>}
                 </span>
               </li>
             )

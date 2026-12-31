@@ -17,6 +17,8 @@ import {
   Truck,
   type LucideIcon,
 } from "lucide-react"
+import { specRowsFromHtml } from "@/lib/specRows"
+import { MobileQuoteBar } from "@/components/quote/MobileQuoteBar"
 import RatingStars from "./RatingStars"
 import { useProductOptions, useProductQuestions, useProductReviews, useTrustBadges, useWebsiteBrands } from "@/api/hooks/useProducts"
 import { readBrands } from "@/components/home/storefront/types"
@@ -170,6 +172,7 @@ const ProductPurchase = ({
   const step = (by: number) => setQuantity((q) => String(Math.min(99999, Math.max(1, (Number(q) || 1) + by))))
   const quoteHref = buildQuoteHref("ask-for-product", quoteProduct, Number(quantity) > 1 ? quantity : undefined)
   const facts = quickFacts(name, specs)
+  const keyRows = keyInformation ? specRowsFromHtml(keyInformation) : []
   const title = heading || name
   return (
     <>
@@ -281,11 +284,24 @@ const ProductPurchase = ({
         {keyInformation && (
           <div className="mt-5">
             <h2 className="text-[17px] font-semibold text-ink">About this item</h2>
-            {/* key_information is the shop's own HTML from the ERP admin. */}
-            <div
-              className="product-key-info mt-2 text-[14.5px] leading-relaxed text-ink-body"
-              dangerouslySetInnerHTML={{ __html: keyInformation }}
-            />
+            {keyRows.length ? (
+              <table className="mt-2 w-full text-[14.5px] leading-relaxed text-ink-body">
+                <tbody>
+                  {keyRows.map((row, i) => (
+                    <tr key={`${row.label}-${i}`}>
+                      <th scope="row" className="w-[34%] py-0.5 pr-3 text-left align-top font-normal text-ink-grey">{row.label}</th>
+                      <td className="break-words py-0.5 align-top">{row.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              // Not a table: the shop's own HTML from the ERP admin, as it is.
+              <div
+                className="product-key-info mt-2 text-[14.5px] leading-relaxed text-ink-body"
+                dangerouslySetInnerHTML={{ __html: keyInformation }}
+              />
+            )}
           </div>
         )}
       </div>
@@ -387,16 +403,7 @@ const ProductPurchase = ({
         </div>
       </div>
 
-      {/* Phones: the quote action stays within thumb reach. */}
-      <div className="fixed inset-x-0 bottom-0 z-[90] flex items-center gap-3 border-t border-line bg-card/95 px-4 py-3 backdrop-blur md:hidden">
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] font-semibold text-ink">Price on quotation</p>
-          <p className="text-[12px] text-ink-grey">Bulk pricing available</p>
-        </div>
-        <Link to={quoteHref} className="flex h-11 shrink-0 items-center rounded-lg bg-brand-700 px-6 text-[15px] font-semibold text-white">
-          Ask for quotation
-        </Link>
-      </div>
+      <MobileQuoteBar href={quoteHref} />
     </>
   )
 }

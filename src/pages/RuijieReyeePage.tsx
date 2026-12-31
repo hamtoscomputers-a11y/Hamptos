@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Tag,
 } from "lucide-react";
+import { MobileQuoteBar } from "@/components/quote/MobileQuoteBar";
 import Seo, { SITE_URL } from "@/components/Seo";
 import { COUNTRY_INDEX } from "@/content/countryIndex";
 import {
@@ -212,9 +213,10 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
       <section className="container mx-auto px-4 pt-6 md:pt-8">
         <Breadcrumb product={p} />
         <div className="mt-4 grid gap-8 rounded-2xl bg-card p-5 ring-1 ring-line md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:p-8">
-          <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-white p-6 ring-1 ring-line md:sticky md:top-24 md:self-start">
+          <div className="flex aspect-[2/1] md:aspect-square items-center justify-center overflow-hidden rounded-xl bg-white p-4 md:p-6 ring-1 ring-line md:sticky md:top-24 md:self-start">
             <img
               src={p.image}
+              {...{ fetchpriority: "high" }}
               alt={p.alt}
               width={520}
               height={520}
@@ -572,6 +574,7 @@ export const ReyeeProductBody = ({ product: p }: { product: ReyeeProduct }) => {
           <Grid products={related} label="Related Reyee models" />
         </section>
       )}
+      <MobileQuoteBar href={quote} />
     </div>
   );
 };
