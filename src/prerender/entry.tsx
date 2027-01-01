@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from "node:fs"
 import { renderToString } from "react-dom/server"
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async"
 import { StaticRouter } from "react-router-dom/server"
-import Seo, { SITE_URL } from "@/components/Seo"
+import Seo, { ALL_PRODUCTS_META, SITE_URL } from "@/components/Seo"
 import { buildProductSeo, type ProductSeoInput } from "@/lib/productSeo"
 export { displayProductName, productH1 } from "@/lib/productSeo"
 export { quoteHref } from "@/lib/quote"
@@ -370,6 +370,7 @@ export const pages = {
       title: "Request a Quote | Hamtos Computers",
       description: "Request a quote for switches, routers, firewalls and Wi-Fi from Hamtos Computers in Dubai. Bulk order pricing, with delivery to the UAE and Africa.",
     }),
+  allProducts: () => head("/products", { ...ALL_PRODUCTS_META, noindex: true }),
   terms: () =>
     head("/terms-and-conditions", {
       title: "Terms and Conditions - Hamtos Computers",

@@ -14,7 +14,6 @@
 //
 // Deliberately NOT prerendered (they keep today's shell):
 //   /                    dist/index.html is also the SPA fallback for every route
-//   /products            its file would also answer /products?category=N
 //   test products        ERP ids in SKIP_IDS, pending ticket P0-05 (they get a
 //                        noindex page instead of the product page)
 //   products with no name, and brands with no products.
@@ -196,6 +195,11 @@ function photoHtml(p, name) {
   )
 }
 
+const PRODUCTS_INTRO =
+  `<p>Every product is priced on quotation. Add what you need to your quote list and send it as one request.</p><ul>` +
+  SITE_FOOTER_LINKS.filter(([href]) => /^\/(category|brand)\//.test(href)).map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("") +
+  `</ul><p><a href="/get-quote">Request a quote</a></p>`
+
 /** The ERP's specification rows, for products without datasheet copy (that copy has its own table). */
 function specsHtml(rows, name) {
   if (rows.length < 2) return ""
@@ -221,7 +225,7 @@ async function main() {
   const cat = await loadCatalogue()
 
   // dist/index.html is left untouched on purpose: nginx also serves it as the
-  // fallback for every route without a file (cart, /products?category=N,
+  // fallback for every route without a file (cart,
   // unknown URLs), so homepage-only tags there would leak onto those pages.
 
   // Homepage copy for nginx's `location = /` (Screaming Frog 15 Dec 2026:
@@ -264,6 +268,12 @@ async function main() {
     const body = route === "get-quote" ? `<main style="${FALLBACK_STYLE}"><h1>${esc(h1)}</h1>${QUOTE_INTRO}</main>` : `<main>${r.policyBody(route)}</main>`
     write(route, page(template, head, body))
   }
+
+  // All products. nginx also answers /products?category=N, ?brand=N and
+  // ?search=... with this file. Every one of those is noindex, follow in the
+  // browser (AllProductsPage.tsx), so the first HTML says the same instead of
+  // repeating the homepage title and H1 with no canonical (1 Jan 2027).
+  write("products", page(template, r.pages.allProducts(), `<main style="${FALLBACK_STYLE}"><h1>All products</h1>${PRODUCTS_INTRO}</main>`))
 
   // Test products (SKIP_IDS) still answer 200 with the homepage shell and one
   // of them gets search impressions. Until the ERP switches them off (ticket

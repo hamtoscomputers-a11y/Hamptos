@@ -1,9 +1,12 @@
 // Adds <lastmod> to the sitemap files. Runs after scripts/prerender.mjs, so it
 // can look at the HTML each URL will actually serve.
 //
-// A URL's lastmod only moves when the page's own HTML changes. Every build
-// renames the hashed files under /assets/, so those names are blanked out
-// before hashing, and so is the shared footer; a rebuild with no content change keeps the old date.
+// A URL's lastmod only moves when something a visitor or search engine reads
+// has changed: title, description, robots, canonical, JSON-LD, text, headings,
+// links, photos and alt text. Class names, styles, image sizes, loading hints,
+// hashed file names, the phone quote bar and the shared footer are left out (since 1 Jan 2027). Before
+// that, a CSS change dated 779 untouched model pages as new, and Google
+// ignores lastmod on sites where it is not accurate.
 //
 // scripts/sitemap-lastmod.json keeps { url: { hash, lastmod } } and is
 // committed with dist/. It was first filled from git history (the date the
@@ -23,13 +26,40 @@ const DIST = path.join(ROOT, "dist")
 const MANIFEST = path.join(ROOT, "scripts", "sitemap-lastmod.json")
 const SITE = "https://hamtos.com"
 
-// The prerendered site footer is the same on every page, so a new footer link
-// is left out too: it would otherwise date the whole site as changed.
-// The site-wide twitter:site handle is pinned to the value the stored hashes
-// were made with, for the same reason (corrected 28 Dec 2026).
-export const normalize = (html) =>
-  html.replace(/(<meta name="twitter:site" content=")[^"]*"/, '$1@hamtos"').replace(/\/assets\/[^"'\s)]+/g, "/assets/x").replace(/<footer [^>]*><nav aria-label="Site">[\s\S]*?<\/footer>/g, "")
-export const pageHash = (html) => createHash("sha256").update(normalize(html), "utf8").digest("hex")
+/** Marks hashes made from signature(), so an older manifest is never mixed in. */
+const HASH_VERSION = "v2:"
+
+const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`, "i"))?.[1] ?? ""
+
+/** The parts of a page that count as content, one per line. */
+export function signature(html) {
+  const cut = html.search(/<\/head>/i)
+  const head = html.slice(0, cut)
+  const out = [head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? ""]
+  for (const [tag] of head.matchAll(/<meta [^>]*>/gi))
+    if (/\sname="(description|robots)"/i.test(tag)) out.push(`${attr(tag, "name")}=${attr(tag, "content")}`)
+  for (const [tag] of head.matchAll(/<link [^>]*>/gi)) if (/\srel="canonical"/i.test(tag)) out.push(`canonical=${attr(tag, "href")}`)
+  for (const [, json] of html.matchAll(/<script [^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) out.push(json.trim())
+  const body = html
+    .slice(cut)
+    // The site footer is the same on every page: a new footer link is not a change to them all.
+    .replace(/<footer [^>]*><nav aria-label="Site">[\s\S]*?<\/footer>/gi, "")
+    // So is the fixed quote bar phones show (MobileQuoteBar.tsx).
+    .replace(/<div class="fixed inset-x-0 bottom-0[\s\S]*?<\/a><\/div>/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi, (tag, close, name) => {
+      const n = name.toLowerCase()
+      if (/^h[1-6]$/.test(n)) return `\n<${close}${n}>`
+      if (close) return " "
+      if (n === "a") return `\n[${attr(tag, "href")}] `
+      if (n === "img") return `\n(${attr(tag, "src").replace(/\/assets\/[^"'\s)]+/, "/assets/x")}|${attr(tag, "alt")}) `
+      return " "
+    })
+  out.push(body.replace(/\s+/g, " ").trim())
+  return out.join("\n")
+}
+export const pageHash = (html) => HASH_VERSION + createHash("sha256").update(signature(html), "utf8").digest("hex").slice(0, 40)
 
 export function fileFor(url) {
   const u = new URL(url)
@@ -48,6 +78,10 @@ function main() {
   if (arg && !/^\d{4}-\d{2}-\d{2}$/.test(arg)) throw new Error(`sitemap-lastmod: bad date ${arg}`)
   const today = arg || new Date().toISOString().slice(0, 10)
   const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : {}
+
+  // Comparing against hashes from the old method would date every page as new.
+  const old = Object.values(manifest).filter((m) => !String(m.hash).startsWith(HASH_VERSION)).length
+  if (old) throw new Error(`sitemap-lastmod: ${old} hashes in scripts/sitemap-lastmod.json use the old method. Take that file from main and rerun.`)
 
   let xml = existing.replace(/<lastmod>[^<]*<\/lastmod>/g, "")
   // A brand whose only products are hidden test records (Fanvil) counts as
