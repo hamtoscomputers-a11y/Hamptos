@@ -1,5 +1,17 @@
 [
  {
+  "slug": "rack-server-vs-tower-server",
+  "title": "Rack server vs tower server: which one fits your business?",
+  "metaTitle": "Rack Server vs Tower Server: Which Should You Buy?",
+  "description": "Rack or tower server? Compare space, noise, cooling, cost and growth, see when 1U or 2U makes sense, and work out the UPS size you need.",
+  "excerpt": "One server near your staff: buy a tower. Three or more, or a rack already on site: go rack. The reasons, plus 1U vs 2U.",
+  "topic": "Servers and power",
+  "hubs": [],
+  "date": "2027-01-01",
+  "updated": "2027-01-01",
+  "minutes": 5
+ },
+ {
   "slug": "ups-for-servers",
   "title": "UPS for servers: how to choose the right size and type",
   "metaTitle": "UPS for Servers: Size, Runtime and Type Explained",
