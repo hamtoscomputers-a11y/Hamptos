@@ -7,6 +7,11 @@ export const SITE_NAME = "Hamtos Computers"
 export const DEFAULT_TITLE = "Hamtos - IT & Networking Hardware Distributor, UAE & Africa"
 export const DEFAULT_DESCRIPTION =
   "Switches, routers, firewalls, servers and access points from Huawei, MikroTik, Ubiquiti, D-Link and more. Delivered from Dubai to the UAE and Africa."
+/** /products without a filter: shared by AllProductsPage and the prerendered file. */
+export const ALL_PRODUCTS_META = {
+  title: "All Products | Hamtos Computers",
+  description: "Switches, routers, access points, IP phones and cameras from Hamtos Computers in Dubai. Ask for a quotation, with delivery to the UAE and Africa.",
+}
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`
 
 // Query parameters that define a distinct, indexable listing. Everything else
