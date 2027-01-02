@@ -14,7 +14,6 @@
 //
 // Deliberately NOT prerendered (they keep today's shell):
 //   /                    dist/index.html is also the SPA fallback for every route
-//   /products            its file would also answer /products?category=N
 //   test products        ERP ids in SKIP_IDS, pending ticket P0-05 (they get a
 //                        noindex page instead of the product page)
 //   products with no name, and brands with no products.
@@ -31,6 +30,7 @@ const SNAPSHOT = path.join(ROOT, "scripts", "catalogue-snapshot.json")
 // How much of an ERP description the pages are built from. The snapshot holds
 // the same cut, so a build gives the same pages from the API and from it.
 const DESC_CHARS = 159
+const LEAD_CHARS = 500
 const SKIP_IDS = new Set(["70", "71", "494"])
 // Keep in step with REMOVED_PRODUCT_IDS in src/lib/removedProducts.ts.
 const REMOVED_IDS = new Set(["70", "71", "494"])
@@ -38,13 +38,24 @@ const REMOVED_IDS = new Set(["70", "71", "494"])
 const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
-async function fromApi() {
+async function fromApi(keepSentence) {
   const norm = (h) =>
     !h ? "" : String(h).replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
       .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim()
   // The full text often names Dubai or the UAE further down, and productSeo.ts
   // then swaps the whole description for its neutral one-line snippet.
   const opening = (d) => (d.length <= DESC_CHARS ? d : `${d.slice(0, DESC_CHARS).replace(/\s+\S*$/, "")}…`)
+  // The page body can hold more than a snippet, so it gets the opening in whole
+  // sentences. Sentences that fail keepSentence (UAE-only copy) are left out.
+  const wholeSentences = (d) => {
+    let out = ""
+    for (const s of d.split(/(?<=[.!?])\s+(?=[A-Z0-9])/)) {
+      if (!keepSentence(s)) continue
+      if (!/[.!?]$/.test(s) || out.length + s.length + 1 > LEAD_CHARS) break
+      out = out ? `${out} ${s}` : s
+    }
+    return out
+  }
   const list = []
   for (let start = 1; ; start += 200) {
     const page = await erpGet("products", { limit: 200, start })
@@ -55,6 +66,7 @@ async function fromApi() {
   for (const row of list) {
     const j = await erpGet(`products/slug/${row.id}`, { include: "brand,category,photos" })
     const d = j.data
+    const text = [d.metadata, d.overview, d.details, d.product_details].map(norm).find(Boolean) || ""
     products.push({
       id: d.id, name: String(d.name ?? "").trim(), code: d.code || "", price: d.unit_price || d.net_price || d.price,
       promo: d.promo_price || null, qty: d.quantity, img: d.image_url || "", imgf: d.image || "",
@@ -62,16 +74,17 @@ async function fromApi() {
       brand: d.brand && typeof d.brand === "object" ? { id: d.brand.id, name: d.brand.name } : null,
       cat: d.category && typeof d.category === "object" ? { id: d.category.id, name: d.category.name } : null,
       specs: d.key_information || "",
-      desc: opening([d.metadata, d.overview, d.details, d.product_details].map(norm).find(Boolean) || ""),
+      desc: opening(text),
+      lead: wholeSentences(text),
     })
   }
   const brands = (await erpGet("brands", { limit: 500 })).data ?? []
   return { taken: new Date().toISOString(), source: "api", products, brands }
 }
 
-async function loadCatalogue() {
+async function loadCatalogue(keepSentence) {
   try {
-    return await fromApi()
+    return await fromApi(keepSentence)
   } catch (err) {
     if (!existsSync(SNAPSHOT)) throw new Error(`API unreachable (${err.message}) and no snapshot`)
     const snap = JSON.parse(readFileSync(SNAPSHOT, "utf8"))
@@ -147,10 +160,19 @@ const SITE_FOOTER_LINKS = [
   ["/terms-and-conditions", "Terms and conditions"],
   ["/privacy-policy", "Privacy policy"],
 ]
+// The company's own profiles. Keep in step with SOCIAL_LINKS in
+// src/components/footer/footerLinks.ts and sameAs in src/pages/Index.tsx.
+const SOCIAL_PROFILES = [
+  ["Facebook", "https://www.facebook.com/hamtoscomputers/"],
+  ["X", "https://x.com/HamtosComputers"],
+  ["YouTube", "https://www.youtube.com/@hamtoscomputers"],
+  ["LinkedIn", "https://www.linkedin.com/company/hamtos-trading/"],
+]
 const SITE_FOOTER =
   `<footer style="max-width:72rem;margin:0 auto;padding:1rem;font-family:system-ui,sans-serif"><nav aria-label="Site"><ul>` +
   SITE_FOOTER_LINKS.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("") +
-  `</ul></nav><p>Hamtos Computers Trading LLC, Dubai. <a href="tel:+97142528481">+971 4 252 8481</a>, <a href="mailto:info@hamtos.com">info@hamtos.com</a></p></footer>`
+  `</ul></nav><p>Hamtos Computers Trading LLC, Dubai. <a href="tel:+97142528481">+971 4 252 8481</a>, <a href="mailto:info@hamtos.com">info@hamtos.com</a></p>` +
+  `<p>Follow us: ${SOCIAL_PROFILES.map(([label, url]) => `<a href="${url}" rel="me">${label}</a>`).join(", ")}</p></footer>`
 
 const FALLBACK_STYLE = "max-width:72rem;margin:0 auto;padding:1.5rem 1rem;font-family:system-ui,sans-serif;line-height:1.5"
 
@@ -196,6 +218,11 @@ function photoHtml(p, name) {
   )
 }
 
+const PRODUCTS_INTRO =
+  `<p>Every product is priced on quotation. Add what you need to your quote list and send it as one request.</p><ul>` +
+  SITE_FOOTER_LINKS.filter(([href]) => /^\/(category|brand)\//.test(href)).map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("") +
+  `</ul><p><a href="/get-quote">Request a quote</a></p>`
+
 /** The ERP's specification rows, for products without datasheet copy (that copy has its own table). */
 function specsHtml(rows, name) {
   if (rows.length < 2) return ""
@@ -218,10 +245,10 @@ async function main() {
   const entryPath = path.join(ROOT, ".prerender", "entry.js")
   const r = await import(pathToFileURL(entryPath).href)
   const template = readFileSync(path.join(DIST, "index.html"), "utf8")
-  const cat = await loadCatalogue()
+  const cat = await loadCatalogue((s) => !r.isUaeOnlyCopy(s))
 
   // dist/index.html is left untouched on purpose: nginx also serves it as the
-  // fallback for every route without a file (cart, /products?category=N,
+  // fallback for every route without a file (cart,
   // unknown URLs), so homepage-only tags there would leak onto those pages.
 
   // Homepage copy for nginx's `location = /` (Screaming Frog 15 Dec 2026:
@@ -264,6 +291,12 @@ async function main() {
     const body = route === "get-quote" ? `<main style="${FALLBACK_STYLE}"><h1>${esc(h1)}</h1>${QUOTE_INTRO}</main>` : `<main>${r.policyBody(route)}</main>`
     write(route, page(template, head, body))
   }
+
+  // All products. nginx also answers /products?category=N, ?brand=N and
+  // ?search=... with this file. Every one of those is noindex, follow in the
+  // browser (AllProductsPage.tsx), so the first HTML says the same instead of
+  // repeating the homepage title and H1 with no canonical (1 Jan 2027).
+  write("products", page(template, r.pages.allProducts(), `<main style="${FALLBACK_STYLE}"><h1>All products</h1>${PRODUCTS_INTRO}</main>`))
 
   // Test products (SKIP_IDS) still answer 200 with the homepage shell and one
   // of them gets search impressions. Until the ERP switches them off (ticket
@@ -313,8 +346,12 @@ async function main() {
       (copy
         ? copy.html
         : `<h2>About the ${esc(r.productH1(p.name))}</h2>` +
-          // The ERP excerpt and the snippet are the same text when the excerpt fits.
-          [...new Set([out.seo.excerpt, out.seo.description])].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("") +
+          // A cut-off excerpt ("…") is replaced by whole sentences from the same
+          // text, after the line that names the product. The excerpt and the
+          // snippet are the same text when it fits.
+          (out.seo.excerpt.endsWith("…") && p.lead
+            ? [out.seo.description, r.fixBrandSpelling(p.lead)]
+            : [...new Set([out.seo.excerpt, out.seo.description])]).filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("") +
           specsHtml(r.hardwareSpecs(p.specs), h1)) +
       (p.brand?.id && p.brand?.name ? `<p>Brand: <a href="/brand/${esc(brandSlug(p.brand.id, p.brand.name))}">${esc(brandDisplayName(p.brand.name))}</a></p>` : "") +
       relatedHtml(r.relatedProductsFor(p.id).filter((q) => q.slug !== slug && renderedSlugs.has(q.slug)), r.categoryTrailFor(p.id).at(-1), `Similar to ${r.productH1(p.name, copy?.h1)}`) +

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import Seo from "@/components/Seo"
+import Seo, { ALL_PRODUCTS_META } from "@/components/Seo"
 import ProductFilters from "@/components/products/ProductFilters"
 import ListingToolbar, { type FilterChip, type ViewMode, SORT_OPTIONS, type SortValue } from "@/components/products/ListingToolbar"
 import Pagination from "@/components/products/Pagination"
@@ -664,8 +664,8 @@ const ProductsPage = () => {
   return (
     <>
     <Seo
-      title={`${listingHeading} | Hamtos Computers UAE`}
-      description={`Shop ${listingSubject} from Hamtos Computers, IT and networking hardware distributor in Dubai. Delivery across the UAE.`}
+      title={isFiltered ? `${listingHeading} | Hamtos Computers` : ALL_PRODUCTS_META.title}
+      description={isFiltered ? `${listingSubject} from Hamtos Computers in Dubai. Ask for a quotation, with delivery to the UAE and Africa.` : ALL_PRODUCTS_META.description}
       // Every /products listing variant is noindex, follow: the prerendered
       // /category/ hubs are the indexable listing pages. Google reported the
       // ?category/?brand/?search variants as soft 404s and duplicates.

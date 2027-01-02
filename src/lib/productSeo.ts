@@ -82,6 +82,9 @@ export function productH1(name: string, contentH1?: string): string {
  */
 const UAE_ONLY_COPY = /\b(Dubai|Abu Dhabi|Sharjah|UAE|Emirates)\b|\bGCC\b(?!\s*(?:\d|convergence|series))/i
 
+/** True for a sentence written for the UAE only. */
+export const isUaeOnlyCopy = (text: string): boolean => UAE_ONLY_COPY.test(text)
+
 /** ERP descriptions too short (under 110 characters) or UAE-only get the neutral snippet instead. */
 export function needsNeutralDescription(desc: string): boolean {
   const d = String(desc ?? "").replace(/\s+/g, " ").trim()
